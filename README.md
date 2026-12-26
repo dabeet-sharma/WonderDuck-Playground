@@ -24,7 +24,7 @@ from tests on a real robot.
 
 | Project | Kind | Status |
 | --- | --- | --- |
-| Self-charging dock | Hardware and docking policy | In progress |
+| [Self-charging dock](hardware/wonderdock/README.md) | Hardware and docking policy | Design ready; not built or tested, and the docking policy is not written |
 | Soccer | Policy | In progress |
 | Headstand | Policy | In progress |
 | Stair climbing | Policy | In progress |
