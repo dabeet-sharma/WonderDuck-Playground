@@ -12,4 +12,5 @@ in that folder's `__init__.py`. Their tests go in `tests/`.
 
 State the number of trials and the random seeds behind every result, and say
 whether it comes from simulation or a real robot. Checkpoints (`.pt`) and
-exported policies (`.onnx`) are ignored by Git.
+exported policies (`.onnx`) are ignored by Git, except the best one for each
+skill, which goes in [`policies/`](../policies/README.md).

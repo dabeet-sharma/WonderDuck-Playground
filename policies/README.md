@@ -1,0 +1,37 @@
+# Best trained policies
+
+This page tracks the best policy trained in this project for each skill. Only
+policies trained here are listed. Work by other people is credited where it is
+used.
+
+**No policy has been trained here yet.** "To beat" is the best result so far
+without training for that skill, measured in simulation.
+
+| Skill | Best trained policy | Its score | To beat | Test |
+| --- | --- | --- | --- | --- |
+| [Soccer](../experiments/soccer/README.md) | None yet | – | 152/200 goals, by the walking policy with a steering program | Told where the goal is, with camera limits |
+| [Headstand](../experiments/headstand/README.md) | None yet | – | 64/64 held for 10 s, but starting upside down | A trained policy also has to get up there from standing |
+| [Stair climbing](../experiments/stairs/README.md) | None yet | – | 0/20 climbs at 8 mm steps, by the released walking policy | Six steps, 120 mm deep |
+| [Basketball](../experiments/basketball/README.md) | None yet | – | 1.6% still up after 10 s, by Microduck's policy unchanged | Balancing on a basketball |
+
+The [dock](../hardware/wonderdock/README.md) and
+[getting mad when picked up](../experiments/picked-up/README.md) run on written
+programs and the policies the robot comes with, so there is nothing to train for
+them.
+
+## Adding a policy
+
+1. Evaluate it with the skill's own test, using seeds that were not used to pick
+   it.
+2. Replace the entry above only if it beats it on the same test.
+3. Save it as `policies/<skill>/policy.onnx`, with a `README.md` beside it that
+   gives:
+   - the date, the commit it was trained from and the exact training command
+   - the graphics card, training time and number of steps
+   - the score, the number of trials and the seeds
+   - whether it has run on a real robot, and what happened
+4. Move the old entry to the list below, with its score.
+
+## Earlier bests
+
+None yet.

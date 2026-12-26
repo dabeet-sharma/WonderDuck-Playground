@@ -1,6 +1,6 @@
 # WonderDuck Playground
 
-![Four WonderDucks on giant letters: one balances on a basketball, one stands on its head, one sits and one kicks a ball](media/wonderduck-playground.jpg)
+![Four WonderDucks on giant letters: one balances on a basketball, one stands on its head, one looks around and one juggles a ball, while a fifth rides past on a bicycle](media/wonderduck-playground.gif)
 
 Reinforcement-learning experiments, policies and printable hardware add-ons for
 the [Hiwonder WonderDuck](https://github.com/Hiwonder/wonderduck), a small
@@ -11,8 +11,8 @@ This is an independent project, not an official Hiwonder release.
 [![Simulated clips: docking, scoring a goal, getting mad when lifted, and a headstand balance test](media/highlights.webp)](media/highlights.mp4)
 
 **These clips are from simulation, not a real robot.** Docking is shown at twice
-its real speed. Footage of trained skills is coming later. The picture at the top
-is an illustration.
+its real speed. Footage of trained skills is coming later. The animation at the
+top is an illustration.
 
 **Most of the training code here is Hiwonder's work, not mine.** This repository
 starts from a copy of
@@ -24,20 +24,22 @@ projects for the original history and authors. The layout follows
 [Microduck Playground](https://github.com/Vottivott/microduck-playground).
 [NOTICE](NOTICE) lists what was changed.
 
-## Status
+## My skills
 
-The project is at an early stage. The table lists planned work; a result is
-added only once it has been measured, and simulation results are kept separate
-from tests on a real robot.
+These are made for this project. All results so far are from simulation; nothing
+has run on a real robot yet.
 
-| Project | Kind | Status |
+| Skill | What works now | Best trained policy |
 | --- | --- | --- |
-| [Self-charging dock](hardware/wonderdock/README.md) | Hardware and docking program | Docks in 98 of 100 simulated tries; not built, and not tried on a robot |
-| [Soccer](experiments/soccer/README.md) | Policy | Steering on the released walker finds the goal and scores 155/200 in simulation; program for the robot written, not run on one yet; learned version ready to train, not trained yet |
-| [Headstand](experiments/headstand/README.md) | Policy | Ready to train; no trained policy yet |
-| [Stair climbing](experiments/stairs/README.md) | Policy | Ready to train; no trained policy yet |
-| [Balancing on a basketball](experiments/basketball/README.md) | Policy | Training task ready and tested in short runs; no trained policy yet |
-| [Getting mad when picked up](experiments/picked-up/README.md) | Behaviour | Works in simulation; not tested on a robot |
+| [Self-charging dock](hardware/wonderdock/README.md) | Finds the dock and parks itself in 98 of 100 tries; dock not built yet | Not needed |
+| [Soccer](experiments/soccer/README.md) | Finds the goal and scores in 155 of 200 tries, with a steering program on Hiwonder's walking policy | None yet, ready to train |
+| [Headstand](experiments/headstand/README.md) | Holds the pose for 10 s when started upside down | None yet, ready to train |
+| [Stair climbing](experiments/stairs/README.md) | Training task and test | None yet, ready to train |
+| [Balancing on a basketball](experiments/basketball/README.md) | Training task, adapted from Microduck Playground | None yet, ready to train |
+| [Getting mad when picked up](experiments/picked-up/README.md) | Notices, kicks and calms down again | Not needed |
+
+[**Best trained policies**](policies/README.md) tracks the best score for each
+skill and what a new policy has to beat.
 
 The base already includes training tasks for walking, standing up, sitting and
 standing, picking up from the ground, and kicking with either foot.
@@ -80,6 +82,7 @@ robot](docs/hiwonder/README.md).
 ```text
 experiments/                          one folder per skill: write-up, evaluation, media
 hardware/                             one folder per printable add-on
+policies/                             the best trained policy for each skill
 src/mjlab_microduck/wonderduck/       WonderDuck model, motor model and training tasks
 src/mjlab_microduck/                  shared Microduck code that the WonderDuck tasks use
 scripts/                              export, replay and evaluation tools

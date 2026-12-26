@@ -21,6 +21,7 @@ agents
 *.pch
 nohup.out
 *.onnx
+!policies/**/policy.onnx
 beyondmimic_motions/
 artifacts/
 *.npz
