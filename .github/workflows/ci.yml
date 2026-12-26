@@ -24,22 +24,22 @@ jobs:
       - name: Install frozen environment
         run: uv sync --frozen
 
-      - name: Run CPU tests
-        run: uv run --frozen --with pytest pytest -q
-
-      # Loading the detailed robot meshes peaks at about 10 GB of memory, which
+      # The tests and the training run each peak at about 10 GB of memory, which
       # is more than GitHub's standard machine for private repositories has.
-      - name: Add swap space for the training run
+      - name: Add swap space
         run: |
           free -h && df -h /
           # Make room for the swap file by removing an unused preinstalled SDK.
           sudo rm -rf /usr/local/lib/android
           df -h /
-          sudo fallocate -l 6G /swapfile-training
-          sudo chmod 600 /swapfile-training
-          sudo mkswap /swapfile-training
-          sudo swapon /swapfile-training
+          sudo fallocate -l 6G /swapfile-ci
+          sudo chmod 600 /swapfile-ci
+          sudo mkswap /swapfile-ci
+          sudo swapon /swapfile-ci
           free -h
+
+      - name: Run CPU tests
+        run: uv run --frozen --with pytest pytest -q
 
       - name: Short WonderDuck training run on the CPU
         run: >
