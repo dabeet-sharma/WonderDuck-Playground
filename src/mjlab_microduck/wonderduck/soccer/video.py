@@ -14,7 +14,7 @@ import mujoco
 import numpy as np
 
 from ..robot.resources import ROBOT_DIRECTORY
-from .arena import SoccerSimulation, WALKING_POLICY, add_pitch, play
+from .arena import ArenaCfg, SoccerSimulation, WALKING_POLICY, add_pitch, play
 
 FPS = 25  # Every second control step.
 
@@ -42,7 +42,7 @@ def main():
         if round(time * 50) % 2 == 0:
             poses.append(sim.data.qpos.copy())
 
-    result = play(simulation, args.seed, on_step=record)
+    result = play(simulation, args.seed, ArenaCfg(find_goal=True), on_step=record)
     print(result)
     # Let the ball reach the net before the clip ends.
     for tick in range(75):

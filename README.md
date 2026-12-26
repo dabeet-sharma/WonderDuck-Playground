@@ -25,7 +25,7 @@ from tests on a real robot.
 | Project | Kind | Status |
 | --- | --- | --- |
 | [Self-charging dock](hardware/wonderdock/README.md) | Hardware and docking policy | Design ready; not built or tested, and the docking policy is not written |
-| [Soccer](experiments/soccer/README.md) | Policy | Steering on the released walker scores 156/200 in simulation; learned version ready to train, not trained yet |
+| [Soccer](experiments/soccer/README.md) | Policy | Steering on the released walker finds the goal and scores 155/200 in simulation; program for the robot written, not run on one yet; learned version ready to train, not trained yet |
 | [Headstand](experiments/headstand/README.md) | Policy | Ready to train; no trained policy yet |
 | [Stair climbing](experiments/stairs/README.md) | Policy | Ready to train; no trained policy yet |
 | [Balancing on a basketball](experiments/basketball/README.md) | Policy | Training task ready and tested in short runs; no trained policy yet |

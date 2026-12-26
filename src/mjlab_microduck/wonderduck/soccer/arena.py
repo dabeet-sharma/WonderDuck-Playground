@@ -9,12 +9,14 @@ import numpy as np
 
 from .. import infer_velocity
 from ..fitted_control import policy_calibration
-from .planner import BallTracker, SoccerPlanner, gaze, to_robot
+from .planner import to_robot
+from .player import GoalCfg, GoalTracker, PlayerCfg, SoccerPlayer
 
 WALKING_POLICY = Path(infer_velocity.__file__).parent / "teachers/walking.onnx"
 BALL_RADIUS = .035
 GOAL_X, GOAL_WIDTH, GOAL_HEIGHT, GOAL_DEPTH = 1.5, .5, .25, .2
 POST_RADIUS = .01
+POSTS = ((GOAL_X, -GOAL_WIDTH / 2), (GOAL_X, GOAL_WIDTH / 2))
 
 
 @dataclass
@@ -23,9 +25,11 @@ class ArenaCfg:
     perfect_vision: bool = False
     rolling_resistance: tuple = (.01, .05)  # Rolling coefficient, hard floor to short carpet.
     ball_mass: tuple = (.012, .03)
-    # Camera and detector. The field of view follows from the runtime's 1280x960
-    # image and 1065 px focal length.
-    half_fov: tuple = (math.atan(640 / 1065), math.atan(480 / 1065))
+    find_goal: bool = False                 # Find the goal by its posts instead of being told.
+    # Camera and detector. The runtime's image is 1280x960 with a 1065 px focal
+    # length, and the camera is mounted a quarter turn off, so the view is taller
+    # than it is wide.
+    half_fov: tuple = (math.atan(480 / 1065), math.atan(640 / 1065))
     vision_period: float = .1
     vision_latency: float = .15
     vision_noise: tuple = (.008, .04)       # Metres, and fraction of the distance.
@@ -125,9 +129,9 @@ class SoccerSimulation(infer_velocity.VelocitySimulation):
         for _ in range(round(infer_velocity.CONTROL_DT / infer_velocity.PHYSICS_DT)):
             self.physics_step()
 
-    def ball_in_view(self, half_fov):
+    def in_view(self, point, half_fov):
         rotation = self.data.xmat[self.camera_body].reshape(3, 3)
-        x, y, z = rotation.T @ (self.data.xpos[self.ball_body] - self.data.xpos[self.camera_body])
+        x, y, z = rotation.T @ (np.asarray(point) - self.data.xpos[self.camera_body])
         return x > 0 and abs(math.atan2(y, x)) < half_fov[0] and abs(math.atan2(z, x)) < half_fov[1]
 
 
@@ -144,10 +148,13 @@ class SimulatedSenses:
         self.pending = []
 
     def update(self, time):
-        """Return the odometry pose and sightings whose processing has finished."""
+        """Return the odometry pose and the images whose processing has finished.
+
+        Each image is (time, ball or None, goal posts), in the robot frame.
+        """
         cfg, true = self.cfg, self.sim.robot_pose
         if cfg.perfect_vision:
-            return true, [(time, to_robot(self.sim.ball_xy, true))]
+            return true, [(time, to_robot(self.sim.ball_xy, true), [])]
         moved = to_robot(true[:2], self.previous) * self.scale
         c, s = math.cos(self.pose[2]), math.sin(self.pose[2])
         self.pose[:2] += (c * moved[0] - s * moved[1], s * moved[0] + c * moved[1])
@@ -155,13 +162,21 @@ class SimulatedSenses:
         self.previous = true
         if time >= self.next_image:
             self.next_image = time + cfg.vision_period
-            if self.sim.ball_in_view(cfg.half_fov) and self.rng.random() > cfg.vision_dropout:
-                ball = to_robot(self.sim.ball_xy, true)
-                sigma = cfg.vision_noise[0] + cfg.vision_noise[1] * np.linalg.norm(ball)
-                self.pending.append((time, ball + self.rng.normal(0, sigma, 2)))
+            ball = self._see(self.sim.data.xpos[self.sim.ball_body], true)
+            posts = [self._see((*post, 0.), true) for post in POSTS] if cfg.find_goal else []
+            self.pending.append((time, ball, [post for post in posts if post is not None]))
         ready = [item for item in self.pending if time - item[0] >= cfg.vision_latency]
         self.pending = [item for item in self.pending if time - item[0] < cfg.vision_latency]
         return self.pose, ready
+
+    def _see(self, point, pose):
+        """Noisy robot-frame position of a point, or None when the camera misses it."""
+        cfg = self.cfg
+        if not self.sim.in_view(point, cfg.half_fov) or self.rng.random() <= cfg.vision_dropout:
+            return None
+        position = to_robot(point[:2], pose)
+        sigma = cfg.vision_noise[0] + cfg.vision_noise[1] * np.linalg.norm(position)
+        return position + self.rng.normal(0, sigma, 2)
 
 
 def random_start(rng):
@@ -176,32 +191,36 @@ def play(sim, seed, cfg=None, planner=None, tracker=None, on_step=None):
     """Play one attempt. A goal needs the whole ball over the line, between the posts."""
     cfg = cfg or ArenaCfg()
     rng = np.random.default_rng(seed)
-    planner = planner or SoccerPlanner()
-    planner.reset()
     robot, yaw, ball = random_start(rng)
     sim.place(robot, yaw, ball, rng.uniform(*cfg.rolling_resistance), rng.uniform(*cfg.ball_mass),
               int(rng.integers(sim.delay_steps[0], sim.delay_steps[1] + 1)))
-    senses, tracker = SimulatedSenses(sim, cfg, rng), tracker or BallTracker()
-    tracker.reset()
-    goal = np.array([GOAL_X + .08, 0.])
-    modes = {"search": 0, "align": 0, "dribble": 0}
+    senses = SimulatedSenses(sim, cfg, rng)
+    player = SoccerPlayer(planner, tracker, GoalTracker(GoalCfg(width=GOAL_WIDTH)),
+                          PlayerCfg(look_for_goal=cfg.find_goal))
+    if not cfg.find_goal:
+        player.goal.place(POSTS)
+    modes = {"find goal": 0, "search": 0, "align": 0, "dribble": 0}
     outcome, time = "timeout", 0.
     for tick in range(int(cfg.seconds / infer_velocity.CONTROL_DT)):
         time = tick * infer_velocity.CONTROL_DT
         pose, sightings = senses.update(time)
-        tracker.add_pose(time, pose)
-        for sighting in sightings:
-            tracker.add_sighting(*sighting)
-        seen = tracker.estimate(time)
-        ball_robot = None if seen is None else to_robot(seen, pose)
-        sim.set_velocity(planner.command(ball_robot, to_robot(goal, pose)))
-        sim.head_offset[1:3] = gaze(ball_robot, time)
+        player.add_pose(time, pose)
+        for image_time, ball_seen, posts in sightings:
+            if posts:
+                player.add_posts(image_time, posts)
+            if ball_seen is not None:
+                player.add_ball(image_time, ball_seen)
+        action = player.act(time)
+        sim.set_velocity(action.velocity)
+        sim.head_offset[1:3] = action.head_pitch, action.head_yaw
         if sim.learned:
-            sim.body_command[:] = planner.ball_inputs(ball_robot)
-        modes[planner.mode] += 1
+            seen = player.ball.estimate(time)
+            sim.body_command[:] = player.planner.ball_inputs(
+                None if seen is None else to_robot(seen, pose))
+        modes[action.mode] += 1
         sim.step()
         if on_step:
-            on_step(sim, planner, time)
+            on_step(sim, player.planner, time)
         x, y = sim.ball_xy
         if x > GOAL_X + BALL_RADIUS:
             outcome = "goal" if abs(y) < GOAL_WIDTH / 2 else "wide"
@@ -210,6 +229,6 @@ def play(sim, seed, cfg=None, planner=None, tracker=None, on_step=None):
             outcome = "fall"
             break
     total = max(sum(modes.values()), 1)
-    return dict(seed=seed, outcome=outcome, seconds=round(time, 2),
+    return dict(seed=seed, outcome=outcome, called=player.result, seconds=round(time, 2),
                 ball_end=[round(float(v), 3) for v in sim.ball_xy],
                 mode_share={name: round(count / total, 3) for name, count in modes.items()})

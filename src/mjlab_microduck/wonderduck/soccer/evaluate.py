@@ -54,10 +54,13 @@ def main():
     parser.add_argument("--seconds", type=float, default=60.)
     parser.add_argument("--perfect-vision", action="store_true",
                         help="Give the planner exact ball and robot positions")
+    parser.add_argument("--find-goal", action="store_true",
+                        help="Find the goal by its posts instead of being told where it is")
     parser.add_argument("--workers", type=int, default=os.cpu_count())
     parser.add_argument("--json", type=Path, help="Write the summary and every attempt here")
     args = parser.parse_args()
-    cfg = replace(ArenaCfg(), seconds=args.seconds, perfect_vision=args.perfect_vision)
+    cfg = replace(ArenaCfg(), seconds=args.seconds, perfect_vision=args.perfect_vision,
+                  find_goal=args.find_goal)
     jobs = [(args.first_seed + i, cfg) for i in range(args.attempts)]
     with ProcessPoolExecutor(args.workers, initializer=_start,
                              initargs=(args.walking, args.collision_profile, args.soccer)) as pool:

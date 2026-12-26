@@ -1,1418 +1,1616 @@
 {
  "summary": {
   "attempts": 100,
-  "goal_rate": 0.74,
+  "goal_rate": 0.72,
   "goal_rate_95": [
-   0.646,
-   0.816
+   0.625,
+   0.799
   ],
   "outcomes": {
-   "goal": 74,
-   "wide": 22,
-   "timeout": 3,
-   "fall": 1
+   "wide": 28,
+   "goal": 72
   },
-  "median_seconds_to_goal": 16.2
+  "median_seconds_to_goal": 19.18
  },
  "attempts": [
   {
    "seed": 5000,
-   "outcome": "goal",
-   "seconds": 16.18,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 24.04,
    "ball_end": [
-    1.536,
-    -0.089
+    1.535,
+    -0.317
    ],
    "mode_share": {
-    "search": 0.172,
-    "align": 0.67,
-    "dribble": 0.158
+    "find goal": 0.15,
+    "search": 0.081,
+    "align": 0.729,
+    "dribble": 0.039
    }
   },
   {
    "seed": 5001,
    "outcome": "wide",
-   "seconds": 19.26,
+   "called": "wide",
+   "seconds": 30.76,
    "ball_end": [
     1.535,
-    0.375
+    -0.47
    ],
    "mode_share": {
-    "search": 0.362,
-    "align": 0.573,
-    "dribble": 0.065
+    "find goal": 0.245,
+    "search": 0.008,
+    "align": 0.668,
+    "dribble": 0.079
    }
   },
   {
    "seed": 5002,
    "outcome": "goal",
-   "seconds": 18.04,
+   "called": null,
+   "seconds": 13.52,
    "ball_end": [
     1.536,
-    -0.009
+    -0.087
    ],
    "mode_share": {
-    "search": 0.269,
-    "align": 0.631,
-    "dribble": 0.1
+    "find goal": 0.191,
+    "search": 0.155,
+    "align": 0.583,
+    "dribble": 0.071
    }
   },
   {
    "seed": 5003,
-   "outcome": "goal",
-   "seconds": 25.34,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 18.2,
    "ball_end": [
-    1.535,
-    0.099
+    1.537,
+    -0.412
    ],
    "mode_share": {
-    "search": 0.311,
-    "align": 0.639,
-    "dribble": 0.05
+    "find goal": 0.113,
+    "search": 0.356,
+    "align": 0.475,
+    "dribble": 0.056
    }
   },
   {
    "seed": 5004,
-   "outcome": "goal",
-   "seconds": 16.54,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 15.56,
    "ball_end": [
-    1.535,
-    -0.032
+    1.538,
+    -0.328
    ],
    "mode_share": {
-    "search": 0.313,
-    "align": 0.624,
-    "dribble": 0.063
+    "find goal": 0.304,
+    "search": 0.045,
+    "align": 0.576,
+    "dribble": 0.074
    }
   },
   {
    "seed": 5005,
    "outcome": "goal",
-   "seconds": 18.98,
+   "called": null,
+   "seconds": 19.8,
    "ball_end": [
-    1.537,
-    0.076
+    1.54,
+    0.009
    ],
    "mode_share": {
-    "search": 0.381,
-    "align": 0.509,
-    "dribble": 0.109
+    "find goal": 0.35,
+    "search": 0.096,
+    "align": 0.478,
+    "dribble": 0.076
    }
   },
   {
    "seed": 5006,
    "outcome": "goal",
-   "seconds": 19.92,
+   "called": null,
+   "seconds": 55.54,
    "ball_end": [
-    1.536,
-    -0.119
+    1.539,
+    0.001
    ],
    "mode_share": {
-    "search": 0.412,
-    "align": 0.529,
-    "dribble": 0.059
+    "find goal": 0.175,
+    "search": 0.324,
+    "align": 0.44,
+    "dribble": 0.062
    }
   },
   {
    "seed": 5007,
    "outcome": "goal",
-   "seconds": 11.16,
+   "called": null,
+   "seconds": 12.22,
    "ball_end": [
-    1.54,
-    0.103
+    1.539,
+    0.074
    ],
    "mode_share": {
-    "search": 0.438,
-    "align": 0.469,
-    "dribble": 0.093
+    "find goal": 0.453,
+    "search": 0.0,
+    "align": 0.333,
+    "dribble": 0.214
    }
   },
   {
    "seed": 5008,
-   "outcome": "goal",
-   "seconds": 14.74,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 19.14,
    "ball_end": [
-    1.537,
-    -0.062
+    1.539,
+    -0.38
    ],
    "mode_share": {
-    "search": 0.196,
-    "align": 0.745,
-    "dribble": 0.058
+    "find goal": 0.247,
+    "search": 0.096,
+    "align": 0.61,
+    "dribble": 0.047
    }
   },
   {
    "seed": 5009,
    "outcome": "goal",
-   "seconds": 28.06,
+   "called": null,
+   "seconds": 19.36,
    "ball_end": [
-    1.539,
-    0.091
+    1.535,
+    -0.2
    ],
    "mode_share": {
-    "search": 0.231,
-    "align": 0.702,
-    "dribble": 0.067
+    "find goal": 0.025,
+    "search": 0.315,
+    "align": 0.594,
+    "dribble": 0.066
    }
   },
   {
    "seed": 5010,
-   "outcome": "timeout",
-   "seconds": 59.98,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 27.88,
    "ball_end": [
-    1.518,
-    -0.181
+    1.539,
+    0.057
    ],
    "mode_share": {
-    "search": 0.174,
-    "align": 0.461,
-    "dribble": 0.364
+    "find goal": 0.227,
+    "search": 0.239,
+    "align": 0.411,
+    "dribble": 0.123
    }
   },
   {
    "seed": 5011,
-   "outcome": "wide",
-   "seconds": 57.88,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 22.12,
    "ball_end": [
     1.535,
-    0.834
+    0.191
    ],
    "mode_share": {
-    "search": 0.237,
-    "align": 0.742,
-    "dribble": 0.021
+    "find goal": 0.259,
+    "search": 0.3,
+    "align": 0.386,
+    "dribble": 0.055
    }
   },
   {
    "seed": 5012,
-   "outcome": "goal",
-   "seconds": 16.48,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 16.66,
    "ball_end": [
-    1.536,
-    0.183
+    1.535,
+    0.429
    ],
    "mode_share": {
-    "search": 0.337,
-    "align": 0.548,
-    "dribble": 0.115
+    "find goal": 0.078,
+    "search": 0.287,
+    "align": 0.572,
+    "dribble": 0.064
    }
   },
   {
    "seed": 5013,
    "outcome": "goal",
-   "seconds": 12.16,
+   "called": null,
+   "seconds": 11.98,
    "ball_end": [
-    1.54,
-    0.005
+    1.542,
+    0.021
    ],
    "mode_share": {
-    "search": 0.236,
-    "align": 0.631,
-    "dribble": 0.133
+    "find goal": 0.155,
+    "search": 0.12,
+    "align": 0.547,
+    "dribble": 0.178
    }
   },
   {
    "seed": 5014,
    "outcome": "goal",
-   "seconds": 21.4,
-   "ball_end": [
-    1.54,
-    0.075
-   ],
-   "mode_share": {
-    "search": 0.201,
-    "align": 0.708,
-    "dribble": 0.092
-   }
-  },
-  {
-   "seed": 5015,
-   "outcome": "goal",
-   "seconds": 15.22,
-   "ball_end": [
-    1.54,
-    -0.018
-   ],
-   "mode_share": {
-    "search": 0.176,
-    "align": 0.605,
-    "dribble": 0.219
-   }
-  },
-  {
-   "seed": 5016,
-   "outcome": "goal",
-   "seconds": 28.94,
-   "ball_end": [
-    1.538,
-    -0.1
-   ],
-   "mode_share": {
-    "search": 0.104,
-    "align": 0.768,
-    "dribble": 0.128
-   }
-  },
-  {
-   "seed": 5017,
-   "outcome": "goal",
-   "seconds": 23.64,
-   "ball_end": [
-    1.538,
-    -0.0
-   ],
-   "mode_share": {
-    "search": 0.307,
-    "align": 0.568,
-    "dribble": 0.125
-   }
-  },
-  {
-   "seed": 5018,
-   "outcome": "wide",
-   "seconds": 9.76,
-   "ball_end": [
-    1.536,
-    0.395
-   ],
-   "mode_share": {
-    "search": 0.096,
-    "align": 0.812,
-    "dribble": 0.092
-   }
-  },
-  {
-   "seed": 5019,
-   "outcome": "goal",
-   "seconds": 18.08,
-   "ball_end": [
-    1.536,
-    -0.092
-   ],
-   "mode_share": {
-    "search": 0.364,
-    "align": 0.579,
-    "dribble": 0.057
-   }
-  },
-  {
-   "seed": 5020,
-   "outcome": "wide",
-   "seconds": 36.2,
-   "ball_end": [
-    1.537,
-    0.644
-   ],
-   "mode_share": {
-    "search": 0.346,
-    "align": 0.555,
-    "dribble": 0.098
-   }
-  },
-  {
-   "seed": 5021,
-   "outcome": "goal",
-   "seconds": 13.94,
-   "ball_end": [
-    1.537,
-    -0.136
-   ],
-   "mode_share": {
-    "search": 0.216,
-    "align": 0.716,
-    "dribble": 0.067
-   }
-  },
-  {
-   "seed": 5022,
-   "outcome": "wide",
-   "seconds": 11.52,
-   "ball_end": [
-    1.537,
-    -0.517
-   ],
-   "mode_share": {
-    "search": 0.099,
-    "align": 0.799,
-    "dribble": 0.102
-   }
-  },
-  {
-   "seed": 5023,
-   "outcome": "goal",
-   "seconds": 15.14,
-   "ball_end": [
-    1.536,
-    0.032
-   ],
-   "mode_share": {
-    "search": 0.559,
-    "align": 0.358,
-    "dribble": 0.083
-   }
-  },
-  {
-   "seed": 5024,
-   "outcome": "goal",
-   "seconds": 9.22,
-   "ball_end": [
-    1.54,
-    -0.152
-   ],
-   "mode_share": {
-    "search": 0.1,
-    "align": 0.773,
-    "dribble": 0.128
-   }
-  },
-  {
-   "seed": 5025,
-   "outcome": "goal",
-   "seconds": 11.88,
-   "ball_end": [
-    1.538,
-    -0.089
-   ],
-   "mode_share": {
-    "search": 0.262,
-    "align": 0.625,
-    "dribble": 0.113
-   }
-  },
-  {
-   "seed": 5026,
-   "outcome": "goal",
-   "seconds": 24.6,
-   "ball_end": [
-    1.538,
-    -0.078
-   ],
-   "mode_share": {
-    "search": 0.131,
-    "align": 0.758,
-    "dribble": 0.111
-   }
-  },
-  {
-   "seed": 5027,
-   "outcome": "goal",
-   "seconds": 11.78,
-   "ball_end": [
-    1.536,
-    0.094
-   ],
-   "mode_share": {
-    "search": 0.147,
-    "align": 0.625,
-    "dribble": 0.227
-   }
-  },
-  {
-   "seed": 5028,
-   "outcome": "goal",
-   "seconds": 35.24,
-   "ball_end": [
-    1.535,
-    -0.181
-   ],
-   "mode_share": {
-    "search": 0.158,
-    "align": 0.744,
-    "dribble": 0.098
-   }
-  },
-  {
-   "seed": 5029,
-   "outcome": "goal",
-   "seconds": 16.04,
-   "ball_end": [
-    1.536,
-    0.163
-   ],
-   "mode_share": {
-    "search": 0.346,
-    "align": 0.597,
-    "dribble": 0.057
-   }
-  },
-  {
-   "seed": 5030,
-   "outcome": "goal",
-   "seconds": 26.0,
-   "ball_end": [
-    1.536,
-    0.03
-   ],
-   "mode_share": {
-    "search": 0.304,
-    "align": 0.586,
-    "dribble": 0.11
-   }
-  },
-  {
-   "seed": 5031,
-   "outcome": "goal",
-   "seconds": 11.3,
-   "ball_end": [
-    1.536,
-    -0.052
-   ],
-   "mode_share": {
-    "search": 0.314,
-    "align": 0.567,
-    "dribble": 0.118
-   }
-  },
-  {
-   "seed": 5032,
-   "outcome": "goal",
-   "seconds": 17.14,
-   "ball_end": [
-    1.54,
-    0.135
-   ],
-   "mode_share": {
-    "search": 0.409,
-    "align": 0.52,
-    "dribble": 0.071
-   }
-  },
-  {
-   "seed": 5033,
-   "outcome": "goal",
-   "seconds": 11.3,
-   "ball_end": [
-    1.535,
-    0.184
-   ],
-   "mode_share": {
-    "search": 0.127,
-    "align": 0.797,
-    "dribble": 0.076
-   }
-  },
-  {
-   "seed": 5034,
-   "outcome": "wide",
-   "seconds": 15.82,
-   "ball_end": [
-    1.536,
-    -0.458
-   ],
-   "mode_share": {
-    "search": 0.434,
-    "align": 0.505,
-    "dribble": 0.061
-   }
-  },
-  {
-   "seed": 5035,
-   "outcome": "goal",
-   "seconds": 7.24,
-   "ball_end": [
-    1.538,
-    -0.176
-   ],
-   "mode_share": {
-    "search": 0.278,
-    "align": 0.587,
-    "dribble": 0.135
-   }
-  },
-  {
-   "seed": 5036,
-   "outcome": "wide",
-   "seconds": 22.34,
-   "ball_end": [
-    1.536,
-    0.31
-   ],
-   "mode_share": {
-    "search": 0.079,
-    "align": 0.803,
-    "dribble": 0.118
-   }
-  },
-  {
-   "seed": 5037,
-   "outcome": "goal",
-   "seconds": 15.22,
-   "ball_end": [
-    1.535,
-    0.064
-   ],
-   "mode_share": {
-    "search": 0.36,
-    "align": 0.589,
-    "dribble": 0.051
-   }
-  },
-  {
-   "seed": 5038,
-   "outcome": "wide",
-   "seconds": 8.02,
-   "ball_end": [
-    1.537,
-    0.328
-   ],
-   "mode_share": {
-    "search": 0.289,
-    "align": 0.572,
-    "dribble": 0.139
-   }
-  },
-  {
-   "seed": 5039,
-   "outcome": "wide",
-   "seconds": 11.08,
-   "ball_end": [
-    1.537,
-    0.333
-   ],
-   "mode_share": {
-    "search": 0.557,
-    "align": 0.301,
-    "dribble": 0.142
-   }
-  },
-  {
-   "seed": 5040,
-   "outcome": "wide",
-   "seconds": 26.14,
-   "ball_end": [
-    1.536,
-    0.503
-   ],
-   "mode_share": {
-    "search": 0.278,
-    "align": 0.648,
-    "dribble": 0.073
-   }
-  },
-  {
-   "seed": 5041,
-   "outcome": "goal",
-   "seconds": 17.4,
-   "ball_end": [
-    1.536,
-    -0.107
-   ],
-   "mode_share": {
-    "search": 0.191,
-    "align": 0.622,
-    "dribble": 0.187
-   }
-  },
-  {
-   "seed": 5042,
-   "outcome": "wide",
-   "seconds": 19.14,
-   "ball_end": [
-    1.539,
-    0.307
-   ],
-   "mode_share": {
-    "search": 0.357,
-    "align": 0.594,
-    "dribble": 0.049
-   }
-  },
-  {
-   "seed": 5043,
-   "outcome": "goal",
-   "seconds": 18.26,
-   "ball_end": [
-    1.535,
-    -0.202
-   ],
-   "mode_share": {
-    "search": 0.294,
-    "align": 0.652,
-    "dribble": 0.054
-   }
-  },
-  {
-   "seed": 5044,
-   "outcome": "goal",
-   "seconds": 19.94,
-   "ball_end": [
-    1.537,
-    -0.103
-   ],
-   "mode_share": {
-    "search": 0.088,
-    "align": 0.671,
-    "dribble": 0.24
-   }
-  },
-  {
-   "seed": 5045,
-   "outcome": "goal",
-   "seconds": 24.08,
-   "ball_end": [
-    1.537,
-    0.031
-   ],
-   "mode_share": {
-    "search": 0.215,
-    "align": 0.639,
-    "dribble": 0.146
-   }
-  },
-  {
-   "seed": 5046,
-   "outcome": "wide",
-   "seconds": 11.3,
-   "ball_end": [
-    1.537,
-    0.382
-   ],
-   "mode_share": {
-    "search": 0.11,
-    "align": 0.811,
-    "dribble": 0.08
-   }
-  },
-  {
-   "seed": 5047,
-   "outcome": "fall",
-   "seconds": 41.96,
-   "ball_end": [
-    1.494,
-    -0.182
-   ],
-   "mode_share": {
-    "search": 0.186,
-    "align": 0.581,
-    "dribble": 0.232
-   }
-  },
-  {
-   "seed": 5048,
-   "outcome": "wide",
-   "seconds": 13.86,
-   "ball_end": [
-    1.539,
-    0.326
-   ],
-   "mode_share": {
-    "search": 0.012,
-    "align": 0.875,
-    "dribble": 0.114
-   }
-  },
-  {
-   "seed": 5049,
-   "outcome": "wide",
-   "seconds": 13.54,
-   "ball_end": [
-    1.539,
-    -0.526
-   ],
-   "mode_share": {
-    "search": 0.226,
-    "align": 0.681,
-    "dribble": 0.093
-   }
-  },
-  {
-   "seed": 5050,
-   "outcome": "wide",
-   "seconds": 24.86,
-   "ball_end": [
-    1.535,
-    -0.43
-   ],
-   "mode_share": {
-    "search": 0.416,
-    "align": 0.547,
-    "dribble": 0.037
-   }
-  },
-  {
-   "seed": 5051,
-   "outcome": "goal",
-   "seconds": 8.04,
-   "ball_end": [
-    1.536,
-    -0.006
-   ],
-   "mode_share": {
-    "search": 0.084,
-    "align": 0.794,
-    "dribble": 0.122
-   }
-  },
-  {
-   "seed": 5052,
-   "outcome": "goal",
-   "seconds": 14.5,
-   "ball_end": [
-    1.538,
-    -0.069
-   ],
-   "mode_share": {
-    "search": 0.267,
-    "align": 0.658,
-    "dribble": 0.074
-   }
-  },
-  {
-   "seed": 5053,
-   "outcome": "goal",
-   "seconds": 7.24,
-   "ball_end": [
-    1.537,
-    -0.108
-   ],
-   "mode_share": {
-    "search": 0.091,
-    "align": 0.76,
-    "dribble": 0.149
-   }
-  },
-  {
-   "seed": 5054,
-   "outcome": "goal",
-   "seconds": 22.46,
-   "ball_end": [
-    1.538,
-    0.108
-   ],
-   "mode_share": {
-    "search": 0.369,
-    "align": 0.532,
-    "dribble": 0.099
-   }
-  },
-  {
-   "seed": 5055,
-   "outcome": "goal",
-   "seconds": 10.4,
-   "ball_end": [
-    1.535,
-    -0.105
-   ],
-   "mode_share": {
-    "search": 0.067,
-    "align": 0.846,
-    "dribble": 0.086
-   }
-  },
-  {
-   "seed": 5056,
-   "outcome": "goal",
-   "seconds": 10.42,
-   "ball_end": [
-    1.535,
-    0.021
-   ],
-   "mode_share": {
-    "search": 0.054,
-    "align": 0.678,
-    "dribble": 0.268
-   }
-  },
-  {
-   "seed": 5057,
-   "outcome": "goal",
-   "seconds": 13.14,
-   "ball_end": [
-    1.538,
-    -0.012
-   ],
-   "mode_share": {
-    "search": 0.111,
-    "align": 0.666,
-    "dribble": 0.223
-   }
-  },
-  {
-   "seed": 5058,
-   "outcome": "goal",
-   "seconds": 12.34,
-   "ball_end": [
-    1.536,
-    0.062
-   ],
-   "mode_share": {
-    "search": 0.29,
-    "align": 0.613,
-    "dribble": 0.097
-   }
-  },
-  {
-   "seed": 5059,
-   "outcome": "goal",
-   "seconds": 15.92,
-   "ball_end": [
-    1.541,
-    -0.04
-   ],
-   "mode_share": {
-    "search": 0.407,
-    "align": 0.529,
-    "dribble": 0.064
-   }
-  },
-  {
-   "seed": 5060,
-   "outcome": "goal",
-   "seconds": 17.88,
-   "ball_end": [
-    1.537,
-    -0.03
-   ],
-   "mode_share": {
-    "search": 0.151,
-    "align": 0.701,
-    "dribble": 0.149
-   }
-  },
-  {
-   "seed": 5061,
-   "outcome": "goal",
-   "seconds": 15.04,
-   "ball_end": [
-    1.536,
-    0.142
-   ],
-   "mode_share": {
-    "search": 0.364,
-    "align": 0.558,
-    "dribble": 0.078
-   }
-  },
-  {
-   "seed": 5062,
-   "outcome": "goal",
-   "seconds": 26.88,
-   "ball_end": [
-    1.537,
-    0.046
-   ],
-   "mode_share": {
-    "search": 0.438,
-    "align": 0.462,
-    "dribble": 0.1
-   }
-  },
-  {
-   "seed": 5063,
-   "outcome": "goal",
-   "seconds": 11.78,
-   "ball_end": [
-    1.541,
-    -0.105
-   ],
-   "mode_share": {
-    "search": 0.605,
-    "align": 0.264,
-    "dribble": 0.131
-   }
-  },
-  {
-   "seed": 5064,
-   "outcome": "goal",
-   "seconds": 14.6,
-   "ball_end": [
-    1.537,
-    -0.107
-   ],
-   "mode_share": {
-    "search": 0.464,
-    "align": 0.465,
-    "dribble": 0.071
-   }
-  },
-  {
-   "seed": 5065,
-   "outcome": "goal",
-   "seconds": 10.48,
-   "ball_end": [
-    1.542,
-    -0.023
-   ],
-   "mode_share": {
-    "search": 0.288,
-    "align": 0.608,
-    "dribble": 0.105
-   }
-  },
-  {
-   "seed": 5066,
-   "outcome": "goal",
-   "seconds": 17.1,
-   "ball_end": [
-    1.542,
-    0.053
-   ],
-   "mode_share": {
-    "search": 0.272,
-    "align": 0.586,
-    "dribble": 0.141
-   }
-  },
-  {
-   "seed": 5067,
-   "outcome": "goal",
-   "seconds": 13.56,
-   "ball_end": [
-    1.536,
-    0.1
-   ],
-   "mode_share": {
-    "search": 0.23,
-    "align": 0.694,
-    "dribble": 0.077
-   }
-  },
-  {
-   "seed": 5068,
-   "outcome": "goal",
-   "seconds": 12.92,
-   "ball_end": [
-    1.54,
-    -0.153
-   ],
-   "mode_share": {
-    "search": 0.266,
-    "align": 0.66,
-    "dribble": 0.074
-   }
-  },
-  {
-   "seed": 5069,
-   "outcome": "goal",
-   "seconds": 17.88,
-   "ball_end": [
-    1.538,
-    0.209
-   ],
-   "mode_share": {
-    "search": 0.42,
-    "align": 0.508,
-    "dribble": 0.072
-   }
-  },
-  {
-   "seed": 5070,
-   "outcome": "wide",
-   "seconds": 16.46,
-   "ball_end": [
-    1.536,
-    -0.388
-   ],
-   "mode_share": {
-    "search": 0.379,
-    "align": 0.563,
-    "dribble": 0.058
-   }
-  },
-  {
-   "seed": 5071,
-   "outcome": "wide",
-   "seconds": 16.16,
-   "ball_end": [
-    1.541,
-    -0.411
-   ],
-   "mode_share": {
-    "search": 0.302,
-    "align": 0.628,
-    "dribble": 0.07
-   }
-  },
-  {
-   "seed": 5072,
-   "outcome": "goal",
-   "seconds": 16.2,
-   "ball_end": [
-    1.535,
-    -0.155
-   ],
-   "mode_share": {
-    "search": 0.369,
-    "align": 0.552,
-    "dribble": 0.079
-   }
-  },
-  {
-   "seed": 5073,
-   "outcome": "goal",
-   "seconds": 16.96,
-   "ball_end": [
-    1.536,
-    -0.095
-   ],
-   "mode_share": {
-    "search": 0.344,
-    "align": 0.514,
-    "dribble": 0.143
-   }
-  },
-  {
-   "seed": 5074,
-   "outcome": "goal",
-   "seconds": 12.22,
-   "ball_end": [
-    1.541,
-    0.012
-   ],
-   "mode_share": {
-    "search": 0.415,
-    "align": 0.474,
-    "dribble": 0.111
-   }
-  },
-  {
-   "seed": 5075,
-   "outcome": "goal",
-   "seconds": 22.66,
-   "ball_end": [
-    1.536,
-    0.001
-   ],
-   "mode_share": {
-    "search": 0.369,
-    "align": 0.473,
-    "dribble": 0.158
-   }
-  },
-  {
-   "seed": 5076,
-   "outcome": "goal",
-   "seconds": 22.36,
-   "ball_end": [
-    1.536,
-    -0.046
-   ],
-   "mode_share": {
-    "search": 0.09,
-    "align": 0.692,
-    "dribble": 0.218
-   }
-  },
-  {
-   "seed": 5077,
-   "outcome": "goal",
-   "seconds": 11.38,
-   "ball_end": [
-    1.537,
-    0.054
-   ],
-   "mode_share": {
-    "search": 0.521,
-    "align": 0.368,
-    "dribble": 0.111
-   }
-  },
-  {
-   "seed": 5078,
-   "outcome": "goal",
-   "seconds": 19.56,
-   "ball_end": [
-    1.537,
-    -0.049
-   ],
-   "mode_share": {
-    "search": 0.304,
-    "align": 0.509,
-    "dribble": 0.187
-   }
-  },
-  {
-   "seed": 5079,
-   "outcome": "goal",
-   "seconds": 15.82,
-   "ball_end": [
-    1.536,
-    0.119
-   ],
-   "mode_share": {
-    "search": 0.332,
-    "align": 0.458,
-    "dribble": 0.21
-   }
-  },
-  {
-   "seed": 5080,
-   "outcome": "goal",
-   "seconds": 20.8,
+   "called": null,
+   "seconds": 29.84,
    "ball_end": [
     1.54,
     -0.112
    ],
    "mode_share": {
-    "search": 0.302,
+    "find goal": 0.242,
+    "search": 0.285,
+    "align": 0.39,
+    "dribble": 0.083
+   }
+  },
+  {
+   "seed": 5015,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 16.44,
+   "ball_end": [
+    1.539,
+    -0.088
+   ],
+   "mode_share": {
+    "find goal": 0.163,
+    "search": 0.058,
+    "align": 0.61,
+    "dribble": 0.169
+   }
+  },
+  {
+   "seed": 5016,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 25.88,
+   "ball_end": [
+    1.54,
+    0.039
+   ],
+   "mode_share": {
+    "find goal": 0.372,
+    "search": 0.105,
+    "align": 0.408,
+    "dribble": 0.115
+   }
+  },
+  {
+   "seed": 5017,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 47.72,
+   "ball_end": [
+    1.54,
+    -0.086
+   ],
+   "mode_share": {
+    "find goal": 0.185,
+    "search": 0.187,
+    "align": 0.545,
+    "dribble": 0.083
+   }
+  },
+  {
+   "seed": 5018,
+   "outcome": "wide",
+   "called": "wide",
+   "seconds": 16.78,
+   "ball_end": [
+    1.535,
+    -0.626
+   ],
+   "mode_share": {
+    "find goal": 0.165,
+    "search": 0.0,
+    "align": 0.769,
+    "dribble": 0.065
+   }
+  },
+  {
+   "seed": 5019,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 18.68,
+   "ball_end": [
+    1.536,
+    0.194
+   ],
+   "mode_share": {
+    "find goal": 0.286,
+    "search": 0.066,
+    "align": 0.586,
+    "dribble": 0.062
+   }
+  },
+  {
+   "seed": 5020,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 18.14,
+   "ball_end": [
+    1.536,
+    -0.341
+   ],
+   "mode_share": {
+    "find goal": 0.026,
+    "search": 0.419,
+    "align": 0.486,
+    "dribble": 0.069
+   }
+  },
+  {
+   "seed": 5021,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 14.1,
+   "ball_end": [
+    1.538,
+    0.143
+   ],
+   "mode_share": {
+    "find goal": 0.146,
+    "search": 0.105,
+    "align": 0.627,
+    "dribble": 0.122
+   }
+  },
+  {
+   "seed": 5022,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 23.18,
+   "ball_end": [
+    1.535,
+    0.017
+   ],
+   "mode_share": {
+    "find goal": 0.394,
+    "search": 0.095,
+    "align": 0.466,
+    "dribble": 0.045
+   }
+  },
+  {
+   "seed": 5023,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 14.3,
+   "ball_end": [
+    1.539,
+    0.162
+   ],
+   "mode_share": {
+    "find goal": 0.617,
+    "search": 0.0,
+    "align": 0.265,
+    "dribble": 0.117
+   }
+  },
+  {
+   "seed": 5024,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 19.58,
+   "ball_end": [
+    1.538,
+    -0.099
+   ],
+   "mode_share": {
+    "find goal": 0.42,
+    "search": 0.084,
+    "align": 0.415,
+    "dribble": 0.081
+   }
+  },
+  {
+   "seed": 5025,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 11.32,
+   "ball_end": [
+    1.536,
+    -0.348
+   ],
+   "mode_share": {
+    "find goal": 0.337,
+    "search": 0.03,
+    "align": 0.522,
+    "dribble": 0.111
+   }
+  },
+  {
+   "seed": 5026,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 20.18,
+   "ball_end": [
+    1.54,
+    -0.079
+   ],
+   "mode_share": {
+    "find goal": 0.23,
+    "search": 0.018,
+    "align": 0.547,
+    "dribble": 0.206
+   }
+  },
+  {
+   "seed": 5027,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 18.68,
+   "ball_end": [
+    1.541,
+    0.037
+   ],
+   "mode_share": {
+    "find goal": 0.064,
+    "search": 0.068,
+    "align": 0.73,
+    "dribble": 0.137
+   }
+  },
+  {
+   "seed": 5028,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 13.88,
+   "ball_end": [
+    1.537,
+    0.082
+   ],
+   "mode_share": {
+    "find goal": 0.186,
+    "search": 0.062,
+    "align": 0.561,
+    "dribble": 0.191
+   }
+  },
+  {
+   "seed": 5029,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 31.8,
+   "ball_end": [
+    1.536,
+    0.027
+   ],
+   "mode_share": {
+    "find goal": 0.297,
+    "search": 0.194,
+    "align": 0.44,
+    "dribble": 0.069
+   }
+  },
+  {
+   "seed": 5030,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 34.22,
+   "ball_end": [
+    1.535,
+    0.299
+   ],
+   "mode_share": {
+    "find goal": 0.018,
+    "search": 0.216,
+    "align": 0.678,
+    "dribble": 0.089
+   }
+  },
+  {
+   "seed": 5031,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 13.6,
+   "ball_end": [
+    1.538,
+    -0.341
+   ],
+   "mode_share": {
+    "find goal": 0.377,
+    "search": 0.018,
+    "align": 0.521,
+    "dribble": 0.084
+   }
+  },
+  {
+   "seed": 5032,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 16.0,
+   "ball_end": [
+    1.537,
+    -0.002
+   ],
+   "mode_share": {
+    "find goal": 0.18,
+    "search": 0.166,
+    "align": 0.569,
+    "dribble": 0.085
+   }
+  },
+  {
+   "seed": 5033,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 10.4,
+   "ball_end": [
+    1.535,
+    -0.086
+   ],
+   "mode_share": {
+    "find goal": 0.046,
+    "search": 0.121,
+    "align": 0.741,
+    "dribble": 0.092
+   }
+  },
+  {
+   "seed": 5034,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 15.36,
+   "ball_end": [
+    1.537,
+    -0.037
+   ],
+   "mode_share": {
+    "find goal": 0.581,
+    "search": 0.0,
+    "align": 0.325,
+    "dribble": 0.094
+   }
+  },
+  {
+   "seed": 5035,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 9.28,
+   "ball_end": [
+    1.539,
+    0.024
+   ],
+   "mode_share": {
+    "find goal": 0.277,
+    "search": 0.047,
+    "align": 0.492,
+    "dribble": 0.183
+   }
+  },
+  {
+   "seed": 5036,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 14.94,
+   "ball_end": [
+    1.538,
+    0.167
+   ],
+   "mode_share": {
+    "find goal": 0.047,
+    "search": 0.115,
+    "align": 0.612,
+    "dribble": 0.226
+   }
+  },
+  {
+   "seed": 5037,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 26.36,
+   "ball_end": [
+    1.54,
+    -0.003
+   ],
+   "mode_share": {
+    "find goal": 0.335,
+    "search": 0.246,
+    "align": 0.309,
+    "dribble": 0.109
+   }
+  },
+  {
+   "seed": 5038,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 8.98,
+   "ball_end": [
+    1.539,
+    -0.085
+   ],
+   "mode_share": {
+    "find goal": 0.391,
+    "search": 0.049,
+    "align": 0.402,
+    "dribble": 0.158
+   }
+  },
+  {
+   "seed": 5039,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 12.74,
+   "ball_end": [
+    1.536,
+    -0.142
+   ],
+   "mode_share": {
+    "find goal": 0.567,
+    "search": 0.027,
+    "align": 0.301,
+    "dribble": 0.105
+   }
+  },
+  {
+   "seed": 5040,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 18.52,
+   "ball_end": [
+    1.538,
+    0.192
+   ],
+   "mode_share": {
+    "find goal": 0.401,
+    "search": 0.056,
+    "align": 0.491,
+    "dribble": 0.052
+   }
+  },
+  {
+   "seed": 5041,
+   "outcome": "wide",
+   "called": "wide",
+   "seconds": 41.48,
+   "ball_end": [
+    1.536,
+    -0.292
+   ],
+   "mode_share": {
+    "find goal": 0.15,
+    "search": 0.216,
+    "align": 0.533,
+    "dribble": 0.1
+   }
+  },
+  {
+   "seed": 5042,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 19.38,
+   "ball_end": [
+    1.537,
+    0.128
+   ],
+   "mode_share": {
+    "find goal": 0.036,
+    "search": 0.354,
+    "align": 0.556,
+    "dribble": 0.055
+   }
+  },
+  {
+   "seed": 5043,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 18.94,
+   "ball_end": [
+    1.539,
+    -0.029
+   ],
+   "mode_share": {
+    "find goal": 0.435,
+    "search": 0.0,
+    "align": 0.498,
+    "dribble": 0.068
+   }
+  },
+  {
+   "seed": 5044,
+   "outcome": "wide",
+   "called": "wide",
+   "seconds": 21.54,
+   "ball_end": [
+    1.536,
+    0.353
+   ],
+   "mode_share": {
+    "find goal": 0.35,
+    "search": 0.093,
+    "align": 0.509,
+    "dribble": 0.048
+   }
+  },
+  {
+   "seed": 5045,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 32.84,
+   "ball_end": [
+    1.535,
+    -0.095
+   ],
+   "mode_share": {
+    "find goal": 0.217,
+    "search": 0.229,
+    "align": 0.477,
+    "dribble": 0.077
+   }
+  },
+  {
+   "seed": 5046,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 11.38,
+   "ball_end": [
+    1.539,
+    -0.459
+   ],
+   "mode_share": {
+    "find goal": 0.061,
+    "search": 0.095,
+    "align": 0.733,
+    "dribble": 0.111
+   }
+  },
+  {
+   "seed": 5047,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 19.62,
+   "ball_end": [
+    1.536,
+    0.113
+   ],
+   "mode_share": {
+    "find goal": 0.277,
+    "search": 0.058,
+    "align": 0.515,
+    "dribble": 0.15
+   }
+  },
+  {
+   "seed": 5048,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 25.46,
+   "ball_end": [
+    1.536,
+    -0.387
+   ],
+   "mode_share": {
+    "find goal": 0.13,
+    "search": 0.359,
+    "align": 0.471,
+    "dribble": 0.041
+   }
+  },
+  {
+   "seed": 5049,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 28.16,
+   "ball_end": [
+    1.535,
+    -0.168
+   ],
+   "mode_share": {
+    "find goal": 0.26,
+    "search": 0.233,
+    "align": 0.474,
+    "dribble": 0.032
+   }
+  },
+  {
+   "seed": 5050,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 39.74,
+   "ball_end": [
+    1.541,
+    0.024
+   ],
+   "mode_share": {
+    "find goal": 0.351,
+    "search": 0.225,
+    "align": 0.328,
+    "dribble": 0.096
+   }
+  },
+  {
+   "seed": 5051,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 7.64,
+   "ball_end": [
+    1.54,
+    0.334
+   ],
+   "mode_share": {
+    "find goal": 0.104,
+    "search": 0.076,
+    "align": 0.666,
+    "dribble": 0.154
+   }
+  },
+  {
+   "seed": 5052,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 37.88,
+   "ball_end": [
+    1.537,
+    -0.162
+   ],
+   "mode_share": {
+    "find goal": 0.461,
+    "search": 0.237,
+    "align": 0.272,
+    "dribble": 0.03
+   }
+  },
+  {
+   "seed": 5053,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 18.4,
+   "ball_end": [
+    1.536,
+    0.18
+   ],
+   "mode_share": {
+    "find goal": 0.529,
+    "search": 0.018,
+    "align": 0.394,
+    "dribble": 0.059
+   }
+  },
+  {
+   "seed": 5054,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 17.12,
+   "ball_end": [
+    1.535,
+    0.149
+   ],
+   "mode_share": {
+    "find goal": 0.168,
+    "search": 0.357,
+    "align": 0.35,
+    "dribble": 0.125
+   }
+  },
+  {
+   "seed": 5055,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 19.4,
+   "ball_end": [
+    1.536,
+    -0.391
+   ],
+   "mode_share": {
+    "find goal": 0.16,
+    "search": 0.347,
+    "align": 0.435,
+    "dribble": 0.059
+   }
+  },
+  {
+   "seed": 5056,
+   "outcome": "wide",
+   "called": "wide",
+   "seconds": 24.96,
+   "ball_end": [
+    1.535,
+    0.439
+   ],
+   "mode_share": {
+    "find goal": 0.29,
+    "search": 0.11,
+    "align": 0.548,
+    "dribble": 0.052
+   }
+  },
+  {
+   "seed": 5057,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 17.78,
+   "ball_end": [
+    1.538,
+    -0.051
+   ],
+   "mode_share": {
+    "find goal": 0.127,
+    "search": 0.042,
+    "align": 0.675,
+    "dribble": 0.156
+   }
+  },
+  {
+   "seed": 5058,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 12.64,
+   "ball_end": [
+    1.536,
+    -0.167
+   ],
+   "mode_share": {
+    "find goal": 0.155,
+    "search": 0.158,
     "align": 0.578,
-    "dribble": 0.12
+    "dribble": 0.109
+   }
+  },
+  {
+   "seed": 5059,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 21.48,
+   "ball_end": [
+    1.536,
+    -0.336
+   ],
+   "mode_share": {
+    "find goal": 0.397,
+    "search": 0.011,
+    "align": 0.527,
+    "dribble": 0.065
+   }
+  },
+  {
+   "seed": 5060,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 17.0,
+   "ball_end": [
+    1.536,
+    -0.314
+   ],
+   "mode_share": {
+    "find goal": 0.273,
+    "search": 0.0,
+    "align": 0.665,
+    "dribble": 0.062
+   }
+  },
+  {
+   "seed": 5061,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 15.9,
+   "ball_end": [
+    1.539,
+    0.355
+   ],
+   "mode_share": {
+    "find goal": 0.442,
+    "search": 0.021,
+    "align": 0.447,
+    "dribble": 0.089
+   }
+  },
+  {
+   "seed": 5062,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 36.12,
+   "ball_end": [
+    1.537,
+    -0.048
+   ],
+   "mode_share": {
+    "find goal": 0.065,
+    "search": 0.242,
+    "align": 0.6,
+    "dribble": 0.092
+   }
+  },
+  {
+   "seed": 5063,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 16.82,
+   "ball_end": [
+    1.536,
+    0.825
+   ],
+   "mode_share": {
+    "find goal": 0.549,
+    "search": 0.175,
+    "align": 0.226,
+    "dribble": 0.051
+   }
+  },
+  {
+   "seed": 5064,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 18.0,
+   "ball_end": [
+    1.536,
+    0.017
+   ],
+   "mode_share": {
+    "find goal": 0.468,
+    "search": 0.024,
+    "align": 0.398,
+    "dribble": 0.109
+   }
+  },
+  {
+   "seed": 5065,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 20.92,
+   "ball_end": [
+    1.54,
+    0.042
+   ],
+   "mode_share": {
+    "find goal": 0.446,
+    "search": 0.182,
+    "align": 0.322,
+    "dribble": 0.05
+   }
+  },
+  {
+   "seed": 5066,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 25.62,
+   "ball_end": [
+    1.535,
+    -0.124
+   ],
+   "mode_share": {
+    "find goal": 0.345,
+    "search": 0.22,
+    "align": 0.403,
+    "dribble": 0.032
+   }
+  },
+  {
+   "seed": 5067,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 19.18,
+   "ball_end": [
+    1.535,
+    0.068
+   ],
+   "mode_share": {
+    "find goal": 0.14,
+    "search": 0.05,
+    "align": 0.68,
+    "dribble": 0.13
+   }
+  },
+  {
+   "seed": 5068,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 21.48,
+   "ball_end": [
+    1.536,
+    0.157
+   ],
+   "mode_share": {
+    "find goal": 0.216,
+    "search": 0.016,
+    "align": 0.632,
+    "dribble": 0.137
+   }
+  },
+  {
+   "seed": 5069,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 15.86,
+   "ball_end": [
+    1.537,
+    -0.028
+   ],
+   "mode_share": {
+    "find goal": 0.189,
+    "search": 0.166,
+    "align": 0.586,
+    "dribble": 0.059
+   }
+  },
+  {
+   "seed": 5070,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 16.8,
+   "ball_end": [
+    1.539,
+    -0.016
+   ],
+   "mode_share": {
+    "find goal": 0.371,
+    "search": 0.024,
+    "align": 0.52,
+    "dribble": 0.086
+   }
+  },
+  {
+   "seed": 5071,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 16.18,
+   "ball_end": [
+    1.54,
+    0.106
+   ],
+   "mode_share": {
+    "find goal": 0.249,
+    "search": 0.095,
+    "align": 0.607,
+    "dribble": 0.048
+   }
+  },
+  {
+   "seed": 5072,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 16.8,
+   "ball_end": [
+    1.538,
+    0.395
+   ],
+   "mode_share": {
+    "find goal": 0.43,
+    "search": 0.0,
+    "align": 0.492,
+    "dribble": 0.077
+   }
+  },
+  {
+   "seed": 5073,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 18.16,
+   "ball_end": [
+    1.536,
+    0.046
+   ],
+   "mode_share": {
+    "find goal": 0.044,
+    "search": 0.289,
+    "align": 0.519,
+    "dribble": 0.147
+   }
+  },
+  {
+   "seed": 5074,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 24.94,
+   "ball_end": [
+    1.537,
+    -0.348
+   ],
+   "mode_share": {
+    "find goal": 0.374,
+    "search": 0.296,
+    "align": 0.28,
+    "dribble": 0.05
+   }
+  },
+  {
+   "seed": 5075,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 27.42,
+   "ball_end": [
+    1.539,
+    0.052
+   ],
+   "mode_share": {
+    "find goal": 0.297,
+    "search": 0.016,
+    "align": 0.601,
+    "dribble": 0.087
+   }
+  },
+  {
+   "seed": 5076,
+   "outcome": "goal",
+   "called": "goal",
+   "seconds": 12.26,
+   "ball_end": [
+    1.535,
+    0.183
+   ],
+   "mode_share": {
+    "find goal": 0.049,
+    "search": 0.028,
+    "align": 0.831,
+    "dribble": 0.093
+   }
+  },
+  {
+   "seed": 5077,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 26.96,
+   "ball_end": [
+    1.536,
+    0.293
+   ],
+   "mode_share": {
+    "find goal": 0.268,
+    "search": 0.119,
+    "align": 0.538,
+    "dribble": 0.075
+   }
+  },
+  {
+   "seed": 5078,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 15.76,
+   "ball_end": [
+    1.535,
+    0.194
+   ],
+   "mode_share": {
+    "find goal": 0.307,
+    "search": 0.038,
+    "align": 0.517,
+    "dribble": 0.138
+   }
+  },
+  {
+   "seed": 5079,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 24.76,
+   "ball_end": [
+    1.536,
+    0.086
+   ],
+   "mode_share": {
+    "find goal": 0.121,
+    "search": 0.1,
+    "align": 0.675,
+    "dribble": 0.104
+   }
+  },
+  {
+   "seed": 5080,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 21.74,
+   "ball_end": [
+    1.539,
+    0.125
+   ],
+   "mode_share": {
+    "find goal": 0.259,
+    "search": 0.052,
+    "align": 0.574,
+    "dribble": 0.115
    }
   },
   {
    "seed": 5081,
-   "outcome": "goal",
-   "seconds": 16.4,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 21.34,
    "ball_end": [
-    1.538,
-    0.124
+    1.535,
+    -0.319
    ],
    "mode_share": {
-    "search": 0.464,
-    "align": 0.458,
-    "dribble": 0.078
+    "find goal": 0.056,
+    "search": 0.398,
+    "align": 0.499,
+    "dribble": 0.047
    }
   },
   {
    "seed": 5082,
    "outcome": "goal",
-   "seconds": 9.76,
+   "called": null,
+   "seconds": 10.82,
    "ball_end": [
-    1.536,
-    0.164
+    1.537,
+    -0.049
    ],
    "mode_share": {
-    "search": 0.127,
-    "align": 0.761,
-    "dribble": 0.112
+    "find goal": 0.19,
+    "search": 0.042,
+    "align": 0.659,
+    "dribble": 0.109
    }
   },
   {
    "seed": 5083,
-   "outcome": "wide",
-   "seconds": 13.98,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 22.52,
    "ball_end": [
     1.535,
-    -0.382
+    -0.179
    ],
    "mode_share": {
-    "search": 0.184,
-    "align": 0.741,
-    "dribble": 0.074
+    "find goal": 0.105,
+    "search": 0.288,
+    "align": 0.549,
+    "dribble": 0.058
    }
   },
   {
    "seed": 5084,
    "outcome": "goal",
-   "seconds": 15.12,
+   "called": null,
+   "seconds": 10.34,
    "ball_end": [
-    1.535,
-    -0.045
+    1.537,
+    -0.013
    ],
    "mode_share": {
-    "search": 0.091,
-    "align": 0.654,
-    "dribble": 0.255
+    "find goal": 0.068,
+    "search": 0.0,
+    "align": 0.431,
+    "dribble": 0.502
    }
   },
   {
    "seed": 5085,
    "outcome": "goal",
-   "seconds": 12.66,
+   "called": "goal",
+   "seconds": 33.08,
    "ball_end": [
-    1.539,
-    -0.065
+    1.535,
+    0.016
    ],
    "mode_share": {
-    "search": 0.219,
-    "align": 0.612,
-    "dribble": 0.169
+    "find goal": 0.182,
+    "search": 0.242,
+    "align": 0.547,
+    "dribble": 0.029
    }
   },
   {
    "seed": 5086,
    "outcome": "goal",
-   "seconds": 21.58,
+   "called": null,
+   "seconds": 40.04,
    "ball_end": [
     1.535,
-    -0.053
+    0.021
    ],
    "mode_share": {
-    "search": 0.306,
-    "align": 0.478,
-    "dribble": 0.217
+    "find goal": 0.425,
+    "search": 0.238,
+    "align": 0.314,
+    "dribble": 0.024
    }
   },
   {
    "seed": 5087,
    "outcome": "goal",
-   "seconds": 22.2,
+   "called": null,
+   "seconds": 16.2,
    "ball_end": [
     1.538,
-    0.018
+    -0.103
    ],
    "mode_share": {
-    "search": 0.22,
-    "align": 0.684,
-    "dribble": 0.096
+    "find goal": 0.292,
+    "search": 0.083,
+    "align": 0.407,
+    "dribble": 0.218
    }
   },
   {
    "seed": 5088,
-   "outcome": "wide",
-   "seconds": 25.88,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 34.12,
    "ball_end": [
-    1.537,
-    0.304
+    1.536,
+    -0.057
    ],
    "mode_share": {
-    "search": 0.169,
-    "align": 0.755,
-    "dribble": 0.076
+    "find goal": 0.209,
+    "search": 0.187,
+    "align": 0.516,
+    "dribble": 0.088
    }
   },
   {
    "seed": 5089,
    "outcome": "goal",
-   "seconds": 26.24,
+   "called": null,
+   "seconds": 17.24,
    "ball_end": [
-    1.535,
-    0.012
+    1.54,
+    0.185
    ],
    "mode_share": {
-    "search": 0.075,
-    "align": 0.828,
-    "dribble": 0.097
+    "find goal": 0.246,
+    "search": 0.02,
+    "align": 0.671,
+    "dribble": 0.064
    }
   },
   {
    "seed": 5090,
-   "outcome": "wide",
-   "seconds": 16.6,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 16.0,
    "ball_end": [
-    1.54,
-    -0.366
+    1.539,
+    -0.167
    ],
    "mode_share": {
-    "search": 0.446,
-    "align": 0.487,
-    "dribble": 0.066
+    "find goal": 0.187,
+    "search": 0.171,
+    "align": 0.492,
+    "dribble": 0.15
    }
   },
   {
    "seed": 5091,
    "outcome": "goal",
-   "seconds": 22.32,
+   "called": null,
+   "seconds": 33.84,
    "ball_end": [
-    1.535,
-    -0.136
+    1.537,
+    0.015
    ],
    "mode_share": {
-    "search": 0.354,
-    "align": 0.56,
-    "dribble": 0.086
+    "find goal": 0.27,
+    "search": 0.271,
+    "align": 0.385,
+    "dribble": 0.074
    }
   },
   {
    "seed": 5092,
    "outcome": "goal",
-   "seconds": 28.0,
+   "called": null,
+   "seconds": 22.76,
    "ball_end": [
-    1.537,
-    0.121
+    1.536,
+    0.111
    ],
    "mode_share": {
-    "search": 0.298,
-    "align": 0.537,
-    "dribble": 0.166
+    "find goal": 0.23,
+    "search": 0.015,
+    "align": 0.601,
+    "dribble": 0.155
    }
   },
   {
    "seed": 5093,
-   "outcome": "wide",
-   "seconds": 10.26,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 23.12,
    "ball_end": [
-    1.538,
-    -0.296
+    1.537,
+    -0.107
    ],
    "mode_share": {
-    "search": 0.068,
-    "align": 0.862,
-    "dribble": 0.07
+    "find goal": 0.421,
+    "search": 0.048,
+    "align": 0.476,
+    "dribble": 0.054
    }
   },
   {
    "seed": 5094,
-   "outcome": "timeout",
-   "seconds": 59.98,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 35.1,
    "ball_end": [
-    0.439,
-    -0.406
+    1.535,
+    -0.348
    ],
    "mode_share": {
-    "search": 0.96,
-    "align": 0.04,
-    "dribble": 0.0
+    "find goal": 0.266,
+    "search": 0.21,
+    "align": 0.457,
+    "dribble": 0.067
    }
   },
   {
    "seed": 5095,
    "outcome": "goal",
-   "seconds": 10.24,
+   "called": null,
+   "seconds": 9.0,
    "ball_end": [
-    1.537,
-    0.089
+    1.536,
+    -0.088
    ],
    "mode_share": {
-    "search": 0.203,
-    "align": 0.682,
-    "dribble": 0.115
+    "find goal": 0.251,
+    "search": 0.038,
+    "align": 0.583,
+    "dribble": 0.129
    }
   },
   {
    "seed": 5096,
    "outcome": "goal",
-   "seconds": 8.62,
+   "called": null,
+   "seconds": 26.16,
    "ball_end": [
-    1.535,
-    0.015
+    1.538,
+    0.042
    ],
    "mode_share": {
-    "search": 0.093,
-    "align": 0.799,
-    "dribble": 0.109
+    "find goal": 0.357,
+    "search": 0.06,
+    "align": 0.509,
+    "dribble": 0.075
    }
   },
   {
    "seed": 5097,
-   "outcome": "timeout",
-   "seconds": 59.98,
+   "outcome": "wide",
+   "called": null,
+   "seconds": 14.1,
    "ball_end": [
-    1.127,
-    4.288
+    1.537,
+    -0.592
    ],
    "mode_share": {
-    "search": 0.224,
-    "align": 0.745,
-    "dribble": 0.031
+    "find goal": 0.364,
+    "search": 0.064,
+    "align": 0.508,
+    "dribble": 0.064
    }
   },
   {
    "seed": 5098,
    "outcome": "goal",
-   "seconds": 19.96,
+   "called": null,
+   "seconds": 40.94,
    "ball_end": [
     1.536,
-    0.078
+    -0.1
    ],
    "mode_share": {
-    "search": 0.391,
-    "align": 0.54,
-    "dribble": 0.069
+    "find goal": 0.048,
+    "search": 0.181,
+    "align": 0.585,
+    "dribble": 0.186
    }
   },
   {
    "seed": 5099,
-   "outcome": "wide",
-   "seconds": 9.42,
+   "outcome": "goal",
+   "called": null,
+   "seconds": 11.5,
    "ball_end": [
-    1.535,
-    0.501
+    1.537,
+    0.012
    ],
    "mode_share": {
-    "search": 0.343,
-    "align": 0.513,
-    "dribble": 0.144
+    "find goal": 0.377,
+    "search": 0.0,
+    "align": 0.457,
+    "dribble": 0.167
    }
   }
  ]
