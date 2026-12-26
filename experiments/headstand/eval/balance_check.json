@@ -1,0 +1,33 @@
+{
+  "source": "simulation",
+  "controller": "linear feedback, not a trained policy",
+  "start": "already in the headstand pose",
+  "seconds": 10.0,
+  "trials": 64,
+  "seeds": [
+    900000,
+    900063
+  ],
+  "conditions": {
+    "no feedback": {
+      "held_full_time": 1,
+      "median_s": 0.74,
+      "shortest_s": 0.48
+    },
+    "feedback": {
+      "held_full_time": 64,
+      "median_s": 10.0,
+      "shortest_s": 10.0
+    },
+    "feedback, 5 cm/s push": {
+      "held_full_time": 52,
+      "median_s": 10.0,
+      "shortest_s": 2.58
+    },
+    "feedback, 10 cm/s push": {
+      "held_full_time": 32,
+      "median_s": 8.16,
+      "shortest_s": 2.36
+    }
+  }
+}

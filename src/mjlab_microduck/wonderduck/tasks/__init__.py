@@ -119,6 +119,20 @@ register_mjlab_task(
     runner_cls=SoccerRunner,
 )
 
+# Headstand
+from ..headstand_runner import HeadstandRunner
+from .wonderduck_headstand_env_cfg import make_headstand_config
+
+_headstand_env, _headstand_agent = make_headstand_config()
+_headstand_play_env, _ = make_headstand_config(play=True)
+register_mjlab_task(
+    task_id="Mjlab-Headstand-Flat-Wonderduck",
+    env_cfg=_headstand_env,
+    play_env_cfg=_headstand_play_env,
+    rl_cfg=_headstand_agent,
+    runner_cls=HeadstandRunner,
+)
+
 if (any(arg.startswith('Mjlab-') and arg.endswith('-Wonderduck') for arg in sys.argv[1:])
         and any(arg.split('=', 1)[0] == '--init-checkpoint' for arg in sys.argv[1:])):
     # With ``python -m``, mjlab discovers plugins before argv[0] names train.py.
