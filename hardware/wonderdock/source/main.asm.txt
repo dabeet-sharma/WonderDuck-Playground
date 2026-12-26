@@ -1,0 +1,19 @@
+partdown 3
+assembly "WonderDock" {
+  use body = part("dock_body.part")
+  use lid = part("lid.part")
+  use sign = part("sign.part")
+  use spring_plus = part("spring.part")
+  use spring_minus = part("spring.part", mirror: yz)
+  use mount = part("tail_mount.part")
+  use tail = part("tail.part")
+  joint body_place = fixed(world, body.base, same_way: true)
+  joint lid_place = fixed(world, lid.base, same_way: true)
+  joint sign_place = fixed(world, sign.base, same_way: true)
+  joint plus_place = fixed(world, spring_plus.base, same_way: true)
+  joint minus_place = fixed(world, spring_minus.base, same_way: true)
+  // The tail rides on the duck. 0 is docked, and it leaves toward -Y.
+  frame way_out = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  joint leave = prismatic(way_out, mount.way, same_way: true, limit: 0..120 mm, at: 0 mm)
+  joint tail_place = fixed(mount.base, tail.base, same_way: true)
+}

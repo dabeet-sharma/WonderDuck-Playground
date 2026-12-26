@@ -1,0 +1,22 @@
+partdown 3
+part "Tag sign" {
+  material "PETG"
+  color "#f4f1e8"
+  made by print(walls: 3, infill: 15)
+  or made by laser, material "Plywood" (density: 680 kg/m3)
+  param tag = 60 mm in 40..64 mm "Sticker size with its white border"
+  // Round sign on a neck. The duck's camera finds the dock by the printed tag stuck on it.
+  sketch sign_plan on xz(-102.4 mm) {
+    head = circle(d: 94 mm, center: [0, 179 mm])
+    neck = rect(50 mm, 140 mm, center: [0, 76 mm])
+    outline = round(head + neck, 6 mm)
+  }
+  sign = extrude(sign_plan, 5 mm, down: true)
+  // Shallow outline that shows where the sticker goes.
+  sketch guide_plan on sign.front {
+    ring_line = rect(tag + 1.6 mm, tag + 1.6 mm, center: [0, 179 mm]) - rect(tag + 0.4 mm, tag + 0.4 mm, center: [0, 179 mm])
+  }
+  sticker_guide = cut(guide_plan, depth: 0.4 mm)
+  frame print_bed = place(sign.back, at: [0, 100 mm])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

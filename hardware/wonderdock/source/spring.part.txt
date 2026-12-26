@@ -1,0 +1,15 @@
+partdown 3
+part "Contact spring" {
+  material "Phosphor bronze" (density: 8800 kg/m3, modulus: 110 GPa, yield: 500 MPa)
+  color "#c98a4b"
+  made by cut then bend
+  designation "0.2 mm phosphor bronze strip, 8 mm wide"
+  // Drawn as pressed by the docked tail. Free, its bow stands 6 mm out of the cheek.
+  // why: a stiffer strip pushed the duck back out, so keep it at 0.2 mm.
+  sketch bow_plan on xy(63 mm) {
+    bow = stroke([25 mm, 57.2 mm], line([17.2 mm, 57.2 mm]), line([17.2 mm, 50 mm]), spline([[15.5 mm, 40 mm], [12.8 mm, 28.5 mm], [16.5 mm, 26.6 mm]]), width: 0.3 mm)
+  }
+  bow = extrude(bow_plan, 8 mm)
+  frame screw_side = place(origin: [21 mm, 57.4 mm, 67 mm], z: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

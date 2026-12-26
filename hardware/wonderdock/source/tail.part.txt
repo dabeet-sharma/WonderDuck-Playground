@@ -1,0 +1,36 @@
+partdown 3
+part "Charging tail" {
+  material "PETG"
+  color "#e07a1f"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param tail_w = 26 mm in 25..27 mm "Width of the tail"
+  let w = tail_w / 2
+  // why: a blunter nose needed more push than a seated duck can give.
+  // The tail: straight sides carry the contact strips, and the tapered nose finds the mouth.
+  sketch tail_plan on xy(49 mm) {
+    outline = path([-w, 5.3 mm], line([w, 5.3 mm]), line([w, 36 mm]), line([5 mm, 48.5 mm]), arc([-5 mm, 48.5 mm], through: [0, 50 mm]), line([-w, 36 mm]))
+  }
+  tail = extrude(tail_plan, 37 mm)
+  soft_top = fillet(edges(tail.end, tail.sides), 1.2 mm)
+  // Room for the ideal diode and the resettable fuse, open toward the duck.
+  sketch room_plan on xy(83.5 mm) {
+    room = polygon([[-10.5 mm, 9.2 mm], [10.5 mm, 9.2 mm], [10.5 mm, 35 mm], [4 mm, 43 mm], [-4 mm, 43 mm], [-10.5 mm, 35 mm]])
+  }
+  room = cut(room_plan, depth: 31.5 mm)
+  // Groove that slides over the mount's dovetail from above.
+  sketch groove_plan on xy(83.4 mm) { groove = polygon([[-7.25 mm, 4 mm], [7.25 mm, 4 mm], [7.25 mm, 5.4 mm], [10.4 mm, 9.3 mm], [-10.4 mm, 9.3 mm], [-7.25 mm, 5.4 mm]]) }
+  groove = cut(groove_plan, depth: 40 mm)
+  keeper_hole = hole(tail.end, at: [0, 7.2 mm], d: 2 mm, depth: 4 mm)
+  // Recesses that hold the two contact strips below the surface of the sides, with a slot for each strip's wire.
+  sketch strip_right_plan on tail.side(seg[1]) { strip = rect(24 mm, 28 mm, center: [24 mm, 67.5 mm]) }
+  strip_right = cut(strip_right_plan, depth: 0.4 mm)
+  sketch strip_left_plan on tail.side(seg[5]) { strip = rect(24 mm, 28 mm, center: [-24 mm, 67.5 mm]) }
+  strip_left = cut(strip_left_plan, depth: 0.4 mm)
+  sketch wire_plan on yz { wire_slot = slot(from: [14 mm, 58 mm], to: [14 mm, 62 mm], width: 2 mm) }
+  wire_slots = cut(wire_plan)
+  // The lead to the duck's DC port leaves underneath.
+  lead_exit = hole(tail.start, at: [6 mm, -14 mm], d: 4 mm, depth: 5 mm)
+  frame print_bed = place(origin: [0, 5.3 mm, 67 mm], z: [0, -1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

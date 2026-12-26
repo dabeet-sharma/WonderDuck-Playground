@@ -1,0 +1,19 @@
+partdown 3
+part "Tail mount" {
+  material "PETG"
+  color "#2b2d30"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  // Four feet take foam tape, so air still reaches the battery cover's vents.
+  sketch feet_plan on xz(-1.1 mm) { feet = repeat(rect(10 mm, 10 mm, corner: 1.5 mm), at: mirrored([[12.5 mm, 68 mm + 16.5 mm], [12.5 mm, 68 mm - 16.5 mm]], across: y)) }
+  feet = extrude(feet_plan, 2 mm, down: true)
+  sketch plate_plan on xz(-2.6 mm) { plate = rect(36 mm, 44 mm, center: [0, 68 mm], corner: 4 mm) }
+  plate = extrude(plate_plan, 2.4 mm, down: true)
+  // Dovetail: the tail slides down onto it, and one small screw keeps it there.
+  sketch dovetail_plan on xy(46 mm) { tongue = polygon([[-7 mm, 4.5 mm], [7 mm, 4.5 mm], [7 mm, 5.5 mm], [10 mm, 9 mm], [-10 mm, 9 mm], [-7 mm, 5.5 mm]]) }
+  dovetail = extrude(dovetail_plan, 37 mm)
+  keeper_screw = hole(dovetail.end, at: [0, 7.2 mm], d: 1.6 mm, depth: 8 mm)
+  frame print_bed = place(plate.bottom, at: [0, 4 mm])
+  frame way = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
