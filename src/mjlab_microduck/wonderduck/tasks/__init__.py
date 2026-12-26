@@ -9,6 +9,7 @@ from ..runner import WonderduckOnPolicyRunner
 from ..kick_runner import LeftKickRunner, RightKickRunner
 from ..velocity_runner import VelocityRunner
 from ..velstand_runner import VelStandRunner
+from .wonderduck_basketball_env_cfg import make_basketball_config
 from .wonderduck_ball_kick_env_cfg import build_config as build_kick_config
 from .wonderduck_ground_pick_env_cfg import make_ground_pick_env_cfg
 from .wonderduck_standup_env_cfg import make_stand_config
@@ -104,6 +105,19 @@ register_mjlab_task(
     rl_cfg=_stairs_agent,
     runner_cls=StairRunner,
 )
+
+# Basketball balance. The blind policy is the one meant for the robot. The ball-state variant needs
+# ball tracking and serves as an easier reference.
+for _suffix, _blind in (("", True), ("-BallState", False)):
+    _basketball_env, _basketball_agent = make_basketball_config(blind=_blind)
+    _basketball_play_env, _ = make_basketball_config(play=True, blind=_blind)
+    register_mjlab_task(
+        task_id=f"Mjlab-Basketball{_suffix}-Flat-Wonderduck",
+        env_cfg=_basketball_env,
+        play_env_cfg=_basketball_play_env,
+        rl_cfg=_basketball_agent,
+        runner_cls=WonderduckOnPolicyRunner,
+    )
 
 if (any(arg.startswith('Mjlab-') and arg.endswith('-Wonderduck') for arg in sys.argv[1:])
         and any(arg.split('=', 1)[0] == '--init-checkpoint' for arg in sys.argv[1:])):
