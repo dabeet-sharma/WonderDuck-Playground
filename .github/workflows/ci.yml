@@ -27,6 +27,17 @@ jobs:
       - name: Run CPU tests
         run: uv run --frozen --with pytest pytest -q
 
+      # Loading the detailed robot meshes peaks at about 10 GB of memory, which
+      # is more than GitHub's standard machine for private repositories has.
+      - name: Add swap space for the training run
+        run: |
+          free -h && df -h /
+          sudo fallocate -l 6G /swapfile-training
+          sudo chmod 600 /swapfile-training
+          sudo mkswap /swapfile-training
+          sudo swapon /swapfile-training
+          free -h
+
       - name: Short WonderDuck training run on the CPU
         run: >
           uv run --frozen train Mjlab-Velocity-Flat-Wonderduck
