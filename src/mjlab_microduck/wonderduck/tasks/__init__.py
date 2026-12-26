@@ -105,6 +105,20 @@ register_mjlab_task(
     runner_cls=StairRunner,
 )
 
+# Soccer
+from .soccer_learning import SoccerRunner
+from .wonderduck_soccer_env_cfg import make_soccer_config
+
+_soccer_env, _soccer_agent = make_soccer_config()
+_soccer_play_env, _ = make_soccer_config(play=True)
+register_mjlab_task(
+    task_id="Mjlab-Soccer-Flat-Wonderduck",
+    env_cfg=_soccer_env,
+    play_env_cfg=_soccer_play_env,
+    rl_cfg=_soccer_agent,
+    runner_cls=SoccerRunner,
+)
+
 if (any(arg.startswith('Mjlab-') and arg.endswith('-Wonderduck') for arg in sys.argv[1:])
         and any(arg.split('=', 1)[0] == '--init-checkpoint' for arg in sys.argv[1:])):
     # With ``python -m``, mjlab discovers plugins before argv[0] names train.py.
