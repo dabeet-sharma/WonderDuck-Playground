@@ -32,6 +32,9 @@ jobs:
       - name: Add swap space for the training run
         run: |
           free -h && df -h /
+          # Make room for the swap file by removing an unused preinstalled SDK.
+          sudo rm -rf /usr/local/lib/android
+          df -h /
           sudo fallocate -l 6G /swapfile-training
           sudo chmod 600 /swapfile-training
           sudo mkswap /swapfile-training
