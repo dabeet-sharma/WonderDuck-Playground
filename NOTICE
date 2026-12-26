@@ -1,0 +1,52 @@
+WonderDuck Playground
+
+This repository starts from a copy of Hiwonder/wonderduck_rl
+(https://github.com/Hiwonder/wonderduck_rl) at commit
+df3590176f3f8a04c9e9f8626b9d01ae184bd7ae, dated December 15, 2026. That project
+is derived from pollen-robotics/microduck_rl
+(https://github.com/pollen-robotics/microduck_rl). Both are used under the
+Apache License 2.0 for code and CC BY-NC-SA 4.0 for 3D models. The code and
+robot models are copyright Hiwonder, Pollen Robotics and their contributors.
+Their commit history is in the original repositories.
+
+Everything in the first commit of this repository comes from
+Hiwonder/wonderduck_rl, except for the following.
+
+Added:
+  .githooks/pre-push
+  .github/workflows/blocked-words.yml
+  .github/workflows/ci.yml
+  LICENSE-HARDWARE
+  NOTICE
+  README.md
+  experiments/README.md
+  hardware/README.md
+  scripts/check_blocked_words.py
+  scripts/check_relative_links.py
+
+Moved, with links updated:
+  README.md to docs/hiwonder/README.md
+  README.zh-CN.md to docs/hiwonder/README.zh-CN.md
+
+Changed (wording in comments, documents and one printed message only, unless
+noted):
+  .gitignore (ignored paths)
+  docs/sitstand_policy.md
+  docs/velstand_policy.md
+  pyproject.toml (package description)
+  scripts/crouch_pose_editor.py
+  src/mjlab_microduck/tasks/distill.py
+  src/mjlab_microduck/tasks/mdp.py
+  src/mjlab_microduck/tasks/microduck_sitstand_env_cfg.py
+  src/mjlab_microduck/tasks/microduck_velstand_env_cfg.py
+  tests/test_hf_jobs_flag.py (entry point check)
+
+Removed:
+  A one-line pointer file that referred to a missing document
+
+Later changes are recorded in this repository's Git history.
+
+The repository layout, LICENSE-HARDWARE and scripts/check_relative_links.py come
+from Microduck Playground (https://github.com/Vottivott/microduck-playground),
+copyright 2026 Hannes von Essen / Vottivott. The script is used under the Apache
+License 2.0.

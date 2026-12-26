@@ -1,0 +1,109 @@
+# WonderDuck Playground
+
+Reinforcement-learning experiments, policies and printable hardware add-ons for
+the [Hiwonder WonderDuck](https://github.com/Hiwonder/wonderduck), a small
+two-legged robot duck.
+
+This is an independent project, not an official Hiwonder release.
+
+**Most of the training code here is Hiwonder's work, not mine.** This repository
+starts from a copy of
+[`Hiwonder/wonderduck_rl`](https://github.com/Hiwonder/wonderduck_rl) at commit
+[`df35901`](https://github.com/Hiwonder/wonderduck_rl/commit/df3590176f3f8a04c9e9f8626b9d01ae184bd7ae)
+(December 15, 2026), which itself builds on Pollen Robotics'
+[`microduck_rl`](https://github.com/pollen-robotics/microduck_rl). See those
+projects for the original history and authors. The layout follows
+[Microduck Playground](https://github.com/Vottivott/microduck-playground).
+[NOTICE](NOTICE) lists what was changed.
+
+## Status
+
+The project is at an early stage. The table lists planned work; a result is
+added only once it has been measured, and simulation results are kept separate
+from tests on a real robot.
+
+| Project | Kind | Status |
+| --- | --- | --- |
+| Self-charging dock | Hardware and docking policy | In progress |
+| Soccer | Policy | In progress |
+| Headstand | Policy | In progress |
+| Stair climbing | Policy | In progress |
+| Balancing on a basketball | Policy | In progress |
+| Getting mad when picked up | Behaviour | In progress |
+
+The base already includes training tasks for walking, standing up, sitting and
+standing, picking up from the ground, and kicking with either foot.
+
+## Getting started
+
+Install [`uv`](https://docs.astral.sh/uv/). Full training needs an NVIDIA GPU
+with CUDA; the tests and the short check below run on a CPU.
+
+```bash
+git clone https://github.com/dabeet-sharma/wonderduck-playground
+cd wonderduck-playground
+uv sync --frozen
+uv run list-envs
+```
+
+Always run a short check before a full training run:
+
+```bash
+# On a CPU
+uv run train Mjlab-Velocity-Flat-Wonderduck \
+  --env.scene.num-envs 8 --agent.max-iterations 2 --gpu-ids None
+
+# On an NVIDIA GPU
+uv run train Mjlab-Velocity-Flat-Wonderduck \
+  --env.scene.num-envs 64 --agent.max-iterations 5
+```
+
+Then train in full. Lower `num-envs` if the GPU runs out of memory.
+
+```bash
+uv run train Mjlab-Velocity-Flat-Wonderduck --env.scene.num-envs 4096
+```
+
+Hiwonder's guide covers [replay, export and deployment to the
+robot](docs/hiwonder/README.md).
+
+## Repository layout
+
+```text
+experiments/                          one folder per skill: write-up, evaluation, media
+hardware/                             one folder per printable add-on
+src/mjlab_microduck/wonderduck/       WonderDuck model, motor model and training tasks
+src/mjlab_microduck/                  shared Microduck code that the WonderDuck tasks use
+scripts/                              export, replay and evaluation tools
+tests/                                tests that run on a CPU
+docs/hiwonder/                        Hiwonder's original README files
+```
+
+The Python package keeps its original name, `mjlab_microduck`, so that it stays
+easy to compare with Hiwonder's version. See [experiments](experiments/README.md) and
+[hardware](hardware/README.md) for what each folder should contain.
+
+## Tests
+
+```bash
+uv run --with pytest pytest -q
+uv run python scripts/check_relative_links.py
+python3 scripts/check_blocked_words.py
+```
+
+The last check also runs on GitHub for every push and pull request. To run it
+automatically before each push from your computer, turn on the Git hook once per
+clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+## License
+
+Code is licensed under [Apache-2.0](LICENSE). The
+[WonderDuck models](LICENSE-WONDERDUCK-MODELS.md), the
+[Microduck models](LICENSE-MODELS.md) and the
+[hardware designs in this repository](LICENSE-HARDWARE) are licensed under
+CC BY-NC-SA 4.0, which requires credit and does not allow commercial use.
+[NOTICE](NOTICE) lists the projects this one builds on.

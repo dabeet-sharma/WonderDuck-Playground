@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install frozen environment
+        run: uv sync --frozen
+
+      - name: Run CPU tests
+        run: uv run --frozen --with pytest pytest -q
+
+      - name: Short WonderDuck training run on the CPU
+        run: >
+          uv run --frozen train Mjlab-Velocity-Flat-Wonderduck
+          --env.scene.num-envs 8
+          --agent.max-iterations 2
+          --gpu-ids None
+
+      - name: Check relative documentation links
+        run: uv run --frozen python scripts/check_relative_links.py
