@@ -3,25 +3,30 @@
 The WonderDuck stands on top of a free-rolling size 7 basketball, keeps its
 balance through small pushes, and rolls the ball slowly on command.
 
-**Status: the training task is ready, but no policy has been trained yet.** All
-numbers below come from simulation. Nothing here has run on a real robot.
+**Status: the training task is ready, but no policy has been trained for the
+WonderDuck yet.** All numbers below come from simulation. Nothing here has run
+on a real robot.
 
-## Baseline
+## Results so far
 
-With no policy, the robot holds its normal standing pose and falls off almost at
-once. A trained policy has to beat this.
+| Controller | Trials | Up after 1 s | Up after 2 s | Up after 5 s | Up after 10 s | Mean time up |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standing pose, no policy | 384 | 5.5% | 0% | 0% | 0% | 0.72 s |
+| Microduck's policy, unchanged | 192 | 94.8% | 58.9% | 9.4% | 1.6% | 2.96 s |
 
-| Controller | Trials | Up after 1 s | Up after 2 s | Mean time to fall |
-| --- | ---: | ---: | ---: | ---: |
-| Standing pose, no policy | 384 | 21 (5.5%) | 0 | 0.72 s |
-
-128 trials for each of the seeds 101, 202 and 303, with random pushes of up to
-0.09 m/s every 0.5 to 1 seconds. Per-seed results are in [`eval/`](eval).
-
-For comparison, Microduck Playground
+The second row is the
+[policy released](https://huggingface.co/HannesVonEssen/microduck-basketball)
+for the similar Microduck, run on the WonderDuck model without any retraining.
+It clearly balances, but not for long, so it is a starting point and not a
+usable policy. On its own robot, its author
 [reports](https://github.com/Vottivott/microduck-playground/tree/main/experiments/basketball)
-that its policy for the similar Microduck stays up for 60 seconds in 97% of
-simulated trials. That is a result for a different robot, not for this one.
+97% of simulated trials still up after 60 seconds.
+
+Trials are split evenly over seeds 101, 202 and 303, with random speed commands
+and random pushes of up to 0.09 m/s every 0.5 to 1 seconds. The first row's
+trials ran for 3 seconds, which every robot had fallen before, and the second
+row's for 10. Its mean counts the three robots still up as 10 seconds. Per-seed
+results are in [`eval/`](eval).
 
 ## Train
 
@@ -34,8 +39,18 @@ uv sync --frozen
 uv run train Mjlab-Basketball-Flat-Wonderduck \
   --env.scene.num-envs 4096 --agent.max-iterations 5
 
+# Start from Microduck's released policy
+uv run python scripts/prepare_basketball_start.py start.pt
+MICRODUCK_WARM_START=1 uv run train Mjlab-Basketball-Flat-Wonderduck \
+  --init-checkpoint start.pt
+
+# Or learn from scratch
 uv run train Mjlab-Basketball-Flat-Wonderduck
 ```
+
+Starting from the released policy should need fewer steps than learning from
+scratch, but that has not been measured. Evaluate the checkpoints as they appear
+and stop once they no longer improve.
 
 If the GPU runs out of memory, add `--env.scene.num-envs 2048`. Checkpoints go
 to `logs/rsl_rl/wonderduck_basketball/` every 250 iterations, each with an ONNX
@@ -92,5 +107,6 @@ The last checkpoint is not always the best one, so compare a few.
 
 The task is a port of the basketball experiment in
 [Microduck Playground](https://github.com/Vottivott/microduck-playground) by
-Hannes von Essen / Vottivott (Apache-2.0). The ball model, robot, spawn pose,
+Hannes von Essen / Vottivott (Apache-2.0). The released policy is
+Apache-2.0 as well; it is downloaded, not stored here. The ball model, robot, spawn pose,
 friction variation, evaluation script and tests are specific to this repository.
