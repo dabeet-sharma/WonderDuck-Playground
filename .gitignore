@@ -39,3 +39,6 @@ backup_onnx/
 logdir/
 
 MUJOCO_LOG.TXT
+
+# Community policies whose license allows sharing
+!community/**/*.onnx
