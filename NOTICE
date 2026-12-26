@@ -55,3 +55,7 @@ The basketball balance task (basketball_terms.py and
 wonderduck_basketball_env_cfg.py) is adapted from the basketball experiment in
 Microduck Playground, copyright 2026 Hannes von Essen / Vottivott, used under
 the Apache License 2.0.
+
+The duck sounds in experiments/picked-up/media/picked-up.mp4 are from
+Hiwonder/wonderduck (https://github.com/Hiwonder/wonderduck), used under the
+Apache License 2.0.
