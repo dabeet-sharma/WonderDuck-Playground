@@ -24,7 +24,7 @@ from tests on a real robot.
 
 | Project | Kind | Status |
 | --- | --- | --- |
-| [Self-charging dock](hardware/wonderdock/README.md) | Hardware and docking policy | Design ready; not built or tested, and the docking policy is not written |
+| [Self-charging dock](hardware/wonderdock/README.md) | Hardware and docking program | Docks in 98 of 100 simulated tries; not built, and not tried on a robot |
 | [Soccer](experiments/soccer/README.md) | Policy | Steering on the released walker finds the goal and scores 155/200 in simulation; program for the robot written, not run on one yet; learned version ready to train, not trained yet |
 | [Headstand](experiments/headstand/README.md) | Policy | Ready to train; no trained policy yet |
 | [Stair climbing](experiments/stairs/README.md) | Policy | Ready to train; no trained policy yet |

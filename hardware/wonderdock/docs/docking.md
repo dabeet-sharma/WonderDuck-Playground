@@ -1,33 +1,74 @@
-# Docking on its own: the plan
+# Docking on its own
 
-None of this is written yet. It follows MicroDock's
-[routine](https://github.com/Vottivott/microduck-playground/tree/main/hardware/microdock-v3/routine), whose authors say
-it had not run on a robot yet either.
+The code is in [`../routine/`](../routine). It uses only the policies the duck comes with: walking, and sitting down and
+standing up. Nothing has to be trained.
 
 ## The sequence
 
-1. **Decide:** battery percentage low, from `robot.health`.
-2. **Find the tag** and walk along the dock's axis to about 200 mm out. Too far off the axis: back off and try again.
-3. **Turn round,** always the same way, so its sideways drift repeats and can be calibrated out.
-4. **Sit,** with the sit policy.
-5. **Scoot back** at about 5 cm/s, holding the heading, for 12 s at most.
-6. **Check:** the battery voltage has risen. The duck has no other sign that it is charging. If not, scoot out, try again.
-7. **Rest** without pushing off the contacts, until the voltage says full or 120 minutes pass.
-8. **Leave:** scoot forward clear of the mouth, stand, and walk off.
+1. **Find the tag** by turning on the spot in steps.
+2. **Walk** to the dock's axis and in along it, to 22 cm out, watching the tag.
+3. **Turn round** by about 120 degrees and look back over the shoulder at the tag. That fixes the position after the turn.
+4. **Line up** by walking backward, then with short bursts of steps. What each burst does was measured in simulation
+   (`steps.json`), and the routine corrects those numbers while it runs.
+5. **Sit down.** This moves the trunk about 69 mm back and 50 mm down, and turns it about 9 degrees left. The routine
+   aims for that, 10 mm deeper than needed.
+6. **Check** that the battery voltage has risen. If not: stand up, step out, try again, four times at most.
+7. **Rest** until the battery is full, then stand up and walk off.
 
-## What has to be made
+## In simulation
 
-| Piece | Where it comes from | Needs |
-|---|---|---|
-| Walk, sit and stand policies | training tasks already in this repository | training, or Hiwonder's own policies |
-| Scoot policy, both directions | new task: the sit/stand task with a small forward and turn command while seated | training on a GPU |
-| Tag to position | MicroDock's client | 48 mm tag, the new dock dimensions, a calibration of the duck's camera |
-| Robot interface | MicroDock's client; WonderDuck's `robotd` speaks the same kind of messages, at an older version | porting and a stand-in for tests |
+It needs Hiwonder's `sitstand.onnx`, which is not in this repository. It is published in
+[vplanes/wonderduck-policies](https://huggingface.co/vplanes/wonderduck-policies) under `stock/hiwonder/`
+(Apache-2.0, SHA-256 `e65bd2582d1db58b305f4c9474896537818bda5c4b561e5757254e1b2a32dcfc`).
 
-## Targets
+```
+uv run --with opencv-python-headless python hardware/wonderdock/routine/evaluate.py sitstand.onnx --first-seed 2000
+```
 
-- **Scoot:** arrive within 15 mm sideways and 5 degrees of straight. The mouth takes more, but not always both at once.
-- **The turn is the main risk.** In MicroDock's simulations it drifted sideways by up to 43 mm. The mouth takes 25 mm, so
-  the aim has to be calibrated on the real robot.
-- **In simulation:** at least 95 of 100 random starts connect, and the connection holds for 60 s of rest.
-- **Then on the robot:** 10 docks in a row by hand start, before it is allowed to decide for itself.
+Result: 98 of 100, in [`../sim/docking_results.json`](../sim/docking_results.json). Two gave up after four attempts.
+The starts are 0.4 to 1 m away, up to 45 degrees off the dock's axis, facing anywhere.
+
+The routine sees only what the robot would give it: a drawn camera picture with the real lens, tilt, joint angles,
+odometry and voltage, all with errors. **The sizes of those errors are guesses** (`Errors` in `sim_robot.py`). So are the
+rise in voltage and the floor's grip. Nothing stands in the way, and the light is even.
+
+`video.py` films a run. `measure_steps.py` measures the bursts again after a change of the walking policy.
+
+## On the robot
+
+**Not tried yet.** Written against version 63 of the robot's local interface. Finish the
+[first-day checks](first-day.md) first, including whether the duck may charge while it is switched on.
+
+The robot needs Python 3 with numpy and OpenCV 4.7 or newer. Copy both folders, because the dock's program shares its
+connection to the robot with the soccer program:
+
+```
+scp -r hardware/wonderdock/routine src/mjlab_microduck/wonderduck/soccer <user>@<robot>:
+ssh <user>@<robot>
+export PYTHONPATH=~
+cd routine
+```
+
+Keep the floor clear for 1.5 m, keep a hand near the duck, and leave the gamepad and the robot's control page idle.
+Ctrl-C ends the program, and so does Stop in the robot's web page.
+
+1. **See the tag, moving nothing:** `python3 wonderdock.py tag`. Put the duck at a measured spot and compare. The robot
+   reports its camera's lens numbers itself. If the distance is off by more than 5 %, calibrate the camera first.
+2. **Measure the sit:** with the charger unplugged, stand the duck 35 to 50 cm in front of the dock, facing it, and run
+   `python3 wonderdock.py calibrate`. It sits and stands five times and saves the aim in `wonderdock.json`, together with
+   the voltage rise that sitting alone causes. **Do not skip this.** The real sit will differ from the simulated one.
+3. **First docking:** `python3 wonderdock.py dock`, and stay with it. Then `python3 wonderdock.py leave`.
+4. **Whole round:** `python3 wonderdock.py charge` docks, waits until the battery is full, and walks out.
+
+Every run adds to `wonderdock.log`.
+
+If it lines up well but does not connect, change `sit_x` (smaller is deeper), `sit_y` and `sit_heading` in
+`wonderdock.json`. If it connects but reports no charging, look at `charge_rise`.
+
+To try the program without a robot: `uv run --with opencv-python-headless python tests/wonderdock_stand_in.py sitstand.onnx dock leave`
+
+Not made yet: deciding by itself when to charge, and finding a dock that is out of sight or more than about 1 m away.
+
+The idea of a tagged dock with a charging tail follows MicroDock in
+[Microduck Playground](https://github.com/Vottivott/microduck-playground). This routine and its code were written for
+WonderDuck.

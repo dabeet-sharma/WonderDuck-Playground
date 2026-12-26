@@ -24,3 +24,5 @@ Everything here was taken from Hiwonder's files or guessed. Measure it on the re
 - [ ] After 5, 15 and 30 minutes, feel the tail, the springs and the battery cover. Stop if any is too hot to hold.
 - [ ] Battery voltage before docking and 1, 5 and 10 s after. The routine needs this rise to know it is connected.
 - [ ] Idle current with the duck switched on, for `taper_a`.
+
+Then follow [docking](docking.md#on-the-robot) to let it dock on its own.

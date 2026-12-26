@@ -11,7 +11,7 @@ rng=np.random.default_rng(0)
 for g in range(m.ngeom):
     if m.geom_group[g]!=2 or m.geom_type[g]!=7: continue
     k=m.geom_dataid[g];a=m.mesh_vertadr[k];v=m.mesh_vert[a:a+m.mesh_vertnum[k]];fa=m.mesh_faceadr[k];f=m.mesh_face[fa:fa+m.mesh_facenum[k]]
-    s=trimesh.Trimesh(v,f,process=False).sample(2500,seed=1); 
+    s=np.asarray(trimesh.sample.sample_surface(trimesh.Trimesh(v,f,process=False),2500,seed=1)[0])
     if len(v)>2500: v=v[rng.choice(len(v),2500,False)]
     G.append((mujoco.mj_id2name(m,5,g),g,np.vstack([v,s])))
 def pts(back=0.,z=62.7,seat=True,**q):
@@ -36,4 +36,4 @@ D=('body','lid','sign')
 test('seated, docked, vs dock',pts(),D)
 test('seated, vs tail+mount',pts(),('mount','tail'))
 test('docked, head back and turned',pts(neck_pitch=-.6,head_pitch=-1.2,head_yaw=1.5),D)
-test('5 mm past nominal',pts(back=2),D)
+test('5 mm deeper than nominal',pts(back=-5),D)

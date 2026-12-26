@@ -6,7 +6,7 @@ part "Tag sign" {
   or made by laser, material "Plywood" (density: 680 kg/m3)
   param tag = 60 mm in 40..64 mm "Sticker size with its white border"
   // Round sign on a neck. The duck's camera finds the dock by the printed tag stuck on it.
-  sketch sign_plan on xz(-102.4 mm) {
+  sketch sign_plan on xz(-120.4 mm) {
     head = circle(d: 94 mm, center: [0, 179 mm])
     neck = rect(50 mm, 140 mm, center: [0, 76 mm])
     outline = round(head + neck, 6 mm)

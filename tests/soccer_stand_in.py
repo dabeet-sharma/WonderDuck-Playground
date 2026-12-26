@@ -306,9 +306,13 @@ class StandIn:
                             assert set(params) == {"neck_pitch", "head_pitch", "head_yaw", "head_roll"}
                             self.head = np.array([params["head_pitch"], params["head_yaw"]])
             else:
-                raise ValueError(method)
+                result = self._other(link, method, params)
             if "id" in message:
                 self._reply(link, message["id"], result)
+
+    def _other(self, link, method, params):
+        """For stand-ins that serve more than this one."""
+        raise ValueError(method)
 
     @staticmethod
     def _reply(link, number, result):
