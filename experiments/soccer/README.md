@@ -59,8 +59,8 @@ This needs an NVIDIA GPU. On Windows, use WSL2 with Ubuntu, because the standard
 PyTorch package for Windows has no CUDA support.
 
 ```bash
-git clone https://github.com/dabeet-sharma/wonderduck-playground
-cd wonderduck-playground
+git clone https://github.com/dabeet-sharma/WonderDuck-Playground
+cd WonderDuck-Playground
 uv sync --frozen
 
 # 1. Short check. Always run this first.

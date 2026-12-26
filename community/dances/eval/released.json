@@ -1,0 +1,506 @@
+{
+ "source": "vplanes/wonderduck-policies@ec4be3381d3c4d550039a10c026f637adb8066f6",
+ "results": [
+  {
+   "policy": "clip_tremendous",
+   "period_s": 18.25,
+   "loops": 1,
+   "trials": [
+    {
+     "seed": 0,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.843,
+     "max_tilt_deg": 32.0,
+     "knee_range_deg": 66.7
+    },
+    {
+     "seed": 1,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.455,
+     "max_tilt_deg": 32.8,
+     "knee_range_deg": 65.1
+    },
+    {
+     "seed": 2,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.869,
+     "max_tilt_deg": 31.9,
+     "knee_range_deg": 66.9
+    },
+    {
+     "seed": 3,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.813,
+     "max_tilt_deg": 31.9,
+     "knee_range_deg": 67.0
+    },
+    {
+     "seed": 4,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.06,
+     "max_tilt_deg": 32.3,
+     "knee_range_deg": 65.9
+    },
+    {
+     "seed": 5,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.327,
+     "max_tilt_deg": 32.5,
+     "knee_range_deg": 65.6
+    },
+    {
+     "seed": 6,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.909,
+     "max_tilt_deg": 32.2,
+     "knee_range_deg": 65.7
+    },
+    {
+     "seed": 7,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.407,
+     "max_tilt_deg": 32.6,
+     "knee_range_deg": 66.3
+    },
+    {
+     "seed": 8,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.489,
+     "max_tilt_deg": 32.8,
+     "knee_range_deg": 65.6
+    },
+    {
+     "seed": 9,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.858,
+     "max_tilt_deg": 32.2,
+     "knee_range_deg": 65.8
+    },
+    {
+     "seed": 10,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.787,
+     "max_tilt_deg": 32.0,
+     "knee_range_deg": 67.2
+    },
+    {
+     "seed": 11,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.049,
+     "max_tilt_deg": 32.1,
+     "knee_range_deg": 64.8
+    },
+    {
+     "seed": 12,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.452,
+     "max_tilt_deg": 32.7,
+     "knee_range_deg": 66.2
+    },
+    {
+     "seed": 13,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.37,
+     "max_tilt_deg": 32.6,
+     "knee_range_deg": 66.0
+    },
+    {
+     "seed": 14,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.925,
+     "max_tilt_deg": 32.1,
+     "knee_range_deg": 65.0
+    },
+    {
+     "seed": 15,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.334,
+     "max_tilt_deg": 32.8,
+     "knee_range_deg": 66.1
+    },
+    {
+     "seed": 16,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.988,
+     "max_tilt_deg": 32.2,
+     "knee_range_deg": 66.5
+    },
+    {
+     "seed": 17,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 0.745,
+     "max_tilt_deg": 32.1,
+     "knee_range_deg": 66.6
+    },
+    {
+     "seed": 18,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.246,
+     "max_tilt_deg": 32.4,
+     "knee_range_deg": 66.6
+    },
+    {
+     "seed": 19,
+     "fell": false,
+     "seconds": 20.24,
+     "friction": 1.433,
+     "max_tilt_deg": 32.7,
+     "knee_range_deg": 65.3
+    }
+   ]
+  },
+  {
+   "policy": "clip_excited",
+   "period_s": 3.0,
+   "loops": 1,
+   "trials": [
+    {
+     "seed": 0,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.843,
+     "max_tilt_deg": 2.5,
+     "knee_range_deg": 31.7
+    },
+    {
+     "seed": 1,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.455,
+     "max_tilt_deg": 2.6,
+     "knee_range_deg": 30.6
+    },
+    {
+     "seed": 2,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.869,
+     "max_tilt_deg": 2.0,
+     "knee_range_deg": 31.8
+    },
+    {
+     "seed": 3,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.813,
+     "max_tilt_deg": 1.6,
+     "knee_range_deg": 31.8
+    },
+    {
+     "seed": 4,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.06,
+     "max_tilt_deg": 2.4,
+     "knee_range_deg": 30.7
+    },
+    {
+     "seed": 5,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.327,
+     "max_tilt_deg": 1.4,
+     "knee_range_deg": 30.9
+    },
+    {
+     "seed": 6,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.909,
+     "max_tilt_deg": 1.4,
+     "knee_range_deg": 29.4
+    },
+    {
+     "seed": 7,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.407,
+     "max_tilt_deg": 1.6,
+     "knee_range_deg": 32.1
+    },
+    {
+     "seed": 8,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.489,
+     "max_tilt_deg": 1.8,
+     "knee_range_deg": 31.1
+    },
+    {
+     "seed": 9,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.858,
+     "max_tilt_deg": 1.6,
+     "knee_range_deg": 29.6
+    },
+    {
+     "seed": 10,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.787,
+     "max_tilt_deg": 1.8,
+     "knee_range_deg": 32.0
+    },
+    {
+     "seed": 11,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.049,
+     "max_tilt_deg": 1.9,
+     "knee_range_deg": 28.0
+    },
+    {
+     "seed": 12,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.452,
+     "max_tilt_deg": 1.7,
+     "knee_range_deg": 31.1
+    },
+    {
+     "seed": 13,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.37,
+     "max_tilt_deg": 1.6,
+     "knee_range_deg": 32.3
+    },
+    {
+     "seed": 14,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.925,
+     "max_tilt_deg": 2.0,
+     "knee_range_deg": 28.1
+    },
+    {
+     "seed": 15,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.334,
+     "max_tilt_deg": 1.9,
+     "knee_range_deg": 31.9
+    },
+    {
+     "seed": 16,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.988,
+     "max_tilt_deg": 1.6,
+     "knee_range_deg": 30.8
+    },
+    {
+     "seed": 17,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 0.745,
+     "max_tilt_deg": 1.6,
+     "knee_range_deg": 30.9
+    },
+    {
+     "seed": 18,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.246,
+     "max_tilt_deg": 1.8,
+     "knee_range_deg": 32.0
+    },
+    {
+     "seed": 19,
+     "fell": false,
+     "seconds": 5.0,
+     "friction": 1.433,
+     "max_tilt_deg": 1.9,
+     "knee_range_deg": 30.8
+    }
+   ]
+  },
+  {
+   "policy": "clip_sassy",
+   "period_s": 3.5,
+   "loops": 1,
+   "trials": [
+    {
+     "seed": 0,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.843,
+     "max_tilt_deg": 6.0,
+     "knee_range_deg": 17.6
+    },
+    {
+     "seed": 1,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.455,
+     "max_tilt_deg": 5.7,
+     "knee_range_deg": 16.7
+    },
+    {
+     "seed": 2,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.869,
+     "max_tilt_deg": 5.9,
+     "knee_range_deg": 18.1
+    },
+    {
+     "seed": 3,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.813,
+     "max_tilt_deg": 5.9,
+     "knee_range_deg": 18.0
+    },
+    {
+     "seed": 4,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.06,
+     "max_tilt_deg": 5.8,
+     "knee_range_deg": 18.1
+    },
+    {
+     "seed": 5,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.327,
+     "max_tilt_deg": 5.8,
+     "knee_range_deg": 17.4
+    },
+    {
+     "seed": 6,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.909,
+     "max_tilt_deg": 5.6,
+     "knee_range_deg": 17.6
+    },
+    {
+     "seed": 7,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.407,
+     "max_tilt_deg": 6.0,
+     "knee_range_deg": 17.7
+    },
+    {
+     "seed": 8,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.489,
+     "max_tilt_deg": 6.0,
+     "knee_range_deg": 17.2
+    },
+    {
+     "seed": 9,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.858,
+     "max_tilt_deg": 5.7,
+     "knee_range_deg": 17.5
+    },
+    {
+     "seed": 10,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.787,
+     "max_tilt_deg": 5.9,
+     "knee_range_deg": 18.1
+    },
+    {
+     "seed": 11,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.049,
+     "max_tilt_deg": 5.8,
+     "knee_range_deg": 17.4
+    },
+    {
+     "seed": 12,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.452,
+     "max_tilt_deg": 5.9,
+     "knee_range_deg": 17.6
+    },
+    {
+     "seed": 13,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.37,
+     "max_tilt_deg": 6.2,
+     "knee_range_deg": 17.8
+    },
+    {
+     "seed": 14,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.925,
+     "max_tilt_deg": 5.7,
+     "knee_range_deg": 17.3
+    },
+    {
+     "seed": 15,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.334,
+     "max_tilt_deg": 5.8,
+     "knee_range_deg": 17.6
+    },
+    {
+     "seed": 16,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.988,
+     "max_tilt_deg": 5.9,
+     "knee_range_deg": 17.3
+    },
+    {
+     "seed": 17,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 0.745,
+     "max_tilt_deg": 5.8,
+     "knee_range_deg": 17.6
+    },
+    {
+     "seed": 18,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.246,
+     "max_tilt_deg": 6.0,
+     "knee_range_deg": 17.7
+    },
+    {
+     "seed": 19,
+     "fell": false,
+     "seconds": 5.5,
+     "friction": 1.433,
+     "max_tilt_deg": 5.7,
+     "knee_range_deg": 17.5
+    }
+   ]
+  }
+ ]
+}

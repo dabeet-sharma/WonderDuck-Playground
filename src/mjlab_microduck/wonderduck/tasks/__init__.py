@@ -147,6 +147,35 @@ register_mjlab_task(
     runner_cls=HeadstandRunner,
 )
 
+# Carpet walking
+from .wonderduck_carpet_env_cfg import make_carpet_v6_config
+
+_carpet_env, _carpet_agent = make_carpet_v6_config()
+_carpet_play_env, _ = make_carpet_v6_config(play=True)
+register_mjlab_task(
+    task_id="Mjlab-Velocity-Carpet-V6-Wonderduck",
+    env_cfg=_carpet_env,
+    play_env_cfg=_carpet_play_env,
+    rl_cfg=_carpet_agent,
+    runner_cls=VelocityRunner,
+)
+
+# Dances: one task per keyframe file
+from ..dance.choreography import list_dances, load_dance
+from .wonderduck_dance_env_cfg import make_dance_config, task_name
+
+for _path in list_dances():
+    _dance = load_dance(_path)
+    _dance_env, _dance_agent = make_dance_config(_dance)
+    _dance_play_env, _ = make_dance_config(_dance, play=True)
+    register_mjlab_task(
+        task_id=task_name(_dance),
+        env_cfg=_dance_env,
+        play_env_cfg=_dance_play_env,
+        rl_cfg=_dance_agent,
+        runner_cls=WonderduckOnPolicyRunner,
+    )
+
 if (any(arg.startswith('Mjlab-') and arg.endswith('-Wonderduck') for arg in sys.argv[1:])
         and any(arg.split('=', 1)[0] == '--init-checkpoint' for arg in sys.argv[1:])):
     # With ``python -m``, mjlab discovers plugins before argv[0] names train.py.

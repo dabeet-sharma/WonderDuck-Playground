@@ -45,14 +45,29 @@ skill and what a new policy has to beat.
 The base already includes training tasks for walking, standing up, sitting and
 standing, picking up from the ground, and kicking with either foot.
 
+## Community
+
+The best WonderDuck work by other people, tested here where possible. **None of
+this is mine**, so please credit its authors.
+
+| Project | By | What it does |
+| --- | --- | --- |
+| [Carpet walking](community/carpet-walking/README.md) | [frankfeigit](https://github.com/frankfeigit/wonderduck-carpet-walk) | Trained policy that stays up on thick and deep carpet in 80 of 80 simulated walks; Hiwonder's walking policy managed 11 |
+| [Dances and other skills](community/dances/README.md#released-dances) | [vplanes](https://huggingface.co/vplanes/wonderduck-policies) | 15 trained dances and clips, a forward roll and more, tried by the author on a real robot |
+| [Squat-kick dance](community/dances/README.md#squat-kick-training-task) | [Viam](https://github.com/viam-devrel/viam-wonderduck) | Training task for making your own dances |
+| [Flight kit](https://github.com/ZecousJ/WonderDuck-Flight) | [ZecousJ](https://github.com/ZecousJ) | Printable backpack with two propellers; its author says it has not flown yet |
+
+See the [**full community list**](community/README.md) with licenses, sources
+and what was tested here.
+
 ## Getting started
 
 Install [`uv`](https://docs.astral.sh/uv/). Full training needs an NVIDIA GPU
 with CUDA; the tests and the short check below run on a CPU.
 
 ```bash
-git clone https://github.com/dabeet-sharma/wonderduck-playground
-cd wonderduck-playground
+git clone https://github.com/dabeet-sharma/WonderDuck-Playground
+cd WonderDuck-Playground
 uv sync --frozen
 uv run list-envs
 ```
@@ -82,6 +97,7 @@ robot](docs/hiwonder/README.md).
 
 ```text
 experiments/                          one folder per skill: write-up, evaluation, media
+community/                            work by other people, with credit and licenses
 hardware/                             one folder per printable add-on
 policies/                             the best trained policy for each skill
 src/mjlab_microduck/wonderduck/       WonderDuck model, motor model and training tasks
@@ -120,7 +136,8 @@ please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.
 
 The basketball task is adapted from Microduck Playground, and the base code and
-robot models are by Hiwonder and Pollen Robotics. Credit them for those parts.
+robot models are by Hiwonder and Pollen Robotics. Credit them for those parts,
+and the authors in [Community](community/README.md) for theirs.
 
 Code is licensed under [Apache-2.0](LICENSE). The
 [WonderDuck models](LICENSE-WONDERDUCK-MODELS.md), the

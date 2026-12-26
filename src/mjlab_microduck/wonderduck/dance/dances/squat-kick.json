@@ -1,0 +1,104 @@
+{
+  "name": "squat-kick",
+  "period_s": 6.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "support": "both",
+      "pose": {}
+    },
+    {
+      "t": 0.15,
+      "support": "both",
+      "pose": {
+        "left_hip_pitch": -0.0866,
+        "left_knee": 0.6,
+        "left_ankle": 0.6866,
+        "right_hip_pitch": 0.0866,
+        "right_knee": -0.6,
+        "right_ankle": -0.6866,
+        "head_pitch": 0.6497
+      }
+    },
+    {
+      "t": 0.33,
+      "support": "both",
+      "pose": {}
+    },
+    {
+      "t": 0.36,
+      "support": "left",
+      "pose": {
+        "left_hip_roll": -0.1736
+      }
+    },
+    {
+      "t": 0.44,
+      "support": "left",
+      "pose": {
+        "right_hip_pitch": 1.2366,
+        "left_hip_roll": -0.1736
+      }
+    },
+    {
+      "t": 0.5,
+      "support": "left",
+      "pose": {
+        "right_hip_pitch": 1.2366,
+        "left_hip_roll": -0.1736
+      }
+    },
+    {
+      "t": 0.56,
+      "support": "left",
+      "pose": {
+        "left_hip_roll": -0.1736
+      }
+    },
+    {
+      "t": 0.6,
+      "support": "both",
+      "pose": {}
+    },
+    {
+      "t": 0.67,
+      "support": "both",
+      "pose": {}
+    },
+    {
+      "t": 0.73,
+      "support": "right",
+      "pose": {
+        "right_hip_roll": 0.1736
+      }
+    },
+    {
+      "t": 0.81,
+      "support": "right",
+      "pose": {
+        "left_hip_pitch": -1.2366,
+        "right_hip_roll": 0.1736
+      }
+    },
+    {
+      "t": 0.87,
+      "support": "right",
+      "pose": {
+        "left_hip_pitch": -1.2366,
+        "right_hip_roll": 0.1736
+      }
+    },
+    {
+      "t": 0.93,
+      "support": "right",
+      "pose": {
+        "right_hip_roll": 0.1736
+      }
+    },
+    {
+      "t": 0.97,
+      "support": "both",
+      "pose": {}
+    }
+  ]
+}
