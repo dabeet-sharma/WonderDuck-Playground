@@ -99,11 +99,19 @@ clone:
 git config core.hooksPath .githooks
 ```
 
-## License
+## License and credit
+
+The dock, the soccer, headstand, stairs and picked-up projects are by
+[dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
+please credit dabeet-sharma and link to this repository. Keep the
+[NOTICE](NOTICE) file with any copy of the code.
+
+The basketball task is adapted from Microduck Playground, and the base code and
+robot models are by Hiwonder and Pollen Robotics. Credit them for those parts.
 
 Code is licensed under [Apache-2.0](LICENSE). The
 [WonderDuck models](LICENSE-WONDERDUCK-MODELS.md), the
 [Microduck models](LICENSE-MODELS.md) and the
 [hardware designs in this repository](LICENSE-HARDWARE) are licensed under
 CC BY-NC-SA 4.0, which requires credit and does not allow commercial use.
-[NOTICE](NOTICE) lists the projects this one builds on.
+The full list of projects this one builds on is in NOTICE.

@@ -1,9 +1,24 @@
 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
 SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
-The 3D hardware design files in this repository are licensed under the
-Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
-license.
+WonderDock, copyright 2026 dabeet-sharma
+
+The 3D hardware design files in hardware/ (CAD sources, STL, 3MF and PDF files),
+with their pictures and videos, are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International license. Program code in
+hardware/, including the dock's firmware, is licensed under the Apache License
+2.0; see LICENSE.
+
+When you share these files or an adaptation of them:
+
+- credit dabeet-sharma and link to
+  https://github.com/dabeet-sharma/wonderduck-playground
+- link to the license and say what you changed
+- do not use them commercially
+- license your adaptation under CC BY-NC-SA 4.0
+
+The pictures and videos also show Hiwonder's WonderDuck model, so credit
+Hiwonder too. See LICENSE-WONDERDUCK-MODELS.md.
 
 You may read the complete legal code at:
 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en
