@@ -1,0 +1,21 @@
+partdown 3
+part "Tire" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#2b2b2b"
+  made by print(walls: 3, infill: 20)
+  or bought
+
+  param wheel_r = 50 mm in 48..52 mm "Wheel radius with tire"
+  param rim_r = 45.5 mm in 40..50 mm "Rim radius"
+  param crown = 6 mm in 5..7 mm "Radius of the tread"
+
+  // A round tread, so that the bicycle can lean.
+  sketch section on xz {
+    round_top = circle(r: crown, center: [wheel_r - crown, 0]) - rect(20 mm, 20 mm, center: [rim_r - 10.2 mm, 0])
+    foot = polygon([[rim_r - 1.2 mm, -2.9 mm], [rim_r + 1.2 mm, -5.3 mm], [rim_r + 1.2 mm, 5.3 mm], [rim_r - 1.2 mm, 2.9 mm]])
+    outline = round_top + foot
+  }
+  tread = revolve(section, axis: y)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, -5.7 mm], z: [0, 0, -1])
+}

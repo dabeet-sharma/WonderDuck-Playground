@@ -1,0 +1,31 @@
+partdown 3
+part "Pedal" {
+  material "PETG"
+  color "#e8b400"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Y runs outward along the axle. The duck's sole leans 4.8 degrees, and so does the plate.
+  param lean = 4.84 deg in 0..8 deg "Slope of the plate"
+  param top_z = 6.1 mm in 5.5..7 mm "Plate above the axle, in the middle of the foot"
+  let up = formula(y, is: top_z + (y - 50 mm) * tan(lean))
+
+  sketch plate_plan on yz(-26 mm) { plate = polygon([[21.8 mm, up(21.8 mm)], [82.5 mm, up(82.5 mm)], [82.5 mm, up(82.5 mm) - 3.2 mm], [21.8 mm, up(21.8 mm) - 3.2 mm]]) }
+  plate = extrude(plate_plan, 56 mm)
+  corners = fillet(edges(plate.start + plate.end, plate.side(edge[1]) + plate.side(edge[3])), 7 mm)
+  sketch tube_plan on xz(-21.7 mm) { tube = circle(d: 8.4 mm) + rect(8.4 mm, 6 mm, center: [0, 3 mm]) }
+  tube = extrude(tube_plan, 52.3 mm, down: true)
+  // Trims the tube flush with the plate.
+  sketch above_plan on yz(-40 mm) { above = polygon([[10 mm, up(10 mm)], [90 mm, up(90 mm)], [90 mm, 30 mm], [10 mm, 30 mm]]) }
+  flush = cut(above_plan)
+  sketch bore_plan on xz(-10 mm) { bore = circle(d: 4.4 mm) }
+  bore = cut(bore_plan)
+  // Slots for a strap over the foot.
+  sketch strap_plan on xy(30 mm) { slots = rect(13 mm, 2.6 mm, center: [13 mm, 24.4 mm], corner: 1 mm) + rect(13 mm, 2.6 mm, center: [13 mm, 78.6 mm], corner: 1 mm) }
+  strap_slots = cut(strap_plan)
+
+  frame axle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame axle_back = place(origin: [0, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame bolt_end = place(origin: [0, 74 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.side(edge[0]), at: [2 mm, 50 mm, 6 mm])
+}

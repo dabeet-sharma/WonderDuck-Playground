@@ -37,6 +37,7 @@ from tests on a real robot.
 | [Headstand](experiments/headstand/README.md) | Policy | Ready to train; no trained policy yet |
 | [Stair climbing](experiments/stairs/README.md) | Policy | Ready to train; no trained policy yet |
 | [Balancing on a basketball](experiments/basketball/README.md) | Policy | Training task ready and tested in short runs; no trained policy yet |
+| [Riding a bicycle](experiments/bicycle/README.md) | Behaviour and [printable bicycle](hardware/bicycle/README.md) | Rides, turns and takes shoves in 400 of 400 simulated rides with side wheels; not built, and not tried on a robot |
 | [Getting mad when picked up](experiments/picked-up/README.md) | Behaviour | Works in simulation; not tested on a robot |
 
 The base already includes training tasks for walking, standing up, sitting and

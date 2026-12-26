@@ -1,0 +1,49 @@
+partdown 3
+part "Wheel" {
+  material "PETG"
+  color "#1f4e8c"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param front: count = 0 in 0..1 "Front wheel (1) or rear wheel (0)"
+  param rim_r = 45.5 mm in 40..50 mm "Rim radius"
+  param half_w = 7 mm in 6..8 mm "Half the hub's width"
+  param spokes: count = 6 in 4..9 "Spokes"
+
+  // Rim, spokes and hub in one flat print.
+  sketch plan on xy {
+    disc = circle(r: rim_r)
+    inside = circle(r: rim_r - 5 mm)
+    core = circle(d: 22 mm)
+    spoke = slot(from: [0, 0], to: [rim_r - 2 mm, 0], width: 7 mm, end_width: 5 mm)
+    outline = round(disc - inside + core + spin(spoke, count: spokes), 3 mm)
+  }
+  body = extrude(plan, 2 * half_w, both: true)
+
+  // A groove that keeps the soft tire in place.
+  sketch groove_plan on xz { groove = polygon([[rim_r - 1.5 mm, -3.5 mm], [rim_r + 1 mm, -6 mm], [rim_r + 1 mm, 6 mm], [rim_r - 1.5 mm, 3.5 mm]]) }
+  groove = cut(groove_plan, axis: y)
+
+  // Relief, so that only the bearings' inner rings touch the rear hub.
+  sketch relief_plan on body.end { ring_shape = circle(d: 21 mm) - circle(d: 13 mm) }
+  relief = cut(relief_plan, depth: [0.6 mm, 0.01 mm][front])
+  sketch relief_plan_b on body.start { ring_shape = circle(d: 21 mm) - circle(d: 13 mm) }
+  relief_b = cut(relief_plan_b, depth: [0.6 mm, 0.01 mm][front])
+
+  // Rear: a six-sided hole for the cranks. Front: seats for two 624 bearings.
+  sketch bore_plan on xy { six_sided = ngon(6, across: [8.7 mm, 1 mm][front])
+    round_hole = circle(d: [5 mm, 9 mm][front])
+    bore = six_sided + round_hole }
+  bore = cut(bore_plan)
+  sketch seat_plan on xy(half_w) { seat = circle(d: [5 mm, 13.1 mm][front]) }
+  seat = cut(seat_plan, depth: 5 mm)
+  sketch seat_plan_b on xy(5 mm - half_w) { seat = circle(d: [5 mm, 13.1 mm][front]) }
+  seat_b = cut(seat_plan_b, depth: 5 mm)
+
+  frame axle = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame crank_a = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame crank_b = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame face_a = place(origin: [0, 0, 2 mm], z: [0, 0, 1])
+  frame face_b = place(origin: [0, 0, -7 mm], z: [0, 0, 1])
+  frame print_bed = place(body.start, at: [0, 0])
+}

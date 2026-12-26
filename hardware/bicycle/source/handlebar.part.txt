@@ -1,0 +1,43 @@
+partdown 3
+part "Handlebar" {
+  material "PETG"
+  color "#e8b400"
+  made by print(walls: 5, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Z runs up the steering axis, X points ahead. The flat back lies on the bed.
+  param reach = 63.8 mm in 60..66 mm "From the middle to each arm"
+  param peg_z = 247 mm in 235..255 mm "Height of the pegs along the axis"
+  param bar_w = 9 mm in 7..10 mm "Arm width"
+  let back = -8 mm
+
+  sketch bar_plan on yz(back) {
+    bar = stroke([[-reach, peg_z + 5 mm], [-reach, 134 mm], [-reach + 16 mm, 118 mm], [reach - 16 mm, 118 mm], [reach, 134 mm], [reach, peg_z + 5 mm]], width: bar_w)
+    low = polygon([[-26 mm, 114 mm], [26 mm, 114 mm], [12 mm, 104 mm], [-12 mm, 104 mm]])
+    outline = round(bar + low, 3 mm)
+  }
+  bar = extrude(bar_plan, 13 mm)
+  // A thick lower bar, so that the arms don't twist when the duck steers.
+  sketch cross_plan on yz(back) { cross = round(stroke([[-reach, 150 mm], [-reach, 134 mm], [-reach + 16 mm, 118 mm], [reach - 16 mm, 118 mm], [reach, 134 mm], [reach, 150 mm]], width: 12 mm), 3 mm) }
+  cross = extrude(cross_plan, 17 mm)
+  soft = chamfer(edges(cross.end, cross.sides), 1.2 mm)
+
+  // The clamp slides over the fork's flat-sided top.
+  sketch clamp_plan on yz(back) { block = rect(17 mm, 26 mm, center: [0, 112 mm], corner: 2 mm) }
+  clamp = extrude(clamp_plan, 16 mm)
+  sketch collar_plan on xy(100 mm) { disc = circle(d: 12.4 mm) }
+  collar = extrude(collar_plan, 2 mm, down: true)
+  sketch socket_plan on xy(97 mm) { opening = circle(d: 10.3 mm) & rect(9.65 mm, 8.4 mm, center: [0.33 mm, 0]) }
+  socket = cut(socket_plan, depth: 21.5 mm, from: -21.5 mm)
+  // The fork's M5 bolt comes through the top and takes a nut.
+  sketch lock_plan on xy(130 mm) { bore = circle(d: 5.3 mm) }
+  lock_hole = cut(lock_plan, depth: 15 mm)
+
+  // Pegs that sit in the slots of the helmet's ears.
+  sketch peg_plan on xz(-reach) { peg = circle(d: 6 mm, center: [0, peg_z]) }
+  peg = extrude(peg_plan, 10.1 mm)
+  other_peg = mirror(peg, across: xz)
+
+  frame axis_foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.start, at: [0, 180 mm])
+}

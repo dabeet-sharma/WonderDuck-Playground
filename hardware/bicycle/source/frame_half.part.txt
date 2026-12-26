@@ -1,0 +1,92 @@
+partdown 3
+part "Frame half" {
+  material "PETG"
+  color "#e8b400"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wheel_r = 50 mm in 48..52 mm "Wheel radius with tire"
+  param base = 142 mm in 138..150 mm "Distance between axles"
+  param half_w = 13 mm in 12..16 mm "Half the frame's width"
+  param slot_w = 8 mm in 7.5..9 mm "Half the gap for the wheel"
+  param bearing_d = 19.1 mm in 18.9..19.4 mm "Bearing pocket, for 6800 bearings"
+  let hub = [-30 mm, wheel_r]
+  let front = [hub[0] + base, wheel_r]
+  let lean = 20 deg
+  // A point beside the steering axis: s along it from the front axle, r ahead of it.
+  let foot = [front[0] - 8 mm * cos(lean), front[1] - 8 mm * sin(lean)]
+  let on_axis = formula(r, s, is: [foot[0] + r * cos(lean) - s * sin(lean), foot[1] + r * sin(lean) + s * cos(lean)])
+
+  // The outline of the whole side: saddle beam, boom and head tube.
+  sketch side_plan on xz {
+    beam = polygon([[-62 mm, 111 mm], [-62 mm, 98 mm], [-40 mm, 90 mm], [14 mm, 80 mm], [36 mm, 88 mm], on_axis(-22 mm, 68 mm), on_axis(-10 mm, 66 mm), on_axis(-10 mm, 94 mm), on_axis(-13 mm, 94 mm), [16 mm, 111 mm]], corner: [3 mm, 4 mm, 1 mm, 8 mm, 14 mm, 4 mm, 0.5 mm, 0.5 mm, 0.5 mm, 10 mm])
+    tube = polygon([on_axis(-13 mm, 66 mm), on_axis(13 mm, 66 mm), on_axis(13 mm, 98 mm), on_axis(-13 mm, 98 mm)], corner: 1.5 mm)
+    lug = slot(from: on_axis(8 mm, 82 mm), to: on_axis(18.5 mm, 82 mm), width: 12 mm)
+    outline = round(beam + tube + lug, 1.5 mm)
+  }
+  body = extrude(side_plan, half_w)
+
+  // Room for the rear wheel to turn.
+  sketch wheel_gap on xz(half_w) { gap = circle(r: wheel_r + 3.5 mm, center: hub) }
+  gap = cut(wheel_gap)
+
+  // The plate beside the wheel: two struts to the hub, and a tail for the training wheels.
+  sketch strut_plan on xz(slot_w) {
+    back = slot(from: hub, to: [-54 mm, 103 mm], width: 13 mm, end_width: 15 mm)
+    ahead = slot(from: hub, to: [8 mm, 96 mm], width: 13 mm, end_width: 15 mm)
+    tail = slot(from: hub, to: [-99 mm, wheel_r], width: 12 mm)
+    boss = circle(d: 28 mm, center: hub)
+    all = round(back + ahead + tail + boss, 1 mm)
+  }
+  struts = extrude(strut_plan, half_w - slot_w)
+
+  // The rear bearing goes in from the wheel's side and rests on a thin lip.
+  sketch bearing_plan on xz(half_w - 0.8 mm) { seat = circle(d: bearing_d, center: hub) }
+  bearing_seat = cut(bearing_plan, depth: 20 mm)
+  sketch lip_plan on xz(half_w) { opening = circle(d: 16 mm, center: hub) }
+  bearing_opening = cut(lip_plan, depth: 5 mm)
+
+  // The two halves close around the steering bearings.
+  frame head_top = place(origin: [on_axis(0, 104 mm)[0], 0, on_axis(0, 104 mm)[1]], z: [-sin(lean), 0, cos(lean)], x: [cos(lean), 0, sin(lean)])
+  frame low_seat = place(origin: [on_axis(0, 71 mm)[0], 0, on_axis(0, 71 mm)[1]], z: [-sin(lean), 0, cos(lean)], x: [cos(lean), 0, sin(lean)])
+  sketch bore_plan on head_top { bore = circle(d: 14 mm) }
+  head_bore = cut(bore_plan, depth: 44 mm)
+  sketch high_plan on head_top { seat = circle(d: bearing_d) }
+  high_seat = cut(high_plan, depth: 11 mm)
+  sketch low_plan on low_seat { seat = circle(d: bearing_d) }
+  low_bearing = cut(low_plan, depth: 9 mm)
+
+  // Bolts that clamp the halves together. A nut or a screw head sinks into each side.
+  let clamps = [[-54.5 mm, 104.5 mm], [18 mm, 98 mm], [53 mm, 111 mm], on_axis(18.5 mm, 82 mm)]
+  sketch clamp_plan on xz(half_w) { holes = repeat(circle(d: 3.4 mm), at: clamps) }
+  clamp_holes = cut(clamp_plan)
+  sketch nut_plan on xz(half_w) { nuts = repeat(ngon(6, across: 5.8 mm), at: clamps) }
+  nut_pockets = cut(nut_plan, depth: 4.2 mm)
+
+  // Saves plastic where the boom carries little.
+  sketch window_plan on xz(half_w) { window = polygon([[27 mm, 88 mm], [36 mm, 91 mm], [45 mm, 100 mm], [43 mm, 112 mm], [27 mm, 107 mm]], corner: 2.5 mm) }
+  window = cut(window_plan)
+
+  // Two bolts hold the training wheels or the plain spacer.
+  sketch tail_holes on xz(half_w) { holes = repeat(circle(d: 3.4 mm), at: [[-89 mm, wheel_r], [-99 mm, wheel_r]]) }
+  tail_bolts = cut(tail_holes, depth: 6 mm)
+
+  // The saddle's screws cut their own thread here.
+  saddle_screws = hole(xy(111 mm), at: [[-42 mm, -half_w / 2], [2 mm, -half_w / 2]], d: 2.7 mm, depth: 9 mm)
+
+  frame base_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame rear_axle = place(origin: [hub[0], 0, hub[1]], z: [0, 1, 0], x: [1, 0, 0])
+  frame steer = place(origin: [foot[0], 0, foot[1]], z: [-sin(lean), 0, cos(lean)], x: [cos(lean), 0, sin(lean)])
+  frame saddle_seat = place(origin: [0, 0, 111 mm], z: [0, 0, 1])
+  frame tail_end = place(origin: [-94 mm, 0, wheel_r], z: [0, 0, 1])
+  frame bearing_place = place(origin: [hub[0], -7.2 mm, hub[1]], z: [0, -1, 0])
+  frame low_ring = place(origin: [on_axis(0, 66 mm)[0], 0, on_axis(0, 66 mm)[1]], z: [-sin(lean), 0, cos(lean)])
+  frame high_ring = place(origin: [on_axis(0, 93 mm)[0], 0, on_axis(0, 93 mm)[1]], z: [-sin(lean), 0, cos(lean)])
+  frame bolt_a = place(origin: [clamps[0][0], 4.2 mm - half_w, clamps[0][1]], z: [0, -1, 0])
+  frame bolt_b = place(origin: [clamps[1][0], 4.2 mm - half_w, clamps[1][1]], z: [0, -1, 0])
+  frame bolt_c = place(origin: [clamps[2][0], 4.2 mm - half_w, clamps[2][1]], z: [0, -1, 0])
+  frame bolt_d = place(origin: [clamps[3][0], 4.2 mm - half_w, clamps[3][1]], z: [0, -1, 0])
+  frame tail_a = place(origin: [-89 mm, -half_w, wheel_r], z: [0, -1, 0])
+  frame tail_b = place(origin: [-99 mm, -half_w, wheel_r], z: [0, -1, 0])
+  frame print_bed = place(body.end, at: [0, 0])
+}
