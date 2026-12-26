@@ -28,7 +28,7 @@ from tests on a real robot.
 | [Soccer](experiments/soccer/README.md) | Policy | Steering on the released walker scores 156/200 in simulation; learned version ready to train, not trained yet |
 | [Headstand](experiments/headstand/README.md) | Policy | Ready to train; no trained policy yet |
 | [Stair climbing](experiments/stairs/README.md) | Policy | Ready to train; no trained policy yet |
-| Balancing on a basketball | Policy | In progress |
+| [Balancing on a basketball](experiments/basketball/README.md) | Policy | Training task ready and tested in short runs; no trained policy yet |
 | Getting mad when picked up | Behaviour | In progress |
 
 The base already includes training tasks for walking, standing up, sitting and

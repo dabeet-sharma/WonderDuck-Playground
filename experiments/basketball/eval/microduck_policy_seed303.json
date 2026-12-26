@@ -1,0 +1,29 @@
+{
+  "checkpoint": "HannesVonEssen/microduck-basketball checkpoint.pt, actor weights unchanged",
+  "sha256": "57a322eff092cb71e7cba831791232f0cc4fd45ede0441cad6d87813b0033e41",
+  "simulation": true,
+  "seed": 303,
+  "trials": 64,
+  "horizon_s": 10.0,
+  "actor_sees_ball": false,
+  "command_scale": 1.0,
+  "pushes": true,
+  "survived": {
+    "1s": 60,
+    "2s": 40,
+    "5s": 12,
+    "10s": 1
+  },
+  "first_fall_s": {
+    "mean": 3.195000171661377,
+    "median": 2.440000057220459,
+    "note": "trials still up count as the full horizon"
+  },
+  "mean_while_up": {
+    "forward_error_m_s": 0.12773792445659637,
+    "sideways_error_m_s": 0.16336388885974884,
+    "turn_error_rad_s": 1.6876484155654907,
+    "tilt_rad": 0.07826981693506241,
+    "offset_m": 0.018254226073622704
+  }
+}

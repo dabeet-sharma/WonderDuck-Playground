@@ -1,0 +1,27 @@
+{
+  "checkpoint": "none",
+  "sha256": null,
+  "simulation": true,
+  "seed": 202,
+  "trials": 128,
+  "horizon_s": 3.0,
+  "actor_sees_ball": false,
+  "command_scale": 1.0,
+  "pushes": true,
+  "survived": {
+    "1s": 9,
+    "2s": 0
+  },
+  "first_fall_s": {
+    "mean": 0.7184374928474426,
+    "median": 0.699999988079071,
+    "note": "trials still up count as the full horizon"
+  },
+  "mean_while_up": {
+    "forward_error_m_s": 0.15442873537540436,
+    "sideways_error_m_s": 0.11835429817438126,
+    "turn_error_rad_s": 0.3069714307785034,
+    "tilt_rad": 0.22385939955711365,
+    "offset_m": 0.0357745960354805
+  }
+}

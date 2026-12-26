@@ -50,3 +50,8 @@ The repository layout, LICENSE-HARDWARE and scripts/check_relative_links.py come
 from Microduck Playground (https://github.com/Vottivott/microduck-playground),
 copyright 2026 Hannes von Essen / Vottivott. The script is used under the Apache
 License 2.0.
+
+The basketball balance task (basketball_terms.py and
+wonderduck_basketball_env_cfg.py) is adapted from the basketball experiment in
+Microduck Playground, copyright 2026 Hannes von Essen / Vottivott, used under
+the Apache License 2.0.
