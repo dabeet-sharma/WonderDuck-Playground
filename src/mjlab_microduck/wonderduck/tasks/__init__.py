@@ -147,6 +147,19 @@ register_mjlab_task(
     runner_cls=HeadstandRunner,
 )
 
+# Skateboard
+from .wonderduck_skateboard_env_cfg import make_skateboard_config
+
+_skateboard_env, _skateboard_agent = make_skateboard_config()
+_skateboard_play_env, _ = make_skateboard_config(play=True)
+register_mjlab_task(
+    task_id="Mjlab-Skateboard-Flat-Wonderduck",
+    env_cfg=_skateboard_env,
+    play_env_cfg=_skateboard_play_env,
+    rl_cfg=_skateboard_agent,
+    runner_cls=WonderduckOnPolicyRunner,
+)
+
 if (any(arg.startswith('Mjlab-') and arg.endswith('-Wonderduck') for arg in sys.argv[1:])
         and any(arg.split('=', 1)[0] == '--init-checkpoint' for arg in sys.argv[1:])):
     # With ``python -m``, mjlab discovers plugins before argv[0] names train.py.

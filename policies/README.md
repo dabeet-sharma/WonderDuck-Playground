@@ -13,6 +13,7 @@ without training for that skill, measured in simulation.
 | [Headstand](../experiments/headstand/README.md) | None yet | – | 64/64 held for 10 s, but starting upside down | A trained policy also has to get up there from standing |
 | [Stair climbing](../experiments/stairs/README.md) | None yet | – | 0/20 climbs at 8 mm steps, by the released walking policy | Six steps, 120 mm deep |
 | [Basketball](../experiments/basketball/README.md) | None yet | – | 1.6% still up after 10 s, by Microduck's policy unchanged | Balancing on a basketball |
+| [Skateboarding](../experiments/skateboard/README.md) | None yet | – | 88/100 upright for 10 s, by a written program, but only once the board rolls | Carving down a 1 degree slope; a trained policy also has to push off by itself |
 
 The [dock](../hardware/wonderdock/README.md),
 [riding a bicycle](../experiments/bicycle/README.md) and
