@@ -70,6 +70,10 @@ wonderduck_basketball_env_cfg.py) is adapted from the basketball experiment in
 Microduck Playground, copyright 2026 Hannes von Essen / Vottivott, used under
 the Apache License 2.0.
 
+The picture and videos in media/ and experiments/ show Hiwonder's WonderDuck
+model and are under CC BY-NC-SA 4.0. Credit dabeet-sharma and Hiwonder. See
+LICENSE-WONDERDUCK-MODELS.md.
+
 The duck sounds in experiments/picked-up/media/picked-up.mp4 are from
 Hiwonder/wonderduck (https://github.com/Hiwonder/wonderduck), used under the
 Apache License 2.0.

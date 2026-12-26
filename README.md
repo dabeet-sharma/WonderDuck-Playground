@@ -1,10 +1,18 @@
 # WonderDuck Playground
 
+![Four WonderDucks on giant letters: one balances on a basketball, one stands on its head, one sits and one kicks a ball](media/wonderduck-playground.jpg)
+
 Reinforcement-learning experiments, policies and printable hardware add-ons for
 the [Hiwonder WonderDuck](https://github.com/Hiwonder/wonderduck), a small
 two-legged robot duck.
 
 This is an independent project, not an official Hiwonder release.
+
+[![Simulated clips: docking, scoring a goal, getting mad when lifted, and a headstand balance test](media/highlights.webp)](media/highlights.mp4)
+
+**These clips are from simulation, not a real robot.** Docking is shown at twice
+its real speed. Footage of trained skills is coming later. The picture at the top
+is an illustration.
 
 **Most of the training code here is Hiwonder's work, not mine.** This repository
 starts from a copy of
@@ -76,6 +84,7 @@ src/mjlab_microduck/wonderduck/       WonderDuck model, motor model and training
 src/mjlab_microduck/                  shared Microduck code that the WonderDuck tasks use
 scripts/                              export, replay and evaluation tools
 tests/                                tests that run on a CPU
+media/                                the picture and video on this page
 docs/hiwonder/                        Hiwonder's original README files
 ```
 
