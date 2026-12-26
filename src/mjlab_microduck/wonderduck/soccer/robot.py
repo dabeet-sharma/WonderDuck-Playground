@@ -124,6 +124,8 @@ def view_of(state):
 class Senses:
     """Two threads that keep the latest robot state and the latest sightings."""
 
+    vision_type, view_of = SoccerVision, staticmethod(view_of)
+
     def __init__(self, robot_socket, media_socket, colours):
         self.states = deque(maxlen=100)  # (monotonic seconds, state)
         self.images = deque(maxlen=20)   # (monotonic seconds, ball or None, posts)
@@ -135,7 +137,7 @@ class Senses:
         self.media_path = media_socket
         camera = Connection(media_socket)
         try:
-            self.vision = SoccerVision(CameraModel.from_video(camera.request("media.video")), colours)
+            self.vision = self.vision_type(CameraModel.from_video(camera.request("media.video")), colours)
         finally:
             camera.close()
         self.threads = [threading.Thread(target=self._guard, args=(work,), daemon=True)
@@ -177,7 +179,7 @@ class Senses:
             if header["captured_at_unix_us"] != last_stamp and self.states:
                 last_stamp = header["captured_at_unix_us"]
                 state = min(list(self.states), key=lambda item: abs(item[0] - taken))[1]
-                self.images.append((taken, *self.vision.find(image, view_of(state))))
+                self.images.append((taken, *self.vision.find(image, self.view_of(state))))
                 self.image_time = taken
             self.closing.wait(max(IMAGE_PERIOD - (time.monotonic() - started), 0.))
         if link:

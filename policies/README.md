@@ -15,7 +15,8 @@ without training for that skill, measured in simulation.
 | [Basketball](../experiments/basketball/README.md) | None yet | – | 1.6% still up after 10 s, by Microduck's policy unchanged | Balancing on a basketball |
 
 The [dock](../hardware/wonderdock/README.md),
-[riding a bicycle](../experiments/bicycle/README.md) and
+[riding a bicycle](../experiments/bicycle/README.md),
+[racing a go-kart](../experiments/kart-racing/README.md) and
 [getting mad when picked up](../experiments/picked-up/README.md) run on written
 programs and the policies the robot comes with, so there is nothing to train for
 them.

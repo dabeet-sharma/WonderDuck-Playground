@@ -1,0 +1,10 @@
+partdown 3
+part "623 bearing" {
+  material "304 stainless"
+  bought
+  designation "623ZZ, 3 x 10 x 4 mm"
+  color "#b8bdc4"
+  sketch plan on xy { ring = circle(d: 10 mm) - circle(d: 3 mm) }
+  ring = extrude(plan, 4 mm)
+  frame seat = place(ring.bottom, at: [0, 0])
+}

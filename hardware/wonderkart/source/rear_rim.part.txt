@@ -1,0 +1,23 @@
+partdown 3
+part "Rear rim" {
+  material "PETG"
+  color "#f5c518"
+  made by print(walls: 4, infill: 40)
+  param rim_r = 28 mm in 26..29 mm "Rim radius, under the tire"
+  param shaft_d = 3.1 mm in 3..3.3 mm "Hole for the motor's 3 mm D shaft"
+  // The hub faces the motor. The deep face shows on the outside.
+  sketch section on yz {
+    half = polygon([[0, 0], [6.5 mm, 0], [6.5 mm, 2.6 mm], [23 mm, 2.6 mm], [23 mm, 2.6 mm], [rim_r + 1.6 mm, 2.6 mm], [rim_r, 5 mm], [rim_r, 24.6 mm], [rim_r + 1.2 mm, 26.6 mm], [rim_r - 2.6 mm, 26.6 mm], [rim_r - 3.2 mm, 6.5 mm], [6.5 mm, 6.5 mm], [6 mm, 8.5 mm], [0, 8.5 mm]])
+  }
+  rim = revolve(section, axis: y)
+  // Five spokes.
+  sketch window_plan on xy(30 mm) {
+    window = spin(polygon([[9 mm, -3 mm], [22.4 mm, -8.4 mm], [23.4 mm, 0], [22.4 mm, 8.4 mm], [9 mm, 3 mm]], corner: 1.5 mm), count: 5)
+  }
+  windows = cut(window_plan, depth: 30 mm)
+  // D-shaped bore: 9 mm of shaft reaches 6 mm into the hub.
+  sketch bore_plan on xy { bore = circle(d: shaft_d) - rect(4 mm, 2 mm, center: [0, 2 mm + shaft_d / 2 - 0.5 mm]) }
+  bore = cut(bore_plan, from: -6.9 mm, depth: 6.9 mm)
+  frame print_bed = place(rim.bottom, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

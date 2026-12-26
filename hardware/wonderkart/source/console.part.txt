@@ -1,0 +1,19 @@
+partdown 3
+part "Steering console" {
+  material "PETG"
+  color "#e2452b"
+  made by print(walls: 3, infill: 15)
+  // Holds the battery in, and carries the steering wheel. The duck steers with its feet, so the wheel is for show.
+  sketch side on yz { side = path([-30.6 mm, 12 mm], line([-30.6 mm, 44 mm]), line([-40 mm, 48 mm]), spline([[-60 mm, 40 mm], [-84 mm, 24 mm], [-96 mm, 12 mm]], smooth: start)) }
+  body = extrude(side, 24 mm, both: true)
+  // A tunnel for the cables to the nose.
+  sketch tunnel_plan on xz(29 mm) { tunnel = rect(12 mm, 10 mm, center: [0, 16 mm]) }
+  tunnel = cut(tunnel_plan)
+  screw = hole(body.bottom, at: [7.5 mm, 50 mm], d: 2.6 mm, depth: 14 mm)
+  // The column leans toward the driver.
+  frame column_top = place(origin: [0, -47 mm, 58 mm], z: [0, 0.5, 0.866], x: [1, 0, 0])
+  column = tube(along: [[0, -57 mm, 41 mm], [0, -47 mm, 58.3 mm]], d: 10 mm)
+  wheel_screw = hole(column_top, at: [0, 0], d: 2.6 mm, depth: 12 mm)
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

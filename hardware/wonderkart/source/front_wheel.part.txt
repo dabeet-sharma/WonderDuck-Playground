@@ -1,0 +1,17 @@
+partdown 3
+part "Front wheel" {
+  material "PETG"
+  color "#f1ece0"
+  made by print(walls: 3, infill: 25)
+  param wheel_d = 44 mm in 40..46 mm "Front wheel diameter"
+  sketch section on yz { half = polygon([[0, -7 mm], [wheel_d / 2 - 2.5 mm, -7 mm], [wheel_d / 2, -4.5 mm], [wheel_d / 2, 4.5 mm], [wheel_d / 2 - 2.5 mm, 7 mm], [0, 7 mm]]) }
+  wheel = revolve(section, axis: y)
+  // One 623 bearing goes in from each side.
+  bearing_a = hole(wheel.top, at: [0, 0], d: 10.1 mm, depth: 4 mm)
+  bearing_b = hole(wheel.bottom, at: [0, 0], d: 10.1 mm, depth: 4 mm)
+  bore = hole(wheel.top, at: [0, 0], d: 7.5 mm)
+  sketch pocket_plan on wheel.top { pockets = spin(circle(d: 6 mm, center: [12 mm, 0]), count: 6) }
+  pockets = cut(pocket_plan)
+  frame print_bed = place(wheel.bottom, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

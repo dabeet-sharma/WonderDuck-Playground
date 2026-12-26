@@ -1,0 +1,12 @@
+partdown 3
+part "Battery pack" {
+  // rough: outline of a 2 x 2 holder with four AA cells.
+  material "ABS"
+  mass 125 g
+  bought
+  designation "4 x AA holder, 2 x 2 stacked, with NiMH cells"
+  color "#3d4249"
+  sketch plan on xy { pack = rect(31 mm, 58 mm, corner: 2 mm) }
+  pack = extrude(plan, 28 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

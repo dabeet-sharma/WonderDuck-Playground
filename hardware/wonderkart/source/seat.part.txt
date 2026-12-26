@@ -1,0 +1,45 @@
+partdown 3
+part "Seat" {
+  material "PETG"
+  color "#f1ece0"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  param seat_z = 55 mm in 50..60 mm "Height of the seat"
+  param back_h = 72 mm in 50..85 mm "Height of the backrest"
+  // The box carries the duck's body between its thighs, and covers the battery.
+  sketch box_plan on xy(12 mm) { box = rect(62 mm, 73.6 mm, center: [0, 6.8 mm], corner: 3 mm) }
+  box = extrude(box_plan, seat_z - 12 mm)
+  // The front pad sits higher, under the duck's hip servos.
+  sketch pad_plan on xy(seat_z - 1 mm) { pad = rect(56 mm, 30 mm, center: [0, -3 mm], corner: 5 mm) }
+  pad = extrude(pad_plan, 6 mm)
+  // The engine deck reaches back over the motors.
+  sketch deck_plan on xy(38.2 mm) { deck = rect(80 mm, 34 mm, center: [0, 50 mm], corner: 3 mm) }
+  deck = extrude(deck_plan, seat_z - 38.2 mm)
+  // A shaped backrest with side bolsters.
+  sketch back_plan on xz(-61 mm) {
+    shape = path([-40 mm, 50 mm], line([40 mm, 50 mm]), line([42 mm, 84 mm]), spline([[46 mm, 100 mm], [38 mm, 114 mm], [22 mm, seat_z + back_h]], smooth: start), line([-22 mm, seat_z + back_h]), spline([[-38 mm, 114 mm], [-46 mm, 100 mm], [-42 mm, 84 mm]], smooth: end))
+  }
+  back = extrude(back_plan, 6 mm, down: true)
+  sketch bolster_side on yz(35 mm) { wing = path([66 mm, 50 mm], line([36 mm, 50 mm]), line([36 mm, 60 mm]), spline([[45 mm, 74 mm], [56 mm, 84 mm], [66 mm, 88 mm]])) }
+  bolster = extrude(bolster_side, 4.5 mm)
+  bolster_right = mirror(bolster, across: yz)
+  // Slots for a hook-and-loop strap round the duck's body.
+  sketch strap_plan on xz(-60 mm) { slots = rect(4 mm, 17 mm, center: [38.5 mm, 100 mm], corner: 1.5 mm) + rect(4 mm, 17 mm, center: [-38.5 mm, 100 mm], corner: 1.5 mm) }
+  strap_slots = cut(strap_plan)
+  // The battery holder slides in from the front.
+  sketch battery_plan on xz(31 mm) { room = rect(34 mm, 38 mm, center: [0, 30 mm]) }
+  battery_room = cut(battery_plan, depth: 66 mm)
+  // Hollow deck for the wires and the switch in the back.
+  sketch wires_plan on xy(52 mm) { room = rect(26 mm, 34 mm, center: [0, 47 mm]) }
+  wire_room = cut(wires_plan, depth: 20 mm)
+  sketch switch_plan on xz(-63 mm) { slot = rect(13.6 mm, 8.8 mm, center: [0, 44.5 mm]) }
+  switch_hole = cut(switch_plan, depth: 5 mm)
+  // Ribs that press the motors into their bays.
+  sketch clamp_plan on xy(37.1 mm) { ribs = rect(22 mm, 9 mm, center: [37 mm, 55 mm]) + rect(22 mm, 9 mm, center: [-37 mm, 55 mm]) }
+  clamps = extrude(clamp_plan, 2 mm)
+  // Bosses for the four screws from below.
+  screws = hole(box.bottom, at: [[-26 mm, 24 mm], [26 mm, 24 mm], [-26 mm, -12 mm], [26 mm, -12 mm]], d: 2.6 mm, depth: 16 mm)
+  plate_screws = hole(back.back, at: [[-12 mm, 108 mm], [12 mm, 108 mm]], d: 2.6 mm)
+  frame print_bed = place(back.back, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

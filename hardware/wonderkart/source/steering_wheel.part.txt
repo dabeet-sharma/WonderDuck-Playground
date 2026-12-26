@@ -1,0 +1,19 @@
+partdown 3
+part "Steering wheel" {
+  material "PETG"
+  color "#2b2e33"
+  made by print(walls: 3, infill: 40)
+  param wheel_w = 44 mm in 36..50 mm "Width of the steering wheel"
+  sketch plan on xy {
+    outer = rect(wheel_w, 30 mm, corner: 11 mm)
+    inner = rect(wheel_w - 12 mm, 18 mm, corner: 6 mm)
+    spokes = rect(wheel_w - 6 mm, 7 mm) + rect(8 mm, 24 mm, center: [0, -3 mm])
+    hub = circle(d: 13 mm)
+    outline = outer - inner + spokes + hub
+  }
+  wheel = extrude(plan, 5 mm)
+  soft = fillet(edges(wheel.top, wheel.sides), 1.2 mm)
+  screw = hole(wheel.top, at: [0, 0], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame print_bed = place(wheel.bottom, at: [0, 0])
+  frame hub_face = place(wheel.bottom, at: [0, 0])
+}
