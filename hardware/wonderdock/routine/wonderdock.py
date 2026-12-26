@@ -6,7 +6,7 @@
     python3 wonderdock.py charge       # Like dock, then waits until the battery is full and walks out.
     python3 wonderdock.py leave        # Stands up and walks out.
 
-Ctrl-C stops it, and so does Stop in the robot's web page. See README.md in this folder for setup and safety.
+Ctrl-C stops it, and so does Stop in the robot's web page. See ../docs/docking.md for setup and safety.
 """
 
 import argparse
