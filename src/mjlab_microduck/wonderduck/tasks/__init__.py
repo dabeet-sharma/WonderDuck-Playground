@@ -91,6 +91,20 @@ for _foot, _runner in (("left", LeftKickRunner), ("right", RightKickRunner)):
         runner_cls=_runner,
     )
 
+# Stair climbing
+from ..stair_runner import StairRunner
+from .wonderduck_stairs_env_cfg import make_stairs_config
+
+_stairs_env, _stairs_agent = make_stairs_config()
+_stairs_play_env, _ = make_stairs_config(play=True)
+register_mjlab_task(
+    task_id="Mjlab-Stairs-Wonderduck",
+    env_cfg=_stairs_env,
+    play_env_cfg=_stairs_play_env,
+    rl_cfg=_stairs_agent,
+    runner_cls=StairRunner,
+)
+
 if (any(arg.startswith('Mjlab-') and arg.endswith('-Wonderduck') for arg in sys.argv[1:])
         and any(arg.split('=', 1)[0] == '--init-checkpoint' for arg in sys.argv[1:])):
     # With ``python -m``, mjlab discovers plugins before argv[0] names train.py.

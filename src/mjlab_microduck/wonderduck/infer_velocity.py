@@ -52,6 +52,9 @@ def build_model(args, calibration, foot):
         ball = mujoco.MjSpec.from_file(str(BALL_XML))
         ball.body("ball").pos = (.09, .042 if foot == "left" else -.042, .035)
         spec.attach(ball, prefix="", frame=spec.worldbody.add_frame())
+    customize_scene = getattr(args, "customize_scene", None)
+    if customize_scene is not None:
+        customize_scene(spec)
     # The browser keeps its own colored meshes and animates them from qpos.
     appearance = [geom for geom in spec.geoms
                   if geom.group == 2 and geom.contype == geom.conaffinity == 0

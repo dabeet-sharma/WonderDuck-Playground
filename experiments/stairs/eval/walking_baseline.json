@@ -1,0 +1,673 @@
+{
+ "policy": "walking.onnx",
+ "results": [
+  {
+   "step_height_mm": 0.0,
+   "tread_depth_mm": 120.0,
+   "steps": 6,
+   "trials": [
+    {
+     "seed": 0,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 9.1,
+     "friction": 1.173,
+     "speed": 0.147
+    },
+    {
+     "seed": 1,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.74,
+     "friction": 1.061,
+     "speed": 0.215
+    },
+    {
+     "seed": 2,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.78,
+     "friction": 0.835,
+     "speed": 0.15
+    },
+    {
+     "seed": 3,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 7.2,
+     "friction": 0.677,
+     "speed": 0.144
+    },
+    {
+     "seed": 4,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.4,
+     "friction": 1.449,
+     "speed": 0.171
+    },
+    {
+     "seed": 5,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.42,
+     "friction": 1.325,
+     "speed": 0.201
+    },
+    {
+     "seed": 6,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 8.02,
+     "friction": 1.084,
+     "speed": 0.154
+    },
+    {
+     "seed": 7,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 5.6,
+     "friction": 1.163,
+     "speed": 0.21
+    },
+    {
+     "seed": 8,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.36,
+     "friction": 0.894,
+     "speed": 0.219
+    },
+    {
+     "seed": 9,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 7.76,
+     "friction": 1.383,
+     "speed": 0.149
+    },
+    {
+     "seed": 10,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 7.8,
+     "friction": 1.46,
+     "speed": 0.141
+    },
+    {
+     "seed": 11,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.78,
+     "friction": 0.716,
+     "speed": 0.17
+    },
+    {
+     "seed": 12,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.74,
+     "friction": 0.826,
+     "speed": 0.215
+    },
+    {
+     "seed": 13,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 5.64,
+     "friction": 1.378,
+     "speed": 0.206
+    },
+    {
+     "seed": 14,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 7.08,
+     "friction": 1.348,
+     "speed": 0.156
+    },
+    {
+     "seed": 15,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.54,
+     "friction": 1.223,
+     "speed": 0.202
+    },
+    {
+     "seed": 16,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 8.34,
+     "friction": 1.11,
+     "speed": 0.163
+    },
+    {
+     "seed": 17,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 8.54,
+     "friction": 1.361,
+     "speed": 0.136
+    },
+    {
+     "seed": 18,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 7.02,
+     "friction": 0.959,
+     "speed": 0.192
+    },
+    {
+     "seed": 19,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 6.48,
+     "friction": 0.978,
+     "speed": 0.213
+    }
+   ]
+  },
+  {
+   "step_height_mm": 4.0,
+   "tread_depth_mm": 120.0,
+   "steps": 6,
+   "trials": [
+    {
+     "seed": 0,
+     "outcome": "timeout",
+     "treads": 6,
+     "seconds": 15.58,
+     "friction": 1.173,
+     "speed": 0.147
+    },
+    {
+     "seed": 1,
+     "outcome": "timeout",
+     "treads": 3,
+     "seconds": 11.32,
+     "friction": 1.061,
+     "speed": 0.215
+    },
+    {
+     "seed": 2,
+     "outcome": "timeout",
+     "treads": 5,
+     "seconds": 12.26,
+     "friction": 0.835,
+     "speed": 0.15
+    },
+    {
+     "seed": 3,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 12.7,
+     "friction": 0.677,
+     "speed": 0.144
+    },
+    {
+     "seed": 4,
+     "outcome": "timeout",
+     "treads": 6,
+     "seconds": 10.54,
+     "friction": 1.449,
+     "speed": 0.171
+    },
+    {
+     "seed": 5,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 10.8,
+     "friction": 1.325,
+     "speed": 0.201
+    },
+    {
+     "seed": 6,
+     "outcome": "timeout",
+     "treads": 3,
+     "seconds": 13.72,
+     "friction": 1.084,
+     "speed": 0.154
+    },
+    {
+     "seed": 7,
+     "outcome": "timeout",
+     "treads": 5,
+     "seconds": 9.72,
+     "friction": 1.163,
+     "speed": 0.21
+    },
+    {
+     "seed": 8,
+     "outcome": "timeout",
+     "treads": 4,
+     "seconds": 10.7,
+     "friction": 0.894,
+     "speed": 0.219
+    },
+    {
+     "seed": 9,
+     "outcome": "timeout",
+     "treads": 4,
+     "seconds": 13.18,
+     "friction": 1.383,
+     "speed": 0.149
+    },
+    {
+     "seed": 10,
+     "outcome": "timeout",
+     "treads": 5,
+     "seconds": 12.78,
+     "friction": 1.46,
+     "speed": 0.141
+    },
+    {
+     "seed": 11,
+     "outcome": "timeout",
+     "treads": 4,
+     "seconds": 11.92,
+     "friction": 0.716,
+     "speed": 0.17
+    },
+    {
+     "seed": 12,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 11.2,
+     "friction": 0.826,
+     "speed": 0.215
+    },
+    {
+     "seed": 13,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 8.14,
+     "friction": 1.378,
+     "speed": 0.206
+    },
+    {
+     "seed": 14,
+     "outcome": "timeout",
+     "treads": 4,
+     "seconds": 12.32,
+     "friction": 1.348,
+     "speed": 0.156
+    },
+    {
+     "seed": 15,
+     "outcome": "timeout",
+     "treads": 3,
+     "seconds": 11.28,
+     "friction": 1.223,
+     "speed": 0.202
+    },
+    {
+     "seed": 16,
+     "outcome": "success",
+     "treads": 6,
+     "seconds": 13.44,
+     "friction": 1.11,
+     "speed": 0.163
+    },
+    {
+     "seed": 17,
+     "outcome": "timeout",
+     "treads": 4,
+     "seconds": 14.32,
+     "friction": 1.361,
+     "speed": 0.136
+    },
+    {
+     "seed": 18,
+     "outcome": "timeout",
+     "treads": 5,
+     "seconds": 11.9,
+     "friction": 0.959,
+     "speed": 0.192
+    },
+    {
+     "seed": 19,
+     "outcome": "timeout",
+     "treads": 0,
+     "seconds": 11.04,
+     "friction": 0.978,
+     "speed": 0.213
+    }
+   ]
+  },
+  {
+   "step_height_mm": 8.0,
+   "tread_depth_mm": 120.0,
+   "steps": 6,
+   "trials": [
+    {
+     "seed": 0,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 15.58,
+     "friction": 1.173,
+     "speed": 0.147
+    },
+    {
+     "seed": 1,
+     "outcome": "timeout",
+     "treads": 3,
+     "seconds": 11.32,
+     "friction": 1.061,
+     "speed": 0.215
+    },
+    {
+     "seed": 2,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 12.26,
+     "friction": 0.835,
+     "speed": 0.15
+    },
+    {
+     "seed": 3,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 12.7,
+     "friction": 0.677,
+     "speed": 0.144
+    },
+    {
+     "seed": 4,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 10.54,
+     "friction": 1.449,
+     "speed": 0.171
+    },
+    {
+     "seed": 5,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 10.8,
+     "friction": 1.325,
+     "speed": 0.201
+    },
+    {
+     "seed": 6,
+     "outcome": "timeout",
+     "treads": 3,
+     "seconds": 13.72,
+     "friction": 1.084,
+     "speed": 0.154
+    },
+    {
+     "seed": 7,
+     "outcome": "timeout",
+     "treads": 4,
+     "seconds": 9.72,
+     "friction": 1.163,
+     "speed": 0.21
+    },
+    {
+     "seed": 8,
+     "outcome": "timeout",
+     "treads": 5,
+     "seconds": 10.7,
+     "friction": 0.894,
+     "speed": 0.219
+    },
+    {
+     "seed": 9,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 13.18,
+     "friction": 1.383,
+     "speed": 0.149
+    },
+    {
+     "seed": 10,
+     "outcome": "timeout",
+     "treads": 1,
+     "seconds": 12.78,
+     "friction": 1.46,
+     "speed": 0.141
+    },
+    {
+     "seed": 11,
+     "outcome": "timeout",
+     "treads": 1,
+     "seconds": 11.92,
+     "friction": 0.716,
+     "speed": 0.17
+    },
+    {
+     "seed": 12,
+     "outcome": "timeout",
+     "treads": 3,
+     "seconds": 11.2,
+     "friction": 0.826,
+     "speed": 0.215
+    },
+    {
+     "seed": 13,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 9.76,
+     "friction": 1.378,
+     "speed": 0.206
+    },
+    {
+     "seed": 14,
+     "outcome": "timeout",
+     "treads": 1,
+     "seconds": 12.32,
+     "friction": 1.348,
+     "speed": 0.156
+    },
+    {
+     "seed": 15,
+     "outcome": "timeout",
+     "treads": 4,
+     "seconds": 11.28,
+     "friction": 1.223,
+     "speed": 0.202
+    },
+    {
+     "seed": 16,
+     "outcome": "timeout",
+     "treads": 3,
+     "seconds": 14.16,
+     "friction": 1.11,
+     "speed": 0.163
+    },
+    {
+     "seed": 17,
+     "outcome": "timeout",
+     "treads": 1,
+     "seconds": 14.32,
+     "friction": 1.361,
+     "speed": 0.136
+    },
+    {
+     "seed": 18,
+     "outcome": "timeout",
+     "treads": 1,
+     "seconds": 11.9,
+     "friction": 0.959,
+     "speed": 0.192
+    },
+    {
+     "seed": 19,
+     "outcome": "timeout",
+     "treads": 5,
+     "seconds": 11.04,
+     "friction": 0.978,
+     "speed": 0.213
+    }
+   ]
+  },
+  {
+   "step_height_mm": 12.0,
+   "tread_depth_mm": 120.0,
+   "steps": 6,
+   "trials": [
+    {
+     "seed": 0,
+     "outcome": "fell",
+     "treads": 0,
+     "seconds": 5.0,
+     "friction": 1.173,
+     "speed": 0.147
+    },
+    {
+     "seed": 1,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 11.32,
+     "friction": 1.061,
+     "speed": 0.215
+    },
+    {
+     "seed": 2,
+     "outcome": "timeout",
+     "treads": 1,
+     "seconds": 12.26,
+     "friction": 0.835,
+     "speed": 0.15
+    },
+    {
+     "seed": 3,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 12.7,
+     "friction": 0.677,
+     "speed": 0.144
+    },
+    {
+     "seed": 4,
+     "outcome": "fell",
+     "treads": 0,
+     "seconds": 3.4,
+     "friction": 1.449,
+     "speed": 0.171
+    },
+    {
+     "seed": 5,
+     "outcome": "timeout",
+     "treads": 1,
+     "seconds": 10.8,
+     "friction": 1.325,
+     "speed": 0.201
+    },
+    {
+     "seed": 6,
+     "outcome": "fell",
+     "treads": 0,
+     "seconds": 4.34,
+     "friction": 1.084,
+     "speed": 0.154
+    },
+    {
+     "seed": 7,
+     "outcome": "fell",
+     "treads": 1,
+     "seconds": 5.14,
+     "friction": 1.163,
+     "speed": 0.21
+    },
+    {
+     "seed": 8,
+     "outcome": "fell",
+     "treads": 1,
+     "seconds": 5.12,
+     "friction": 0.894,
+     "speed": 0.219
+    },
+    {
+     "seed": 9,
+     "outcome": "fell",
+     "treads": 0,
+     "seconds": 3.5,
+     "friction": 1.383,
+     "speed": 0.149
+    },
+    {
+     "seed": 10,
+     "outcome": "fell",
+     "treads": 1,
+     "seconds": 7.3,
+     "friction": 1.46,
+     "speed": 0.141
+    },
+    {
+     "seed": 11,
+     "outcome": "timeout",
+     "treads": 2,
+     "seconds": 11.92,
+     "friction": 0.716,
+     "speed": 0.17
+    },
+    {
+     "seed": 12,
+     "outcome": "timeout",
+     "treads": 4,
+     "seconds": 11.2,
+     "friction": 0.826,
+     "speed": 0.215
+    },
+    {
+     "seed": 13,
+     "outcome": "fell",
+     "treads": 0,
+     "seconds": 2.64,
+     "friction": 1.378,
+     "speed": 0.206
+    },
+    {
+     "seed": 14,
+     "outcome": "fell",
+     "treads": 0,
+     "seconds": 5.16,
+     "friction": 1.348,
+     "speed": 0.156
+    },
+    {
+     "seed": 15,
+     "outcome": "timeout",
+     "treads": 1,
+     "seconds": 11.28,
+     "friction": 1.223,
+     "speed": 0.202
+    },
+    {
+     "seed": 16,
+     "outcome": "fell",
+     "treads": 1,
+     "seconds": 8.02,
+     "friction": 1.11,
+     "speed": 0.163
+    },
+    {
+     "seed": 17,
+     "outcome": "timeout",
+     "treads": 0,
+     "seconds": 14.32,
+     "friction": 1.361,
+     "speed": 0.136
+    },
+    {
+     "seed": 18,
+     "outcome": "timeout",
+     "treads": 0,
+     "seconds": 11.9,
+     "friction": 0.959,
+     "speed": 0.192
+    },
+    {
+     "seed": 19,
+     "outcome": "fell",
+     "treads": 3,
+     "seconds": 9.48,
+     "friction": 0.978,
+     "speed": 0.213
+    }
+   ]
+  }
+ ]
+}
