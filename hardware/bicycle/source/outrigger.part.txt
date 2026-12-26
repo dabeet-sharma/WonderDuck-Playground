@@ -1,0 +1,32 @@
+partdown 3
+part "Training wheel bar" {
+  material "PETG"
+  color "#c9cdd2"
+  made by print(walls: 5, infill: 50)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The origin is between the two bolts on the frame's tail. X points ahead.
+  param track = 61 mm in 58..70 mm "From the middle to each arm"
+  param block_w = 15.8 mm in 15.4..16 mm "Width between the frame's plates"
+  param arm = 8.5 mm in 6..9 mm "Arm thickness"
+
+  sketch block_plan on xz { block = rect(22 mm, 12 mm, center: [-0.75 mm, 0], corner: 0.5 mm) }
+  block = extrude(block_plan, block_w, both: true)
+  sketch bolt_plan on xz(30 mm) { bolts = circle(d: 3.4 mm, center: [5 mm, 0]) + circle(d: 3.4 mm, center: [-5 mm, 0]) }
+  bolts = cut(bolt_plan)
+
+  sketch bar_plan on yz(-19 mm) {
+    bar = stroke([[-track, -40 mm], [-track, -14 mm], [-track + 14 mm, 0], [track - 14 mm, 0], [track, -14 mm], [track, -40 mm]], width: arm)
+    middle = rect(24 mm, 12 mm)
+    outline = round(bar + middle, 1 mm)
+  }
+  bar = extrude(bar_plan, 7.7 mm)
+  // The wheels' bolts slide in these slots: 3 mm above the floor to learn, 6 mm to ride. They also catch falls.
+  sketch height_plan on xz(-80 mm) { holes = slot(from: [-14.6 mm, -32.5 mm], to: [-14.6 mm, -28 mm], width: 3.4 mm) }
+  height_slots = cut(height_plan)
+
+  frame tail = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame left_wheel = place(origin: [-14.6 mm, track + arm / 2, -32 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame right_wheel = place(origin: [-14.6 mm, -track - arm / 2, -32 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(bar.start, at: [0, 0])
+}

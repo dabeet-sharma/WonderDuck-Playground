@@ -14,7 +14,8 @@ without training for that skill, measured in simulation.
 | [Stair climbing](../experiments/stairs/README.md) | None yet | – | 0/20 climbs at 8 mm steps, by the released walking policy | Six steps, 120 mm deep |
 | [Basketball](../experiments/basketball/README.md) | None yet | – | 1.6% still up after 10 s, by Microduck's policy unchanged | Balancing on a basketball |
 
-The [dock](../hardware/wonderdock/README.md) and
+The [dock](../hardware/wonderdock/README.md),
+[riding a bicycle](../experiments/bicycle/README.md) and
 [getting mad when picked up](../experiments/picked-up/README.md) run on written
 programs and the policies the robot comes with, so there is nothing to train for
 them.

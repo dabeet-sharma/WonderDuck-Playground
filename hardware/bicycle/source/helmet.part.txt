@@ -1,0 +1,38 @@
+partdown 3
+part "Helmet" {
+  material "PETG"
+  color "#e8b400"
+  made by print(walls: 3, infill: 30, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The origin is the middle of the duck's head joint. X points ahead.
+  param wall = 2.4 mm in 2..3 mm "Shell thickness"
+  param slot_w = 7.2 mm in 6.4..7.6 mm "Slot for the handlebar's peg"
+  let middle = [8 mm, 0, 8 mm]
+  let size = [148 mm, 108 mm, 112 mm]
+
+  let vent = formula(x0, x1, y, w, is: slab(slot(from: [x0, y], to: [x1, y], width: w), 200 mm, on: xy, round: 1 mm))
+  shell = sculpt([
+    group([
+      ball(middle, d: [size[0] + 2 * wall, size[1] + 2 * wall, size[2] + 2 * wall]),
+      keep(slab(polygon([[-80 mm, 14 mm], [-24 mm, 2 mm], [22 mm, 2 mm], [34 mm, 80 mm], [-80 mm, 80 mm]], corner: 6 mm), 200 mm, on: xz), blend: 0.8 mm)
+    ]),
+    slab(polygon([[-15 mm, 16 mm], [-13 mm, -10 mm], [13 mm, -10 mm], [15 mm, 16 mm]], corner: 4 mm), 3.4 mm, on: xz, round: 1 mm, at: [0, 55.8 mm, 0], blend: 2 mm),
+    slab(polygon([[-15 mm, 16 mm], [-13 mm, -10 mm], [13 mm, -10 mm], [15 mm, 16 mm]], corner: 4 mm), 3.4 mm, on: xz, round: 1 mm, at: [0, -55.8 mm, 0], blend: 2 mm),
+    cut(ball(middle, d: size)),
+    cut(vent(-38 mm, 14 mm, 0, 8 mm), blend: 0.8 mm),
+    cut(vent(-36 mm, 12 mm, 17 mm, 8 mm), blend: 0.8 mm),
+    cut(vent(-36 mm, 12 mm, -17 mm, 8 mm), blend: 0.8 mm),
+    cut(vent(-28 mm, 4 mm, 33 mm, 7 mm), blend: 0.8 mm),
+    cut(vent(-28 mm, 4 mm, -33 mm, 7 mm), blend: 0.8 mm)
+  ], blend: 1 mm, detail: 0.7 mm)
+
+  // The pegs slide in from below, and the slots leave room as the head turns.
+  sketch slot_plan on xz(80 mm) { opening = slot(from: [0, 17 mm], to: [0, -40 mm], width: slot_w) }
+  peg_slots = cut(slot_plan)
+  // Elastic cord goes through these holes and under the chin.
+  sketch cord_plan on xz(80 mm) { holes = circle(d: 3.2 mm, center: [9 mm, -4 mm]) + circle(d: 3.2 mm, center: [-9 mm, -4 mm]) }
+  cord_holes = cut(cord_plan)
+
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

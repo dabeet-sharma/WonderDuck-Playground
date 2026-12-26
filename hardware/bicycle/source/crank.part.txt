@@ -1,0 +1,38 @@
+partdown 3
+part "Crank" {
+  material "PETG"
+  color "#c9cdd2"
+  made by print(walls: 6, infill: 100, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+
+  param throw = 15 mm in 12..16 mm "From axle to pedal"
+  param arm_t = 7.6 mm in 6..8 mm "Arm thickness"
+  param journal = 9.9 mm in 9.7..10 mm "Shaft, in a 10 mm bearing"
+
+  // The arm stands on its long edge, so that the layers run along the shaft.
+  sketch arm_plan on xy { arm = slot(from: [0, 0], to: [throw, 0], width: 17 mm) }
+  arm = extrude(arm_plan, arm_t)
+  // The shoulder pushes on the bearing's inner ring only.
+  sketch shoulder_plan on arm.end { disc = circle(d: 12.6 mm) }
+  shoulder = extrude(shoulder_plan, 1.4 mm)
+  sketch journal_plan on shoulder.end { disc = circle(d: journal) }
+  shaft = extrude(journal_plan, 5.1 mm)
+  // The six-sided end turns the wheel.
+  sketch drive_plan on shaft.end { drive = ngon(6, across: 8.4 mm) }
+  drive = extrude(drive_plan, 6.6 mm)
+
+  soft = chamfer(edges(arm.start, arm.sides), 0.8 mm)
+  // One steel M5 x 35 hex bolt runs through both cranks. It carries the bending.
+  through_bolt = hole(arm.start, at: [0, 0], d: 5.2 mm)
+  sketch head_plan on arm.start { pocket = ngon(6, across: 8.2 mm) }
+  head_pocket = cut(head_plan, depth: 6 mm)
+  // The pedal's M4 bolt, with its nut on the inside.
+  pin_hole = hole(arm.end.near([throw, 0, arm_t]), at: [throw, 0], d: 4.1 mm)
+  sketch nut_plan on arm.end.near([throw, 0, arm_t]) { nut = ngon(6, across: 7.2 mm, center: [throw, 0]) }
+  nut_pocket = cut(nut_plan, depth: 3.2 mm)
+
+  frame inner_end = place(origin: [0, 0, 21.2 mm], z: [0, 0, 1])
+  frame pin = place(origin: [throw, 0, 21.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_head = place(origin: [0, 0, 6 mm], z: [0, 0, -1])
+  frame print_bed = place(origin: [7.5 mm, -8.5 mm, 4 mm], z: [0, -1, 0])
+}

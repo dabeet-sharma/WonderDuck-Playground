@@ -1,0 +1,17 @@
+partdown 3
+part "Training wheel" {
+  material "PETG"
+  color "#2b2b2b"
+  made by print(walls: 3, infill: 30)
+  or made by print, material "TPU" (density: 1210 kg/m3)
+
+  param d = 30 mm in 24..32 mm "Diameter"
+  param w = 6 mm in 5..8 mm "Width"
+  sketch plan on xy { outline = circle(d: d) - spin(circle(d: 6 mm, center: [9 mm, 0]), count: 5) }
+  body = extrude(plan, w)
+  rims = chamfer(edges(near: [d / 2, 0, 0]) + edges(near: [d / 2, 0, w]), 1.2 mm)
+  hub_plan_hole = hole(body.end, at: [0, 0], d: 3.4 mm)
+  frame inside = place(origin: [0, 0, -0.6 mm], z: [0, 0, 1])
+  frame outside = place(body.end, at: [0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

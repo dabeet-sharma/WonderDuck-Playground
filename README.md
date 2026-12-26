@@ -36,6 +36,7 @@ has run on a real robot yet.
 | [Headstand](experiments/headstand/README.md) | Holds the pose for 10 s when started upside down | None yet, ready to train |
 | [Stair climbing](experiments/stairs/README.md) | Training task and test | None yet, ready to train |
 | [Balancing on a basketball](experiments/basketball/README.md) | Training task, adapted from Microduck Playground | None yet, ready to train |
+| [Riding a bicycle](experiments/bicycle/README.md) | Pedals, balances and steers a [printable bicycle](hardware/bicycle/README.md): upright in 400 of 400 rides with side wheels; without them 99 of 100, but 46 of 100 when shoved; bicycle not built yet | Not needed |
 | [Getting mad when picked up](experiments/picked-up/README.md) | Notices, kicks and calms down again | Not needed |
 
 [**Best trained policies**](policies/README.md) tracks the best score for each
@@ -113,7 +114,7 @@ git config core.hooksPath .githooks
 
 ## License and credit
 
-The dock, the soccer, headstand, stairs and picked-up projects are by
+The dock, the bicycle, the soccer, headstand, stairs and picked-up projects are by
 [dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
 please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.

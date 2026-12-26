@@ -1,0 +1,15 @@
+partdown 3
+part "Ball bearing" {
+  material "52100 steel" (density: 7810 kg/m3)
+  color "#aeb4ba"
+  bought
+  designation "Ball bearing {bore:mm} x {od:mm} x {width:mm}, shielded"
+  param bore = 10 mm in 3..12 mm "Bore"
+  param od = 19 mm in 8..24 mm "Outside"
+  param width = 5 mm in 3..6 mm "Width"
+  sketch plan on xy { rings = circle(d: od) - circle(d: bore) }
+  body = extrude(plan, width)
+  sketch track_plan on body.end { track = circle(d: od - 3 mm) - circle(d: bore + 3 mm) }
+  track = cut(track_plan, depth: 0.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
