@@ -1,0 +1,137 @@
+"""Step many WonderDucks at once on an ordinary processor.
+
+``fastsim.c`` is compiled on first use, so a C compiler with OpenMP is needed
+(``gcc``; on Windows, use WSL). Robot, contacts and servos are the ones that
+``infer_velocity.py`` replays policies with.
+"""
+
+import ctypes
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+import mujoco
+import numpy as np
+
+from ..infer_velocity import CONTROL_DT, PHYSICS_DT, build_model, parse_args
+from ..swing.simulate import _keep_only_hulls
+
+SOURCE = Path(__file__).with_name("fastsim.c")
+WALKING = Path(__file__).resolve().parents[1] / "teachers/walking.onnx"
+SERVO_FIELDS = (
+    "kt", "R", "gain", "max_velocity", "deadband_rad", "friction_base", "friction_stribeck",
+    "load_friction_motor", "load_friction_external", "load_friction_motor_stribeck",
+    "load_friction_external_stribeck", "load_friction_motor_quad", "load_friction_external_quad",
+    "dtheta_stribeck", "alpha", "friction_viscous")
+PARAMETERS = ("lag", "volts", "joint_friction", "foot_friction", "trunk_mass",
+              "trunk_x", "trunk_y", "trunk_z", "head_x", "head_y", "head_z")
+
+
+def _library():
+    package = Path(mujoco.__file__).parent
+    shared = next(package.glob("libmujoco.so*"), None) or next(package.glob("libmujoco*.dylib"))
+    key = hashlib.sha256(SOURCE.read_bytes() + mujoco.__version__.encode()).hexdigest()[:16]
+    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "wonderduck"
+    target = cache / f"fastsim-{key}.so"
+    if not target.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=cache) as folder:
+            output = Path(folder) / target.name
+            subprocess.run([
+                os.environ.get("CC", "gcc"), "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC",
+                str(SOURCE), f"-I{package / 'include'}", str(shared), f"-Wl,-rpath,{package}",
+                "-lm", "-o", str(output)], check=True)
+            output.replace(target)
+    return ctypes.CDLL(str(target))
+
+
+def lighten(spec):
+    """Drop display meshes and cut collision meshes to their hulls. Contacts stay the same."""
+    for geom in list(spec.geoms):
+        if (geom.type == mujoco.mjtGeom.mjGEOM_MESH and not (geom.contype or geom.conaffinity)
+                and not geom.name.endswith("_collision")):
+            spec.delete(geom)
+    used = {geom.meshname for geom in spec.geoms}
+    for mesh in list(spec.meshes):
+        if mesh.name not in used:
+            spec.delete(mesh)
+    _keep_only_hulls(spec)
+
+
+def light_model():
+    """The model that infer_velocity.py replays walking policies with, made light."""
+    def customize(spec):
+        lighten(spec)
+        spec.memory = 2**20  # Room for contacts, per robot.
+
+    args = parse_args(["velocity", str(WALKING), "--collision-profile", "walk", "--kp-fw", "15"], replay=True)
+    args.customize_scene = customize
+    model, _, controller = build_model(args, None, None)
+    return model, controller
+
+
+def _pointer(array, kind=ctypes.c_double):
+    return array.ctypes.data_as(ctypes.POINTER(kind))
+
+
+class RobotPool:
+    """``count`` robots. Joints are in the policy's order everywhere in Python."""
+
+    def __init__(self, count):
+        self.library = library = _library()
+        self.model, controller = light_model()
+        model, motor = self.model, controller.model
+        joints = model.actuator_trnid[:, 0].astype(np.int32)
+        self.to_policy = np.argsort(joints)  # policy joint -> actuator
+        self.to_actuator = np.argsort(self.to_policy)
+        names = [model.joint(int(joint)).name for joint in joints[self.to_policy]]
+        self.joint_names = tuple(names)
+        home = model.key("home")
+        self.home_qpos = home.qpos.copy()
+        self.home = home.qpos[7:21].copy()
+        self.limits = model.jnt_range[np.sort(joints)].copy()
+        actuator = motor.actuator
+        values = {name: getattr(motor, name).value for name in SERVO_FIELDS if name != "gain"}
+        values["gain"] = actuator.error_gain * motor.error_gain_ratio.value * actuator.kp
+        servo = np.array([values[name] for name in SERVO_FIELDS])
+        feet = np.array([model.geom(f"{side}_foot_collision").id for side in ("left", "right")], np.int32)
+        sites = np.array([model.site(f"{side}_foot").id for side in ("left", "right")], np.int32)
+        self.count = count
+        self.qpos = np.tile(self.home_qpos, (count, 1))
+        self.qvel = np.zeros((count, model.nv))
+        self.extra = np.zeros((count, 8))
+        self.head_body = model.body("head_roll").id
+        integer = ctypes.c_int
+        library.pool_new.restype = ctypes.c_void_p
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "robot.mjb"
+            mujoco.mj_saveModel(model, str(path), None)
+            self.pool = ctypes.c_void_p(library.pool_new(
+                str(path).encode(), count, round(CONTROL_DT / PHYSICS_DT), _pointer(servo),
+                _pointer(joints, integer), _pointer(feet, integer), _pointer(sites, integer),
+                model.body("trunk_base").id))
+        if not self.pool:
+            raise RuntimeError("The robot model could not be loaded")
+
+    def reset(self, ids, qpos, qvel, parameters):
+        """Restart robots ``ids``; ``parameters`` has one column per entry of PARAMETERS."""
+        ids = np.ascontiguousarray(ids, np.int32)
+        qpos, qvel, parameters = (np.ascontiguousarray(a, np.float64) for a in (qpos, qvel, parameters))
+        assert qpos.shape == (len(ids), 21) and qvel.shape == (len(ids), 20)
+        assert parameters.shape == (len(ids), len(PARAMETERS))
+        self.qpos[ids], self.qvel[ids] = qpos, qvel
+        self.library.pool_reset(self.pool, _pointer(ids, ctypes.c_int), len(ids), _pointer(qpos),
+                                _pointer(qvel), _pointer(parameters), self.head_body)
+
+    def step(self, targets):
+        """Advance one 20 ms policy step towards joint ``targets``; edits to qpos and qvel count."""
+        targets = np.ascontiguousarray(targets[:, self.to_actuator], np.float64)
+        self.library.pool_step(self.pool, _pointer(targets), _pointer(self.qpos),
+                               _pointer(self.qvel), _pointer(self.extra))
+
+    def __del__(self):
+        if getattr(self, "pool", None):
+            self.library.pool_free(self.pool)
+            self.pool = None
