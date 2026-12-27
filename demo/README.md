@@ -1,5 +1,7 @@
 # Browser demo
 
+**[Open it](https://dabeet-sharma.github.io/WonderDuck-Playground/)**
+
 A page where you pick up a simulated WonderDuck and it gets mad. You can also walk it around, score goals,
 and race another duck in go-karts.
 Everything runs in the visitor's browser: MuJoCo's own web build, the robot's standing and walking networks, and
@@ -13,7 +15,7 @@ node build.mjs
 python3 -m http.server -d site
 ```
 
-`demo/site` is a plain static site. The files in `assets/` come from `export_physics.py`, `export_shell.py` and `export_kart.py`;
+`demo/site` is a plain static site. GitHub puts it online after every change to `demo/` on main. The files in `assets/` come from `export_physics.py`, `export_shell.py` and `export_kart.py`;
 the sounds are cut from the picked-up video.
 
 ## Checks

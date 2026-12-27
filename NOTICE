@@ -5,7 +5,7 @@ https://github.com/dabeet-sharma/WonderDuck-Playground
 The copyright line above covers the parts that are original to this repository:
 the WonderDock charging dock and its docking program, the bicycle and its rider,
 the go-kart and its driver, the soccer, headstand, stair climbing, picked-up,
-skateboard and swing projects, and the write-ups. It does not cover the work of
+skateboard and swing projects, the browser demo, and the write-ups. It does not cover the work of
 others named below, which stays under their copyright.
 
 If you copy or adapt the original parts, please credit "dabeet-sharma" and link
@@ -81,7 +81,15 @@ The picture and videos in media/ and experiments/ show Hiwonder's WonderDuck
 model and are under CC BY-NC-SA 4.0. Credit dabeet-sharma and Hiwonder. See
 LICENSE-WONDERDUCK-MODELS.md.
 
-The duck sounds in experiments/picked-up/media/picked-up.mp4 are from
+The browser demo in demo/ contains a simplified copy of Hiwonder's WonderDuck
+model (demo/assets/scene.xml, race.xml and shell.*), under CC BY-NC-SA 4.0, and
+Hiwonder's standing and walking policies in another file format
+(demo/assets/networks.bin), under the Apache License 2.0. The published page also
+includes MuJoCo (https://github.com/google-deepmind/mujoco, Apache License 2.0)
+and three.js (https://github.com/mrdoob/three.js, MIT License).
+
+The duck sounds in experiments/picked-up/media/picked-up.mp4 and
+demo/assets/sounds/ are from
 Hiwonder/wonderduck (https://github.com/Hiwonder/wonderduck), used under the
 Apache License 2.0.
 

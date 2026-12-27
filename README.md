@@ -1,5 +1,8 @@
 # WonderDuck Playground
 
+**[▶ Play with the duck in your browser](https://dabeet-sharma.github.io/WonderDuck-Playground/)**: pick it up and make it mad, or race it in go-karts.
+It runs on a computer or a phone, with nothing to install. ([How it works](demo/README.md))
+
 ![Four WonderDucks on giant letters: one balances on a basketball, one stands on its head, one looks around and one juggles a ball, while a fifth rides past on a bicycle](media/wonderduck-playground.gif)
 
 Reinforcement-learning experiments, policies and printable hardware add-ons for
