@@ -1,0 +1,82 @@
+partdown 3
+part "Deck" {
+  material "PETG"
+  color "#e8a33d"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  param length = 170 mm in 160..180 mm "Length"
+  param width = 62 mm in 62..70 mm "Width"
+  param thick = 5.2 mm in 5..6 mm "Thickness without the grip tape"
+  param base_half = 14.5 mm in 14..15 mm "Half the width of a truck base"
+  // why: the simulated board stops at 0.2 rad, before the deck reaches a wheel.
+  param stop = 11.46 deg in 6..12 deg "How far a truck turns each way"
+
+  let wheelbase = 110 mm
+  let axle_z = 11 mm
+  let deck_z = 27 mm
+  let rake = 5 mm
+  let c = cos(45 deg)
+  // A point beside the front pivot: s along its axis, up and forward, and v square to it, up and back.
+  let px = wheelbase / 2 - rake * c
+  let pz = axle_z + rake * c
+  let at_sv = formula(s, v, is: [px + (s - v) * c, pz + (s + v) * c])
+  let to_deck = (deck_z + 1 mm - pz) / c
+
+  sketch plan on xy(deck_z) { outline = slot(from: [width / 2 - length / 2, 0], to: [length / 2 - width / 2, 0], width: width) }
+  deck = extrude(plan, thick)
+  soft_top = chamfer(edges(deck.top, deck.sides), 0.8 mm)
+  soft_bottom = chamfer(edges(deck.bottom, deck.sides), 1.2 mm)
+
+  // why: the bases are part of the deck, so it prints upside down without supports or screws.
+  sketch base_plan on xz { block = polygon([at_sv(4.35 mm, -11.5 mm), at_sv(18 mm, -11.5 mm), at_sv(18 mm, to_deck - 18 mm), at_sv(4.35 mm, to_deck - 4.35 mm)]) }
+  base = extrude(base_plan, 2 * base_half, both: true)
+  sketch shoulder_plan on xz { block = polygon([at_sv(-3.5 mm, 0 mm), at_sv(5 mm, 0 mm), at_sv(5 mm, to_deck - 5 mm), at_sv(-3.5 mm, to_deck + 3.5 mm)]) }
+  shoulders = extrude(shoulder_plan, 2 * base_half, both: true)
+
+  frame front_pivot = place(origin: [px, 0, pz], z: [1, 0, 1], x: [0, 1, 0])
+  frame rear_pivot = place(origin: [-px, 0, pz], z: [-1, 0, 1], x: [0, -1, 0])
+
+  // Room for the hanger's middle, and the two slopes that stop it.
+  frame seat = place(origin: [px + 4.35 mm * c, 0, pz + 4.35 mm * c], z: [1, 0, 1], x: [0, 1, 0])
+  let roof = formula(x, is: x * tan(stop) - 1 mm / cos(stop))
+  sketch gap_plan on seat {
+    middle = rect(16 mm, 21 mm, center: [0, -2.5 mm])
+    slopes = polygon([[0, roof(0 mm)], [base_half + 1 mm, roof(base_half + 1 mm)], [base_half + 1 mm, -4 mm], [-base_half - 1 mm, -4 mm], [-base_half - 1 mm, roof(base_half + 1 mm)]])
+    outline = middle + slopes
+  }
+  gap = cut(gap_plan, depth: 8.5 mm)
+
+  // A pocket for the soft spring, with two ears that keep it from turning.
+  frame pocket_floor = place(origin: [px + 8.55 mm * c, 0, pz + 8.55 mm * c], z: [1, 0, 1], x: [0, 1, 0])
+  sketch pocket_plan on pocket_floor { outline = circle(r: 9.6 mm) + rect(22.8 mm, 5.3 mm) }
+  pocket = cut(pocket_plan, depth: 4.5 mm)
+
+  // The pivot bolt, and a slot that takes its lock nut from the side.
+  frame bolt_end = place(origin: [px + 19 mm * c, 0, pz + 19 mm * c], z: [1, 0, 1], x: [0, 1, 0])
+  sketch bore_plan on bolt_end { bore = circle(d: 3.3 mm) }
+  bore = cut(bore_plan, depth: 11 mm)
+  frame nut_top = place(origin: [px + 15.1 mm * c, 0, pz + 15.1 mm * c], z: [1, 0, 1], x: [0, 1, 0])
+  sketch nut_plan on nut_top {
+    room = ngon(6, across: 5.7 mm)
+    way_in = rect(16 mm, 5.7 mm, center: [8 mm, 0])
+    outline = turn(room, 30 deg) + way_in
+  }
+  nut_slot = cut(nut_plan, depth: 4.2 mm)
+
+  rear_base = mirror(base + shoulders + gap + pocket + bore + nut_slot, across: yz)
+
+  // why: without these two ribs a hand on the deck bends it too far.
+  sketch rib_plan on xz { side_view = polygon([[-41 mm, 21 mm], [41 mm, 21 mm], [41 mm, 28 mm], [-41 mm, 28 mm]]) }
+  rib_block = extrude(rib_plan, 27 mm, both: true)
+  sketch between_plan on xz { side_view = rect(68 mm, 6 mm, center: [0, 24 mm]) }
+  between_ribs = cut(between_plan, depth: 17 mm, both: true)
+
+  frame front_spring = place(origin: [px + 4.5 mm * c, 0, pz + 4.5 mm * c], z: [1, 0, 1], x: [0, 1, 0])
+  frame rear_spring = place(origin: [-px - 4.5 mm * c, 0, pz + 4.5 mm * c], z: [-1, 0, 1], x: [0, -1, 0])
+  frame front_nut = place(origin: [px + 10.95 mm * c, 0, pz + 10.95 mm * c], z: [1, 0, 1], x: [0, 1, 0])
+  frame rear_nut = place(origin: [-px - 10.95 mm * c, 0, pz + 10.95 mm * c], z: [-1, 0, 1], x: [0, -1, 0])
+  frame top = place(origin: [0, 0, deck_z + thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(deck.top, at: [0, 0])
+  frame ground = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

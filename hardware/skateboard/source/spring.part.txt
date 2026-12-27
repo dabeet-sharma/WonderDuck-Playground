@@ -1,0 +1,19 @@
+partdown 3
+part "Centering spring" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#d9483b"
+  made by print(walls: 4, infill: 100)
+
+  // rough: worked out for a print stiffness of 10 to 26 MPa. Print 1.2, 1.6 and 2 mm and keep the one that matches.
+  param spoke = 1.6 mm in 1.2..2.4 mm "Spoke thickness"
+
+  sketch plan on xy {
+    ring_shape = circle(r: 9.4 mm) + rect(22.4 mm, 5 mm) - circle(r: 8.4 mm)
+    hub = circle(r: 4.6 mm)
+    spokes = turn(spin(rect(5 mm, spoke, center: [6.5 mm, 0]), count: 4), 45 deg)
+    outline = ring_shape + hub + spokes - ngon(6, across: 5.8 mm)
+  }
+  body = extrude(plan, 3.9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

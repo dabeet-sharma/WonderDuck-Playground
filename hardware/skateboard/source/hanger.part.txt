@@ -1,0 +1,38 @@
+partdown 3
+part "Hanger" {
+  material "PETG"
+  color "#3a6ea5"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  param half_width = 18.4 mm in 18..18.6 mm "Half the width"
+  param rake = 5 mm in 4.8..6 mm "Pivot bolt to axle"
+
+  // Drawn along the pivot bolt: z runs up the bolt, x along the axle.
+  sketch plan on xy(-4.2 mm) {
+    arm = rect(2 * half_width, 8 mm, center: [0, -rake], corner: 1.5 mm)
+    middle = circle(r: 6 mm)
+    outline = arm + middle
+  }
+  body = extrude(plan, 8.4 mm)
+
+  // The six-sided boss turns the middle of the spring and carries the weight.
+  sketch boss_plan on body.top { boss = ngon(6, across: 5.75 mm) }
+  boss = extrude(boss_plan, 4.33 mm)
+  // why: only this small end rubs on the deck, so the truck centers easily. The arms touch only when it tips.
+  bolt_hole = hole(body.bottom, at: [0, 0], d: 3.2 mm)
+
+  // Small end faces, so that only the bearings' inner rings touch.
+  sketch nub_plan on body.right { nub = circle(d: 5 mm, center: [-rake, 0]) }
+  nub = extrude(nub_plan, 19 mm - half_width)
+  sketch nub_plan_b on body.left { nub = circle(d: 5 mm, center: [rake, 0]) }
+  nub_b = extrude(nub_plan_b, 19 mm - half_width)
+  axle_hole = hole(nub.end, at: [-rake, 0], d: 3.2 mm)
+
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_seat = place(origin: [0, 0, -4.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame left_axle = place(origin: [19 mm, -rake, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame right_axle = place(origin: [-19 mm, -rake, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame axle_head = place(origin: [29 mm, -rake, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

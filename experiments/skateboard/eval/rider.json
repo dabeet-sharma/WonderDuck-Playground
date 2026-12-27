@@ -10,39 +10,39 @@
   "rides": {
     "pushed, pose held stiff": {
       "up_all_the_time": 0,
-      "median_s": 1.2,
-      "median_distance_m": 0.65,
+      "median_s": 1.22,
+      "median_distance_m": 0.66,
       "median_heading_error_deg": 23.3
     },
     "pushed, straight": {
-      "up_all_the_time": 77,
+      "up_all_the_time": 82,
       "median_s": 10.0,
-      "median_distance_m": 1.27,
-      "median_heading_error_deg": 20.1
+      "median_distance_m": 1.29,
+      "median_heading_error_deg": 20.8
     },
     "pushed, carving": {
-      "up_all_the_time": 62,
+      "up_all_the_time": 70,
       "median_s": 10.0,
-      "median_distance_m": 1.27,
-      "median_heading_error_deg": 33.1
+      "median_distance_m": 1.28,
+      "median_heading_error_deg": 31.4
     },
     "1 degree slope, pose held stiff": {
-      "up_all_the_time": 0,
-      "median_s": 1.71,
+      "up_all_the_time": 1,
+      "median_s": 1.67,
       "median_distance_m": 1.01,
-      "median_heading_error_deg": 28.7
+      "median_heading_error_deg": 28.0
     },
     "1 degree slope, straight": {
-      "up_all_the_time": 91,
+      "up_all_the_time": 92,
       "median_s": 10.0,
-      "median_distance_m": 5.48,
-      "median_heading_error_deg": 17.3
+      "median_distance_m": 5.49,
+      "median_heading_error_deg": 16.3
     },
     "1 degree slope, carving": {
-      "up_all_the_time": 88,
+      "up_all_the_time": 89,
       "median_s": 10.0,
-      "median_distance_m": 5.29,
-      "median_heading_error_deg": 25.9
+      "median_distance_m": 5.38,
+      "median_heading_error_deg": 26.9
     }
   }
 }

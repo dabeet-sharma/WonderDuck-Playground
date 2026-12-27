@@ -1,0 +1,25 @@
+partdown 3
+part "Wheel" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#f3efe4"
+  made by print(walls: 6, infill: 100)
+  or made by print, material "PETG"
+
+  param d = 22 mm in 21..23 mm "Diameter"
+  param width = 10 mm in 10..11 mm "Width"
+  // rough: a printed hole comes out a little small, so the soft plastic grips the bearing. Adjust after the first print.
+  param seat = 10 mm in 9.7..10.2 mm "Bearing seat"
+
+  sketch plan on xy { tread = circle(d: d) }
+  body = extrude(plan, width)
+  edge_a = fillet(edges(body.end, body.sides), 1.2 mm)
+  edge_b = chamfer(edges(body.start, body.sides), 1 mm)
+  middle = hole(body.end, at: [0, 0], d: 8 mm)
+  seat_a = hole(body.end, at: [0, 0], d: seat, depth: 4 mm)
+  seat_b = hole(body.start, at: [0, 0], d: seat, depth: 4 mm)
+  frame inside = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame bearing_a = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame bearing_b = place(origin: [0, 0, 6 mm], z: [0, 0, 1])
+  frame between = place(origin: [0, 0, 4 mm], z: [0, 0, 1])
+  frame print_bed = place(body.start, at: [0, 0])
+}

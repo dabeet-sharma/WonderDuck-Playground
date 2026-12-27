@@ -37,7 +37,7 @@ has run on a real robot yet.
 | [Stair climbing](experiments/stairs/README.md) | Training task and test | None yet, ready to train |
 | [Balancing on a basketball](experiments/basketball/README.md) | Training task, adapted from Microduck Playground | None yet, ready to train |
 | [Riding a bicycle](experiments/bicycle/README.md) | Pedals, balances and steers a [printable bicycle](hardware/bicycle/README.md): upright in 400 of 400 rides with side wheels; without them 99 of 100, but 46 of 100 when shoved; bicycle not built yet | Not needed |
-| [Skateboarding](experiments/skateboard/README.md) | Balances and steers by leaning once the board rolls: upright in 88 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built | None yet, ready to train |
+| [Skateboarding](experiments/skateboard/README.md) | Balances and steers a [printable board](hardware/skateboard/README.md) by leaning, once it rolls: upright in 89 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built yet | None yet, ready to train |
 | [Racing a go-kart](experiments/kart-racing/README.md) | Drives a [printable go-kart](hardware/wonderkart/README.md) with its feet, one pedal for each side: 30 of 30 runs of three laps finished, and a slower duck overtaken in 27 of 30 races, with contact in 7; kart not built yet | Not needed |
 | [Getting mad when picked up](experiments/picked-up/README.md) | Notices, kicks and calms down again | Not needed |
 

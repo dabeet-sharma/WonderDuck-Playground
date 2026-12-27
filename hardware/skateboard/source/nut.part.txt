@@ -1,0 +1,10 @@
+partdown 3
+part "Lock nut" {
+  material "304 stainless"
+  color "#8f979e"
+  bought
+  designation "M3 lock nut, ISO 10511"
+  sketch plan on xy { nut = turn(ngon(6, across: 5.5 mm), 30 deg) - circle(d: 3 mm) }
+  body = extrude(plan, 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Bearing spacer" {
+  material "PETG"
+  color "#3a6ea5"
+  made by print(walls: 3, infill: 100)
+  param length = 2 mm in 1.9..2.2 mm "Length"
+  sketch plan on xy { ring_shape = circle(d: 5.2 mm) - circle(d: 3.3 mm) }
+  body = extrude(plan, length)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.start, at: [0, 0])
+}

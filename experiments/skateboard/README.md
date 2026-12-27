@@ -6,7 +6,8 @@ in front, balances, and steers by leaning, as a person does.
 **Status:** once the board is rolling, balancing and steering work in
 simulation. The duck cannot get itself going yet: pushing off the floor needs a
 trained policy, and the training task for that is ready but not trained. Nothing
-here has run on a real robot, and the board has not been built.
+here has run on a real robot. The board has a
+[printable design](../../hardware/skateboard/README.md) but has not been built.
 
 [Video of a simulated ride](media/ride.mp4), carving down a 1 degree slope (seed
 500000). The slope is simulated by tilting gravity, so the floor looks level.
@@ -17,12 +18,12 @@ here has run on a real robot, and the board has not been built.
 
 | Ride | Stayed up all 10 s | Median distance |
 | --- | ---: | ---: |
-| Pushed off at 0.6 m/s, home pose held stiff | 0 | 0.65 m |
-| Pushed off at 0.6 m/s, straight on | 77 | 1.27 m |
-| Pushed off at 0.6 m/s, carving | 62 | 1.27 m |
-| 1 degree slope, home pose held stiff | 0 | 1.01 m |
-| 1 degree slope, straight on | 91 | 5.48 m |
-| 1 degree slope, carving | 88 | 5.29 m |
+| Pushed off at 0.6 m/s, home pose held stiff | 0 | 0.66 m |
+| Pushed off at 0.6 m/s, straight on | 82 | 1.29 m |
+| Pushed off at 0.6 m/s, carving | 70 | 1.28 m |
+| 1 degree slope, home pose held stiff | 1 | 1.01 m |
+| 1 degree slope, straight on | 92 | 5.49 m |
+| 1 degree slope, carving | 89 | 5.38 m |
 
 Every trial gets a different robot (mass, friction, supply voltage, command
 delay), board (truck stiffness, rolling resistance), sensor error and starting
@@ -33,21 +34,22 @@ pose. All slope rides also start at 0.6 m/s.
   know that it has stopped and keeps leaning to steer, which is why carving does
   worse there.
 - Steering is loose. The requested heading swings 23 degrees to each side every
-  6 seconds, and the board typically misses it by 26 degrees on the slope,
+  6 seconds, and the board typically misses it by 27 degrees on the slope,
   because it reacts late and drifts to one side. It turns the way it is told but
   does not follow a line. The numbers are in [`eval/rider.json`](eval/rider.json).
 
 ## The board
 
 [`board.py`](../../src/mjlab_microduck/wonderduck/skateboard/board.py) describes
-it. It is a simulation model, not yet a printable design.
+it with the sizes and weights of the
+[printable design](../../hardware/skateboard/README.md).
 
 | | |
 | --- | --- |
-| Deck | 170 x 62 x 6 mm, top 33 mm above the floor |
+| Deck | 170 x 62 x 6 mm with grip tape, top 33 mm above the floor |
 | Wheels | 22 mm across, 10 mm wide |
 | Wheelbase, track | 110 mm, 48 mm |
-| Weight | 129 g |
+| Weight | 121 g |
 
 Each axle turns on a pivot tilted by 45 degrees, so leaning the deck steers the
 front wheels into the turn and the rear wheels out of it. A stop holds the lean
@@ -55,7 +57,8 @@ to about 8 degrees, before the deck can touch a wheel. Without that clearance th
 simulated board braked hard and threw the duck off, so a real board needs it too.
 
 Guesses to replace with measurements: rolling resistance (1% of the weight,
-varied from 0.4% to 2%), truck stiffness and the board's weight.
+varied from 0.4% to 2%) and truck stiffness (0.3 Nm/rad, varied from 0.18 to
+0.48). The hardware page has a quick way to check the stiffness with a weight.
 
 ## How the rider works
 
