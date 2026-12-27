@@ -1,0 +1,228 @@
+// Many WonderDucks stepped in parallel on the CPU, with the fitted servo model.
+//
+// The servo law and the friction follow ServoController and bam's M6 model line
+// by line, so a policy meets the same motors here as in infer_velocity.py.
+// Built on first use by fastsim.py. Not thread safe: one pool, one caller.
+
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include <mujoco/mujoco.h>
+#include <mujoco/mjxmacro.h>
+
+#define NJ 14
+#define MAX_LAG 16
+
+typedef struct {  // Same order as SERVO_FIELDS in fastsim.py.
+  double kt, R, gain, max_velocity, deadband;
+  double friction_base, friction_stribeck, load_motor, load_external;
+  double load_motor_stribeck, load_external_stribeck, load_motor_quad, load_external_quad;
+  double dtheta_stribeck, alpha, viscous;
+} Servo;
+
+typedef struct {
+  mjModel* m;
+  mjData* d;
+  double history[MAX_LAG][NJ];
+  double smooth[NJ];
+  int head, lag;
+  double vin, friction_scale;
+} Env;
+
+typedef struct {
+  mjModel* base;
+  int n, substeps;
+  Env* env;
+  Servo servo;
+  double *body_mass, *body_inertia, *body_ipos;  // Nominal values.
+  int qadr[NJ], vadr[NJ], foot_geom[2], foot_site[2], trunk;
+} Pool;
+
+// A full copy of the model takes 12 MB, nearly all of it meshes that no robot
+// changes. Those stay shared; everything small is copied.
+#define SHARED_BYTES 65536
+
+static mjModel* model_copy(const mjModel* base) {
+  mjModel* m = malloc(sizeof(mjModel));
+  *m = *base;
+  MJMODEL_POINTERS_PREAMBLE(base)
+#define X(type, name, rows, columns) {                                   \
+    size_t bytes = sizeof(type) * (size_t)(base->rows) * (size_t)(columns); \
+    if (bytes && bytes < SHARED_BYTES) {                                 \
+      m->name = malloc(bytes);                                           \
+      memcpy(m->name, base->name, bytes);                                \
+    } }
+#define XNV X
+  MJMODEL_POINTERS
+#undef XNV
+#undef X
+  return m;
+}
+
+static void model_free(mjModel* m) {
+  const mjModel* base = m;
+  MJMODEL_POINTERS_PREAMBLE(base)
+#define X(type, name, rows, columns) {                                   \
+    size_t bytes = sizeof(type) * (size_t)(base->rows) * (size_t)(columns); \
+    if (bytes && bytes < SHARED_BYTES) free(m->name); }
+#define XNV X
+  MJMODEL_POINTERS
+#undef XNV
+#undef X
+  free(m);
+}
+
+static double sign(double x) { return (x > 0) - (x < 0); }
+
+Pool* pool_new(const char* path, int n, int substeps, const double* servo, const int* joints,
+               const int* foot_geom, const int* foot_site, int trunk) {
+  mjModel* base = mj_loadModel(path, NULL);
+  if (!base) return NULL;
+  Pool* p = calloc(1, sizeof(Pool));
+  p->n = n;
+  p->substeps = substeps;
+  p->trunk = trunk;
+  memcpy(&p->servo, servo, sizeof(Servo));
+  p->env = calloc(n, sizeof(Env));
+  for (int j = 0; j < NJ; j++) {  // Given in actuator order.
+    p->qadr[j] = base->jnt_qposadr[joints[j]];
+    p->vadr[j] = base->jnt_dofadr[joints[j]];
+  }
+  memcpy(p->foot_geom, foot_geom, sizeof(p->foot_geom));
+  memcpy(p->foot_site, foot_site, sizeof(p->foot_site));
+  for (int i = 0; i < n; i++) {
+    p->env[i].m = model_copy(base);
+    p->env[i].d = mj_makeData(base);
+    p->env[i].vin = 7.7;
+    p->env[i].friction_scale = 1;
+  }
+  p->body_mass = malloc(base->nbody * sizeof(double));
+  p->body_inertia = malloc(3 * base->nbody * sizeof(double));
+  p->body_ipos = malloc(3 * base->nbody * sizeof(double));
+  memcpy(p->body_mass, base->body_mass, base->nbody * sizeof(double));
+  memcpy(p->body_inertia, base->body_inertia, 3 * base->nbody * sizeof(double));
+  memcpy(p->body_ipos, base->body_ipos, 3 * base->nbody * sizeof(double));
+  p->base = base;  // Owns the shared meshes.
+  return p;
+}
+
+// params: lag, volts, joint friction scale, foot friction, trunk mass scale, trunk shift xyz, head shift xyz
+void pool_reset(Pool* p, const int* ids, int count, const double* qpos, const double* qvel,
+                const double* params, int head_body) {
+#pragma omp parallel for schedule(dynamic, 8)
+  for (int k = 0; k < count; k++) {
+    Env* e = p->env + ids[k];
+    mjModel* m = e->m;
+    const double* a = params + 11 * k;
+    e->lag = (int)a[0];
+    e->vin = a[1];
+    e->friction_scale = a[2];
+    for (int f = 0; f < 2; f++) m->geom_friction[3 * p->foot_geom[f]] = a[3];
+    int t = p->trunk;
+    m->body_mass[t] = p->body_mass[t] * a[4];
+    for (int c = 0; c < 3; c++) {
+      m->body_inertia[3 * t + c] = p->body_inertia[3 * t + c] * a[4];
+      m->body_ipos[3 * t + c] = p->body_ipos[3 * t + c] + a[5 + c];
+      m->body_ipos[3 * head_body + c] = p->body_ipos[3 * head_body + c] + a[8 + c];
+    }
+    mj_setConst(m, e->d);
+    mj_resetData(m, e->d);
+    memcpy(e->d->qpos, qpos + m->nq * k, m->nq * sizeof(double));
+    memcpy(e->d->qvel, qvel + m->nv * k, m->nv * sizeof(double));
+    e->head = 0;
+    for (int j = 0; j < NJ; j++) {
+      e->smooth[j] = e->d->qpos[p->qadr[j]];
+      for (int h = 0; h < MAX_LAG; h++) e->history[h][j] = e->smooth[j];
+    }
+    mj_forward(m, e->d);
+  }
+}
+
+static double servo_update(const Pool* p, Env* e, const double* target) {
+  const Servo* s = &p->servo;
+  mjModel* m = e->m;
+  mjData* d = e->d;
+  double loss_force[64] = {0};
+  for (int r = 0; r < d->nefc; r++)
+    if (d->efc_type[r] == mjCNSTR_FRICTION_DOF) loss_force[d->efc_id[r]] += d->efc_force[r];
+  double power = 0, limit = e->vin * s->kt / s->R;
+  for (int j = 0; j < NJ; j++) {
+    int v = p->vadr[j];
+    double q = d->qpos[p->qadr[j]], dq = d->qvel[v];
+    double step = s->max_velocity * m->opt.timestep;
+    e->smooth[j] = mju_clip(target[j], e->smooth[j] - step, e->smooth[j] + step);
+    double error = e->smooth[j] - q;
+    double duty = fabs(error) > s->deadband ? mju_clip(s->gain * error, -1, 1) : 0;
+    double torque = s->kt * (e->vin * duty - s->kt * dq) / s->R;
+    d->ctrl[j] = mju_clip(torque, -limit, limit);
+    power += fabs(d->ctrl[j] * dq);
+
+    double motor = d->qfrc_actuator[v];
+    double external = -d->qfrc_bias[v] + d->qfrc_constraint[v] - loss_force[v];
+    double stribeck = exp(-pow(fabs(dq / s->dtheta_stribeck), s->alpha));
+    double friction = s->friction_base + fabs(external * s->load_external - motor * s->load_motor);
+    friction += stribeck * (s->friction_stribeck
+                            + fabs(external * s->load_external_stribeck - motor * s->load_motor_stribeck));
+    if (sign(external) != sign(motor)) {
+      if (fabs(external) < fabs(motor)) friction += stribeck * s->load_external_quad * external * external;
+      if (fabs(external) > fabs(motor)) friction += stribeck * s->load_motor_quad * motor * motor;
+    }
+    m->dof_frictionloss[v] = friction * e->friction_scale;
+    m->dof_damping[v] = s->viscous;
+  }
+  return power;
+}
+
+// extra (per robot): foot force L R (peak), foot height L R, foot speed L R, touching parts, motor power
+void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, double* extra) {
+#pragma omp parallel for schedule(dynamic, 8)
+  for (int i = 0; i < p->n; i++) {
+    Env* e = p->env + i;
+    mjModel* m = e->m;
+    mjData* d = e->d;
+    double* x = extra + 8 * i;
+    mju_zero(x, 8);
+    // Pushes and edits come in through the shared arrays.
+    memcpy(d->qpos, qpos + m->nq * i, m->nq * sizeof(double));
+    memcpy(d->qvel, qvel + m->nv * i, m->nv * sizeof(double));
+    for (int k = 0; k < p->substeps; k++) {
+      memcpy(e->history[e->head], targets + NJ * i, sizeof(e->history[0]));
+      const double* now = e->history[(e->head + MAX_LAG - e->lag) % MAX_LAG];
+      e->head = (e->head + 1) % MAX_LAG;
+      x[7] += servo_update(p, e, now) / p->substeps;
+      mj_step(m, d);
+      double force[2] = {0, 0};
+      for (int c = 0; c < d->ncon; c++) {
+        const mjContact* con = d->contact + c;
+        if (con->efc_address < 0) continue;
+        int b1 = m->geom_bodyid[con->geom1], b2 = m->geom_bodyid[con->geom2];
+        if (b1 && b2) {
+          if (k == p->substeps - 1) x[6] += 1;
+          continue;
+        }
+        double f[6];
+        mj_contactForce(m, d, c, f);
+        for (int s = 0; s < 2; s++)
+          if (con->geom1 == p->foot_geom[s] || con->geom2 == p->foot_geom[s]) force[s] += f[0];
+      }
+      for (int s = 0; s < 2; s++) x[s] = fmax(x[s], force[s]);
+    }
+    for (int s = 0; s < 2; s++) {
+      double v[6];
+      mj_objectVelocity(m, d, mjOBJ_SITE, p->foot_site[s], v, 0);
+      x[2 + s] = d->site_xpos[3 * p->foot_site[s] + 2];
+      x[4 + s] = sqrt(v[3] * v[3] + v[4] * v[4]);
+    }
+    memcpy(qpos + m->nq * i, d->qpos, m->nq * sizeof(double));
+    memcpy(qvel + m->nv * i, d->qvel, m->nv * sizeof(double));
+  }
+}
+
+void pool_free(Pool* p) {
+  for (int i = 0; i < p->n; i++) {
+    mj_deleteData(p->env[i].d);
+    model_free(p->env[i].m);
+  }
+  mj_deleteModel(p->base);
+  free(p->env); free(p->body_mass); free(p->body_inertia); free(p->body_ipos); free(p);
+}

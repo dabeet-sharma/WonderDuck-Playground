@@ -14,7 +14,7 @@ This is an independent project, not an official Hiwonder release.
 [![Simulated clips: docking, scoring a goal, getting mad when lifted, and a headstand balance test](media/highlights.webp)](media/highlights.mp4)
 
 **These clips are from simulation, not a real robot.** Docking is shown at twice
-its real speed. Footage of trained skills is coming later. The animation at the
+its real speed. The animation at the
 top is an illustration.
 
 This repository starts from a copy of
@@ -34,6 +34,7 @@ has run on a real robot yet.
 | Skill | What works now | Best trained policy |
 | --- | --- | --- |
 | [Self-charging dock](hardware/wonderdock/README.md) | Finds the dock and parks itself in 98 of 100 tries; dock not built yet | Not needed |
+| [Running](experiments/running/README.md) | Runs at 1.09 m/s, 3.5 times the stock walk, with both feet leaving the ground; starts, stops and turns; upright in 399 of 400 runs | [Trained](policies/running/README.md) |
 | [Soccer](experiments/soccer/README.md) | Finds the goal and scores in 155 of 200 tries, with a steering program on Hiwonder's walking policy | None yet, ready to train |
 | [Headstand](experiments/headstand/README.md) | Holds the pose for 10 s when started upside down | None yet, ready to train |
 | [Stair climbing](experiments/stairs/README.md) | Training task and test | None yet, ready to train |
@@ -136,13 +137,13 @@ git config core.hooksPath .githooks
 ## License and credit
 
 The dock, the bicycle, the go-kart, the soccer, headstand, stairs, picked-up,
-skateboard and swing projects are by
+skateboard, swing and running projects are by
 [dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
 please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.
 
 The basketball task and the goals of the swing training task are adapted from
-Microduck Playground, and the base code and robot models are by Hiwonder and
+Microduck Playground, the running policy was trained from its running weights, and the base code and robot models are by Hiwonder and
 Pollen Robotics. Credit them for those parts,
 and the authors in [Community](community/README.md) for theirs.
 
