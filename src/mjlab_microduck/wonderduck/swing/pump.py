@@ -4,7 +4,8 @@ The controller tracks where the duck is in the swing cycle: the pitch rate is
 one coordinate and its leaky integral, an angle that cannot drift, the other.
 Each point of the cycle has a pose, so the legs and head move in time with the
 swing however long the cords are. Turning and tipping are damped with the head
-and hips. No clock, camera or cord sensor is needed.
+and hips. No clock, camera or cord sensor is needed. Moving against the swing
+in the same way brings it to rest.
 """
 
 import json
@@ -22,7 +23,10 @@ PUMP_JOINTS = ("hip_pitch", "knee", "ankle", "neck_pitch", "head_pitch")
 POSE_LIMITS = np.array([(-1.75, 0.65), (-1.1, 1.15), (-1.1, 1.1), (-1.4, 0.45), (-0.9, 0.9)])
 SWING_RATE = 4.6  # Natural rate in rad/s, used only to scale the two coordinates.
 LEAK_S = 1.0
-KICK_S = 0.7  # A first leg kick sets the still swing moving.
+BRAKE_SIZE = 0.2  # Radians below which braking fades out.
+# Braking moves the neck and head less, or the head would knock against the body.
+BRAKE_SHARE = np.array([1.0, 1.0, 1.0, 0.6, 0.6])
+KICK_S = 0.69  # A first leg kick sets the still swing moving. Between two steps, so rounding cannot matter.
 JOINT_ORDER = tuple(seated_joint_positions())
 _SEATED = np.array(list(seated_joint_positions().values()))
 _SIDES = ("left_", "right_")
@@ -51,7 +55,8 @@ STEADY_LIMITS = np.array([1.0, 0.25, 0.3, 0.3, 0.4])
 
 
 class Pump:
-    """``movement`` has a row per pumping joint: mean, then the cosine and sine parts at one and two cycles per swing.
+    """``movement`` has a row per pumping joint: mean, then the cosine and sine
+    parts at one and two cycles per swing.
     ``steady`` has a row per lopsided movement: gains on the roll rate, yaw rate
     and turned angle."""
 
@@ -65,20 +70,22 @@ class Pump:
     def reset(self):
         self.time = self.angle = self.turned = 0.0
 
-    def act(self, gyro):
+    def act(self, gyro, brake=False):
         """Take the gyro's three body rates in rad/s and return 14 joint targets."""
         roll_rate, pitch_rate, yaw_rate = gyro
         self.angle += DT * (pitch_rate - self.angle / LEAK_S)
         self.turned += DT * (yaw_rate - self.turned / LEAK_S)
         size = math.hypot(self.angle, pitch_rate / SWING_RATE)
         phase = math.atan2(-pitch_rate / SWING_RATE, self.angle)
-        if self.time < KICK_S:
+        if self.time < KICK_S and not brake:
             phase = SWING_RATE * self.time
         self.time += DT
         effort = 1.0
         if self.amplitude:
             effort = min(max((self.amplitude - size) / (0.15 * self.amplitude), 0.0), 1.0)
+        if brake:
+            effort = -min(size / BRAKE_SIZE, 1.0) * BRAKE_SHARE
         cycle = np.array([math.cos(phase), math.sin(phase), math.cos(2 * phase), math.sin(2 * phase)])
-        values = np.clip(self.movement[:, 0] + effort * self.movement[:, 1:] @ cycle, *POSE_LIMITS.T)
+        values = np.clip(self.movement[:, 0] + effort * (self.movement[:, 1:] @ cycle), *POSE_LIMITS.T)
         steady = np.clip(self.steady @ (roll_rate, yaw_rate, self.turned), -STEADY_LIMITS, STEADY_LIMITS)
         return _SEATED * ~_PUMPED + _PUMP_MAP @ values + _STEADY_MAP @ steady

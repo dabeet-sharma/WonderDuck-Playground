@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import math
 import mujoco
 import numpy as np
+import onnxruntime
 import pytest
 import torch
 
@@ -13,8 +14,11 @@ from mjlab.tasks.registry import load_env_cfg, load_rl_cfg
 from mjlab_microduck.wonderduck.robot.contact_profiles import training_contact_profile
 from mjlab_microduck.wonderduck.swing import model as swing
 from mjlab_microduck.wonderduck.swing.evaluate import run
-from mjlab_microduck.wonderduck.swing.pump import Pump
+from mjlab_microduck.wonderduck.swing.pump import JOINT_ORDER, Pump
+from mjlab_microduck.wonderduck.swing.rehearse import ride
+from mjlab_microduck.wonderduck.swing.ride import Ride, swing as swing_on_robot
 from mjlab_microduck.wonderduck.swing.simulate import JOINTS, SEATED_POSE, SwingSimulation
+from mjlab_microduck.wonderduck.swing.skill import build
 from mjlab_microduck.wonderduck.tasks import swing_terms as terms
 from mjlab_microduck.wonderduck.tasks.wonderduck_swing_env_cfg import get_swing_spec
 
@@ -28,7 +32,7 @@ def sim():
 
 def test_seat_has_weight_and_clears_the_seated_duck(sim):
     sim.restart(randomize=False)
-    assert 0.05 < sim.model.body("swing_seat").mass[0] < 0.12
+    assert 0.19 < sim.model.body("swing_seat").mass[0] < 0.24
     assert sim.data.ncon == 0
     pumping = [sim.model.geom(name).id for name in swing.SEAT_PARTS]
     assert all(sim.model.geom_contype[geom] for geom in pumping)
@@ -63,7 +67,7 @@ def test_let_go_from_the_front_it_starts_at_that_angle(sim):
 
 
 def test_pumping_builds_up_a_clean_swing():
-    result = run(Pump(), 600000, 20.0)
+    result = run(Pump(), 341, 20.0)
     assert result["late_angle_deg"] > 20
     assert result["sideways_m"] < 0.02 and result["shortest_cord_m"] > swing.CORD_LENGTH - 0.02
 
@@ -124,3 +128,77 @@ def test_new_peaks_pay_once_and_on_both_sides():
     first = terms.new_peak(env)
     assert first[0] > 0 and first[0] == pytest.approx(first[1])
     assert terms.new_peak(env).tolist() == [0.0, 0.0]
+
+
+@pytest.fixture(scope="module")
+def skill_path(tmp_path_factory):
+    path = tmp_path_factory.mktemp("swing") / "swing.onnx"
+    build(path)
+    return path
+
+
+@pytest.mark.parametrize("command", (1.0, 0.0))
+def test_exported_skill_computes_the_same_as_the_pump(skill_path, command):
+    session = onnxruntime.InferenceSession(skill_path, providers=["CPUExecutionProvider"])
+    notes = session.get_modelmeta().custom_metadata_map
+    home = np.array([float(value) for value in notes["default_joint_pos"].split(",")])
+    order = [JOINT_ORDER.index(joint) for joint in notes["joint_names"].split(",")]
+    shapes = {entry.name: entry.shape for entry in (*session.get_inputs(), *session.get_outputs())}
+    assert shapes["obs"] == [1, 61] and shapes["actions"] == [1, 14]
+    assert all(shapes[name] == [1, 1, 3] for name in ("h_in", "c_in", "h_out", "c_out"))
+    pump, memory, rng = Pump(), np.zeros((2, 1, 1, 3), np.float32), np.random.default_rng(1)
+    for step in range(400):
+        gyro = np.array([0.3, 5.0, 0.3]) * rng.normal(size=3) * (step / 400)
+        obs = np.zeros((1, 61), np.float32)
+        obs[0, :3], obs[0, 48] = gyro, command
+        actions, *memory = session.run(["actions", "h_out", "c_out"],
+                                       dict(obs=obs, h_in=memory[0], c_in=memory[1]))
+        np.testing.assert_allclose(actions[0] + home, pump.act(gyro, brake=not command)[order], atol=2e-3)
+
+
+def test_a_whole_ride_pumps_up_stops_and_lets_go(skill_path):
+    result = ride(skill_path, 341, 12.0)
+    assert result["ended"] == "done"
+    assert result["highest_deg"] > 30
+    assert result["left_over_deg"] < 8
+    assert result["standing_frames"] <= 2
+
+
+def frame(t, policy, rate=0.0):
+    return dict(t=t, policy=policy, imu=dict(gyro=[0.0, rate, 0.0]))
+
+
+def test_robot_program_gives_up_when_the_skill_never_starts():
+    program, sent = Ride(), []
+    for i in range(500):
+        sent += [method for method, _ in program.update(frame(i * 0.02, "held"))]
+        if program.finished:
+            break
+    assert program.stage == "failed"
+    assert sent[:2] == ["robot.init", "robot.enable"] and set(sent[2:]) == {"robot.do"}
+
+
+def test_robot_program_ends_when_something_else_takes_over():
+    program = Ride()
+    program.update(frame(0.0, "swing", 2.0))
+    assert program.stage == "swinging"
+    program.update(frame(0.02, "stand"))
+    assert program.stage == "interrupted" and program.finished
+
+
+def test_robot_program_relaxes_the_robot_whatever_happens():
+    class Robot:
+        asked = []
+
+        def ask(self, method, params=None):
+            self.asked.append(method)
+
+        tell = ask
+
+        def states(self):
+            yield frame(0.0, "swing")
+            raise ConnectionError
+
+    with pytest.raises(ConnectionError):
+        swing_on_robot(Robot())
+    assert Robot.asked[-1] == "robot.relax"

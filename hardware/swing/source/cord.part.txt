@@ -1,0 +1,10 @@
+partdown 3
+part "Cord" {
+  material "Polyester cord" (density: 1000 kg/m3)
+  color "#f1e6c8"
+  bought
+  param length = 420 mm in 300..600 mm "Length"
+  sketch plan on xy { outline = circle(d: 2 mm) }
+  body = extrude(plan, length)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -5,37 +5,37 @@
   "seconds": 60.0,
   "trials": 100,
   "seeds": [
-    600000,
-    600099
+    700000,
+    700099
   ],
   "conditions": {
     "pumping": {
-      "median_angle_deg": 47.64,
-      "lowest_angle_deg": 44.6,
-      "highest_angle_deg": 50.4,
+      "median_angle_deg": 48.07,
+      "lowest_angle_deg": 45.9,
+      "highest_angle_deg": 50.0,
       "reached_30_deg": 100,
       "clean": 100,
-      "median_seconds_to_30_deg": 9.82,
-      "median_lean_range_deg": 11.3,
-      "median_sideways_mm": 4.5,
-      "most_sideways_mm": 23.1,
-      "most_twist_deg": 10.7,
-      "shortest_cord_mm": 397.7,
+      "median_seconds_to_30_deg": 8.62,
+      "median_lean_range_deg": 5.32,
+      "median_sideways_mm": 3.0,
+      "most_sideways_mm": 8.5,
+      "most_twist_deg": 5.9,
+      "shortest_cord_mm": 410.1,
       "median_contact_share": 0.0,
-      "peak_torque_nm": 1.12
+      "peak_torque_nm": 1.06
     },
     "sitting still": {
-      "median_angle_deg": 0.02,
-      "lowest_angle_deg": 0.0,
-      "highest_angle_deg": 0.1,
+      "median_angle_deg": 0.29,
+      "lowest_angle_deg": 0.1,
+      "highest_angle_deg": 0.6,
       "reached_30_deg": 0,
       "clean": 100,
       "median_seconds_to_30_deg": null,
-      "median_lean_range_deg": 0.02,
+      "median_lean_range_deg": 0.11,
       "median_sideways_mm": 0.0,
       "most_sideways_mm": 0.1,
       "most_twist_deg": 0.0,
-      "shortest_cord_mm": 421.0,
+      "shortest_cord_mm": 420.9,
       "median_contact_share": 0.0,
       "peak_torque_nm": 0.04
     }

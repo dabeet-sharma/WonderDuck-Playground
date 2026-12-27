@@ -1,0 +1,27 @@
+partdown 3
+part "Foot" {
+  material "PETG"
+  color "#1f4e8c"
+  made by print(walls: 4, infill: 20)
+
+  param rod = 16 mm in 12..20 mm "Dowel diameter"
+  param play = 0.4 mm in 0.2..0.8 mm "Play around the dowels"
+  param lean = 29 deg in 20..35 deg "How far the leg leans"
+  // The axes of the leg and the floor rail meet at the origin, 15 above the floor. The rail runs toward -X.
+  let wide = rod + 10 mm
+  let far = 72 mm
+
+  sketch plan on xz {
+    leg = slot(from: [0, 0], to: [-far * sin(lean), far * cos(lean)], width: wide)
+    rail = rect(66 mm, wide + 2 mm, center: [-33 mm, -1 mm])
+    square_end = turn(rect(4 * wide, wide, center: [0, far + wide / 2]), lean)
+    outline = round(leg + rail + rect(26 mm, 15 mm, center: [2 mm, -7.5 mm], corner: 3 mm), 3 mm) - square_end
+  }
+  body = extrude(plan, wide, both: true)
+  leg_bore = cut(along: [[-28 mm * sin(lean), 0, 28 mm * cos(lean)], [-95 mm * sin(lean), 0, 95 mm * cos(lean)]], d: rod + play)
+  // why: open at both ends. The floor rail goes in last, from outside, and closes the triangle.
+  rail_bore = cut(along: [[40 mm, 0, 0], [-90 mm, 0, 0]], d: rod + play)
+  screws = hole(place(origin: [0, 0 - wide / 2, 0], z: [0, -1, 0], x: [1, 0, 0]), at: [[-52 mm * sin(lean), 52 mm * cos(lean)], [-46 mm, 0]], d: 3.2 mm, depth: 7 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Dowel" {
+  material "Beech" (density: 710 kg/m3)
+  color "#d9b382"
+  made by saw
+  param rod = 16 mm in 12..20 mm "Diameter"
+  param length = 600 mm in 300..1000 mm "Length"
+  sketch plan on xy { outline = circle(d: rod) }
+  body = extrude(plan, length)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

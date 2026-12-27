@@ -1,0 +1,92 @@
+partdown 3
+assembly "WonderDuck swing" {
+  param base_half = 420 mm in 380..460 mm "Half the length of the base"
+  // why: the simulated cords end 750 above the floor and are 420 long.
+  let eye_z = 750 mm
+  let bar_z = eye_z + 23 mm
+  let floor_z = 15 mm
+  let lean = atan(base_half / (bar_z - floor_z))
+  let leg_all = sqrt(base_half * base_half + (bar_z - floor_z) * (bar_z - floor_z))
+  let leg = leg_all - 57 mm
+  let sx = sin(lean)
+  let cz = cos(lean)
+  let side = 280 mm
+  let drop = sqrt(420 mm * 420 mm - 58 mm * 58 mm)
+  let duck_z = eye_z - drop - 12 mm
+
+  frame seat_at = place(origin: [8 mm, 0, duck_z], z: [0, 0, 1], x: [1, 0, 0])
+  use hoop = part("seat_hoop.part")
+  joint hoop_place = fixed(seat_at, hoop.origin_, same_way: true)
+  use seat = part("seat_back.part")
+  joint seat_place = fixed(hoop.origin_, seat.origin_, same_way: true)
+
+  frame bar_at = place(origin: [0, 0 - side - 8 mm, bar_z], z: [0, 1, 0], x: [1, 0, 0])
+  use bar = part("dowel.part", length: 2 * side + 16 mm)
+  joint bar_place = fixed(bar_at, bar.base, same_way: true)
+  frame left_eye = place(origin: [0, 92 mm, eye_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_eye = place(origin: [0, -92 mm, eye_z], z: [0, 0, 1], x: [1, 0, 0])
+  use left_hanger = part("hanger.part")
+  use right_hanger = part("hanger.part")
+  joint left_hang = fixed(left_eye, left_hanger.eye, same_way: true)
+  joint right_hang = fixed(right_eye, right_hanger.eye, same_way: true)
+
+  // The boss of each top corner points inward.
+  frame left_top = place(origin: [0, side, bar_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame right_top = place(origin: [0, -side, bar_z], z: [0, 0, 1], x: [-1, 0, 0])
+  use left_corner = part("apex.part", lean: lean)
+  use right_corner = part("apex.part", lean: lean)
+  joint left_corner_place = fixed(left_top, left_corner.middle, same_way: true)
+  joint right_corner_place = fixed(right_top, right_corner.middle, same_way: true)
+
+  frame front_left_foot = place(origin: [base_half, side, floor_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame back_left_foot = place(origin: [-base_half, side, floor_z], z: [0, 0, 1], x: [-1, 0, 0])
+  frame front_right_foot = place(origin: [base_half, -side, floor_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame back_right_foot = place(origin: [-base_half, -side, floor_z], z: [0, 0, 1], x: [-1, 0, 0])
+  use feet = part("foot.part", lean: lean, copies: 4)
+  joint foot_0 = fixed(front_left_foot, feet[0].middle, same_way: true)
+  joint foot_1 = fixed(back_left_foot, feet[1].middle, same_way: true)
+  joint foot_2 = fixed(front_right_foot, feet[2].middle, same_way: true)
+  joint foot_3 = fixed(back_right_foot, feet[3].middle, same_way: true)
+
+  use legs = part("dowel.part", length: leg, copies: 4)
+  frame leg_0 = place(origin: [27.5 mm * sx, side, bar_z - 27.5 mm * cz], z: [sx, 0, 0 - cz], x: [0, 1, 0])
+  frame leg_1 = place(origin: [0 - 27.5 mm * sx, side, bar_z - 27.5 mm * cz], z: [0 - sx, 0, 0 - cz], x: [0, 1, 0])
+  frame leg_2 = place(origin: [27.5 mm * sx, -side, bar_z - 27.5 mm * cz], z: [sx, 0, 0 - cz], x: [0, 1, 0])
+  frame leg_3 = place(origin: [0 - 27.5 mm * sx, -side, bar_z - 27.5 mm * cz], z: [0 - sx, 0, 0 - cz], x: [0, 1, 0])
+  joint leg_0_in = fixed(leg_0, legs[0].base, same_way: true)
+  joint leg_1_in = fixed(leg_1, legs[1].base, same_way: true)
+  joint leg_2_in = fixed(leg_2, legs[2].base, same_way: true)
+  joint leg_3_in = fixed(leg_3, legs[3].base, same_way: true)
+
+  use rails = part("dowel.part", length: 2 * base_half + 20 mm, copies: 2)
+  frame rail_l = place(origin: [0 - base_half - 10 mm, side, floor_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame rail_r = place(origin: [0 - base_half - 10 mm, -side, floor_z], z: [1, 0, 0], x: [0, 1, 0])
+  joint rail_l_in = fixed(rail_l, rails[0].base, same_way: true)
+  joint rail_r_in = fixed(rail_r, rails[1].base, same_way: true)
+
+  // The cords are drawn as straight rods from the eyes to the hoop.
+  use cords = part("cord.part", length: 405 mm, copies: 4)
+  let cx = 58 mm / 420 mm
+  let cd = drop / 420 mm
+  frame cord_0 = place(origin: [1.2 mm, 92 mm, eye_z - 1 mm], z: [cx, 0, 0 - cd], x: [0, 1, 0])
+  frame cord_1 = place(origin: [-1.2 mm, 92 mm, eye_z - 1 mm], z: [0 - cx, 0, 0 - cd], x: [0, 1, 0])
+  frame cord_2 = place(origin: [1.2 mm, -92 mm, eye_z - 1 mm], z: [cx, 0, 0 - cd], x: [0, 1, 0])
+  frame cord_3 = place(origin: [-1.2 mm, -92 mm, eye_z - 1 mm], z: [0 - cx, 0, 0 - cd], x: [0, 1, 0])
+  joint cord_0_in = fixed(cord_0, cords[0].base, same_way: true)
+  joint cord_1_in = fixed(cord_1, cords[1].base, same_way: true)
+  joint cord_2_in = fixed(cord_2, cords[2].base, same_way: true)
+  joint cord_3_in = fixed(cord_3, cords[3].base, same_way: true)
+
+  // Runners beside the cords set their length.
+  use runners = part("runner.part", copies: 4)
+  let rz = eye_z - 310 mm * cd
+  let rx = 310 mm * cx + 1.2 mm
+  frame run_0 = place(origin: [rx, 92 mm, rz], z: [cx, 0, 0 - cd], x: [0, 1, 0])
+  frame run_1 = place(origin: [0 - rx, 92 mm, rz], z: [0 - cx, 0, 0 - cd], x: [0, 1, 0])
+  frame run_2 = place(origin: [rx, -92 mm, rz], z: [cx, 0, 0 - cd], x: [0, -1, 0])
+  frame run_3 = place(origin: [0 - rx, -92 mm, rz], z: [0 - cx, 0, 0 - cd], x: [0, -1, 0])
+  joint run_0_in = fixed(run_0, runners[0].middle, same_way: true)
+  joint run_1_in = fixed(run_1, runners[1].middle, same_way: true)
+  joint run_2_in = fixed(run_2, runners[2].middle, same_way: true)
+  joint run_3_in = fixed(run_3, runners[3].middle, same_way: true)
+}

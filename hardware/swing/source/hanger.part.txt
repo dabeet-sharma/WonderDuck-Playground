@@ -1,0 +1,23 @@
+partdown 3
+part "Cord hanger" {
+  material "PETG"
+  color "#e8a33d"
+  made by print(walls: 5, infill: 60)
+
+  param rod = 16 mm in 12..20 mm "Dowel diameter"
+  param play = 0.4 mm in 0.2..0.8 mm "Play around the dowel"
+  // Z = 0 is where the cords leave the eye. The crossbar's middle is above it.
+  let up = 23 mm
+
+  sketch plan on xz {
+    ring_shape = circle(d: rod + 11 mm, center: [0, up])
+    lug = slot(from: [0, 7 mm], to: [0, up], width: 14 mm, end_width: 24 mm)
+    outline = round(ring_shape + lug, 3 mm) - circle(d: rod + play, center: [0, up]) - circle(d: 5 mm, center: [0, 7.3 mm])
+  }
+  body = extrude(plan, 14 mm, both: true)
+  // why: a cord bends here hundreds of times, so the eye has no sharp edge.
+  soft = chamfer(edges(body.start + body.end, body.sides), 1.2 mm)
+  screw = hole(place(origin: [0, 0, up + (rod + 11 mm) / 2], z: [0, 0, 1], x: [1, 0, 0]), at: [0, 0], d: 3.2 mm, depth: 6.5 mm)
+  frame eye = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

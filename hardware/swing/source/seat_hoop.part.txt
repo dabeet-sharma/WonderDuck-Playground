@@ -1,0 +1,40 @@
+partdown 3
+part "Seat hoop" {
+  material "PETG"
+  color "#1f4e8c"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  param cord_hole = 4.2 mm in 3..5 mm "Cord holes"
+  // why: these four points are the ones used in the simulation. Moving them changes how the seat swings.
+  let front = 50 mm
+  let back = -66 mm
+  let side = 92 mm
+  let bar_x = -74.3 mm
+  // why: the cords leave the hoop at its top, 12 above the origin as in the simulation.
+  let low = -4 mm
+  let high = 12 mm
+
+  sketch plan on xy(low) {
+    rail = slot(from: [back, side], to: [front, side], width: 12 mm) + circle(d: 17 mm, center: [front, side]) + circle(d: 21 mm, center: [back, side])
+    bar = rect(16 mm, 2 * side - 4 mm, center: [bar_x, 0])
+    outline = round(rail + mirror(rail, across: x) + bar, 0.4 mm)
+  }
+  hoop = extrude(plan, high - low)
+  // The block that the seat back is screwed to. It reaches down, so the hoop prints with its top on the bed.
+  sketch block_plan on xy(-16 mm) { outline = rect(16 mm, 42 mm, center: [bar_x, 0], corner: 1 mm) }
+  block = extrude(block_plan, high + 16 mm - 1 mm)
+  ties = hole(hoop.top, at: [[front, side], [front, -side], [back, side], [back, -side]], d: cord_hole)
+  // why: rounded mouths, so that the edges don't saw through the cords.
+  soft_ties = chamfer(edges(hoop.top, ties) + edges(hoop.bottom, ties), 0.9 mm)
+  // This frame has its y axis down.
+  frame behind = place(origin: [bar_x - 8 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch bores_plan on behind { bores = repeat(circle(d: 3.4 mm), at: [[14 mm, -5 mm], [-14 mm, -5 mm], [14 mm, 10 mm], [-14 mm, 10 mm]]) }
+  bores = cut(bores_plan, depth: 16 mm)
+  // why: sinking the heads 2 lets M3 x 20 screws end level with the nuts.
+  sketch heads_plan on behind { heads = repeat(circle(d: 6.6 mm), at: [[14 mm, -5 mm], [-14 mm, -5 mm], [14 mm, 10 mm], [-14 mm, 10 mm]]) }
+  heads = cut(heads_plan, depth: 2 mm)
+
+  frame origin_ = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(hoop.top, at: [0, 0])
+}

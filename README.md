@@ -42,7 +42,7 @@ has run on a real robot yet.
 | [Skateboarding](experiments/skateboard/README.md) | Balances and steers a [printable board](hardware/skateboard/README.md) by leaning, once it rolls: upright in 89 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built yet | None yet, ready to train |
 | [Racing a go-kart](experiments/kart-racing/README.md) | Drives a [printable go-kart](hardware/wonderkart/README.md) with its feet, one pedal for each side: 30 of 30 runs of three laps finished, and a slower duck overtaken in 27 of 30 races, with contact in 9; kart not built yet | Not needed |
 | [Getting mad when picked up](experiments/picked-up/README.md) | Notices, kicks and calms down again | Not needed |
-| [Swinging on a swing](experiments/swing/README.md) | Pumps itself from a standstill to about 48 degrees each way, cleanly in 100 of 100 runs; swing not built yet | None yet, ready to train |
+| [Swinging on a swing](experiments/swing/README.md) | Pumps itself up on a [printable swing](hardware/swing/README.md) from a standstill to about 48 degrees each way, cleanly in 100 of 100 runs, and brakes again; swing not built yet | None yet, ready to train |
 
 [**Best trained policies**](policies/README.md) tracks the best score for each
 skill and what a new policy has to beat.

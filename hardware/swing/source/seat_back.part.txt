@@ -1,0 +1,47 @@
+partdown 3
+part "Seat back and pan" {
+  material "PETG"
+  color "#e8593a"
+  made by print(walls: 6, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The axes are those of the duck's body in the simulation: X forward, Y left, Z up.
+  param thick = 6 mm in 5..7 mm "Plate thickness"
+  param pan_depth = 40 mm in 38..42 mm "Depth of the pan"
+  // why: the duck's rear box ends 59.2 behind its origin and 35 below it. This leaves 1 mm for thin foam.
+  let face_x = -60.2 mm
+  let pan_top = -36 mm
+
+  // why: any lower or wider here, and the pumping feet hit the bottom corners.
+  sketch plate_plan on yz(face_x - thick) {
+    spine = polygon([[-24 mm, 38 mm], [-24 mm, -43 mm], [-15 mm, -52 mm], [-15 mm, -69 mm], [15 mm, -69 mm], [15 mm, -52 mm], [24 mm, -43 mm], [24 mm, 38 mm]], corner: 4 mm)
+    wings = rect(86 mm, 23 mm, center: [0, 27.5 mm], corner: 6 mm)
+    // why: the strap has to leave outside the body, which is 33.4 wide on each side.
+    slots = rect(4 mm, 17.5 mm, center: [36 mm, 27.5 mm], corner: 1.5 mm) + rect(4 mm, 17.5 mm, center: [-36 mm, 27.5 mm], corner: 1.5 mm)
+    vent = rect(20 mm, 12 mm, center: [0, -24 mm], corner: 5 mm)
+    outline = round(spine + wings, 4 mm) - slots - vent
+  }
+  plate = extrude(plate_plan, thick)
+
+  sketch pan_plan on yz(face_x - 1 mm) { outline = rect(44 mm, 7 mm, center: [0, pan_top - 3.5 mm]) }
+  pan = extrude(pan_plan, pan_depth + 1 mm)
+  // The lip keeps the box from sliding forward off the pan.
+  sketch lip_plan on xz { outline = polygon([[face_x + pan_depth - 8 mm, pan_top - 1 mm], [face_x + pan_depth, pan_top - 1 mm], [face_x + pan_depth, pan_top + 4 mm], [face_x + pan_depth - 3 mm, pan_top + 4 mm]]) }
+  lip = extrude(lip_plan, 16 mm, both: true)
+  sketch rib_plan on xz { outline = polygon([[face_x - 1 mm, -67 mm], [face_x, -67 mm], [face_x + pan_depth - 5 mm, pan_top - 4 mm], [face_x - 1 mm, pan_top - 4 mm]]) }
+  rib_block = extrude(rib_plan, 30 mm, both: true)
+  sketch between_plan on xz { outline = polygon([[face_x, -80 mm], [face_x + 45 mm, -80 mm], [face_x + 45 mm, pan_top - 7 mm], [face_x, pan_top - 7 mm]]) }
+  between_ribs = cut(between_plan, depth: 18 mm, both: true)
+
+  frame back_face = place(origin: [face_x - thick, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame front_face = place(origin: [face_x, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  let screws = [[14 mm, 5 mm], [-14 mm, 5 mm], [14 mm, -10 mm], [-14 mm, -10 mm]]
+  sketch bores_plan on front_face { bores = repeat(circle(d: 3.4 mm), at: screws) }
+  bores = cut(bores_plan, depth: thick)
+  // Pockets for M3 nuts, open toward the duck, so nothing sticks out against it.
+  sketch nuts_plan on front_face { nuts = repeat(ngon(6, across: 5.7 mm), at: screws) }
+  nut_pockets = cut(nuts_plan, depth: 2.7 mm)
+
+  frame origin_ = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

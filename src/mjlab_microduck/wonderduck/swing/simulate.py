@@ -12,8 +12,13 @@ from .model import ANCHOR_HEIGHT, CORDS, add_swing, seated_joint_positions
 CONTROL_DT, SUBSTEPS, PHYSICS_DT = 0.02, 4, 0.005
 VOLTAGE, FIRMWARE_KP = 7.7, 15.0
 LOSS_RANGE = (0.01, 0.05)  # N per m/s. Alone, a swing would fade to a third in 35 to 170 s.
+# The robot's software smooths every target and the gyro. Share of the newest value.
+TARGET_SMOOTHING = {"head": 0.5, "legs": 0.7}
+GYRO_SMOOTHING = 1 - 0.5 ** (PHYSICS_DT / 0.01)
 JOINTS = tuple(seated_joint_positions())
 SEATED_POSE = np.array(list(seated_joint_positions().values()))
+_NEWEST = np.array([TARGET_SMOOTHING["head" if name.startswith(("head", "neck")) else "legs"]
+                    for name in JOINTS])
 
 
 def build_swing_spec(scene=SCENE_XML, *, display=False):
@@ -77,7 +82,7 @@ class SwingSimulation:
         self.root = model.body("trunk_base").id
         self.robot_mass = model.body_mass.copy()
 
-    def restart(self, seed=0, *, randomize=True, start_angle=0.0):
+    def restart(self, seed=0, *, randomize=True, start_angle=0.0, pose=SEATED_POSE):
         """Hang still, or be let go from ``start_angle`` radians in front of the lowest point."""
         model, data = self.model, self.data
         rng = self.rng = np.random.default_rng(seed)
@@ -87,7 +92,7 @@ class SwingSimulation:
         # Energy lost in the cords, knots and air. A guess until it is measured.
         model.dof_damping[:3] = 0.03
         self.lag, self.gyro_bias, self.gyro_noise = 4, np.zeros(3), 0.0
-        start = SEATED_POSE.copy()
+        start = np.array(pose, dtype=float)
         if randomize:
             actuator.vin = rng.uniform(7.0, 8.3)
             # One softness for the whole robot, and a little for each servo.
@@ -112,18 +117,22 @@ class SwingSimulation:
         self.motor.last_ts = 0.0
         self.motor._prev_motor_torque[:] = 0.0
         actuator.q_target_smooth = None
-        self.pending = [SEATED_POSE.copy()] * self.lag
+        self.targets = start.copy()
+        self.pending = [start.copy()] * self.lag
+        self.smooth_gyro = np.zeros(3)
 
     def gyro(self):
-        return self.data.qvel[3:6] + self.gyro_bias + self.gyro_noise * self.rng.normal(size=3)
+        return self.smooth_gyro + self.gyro_bias + self.gyro_noise * self.rng.normal(size=3)
 
     def step(self, targets):
         """Advance one 50 Hz control step toward the 14 joint targets."""
+        self.targets = _NEWEST * targets + (1 - _NEWEST) * self.targets
         for _ in range(SUBSTEPS):
-            self.pending.append(targets)
+            self.pending.append(self.targets)
             self.motor.q_target[:] = self.pending.pop(0)
             self.motor.update()
             mujoco.mj_step(self.model, self.data)
+            self.smooth_gyro = self.smooth_gyro + GYRO_SMOOTHING * (self.data.qvel[3:6] - self.smooth_gyro)
 
     def measure(self):
         """Swing angle (forward positive), lean of the seat against the cords,

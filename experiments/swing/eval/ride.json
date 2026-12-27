@@ -1,0 +1,40 @@
+{
+  "source": "simulation, with a stand-in for the robot's software",
+  "pumping_seconds": 30.0,
+  "trials": 100,
+  "seeds": [
+    710000,
+    710099
+  ],
+  "ended_as_planned": 100,
+  "reached_30_deg": 100,
+  "clean": 100,
+  "highest_deg": {
+    "median": 49.2,
+    "lowest": 47.2
+  },
+  "seconds_to_stop": {
+    "median": 30.2,
+    "worst": 40.0
+  },
+  "left_over_deg": {
+    "median": 3.0,
+    "worst": 4.8
+  },
+  "sideways_mm": {
+    "median": 3.5,
+    "worst": 8.9
+  },
+  "twist_deg": {
+    "median": 3.5,
+    "worst": 7.3
+  },
+  "contact_share": {
+    "median": 0.0,
+    "worst": 0.002
+  },
+  "standing_policy_frames": {
+    "median": 1.0,
+    "worst": 1.0
+  }
+}

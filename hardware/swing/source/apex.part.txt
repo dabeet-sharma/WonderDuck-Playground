@@ -1,0 +1,31 @@
+partdown 3
+part "Top corner" {
+  material "PETG"
+  color "#1f4e8c"
+  made by print(walls: 4, infill: 20)
+
+  param rod = 16 mm in 12..20 mm "Dowel diameter"
+  param play = 0.4 mm in 0.2..0.8 mm "Play around the dowels"
+  param lean = 29 deg in 20..35 deg "How far each leg leans"
+  // The crossbar's axis is Y, at the origin. The outer face is at y = 13.
+  let wide = rod + 10 mm
+  let far = 70 mm
+  let near_end = 27 mm
+
+  sketch plan on xz(-13 mm) {
+    leg = slot(from: [0, 0], to: [far * sin(lean), -far * cos(lean)], width: wide)
+    square_end = turn(rect(4 * wide, wide, center: [0, -far - wide / 2]), lean) + turn(rect(4 * wide, wide, center: [0, -far - wide / 2]), 0 deg - lean)
+    outline = round(leg + mirror(leg, across: y), 5 mm) - square_end
+  }
+  body = extrude(plan, wide)
+  sketch boss_plan on xz(13 mm) { outline = circle(d: wide) }
+  boss = extrude(boss_plan, 20 mm)
+  sketch bar_plan on xz(33 mm) { outline = circle(d: rod + play) }
+  bar_bore = cut(bar_plan, depth: 42 mm)
+  leg_a = cut(along: [[near_end * sin(lean), 0, -near_end * cos(lean)], [90 mm * sin(lean), 0, -90 mm * cos(lean)]], d: rod + play)
+  leg_b = cut(along: [[-near_end * sin(lean), 0, -near_end * cos(lean)], [-90 mm * sin(lean), 0, -90 mm * cos(lean)]], d: rod + play)
+  screws = hole(place(origin: [0, -13 mm, 0], z: [0, -1, 0], x: [1, 0, 0]), at: [[50 mm * sin(lean), -50 mm * cos(lean)], [-50 mm * sin(lean), -50 mm * cos(lean)]], d: 3.2 mm, depth: 7 mm)
+  bar_screw = hole(place(origin: [0, -24 mm, wide / 2], z: [0, 0, 1], x: [1, 0, 0]), at: [0, 0], d: 3.2 mm, depth: 7 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

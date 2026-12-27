@@ -1,0 +1,11 @@
+partdown 3
+part "Cord runner" {
+  material "PETG"
+  color "#e8a33d"
+  made by print(walls: 4, infill: 100)
+  sketch plan on xy { outline = slot(from: [-9 mm, 0], to: [9 mm, 0], width: 9 mm) - circle(d: 2.8 mm, center: [-9 mm, 0]) - circle(d: 2.8 mm, center: [9 mm, 0]) }
+  body = extrude(plan, 4 mm)
+  soft = chamfer(edges(body.top, body.sides) + edges(body.bottom, body.sides), 0.5 mm)
+  frame middle = place(origin: [-9 mm, 0, 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

@@ -15,7 +15,7 @@ import numpy as np
 from .pump import Pump
 from .simulate import CONTROL_DT, SEATED_POSE, SwingSimulation
 
-FIRST_SEED = 600000
+FIRST_SEED = 700000
 LATE_S = 4.0  # At least two full swings.
 _SIMULATION = None
 
