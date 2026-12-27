@@ -3,6 +3,10 @@
 import loadMujoco from '@mujoco/mujoco';
 import { Autopilot, gaze, toRobot } from './autopilot.js';
 import { CONTROL_DT, Duck } from './duck.js';
+import { KartWorld } from './kart.js';
+import { RaceGame } from './race-game.js';
+import { RaceView } from './race-view.js';
+import { Race } from './race.js';
 import { View } from './scene.js';
 
 const $ = (id) => document.getElementById(id);
@@ -12,8 +16,11 @@ const HAND_SPEED = .9, HAND_TURN = 3.5;     // m/s, rad/s
 const CARRY = .16;                          // m
 const FACE = Math.PI - .55;                 // the first view, from the front
 
-async function download() {
-  const files = await (await fetch('files.json')).json();
+const fileList = fetch('files.json').then((response) => response.json());
+
+// Fetches the files of one part of the page and reports how far it is, from 0 to 1.
+async function download(part, progress) {
+  const files = (await fileList).filter((file) => file.part === part);
   const total = files.reduce((sum, file) => sum + file.bytes, 0);
   let received = 0;
   const load = async ({ name, url, gzip, base64 }) => {
@@ -22,7 +29,7 @@ async function download() {
     let body = response.body.pipeThrough(new TransformStream({
       transform(chunk, controller) {
         received += chunk.length;
-        $('progress').value = Math.min(1, received / total);
+        progress(Math.min(1, received / total));
         controller.enqueue(chunk);
       },
     }));
@@ -54,11 +61,31 @@ class Sounds {
     source.connect(gain).connect(this.context.destination);
     source.start();
   }
+
+  // The kart's motors, higher the faster it goes.
+  hum(speed) {
+    if (!this.context || !this.on && !this.motor) return;
+    if (!this.motor) {
+      const wave = this.context.createOscillator(), soft = this.context.createBiquadFilter();
+      const gain = this.context.createGain();
+      wave.type = 'sawtooth';
+      soft.frequency.value = 420;
+      gain.gain.value = 0;
+      wave.connect(soft).connect(gain).connect(this.context.destination);
+      wave.start();
+      this.motor = { wave, gain };
+    }
+    const now = this.context.currentTime, loud = this.on && speed > .03 ? .05 : 0;
+    this.motor.wave.frequency.setTargetAtTime(70 + 260 * Math.abs(speed), now, .05);
+    this.motor.gain.gain.setTargetAtTime(loud, now, .05);
+  }
+
+  hush() { this.motor?.gain.gain.setTargetAtTime(0, this.context.currentTime, .05); }
 }
 
 class Game {
-  constructor(duck, view, sounds) {
-    Object.assign(this, { duck, view, sounds, pilot: new Autopilot(), keys: new Set(), stick: [0, 0] });
+  constructor(duck, view, sounds, input) {
+    Object.assign(this, { duck, view, sounds, input, pilot: new Autopilot() });
     this.auto = false;
     this.best = null;
     this.say = '';
@@ -137,9 +164,9 @@ class Game {
   }
 
   drive() {
-    const held = (...names) => names.some((name) => this.keys.has(name)) ? 1 : 0;
-    const forward = held('ArrowUp', 'KeyW') - held('ArrowDown', 'KeyS') + this.stick[1];
-    const turn = held('ArrowLeft', 'KeyA') - held('ArrowRight', 'KeyD') - this.stick[0];
+    const { keys, stick } = this.input, held = (...names) => names.some((name) => keys.has(name)) ? 1 : 0;
+    const forward = held('ArrowUp', 'KeyW') - held('ArrowDown', 'KeyS') + stick[1];
+    const turn = held('ArrowLeft', 'KeyA') - held('ArrowRight', 'KeyD') - stick[0];
     const left = held('KeyQ') - held('KeyE');
     return [forward > 0 ? .38 * Math.min(forward, 1) : .22 * Math.max(forward, -1), .2 * left, clamp(turn, -1, 1)];
   }
@@ -203,6 +230,8 @@ class Game {
     $('auto').textContent = on ? 'Let me drive' : 'Let it play';
   }
 
+  draw(blend, seconds) { this.view.draw(blend, seconds, this.chase); }
+
   status() {
     const { duck } = this;
     if (duck.mood === 'mad') return 'Its feet are off the ground, and it is mad.';
@@ -224,49 +253,53 @@ class Game {
     const words = mood === 'mad' ? 'Put me down!' : 'Hmph.';
     if (bubble.textContent !== words) bubble.textContent = words;
     bubble.className = mood;
-    const [x, y] = this.view.above(), half = bubble.offsetWidth / 2;
+    const [x, y] = this.view.above() ?? [0, 0], half = bubble.offsetWidth / 2;
     bubble.style.transform = `translate(${clamp(x - half, 8, innerWidth - 2 * half - 8)}px, ${Math.max(y - 44, 8)}px)`;
   }
 }
 
-function controls(game) {
-  const { view, duck } = game, canvas = $('view');
+// `page.mode` is what the person is playing: the duck in the garden or the race.
+function controls(page) {
+  const { input, sounds, garden } = page, { view, duck } = garden, canvas = $('view');
   const drives = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE']);
   addEventListener('keydown', (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey || $('info').open || !drives.has(event.code)) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || $('info').open) return;
+    if (event.code === 'Space' && page.mode === page.racing && event.target.tagName !== 'BUTTON' && !event.repeat) input.horn = true;
+    else if (drives.has(event.code)) input.keys.add(event.code);
+    else return;
     event.preventDefault();
-    game.keys.add(event.code);
   });
-  addEventListener('keyup', (event) => game.keys.delete(event.code));
-  addEventListener('blur', () => game.keys.clear());
-  for (const kind of ['pointerup', 'keydown']) addEventListener(kind, () => game.sounds.unlock(), { capture: true });
+  addEventListener('keyup', (event) => input.keys.delete(event.code));
+  addEventListener('blur', () => input.keys.clear());
+  for (const kind of ['pointerup', 'keydown']) addEventListener(kind, () => sounds.unlock(), { capture: true });
 
   let action = null, last = 0;
+  const grabs = (event) => page.mode === garden && view.touches(event);
   canvas.addEventListener('pointerdown', (event) => {
     if (action) return;
     canvas.setPointerCapture(event.pointerId);
-    action = { id: event.pointerId, what: view.touches(event) ? 'carry' : 'look' };
+    action = { id: event.pointerId, what: grabs(event) ? 'carry' : 'look' };
     last = event.clientX;
-    if (action.what === 'carry') game.grab();
+    if (action.what === 'carry') garden.grab();
     canvas.style.cursor = 'grabbing';
   });
   canvas.addEventListener('pointermove', (event) => {
     if (!action) {
-      if (event.pointerType === 'mouse') canvas.style.cursor = view.touches(event) ? 'grab' : '';
+      if (event.pointerType === 'mouse') canvas.style.cursor = grabs(event) ? 'grab' : '';
       return;
     }
     if (event.pointerId !== action.id) return;
     if (action.what === 'look') {
-      view.orbit -= (event.clientX - last) * .008;
+      page.mode.view.orbit -= (event.clientX - last) * .008;
       last = event.clientX;
     } else {
       const moved = view.drag(event);
-      if (moved) game.wanted = [clamp(moved[0], -1.5, 1.5), clamp(moved[1], -1.5, 1.5), clamp(moved[2], .05, .5)];
+      if (moved) garden.wanted = [clamp(moved[0], -1.5, 1.5), clamp(moved[1], -1.5, 1.5), clamp(moved[2], .05, .5)];
     }
   });
   const end = (event) => {
     if (event.pointerId !== action?.id) return;
-    if (action.what === 'carry' && duck.hand.holding) game.letGo();
+    if (action.what === 'carry' && duck.hand.holding) garden.letGo();
     action = null;
     canvas.style.cursor = '';
   };
@@ -277,7 +310,7 @@ function controls(game) {
   let thumb = null;
   const push = (x, y) => {
     const far = Math.max(1, Math.hypot(x, y));
-    game.stick = [x / far, y / far].map((value) => Math.abs(value) < .15 ? 0 : value);
+    input.stick = [x / far, y / far].map((value) => Math.abs(value) < .15 ? 0 : value);
     knob.style.transform = `translate(${40 * x / far}px, ${-40 * y / far}px)`;
   };
   const read = (event) => {
@@ -293,43 +326,94 @@ function controls(game) {
   for (const kind of ['pointerup', 'pointercancel'])
     stick.addEventListener(kind, (event) => { if (event.pointerId === thumb) { thumb = null; push(0, 0); } });
 
-  $('lift').onclick = () => { if (duck.hand.holding) game.lowering = true; else game.grab(); };
-  $('auto').onclick = () => game.setAuto(!game.auto);
-  $('again').onclick = () => { game.setAuto(false); game.startOver(); };
+  $('lift').onclick = () => { if (duck.hand.holding) garden.lowering = true; else garden.grab(); };
+  $('auto').onclick = () => garden.setAuto(!garden.auto);
+  $('horn').onclick = () => { input.horn = true; };
+  $('race').onclick = () => page.toggle();
+  $('again').onclick = () => { if (page.mode === garden) garden.setAuto(false); page.mode.startOver(); };
   $('sound').onclick = () => {
-    const on = game.sounds.on = !game.sounds.on;
-    if (!on) game.sounds.playing?.stop();
+    const on = sounds.on = !sounds.on;
+    if (!on) { sounds.playing?.stop(); sounds.hush(); }
     $('sound').setAttribute('aria-pressed', String(on));
     $('sound').textContent = on ? 'Sound on' : 'Sound off';
   };
-  $('about').onclick = () => { game.keys.clear(); $('info').showModal(); };
+  $('about').onclick = () => { input.keys.clear(); sounds.hush(); $('info').showModal(); };
+}
+
+class Page {
+  constructor(garden, sounds, input, mujoco, robot) {
+    Object.assign(this, { garden, sounds, input, mujoco, robot, mode: garden });
+  }
+
+  // Between the garden and the race. The race is downloaded the first time.
+  async toggle() {
+    const button = $('race');
+    if (this.mode === this.garden && !this.racing) {
+      button.disabled = true;
+      try {
+        const files = await download('race', (share) => { button.textContent = `Loading ${Math.round(100 * share)}%`; });
+        const world = new KartWorld(this.mujoco, text(files.raceScene), JSON.parse(text(files.race)), this.robot);
+        const race = new Race(world);
+        this.racing = new RaceGame(race, new RaceView(this.garden.view, race, JSON.parse(text(files.kart)), files.kartData),
+          this.sounds, this.input);
+      } catch (error) {
+        console.error(error);
+        button.textContent = 'The race did not load. Try again';
+        return;
+      } finally { button.disabled = false; }
+      this.show(this.racing);
+    } else this.show(this.mode === this.garden ? this.racing : this.garden);
+  }
+
+  show(mode) {
+    const racing = mode === this.racing;
+    this.garden.letGo();
+    this.garden.setAuto(false);
+    this.sounds.hush();
+    this.mode = mode;
+    document.body.classList.toggle('racing', racing);
+    $('race').textContent = racing ? 'Back to the garden' : 'Race go-karts';
+    $('title').textContent = racing ? 'Race the duck' : 'Don’t pick up the duck';
+    $('yours-label').textContent = racing ? 'lap of 3' : 'you';
+    $('ducks-label').textContent = racing ? 'place' : 'duck';
+    $('again').textContent = 'Start over';
+    $('shout').classList.remove('on');
+    $('bubble').hidden = true;
+    $('score').hidden = false;
+    document.activeElement?.blur();    // so that the space bar quacks
+    this.garden.said = null;
+    if (racing) mode.startOver();
+    else { this.garden.show(); this.garden.view.stepped(true); }
+  }
 }
 
 async function main() {
-  const files = await download();
+  const files = await download('duck', (share) => { $('progress').value = share; });
   $('loaded').textContent = 'Standing it up';
-  const mujoco = await loadMujoco({ wasmBinary: files.engine });
-  const duck = new Duck(mujoco, text(files.scene), JSON.parse(text(files.robot)), files.networks);
+  const mujoco = await loadMujoco({ wasmBinary: files.engine }), robot = JSON.parse(text(files.robot));
+  const duck = new Duck(mujoco, text(files.scene), robot, files.networks);
   const view = new View($('view'), JSON.parse(text(files.shell)), files.shellData, duck);
   const quacks = Object.keys(files).filter((name) => name.startsWith('quack')).map((name) => files[name]);
-  const game = new Game(duck, view, new Sounds(quacks));
-  controls(game);
+  const sounds = new Sounds(quacks), input = { keys: new Set(), stick: [0, 0], horn: false };
+  const page = new Page(new Game(duck, view, sounds, input), sounds, input, mujoco, robot);
+  controls(page);
   $('loading').remove();
   let before = performance.now(), owed = 0;
   const frame = (now) => {
-    const seconds = Math.min((now - before) / 1000, .1);
+    // The first frame can carry a time from before the page had finished loading.
+    const seconds = Math.min(Math.max(now - before, 0) / 1000, .1);
     before = now;
     if (!$('info').open) owed += seconds;
     while (owed >= CONTROL_DT) {
       owed -= CONTROL_DT;
-      game.step();
+      page.mode.step();
     }
-    view.draw(owed / CONTROL_DT, seconds, game.chase);
-    game.hud();
+    page.mode.draw(owed / CONTROL_DT, seconds);
+    page.mode.hud();
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
-  window.demo = { duck, game, view };
+  window.demo = page;
 }
 
 main().catch((error) => {

@@ -3,10 +3,10 @@
 import * as THREE from 'three';
 
 const COLOURS = { yellow: 0xffc800, deep_blue: 0x144a8c, black: 0x24272c };
-const MOUTH_OPENING = .45;  // radians
+export const MOUTH_OPENING = .45;  // radians
 const GOAL = { x: 1.5, half: .25, height: .25, depth: .2 };
 
-function readShell({ unit, parts }, buffer) {
+export function readShell({ unit, parts }, buffer) {
   let at = 0;
   return parts.map(({ body, colour, vertices, triangles }) => {
     const take = (Type, count) => {
@@ -64,6 +64,54 @@ function ballTexture() {
   return texture;
 }
 
+const lambert = (color) => new THREE.MeshLambertMaterial({ color });
+
+// Lawn, bushes, sky and light. Returns the sun, which has to follow whatever is being watched.
+export function plant(scene) {
+  scene.background = new THREE.Color(0xa9dcf5);
+  scene.fog = new THREE.Fog(0xa9dcf5, 6, 16);
+  const lawn = new THREE.Mesh(new THREE.CircleGeometry(18, 48), lambert(0x519f45));
+  lawn.position.z = -.002;
+  lawn.receiveShadow = true;
+  scene.add(lawn);
+  const bushes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 3), lambert(0xffffff), 84);
+  const place = new THREE.Matrix4(), tints = [0x3f8f49, 0x4d9e4c, 0x35803f].map((c) => new THREE.Color(c));
+  for (let i = 0; i < 84; i++) {
+    const angle = i * 2.399963, far = 5 + 2.6 * ((i * .618) % 1), size = .22 + .26 * ((i * .414) % 1);
+    place.makeScale(size, size, size * (.8 + .5 * ((i * .73) % 1))).setPosition(far * Math.cos(angle), far * Math.sin(angle), .1);
+    bushes.setMatrixAt(i, place);
+    bushes.setColorAt(i, tints[i % 3]);
+  }
+  scene.add(bushes);
+  scene.add(new THREE.HemisphereLight(0xe8f7ff, 0x86b070, 2.1));
+  const sun = new THREE.DirectionalLight(0xfff2d6, 2.6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -1.4, right: 1.4, top: 1.4, bottom: -1.4, near: .5, far: 7 });
+  sun.shadow.bias = -.0004;
+  sun.shadow.normalBias = .004;
+  sun.shadow.radius = 3;
+  scene.add(sun, sun.target);
+  return sun;
+}
+
+export const shellMaterials = () => Object.fromEntries(Object.entries(COLOURS).map(([name, color]) =>
+  [name, new THREE.MeshStandardMaterial({ color, roughness: name === 'black' ? .6 : .38 })]));
+
+// Where bodies are now, to blend with where they were a step earlier.
+export const snapshot = (data, ids) => ids.map((id) => ({
+  p: new THREE.Vector3(...data.xpos.subarray(3 * id, 3 * id + 3)),
+  q: new THREE.Quaternion(data.xquat[4 * id + 1], data.xquat[4 * id + 2], data.xquat[4 * id + 3], data.xquat[4 * id]),
+}));
+
+// Page position just above a point of the scene, or nothing if it's behind the camera.
+export function pagePosition(position, { camera, canvas }) {
+  const point = position.clone();
+  point.z += .1;
+  point.project(camera);
+  return point.z < 1 ? [(point.x + 1) / 2 * canvas.clientWidth, (1 - point.y) / 2 * canvas.clientHeight] : null;
+}
+
 export class View {
   constructor(canvas, shellIndex, shellData, duck) {
     this.canvas = canvas;
@@ -73,8 +121,7 @@ export class View {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0xa9dcf5);
-    this.scene.fog = new THREE.Fog(0xa9dcf5, 6, 16);
+    this.sun = plant(this.scene);
     this.camera = new THREE.PerspectiveCamera(46, 1, .02, 40);
     this.camera.up.set(0, 0, 1);
     this.look = new THREE.Vector3(0, 0, .14);
@@ -96,22 +143,11 @@ export class View {
   }
 
   garden() {
-    const { scene } = this, lambert = (color) => new THREE.MeshLambertMaterial({ color });
-    const lawn = new THREE.Mesh(new THREE.CircleGeometry(18, 48), lambert(0x519f45));
-    lawn.position.z = -.002;
+    const { scene } = this;
     const pitch = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3), new THREE.MeshLambertMaterial({ map: pitchTexture() }));
     pitch.position.set(.2, 0, 0);
-    lawn.receiveShadow = pitch.receiveShadow = true;
-    scene.add(lawn, pitch);
-    const bushes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 3), lambert(0xffffff), 84);
-    const place = new THREE.Matrix4(), tints = [0x3f8f49, 0x4d9e4c, 0x35803f].map((c) => new THREE.Color(c));
-    for (let i = 0; i < 84; i++) {
-      const angle = i * 2.399963, far = 5 + 2.6 * ((i * .618) % 1), size = .22 + .26 * ((i * .414) % 1);
-      place.makeScale(size, size, size * (.8 + .5 * ((i * .73) % 1))).setPosition(far * Math.cos(angle), far * Math.sin(angle), .1);
-      bushes.setMatrixAt(i, place);
-      bushes.setColorAt(i, tints[i % 3]);
-    }
-    scene.add(bushes);
+    pitch.receiveShadow = true;
+    scene.add(pitch);
     const pole = new THREE.CylinderGeometry(.006, .006, .3, 8).rotateX(Math.PI / 2);
     const cloth = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(
       [0, 0, .3, 0, 0, .21, -.1, 0, .255], 3));
@@ -124,15 +160,6 @@ export class View {
       stick.castShadow = flag.castShadow = true;
       scene.add(stick, flag);
     }
-    scene.add(new THREE.HemisphereLight(0xe8f7ff, 0x86b070, 2.1));
-    this.sun = new THREE.DirectionalLight(0xfff2d6, 2.6);
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(this.sun.shadow.camera, { left: -1.4, right: 1.4, top: 1.4, bottom: -1.4, near: .5, far: 7 });
-    this.sun.shadow.bias = -.0004;
-    this.sun.shadow.normalBias = .004;
-    this.sun.shadow.radius = 3;
-    scene.add(this.sun, this.sun.target);
   }
 
   goal() {
@@ -164,10 +191,9 @@ export class View {
   }
 
   robot(index, data) {
-    const materials = Object.fromEntries(Object.entries(COLOURS).map(([name, color]) =>
-      [name, new THREE.MeshStandardMaterial({ color, roughness: name === 'black' ? .6 : .38 })]));
+    const materials = shellMaterials();
     this.bodies = new Map();
-    for (const { body, colour, geometry } of readShell(index, data)) {
+    for (const { body, colour, geometry } of this.shell = readShell(index, data)) {
       if (!this.bodies.has(body)) {
         const group = new THREE.Group();
         group.name = body;
@@ -185,11 +211,7 @@ export class View {
   }
 
   snapshot() {
-    const { data, ball } = this.duck, ids = [...this.ids ?? [], ball];
-    return ids.map((id) => ({
-      p: new THREE.Vector3(...data.xpos.subarray(3 * id, 3 * id + 3)),
-      q: new THREE.Quaternion(data.xquat[4 * id + 1], data.xquat[4 * id + 2], data.xquat[4 * id + 3], data.xquat[4 * id]),
-    }));
+    return snapshot(this.duck.data, [...this.ids ?? [], this.duck.ball]);
   }
 
   // Call after every control step, so that drawing can blend between the last two.
@@ -264,10 +286,5 @@ export class View {
   }
 
   // Page position just above the duck's head.
-  above() {
-    const point = this.bodies.get('head_roll').position.clone();
-    point.z += .1;
-    point.project(this.camera);
-    return [(point.x + 1) / 2 * this.canvas.clientWidth, (1 - point.y) / 2 * this.canvas.clientHeight];
-  }
+  above() { return pagePosition(this.bodies.get('head_roll').position, this); }
 }

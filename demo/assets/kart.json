@@ -1,0 +1,89 @@
+{
+ "unit": 1e-05,
+ "parts": [
+  {
+   "body": "kart",
+   "colour": "paint",
+   "vertices": 7297,
+   "triangles": 7688
+  },
+  {
+   "body": "kart",
+   "colour": "white",
+   "vertices": 2547,
+   "triangles": 2512
+  },
+  {
+   "body": "kart",
+   "colour": "plate",
+   "vertices": 694,
+   "triangles": 704
+  },
+  {
+   "body": "kart",
+   "colour": "rubber",
+   "vertices": 495,
+   "triangles": 748
+  },
+  {
+   "body": "wheel_left",
+   "colour": "yellow",
+   "vertices": 1132,
+   "triangles": 1228
+  },
+  {
+   "body": "wheel_left",
+   "colour": "rubber",
+   "vertices": 1657,
+   "triangles": 1294
+  },
+  {
+   "body": "fork_left",
+   "colour": "yellow",
+   "vertices": 781,
+   "triangles": 774
+  },
+  {
+   "body": "front_left",
+   "colour": "white",
+   "vertices": 1116,
+   "triangles": 1188
+  },
+  {
+   "body": "pedal_left",
+   "colour": "yellow",
+   "vertices": 1002,
+   "triangles": 922
+  },
+  {
+   "body": "wheel_right",
+   "colour": "yellow",
+   "vertices": 1132,
+   "triangles": 1228
+  },
+  {
+   "body": "wheel_right",
+   "colour": "rubber",
+   "vertices": 1657,
+   "triangles": 1294
+  },
+  {
+   "body": "fork_right",
+   "colour": "yellow",
+   "vertices": 781,
+   "triangles": 774
+  },
+  {
+   "body": "front_right",
+   "colour": "white",
+   "vertices": 1116,
+   "triangles": 1188
+  },
+  {
+   "body": "pedal_right",
+   "colour": "yellow",
+   "vertices": 1002,
+   "triangles": 922
+  }
+ ]
+}

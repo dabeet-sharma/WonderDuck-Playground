@@ -24,8 +24,9 @@ SHARP = np.radians(38.)     # edges sharper than this stay sharp
 UNIT = 1e-5                 # metres per step of the stored positions
 
 
-def reduce(path):
+def reduce(path, scale=1.):
     mesh = trimesh.load(path, force="mesh", process=False)
+    mesh.apply_scale(scale)
     mesh.merge_vertices(merge_norm=True, merge_tex=True)
     size = 1000. * np.linalg.norm(mesh.extents)
     target = int(size * TRIANGLES_PER_MM)
@@ -42,18 +43,8 @@ def reduce(path):
     return trimesh.graph.smooth_shade(mesh, angle=SHARP)
 
 
-def main():
-    root = ET.parse(ROBOT_DIRECTORY / "mujoco/robot.xml").getroot()
-    files = {mesh.get("name"): mesh.get("file") for mesh in root.iter("mesh")}
-    colours = {item.get("name"): item.get("rgba") for item in root.iter("material")}
-    groups = {}
-    for body in root.iter("body"):
-        for geom in body.findall("geom"):
-            if geom.get("name", "").startswith("visual_"):
-                if geom.get("pos") != "0 0 0" or geom.get("quat") != "1 0 0 0":
-                    raise ValueError("Expected visual meshes in the body frame")
-                key = body.get("name"), geom.get("material").removeprefix("display_body_")
-                groups.setdefault(key, []).append(reduce(ROBOT_DIRECTORY / "meshes" / files[geom.get("mesh")]))
+def write(name, groups):
+    """`groups` maps (body, colour) to meshes in the body's frame."""
     index, blob = [], b""
     for (body, colour), meshes in groups.items():
         mesh = trimesh.util.concatenate(meshes)
@@ -66,9 +57,24 @@ def main():
         for part in (position, triangles, normal):
             blob += part.tobytes()
         blob += bytes(-len(blob) % 2)
-    (ASSETS / "shell.json").write_text(json.dumps({"unit": UNIT, "parts": index}, indent=1) + "\n")
-    (ASSETS / "shell.bin").write_bytes(blob)
-    print(f"{sum(item['triangles'] for item in index)} triangles, {len(blob) / 1e6:.2f} MB")
+    (ASSETS / f"{name}.json").write_text(json.dumps({"unit": UNIT, "parts": index}, indent=1) + "\n")
+    (ASSETS / f"{name}.bin").write_bytes(blob)
+    print(f"{name}: {sum(item['triangles'] for item in index)} triangles, {len(blob) / 1e6:.2f} MB")
+
+
+def main():
+    root = ET.parse(ROBOT_DIRECTORY / "mujoco/robot.xml").getroot()
+    files = {mesh.get("name"): mesh.get("file") for mesh in root.iter("mesh")}
+    colours = {item.get("name"): item.get("rgba") for item in root.iter("material")}
+    groups = {}
+    for body in root.iter("body"):
+        for geom in body.findall("geom"):
+            if geom.get("name", "").startswith("visual_"):
+                if geom.get("pos") != "0 0 0" or geom.get("quat") != "1 0 0 0":
+                    raise ValueError("Expected visual meshes in the body frame")
+                key = body.get("name"), geom.get("material").removeprefix("display_body_")
+                groups.setdefault(key, []).append(reduce(ROBOT_DIRECTORY / "meshes" / files[geom.get("mesh")]))
+    write("shell", groups)
 
 
 if __name__ == "__main__":

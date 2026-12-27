@@ -15,13 +15,13 @@ await cp(here('node_modules/three/LICENSE'), here('site/vendor/three-license.txt
 await cp(here('node_modules/@mujoco/mujoco/mujoco.js'), here('site/vendor/mujoco.js'));
 
 const files = [];
-async function add(name, source, file) {
+async function add(name, source, file, part = 'duck') {
   const content = await readFile(here(source)), gzip = !plain && !file.endsWith('.mp3');
   const base64 = plain && file.endsWith('.bin');
   const url = `data/${file}${gzip ? '.gz' : base64 ? '.json' : ''}`;
   const data = gzip ? gzipSync(content, { level: 9 }) : base64 ? Buffer.from(JSON.stringify(content.toString('base64'))) : content;
   await writeFile(here(`site/${url}`), data);
-  files.push({ name, url, bytes: data.length, gzip, base64 });
+  files.push({ name, part, url, bytes: data.length, gzip, base64 });
 }
 await add('engine', 'node_modules/@mujoco/mujoco/mujoco.wasm', 'mujoco.wasm');
 await add('scene', 'assets/scene.xml', 'scene.xml');
@@ -29,6 +29,8 @@ await add('robot', 'assets/robot.json', 'robot.json');
 await add('networks', 'assets/networks.bin', 'networks.bin');
 await add('shell', 'assets/shell.json', 'shell.json');
 await add('shellData', 'assets/shell.bin', 'shell.bin');
+for (const [name, file] of [['raceScene', 'race.xml'], ['race', 'race.json'], ['kart', 'kart.json'], ['kartData', 'kart.bin']])
+  await add(name, `assets/${file}`, file, 'race');   // only for people who race
 for (const file of (await readdir(here('assets/sounds'))).sort())
   await add(file.replace('.mp3', ''), `assets/sounds/${file}`, file);
 await writeFile(here('site/files.json'), JSON.stringify(files, null, 1));

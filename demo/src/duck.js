@@ -3,6 +3,8 @@
 // This follows src/mjlab_microduck/wonderduck/picked_up/ (simulate.py, reaction.py,
 // tantrum.py) step for step. demo/tests/compare.mjs checks that both give the same motion.
 
+import { Servos } from './servos.js';
+
 export const CONTROL_DT = .02;
 const SUBSTEPS = 4;
 const JOINTS = 14;
@@ -10,7 +12,6 @@ const LAG = 4;                 // physics steps between a command and the motor
 const LATENCY = 2;             // control steps between the temper and the robot
 const SKILL_SECONDS = .8, CHAIN_WINDOW = .15;
 const STANDING_THRESHOLD = .05;
-const FRICTION_ROW = 1;        // mjCNSTR_FRICTION_DOF
 const TAU = 2 * Math.PI;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
@@ -249,7 +250,8 @@ export class Duck {
     this.model = mujoco.MjModel.from_xml_string(scene);
     this.data = new mujoco.MjData(this.model);
     this.home = robot.home;
-    this.motor = robot.motor;
+    this.servos = new Servos(this.model, this.data, robot.motor,
+      robot.joints.map((_, i) => ({ q: 7 + i, dof: 6 + i, ctrl: i })));
     const values = new Float32Array(networks);
     this.networks = {};
     let at = 0;
@@ -294,7 +296,7 @@ export class Duck {
     this.lastAction = new Float32Array(JOINTS);
     this.targets = Float32Array.from(this.home);
     this.queue = Array.from({ length: LAG }, () => this.targets);
-    this.smooth = null;
+    this.servos.reset();
     this.previousSpeed = new Float32Array(JOINTS);
     this.delayedSpeed = new Float32Array(JOINTS);
     this.mouth = 0;
@@ -373,35 +375,9 @@ export class Duck {
       this.targets[i] = clamp(this.home[i] + this.lastAction[i], this.lower[i], this.upper[i]);
   }
 
-  // Servo control, motor and load-dependent gear friction (the BAM "M6" model).
   drive() {
-    const { data, model, motor: m } = this;
     this.queue.push(this.targets);
-    const target = this.queue.shift(), { qpos, qvel, ctrl, qfrc_bias: bias, qfrc_constraint: constraint } = data;
-    const type = data.efc_type, id = data.efc_id, efc = data.efc_force, actuator = data.qfrc_actuator;
-    const friction = new Float64Array(6 + JOINTS + 6);
-    for (let row = 0; row < data.nefc; row++) if (type[row] === FRICTION_ROW) friction[id[row]] += efc[row];
-    const first = !this.smooth, reach = m.max_velocity * .005;
-    if (first) this.smooth = Float64Array.from(qpos.subarray(7, 7 + JOINTS));
-    const loss = model.dof_frictionloss, damping = model.dof_damping;
-    for (let i = 0; i < JOINTS; i++) {
-      const dof = 6 + i, speed = qvel[dof];
-      if (!first) this.smooth[i] = clamp(target[i], this.smooth[i] - reach, this.smooth[i] + reach);
-      const error = this.smooth[i] - qpos[7 + i];
-      const duty = Math.abs(error) > m.deadband ? clamp(m.error_gain * m.error_gain_ratio * m.kp * error, -1, 1) : 0;
-      ctrl[i] = m.kt * m.vin * duty / m.R - m.kt ** 2 * speed / m.R;
-      const outside = constraint[dof] - bias[dof] - friction[dof], inside = actuator[dof];
-      const slow = Math.exp(-(Math.abs(speed / m.dtheta_stribeck) ** m.alpha));
-      let total = m.friction_base + Math.abs(outside * m.load_friction_external - inside * m.load_friction_motor);
-      total += slow * (m.friction_stribeck
-        + Math.abs(outside * m.load_friction_external_stribeck - inside * m.load_friction_motor_stribeck));
-      if (Math.sign(outside) !== Math.sign(inside)) {
-        if (Math.abs(outside) < Math.abs(inside)) total += slow * m.load_friction_external_quad * outside ** 2;
-        else if (Math.abs(outside) > Math.abs(inside)) total += slow * m.load_friction_motor_quad * inside ** 2;
-      }
-      loss[dof] = total;
-      damping[dof] = m.friction_viscous;
-    }
+    this.servos.drive(this.queue.shift());
   }
 
   // One 20 ms control period.

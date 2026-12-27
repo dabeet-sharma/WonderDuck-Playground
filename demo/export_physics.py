@@ -18,7 +18,7 @@ import onnx
 from onnx import numpy_helper
 
 from mjlab_microduck.wonderduck.cpu_actuator import load_wonderduck_model
-from mjlab_microduck.wonderduck.infer_velocity import PHYSICS_DT, load_session, parse_args, build_model
+from mjlab_microduck.wonderduck.infer_velocity import load_session, parse_args, build_model
 from mjlab_microduck.wonderduck.fitted_control import policy_calibration
 from mjlab_microduck.wonderduck.picked_up.evaluate import DETECTOR
 from mjlab_microduck.wonderduck.picked_up.tantrum import JOINTS
@@ -27,6 +27,7 @@ from mjlab_microduck.wonderduck.soccer import arena
 ASSETS = Path(__file__).parent / "assets"
 TEACHERS = arena.WALKING_POLICY.parent
 LAYERS = ("mlp.0", "mlp.2", "mlp.4", "mlp.6")
+INTEGRATORS = "Euler", "RK4", "implicit", "implicitfast"
 MOTOR = ("kt", "R", "error_gain_ratio", "max_velocity", "friction_base", "friction_stribeck",
          "load_friction_motor", "load_friction_external", "load_friction_motor_stribeck",
          "load_friction_external_stribeck", "load_friction_motor_quad", "load_friction_external_quad",
@@ -45,15 +46,17 @@ def hull(model, mesh):
     return model.mesh_vert[model.mesh_vertadr[mesh] + corners]
 
 
-def scene(model):
+def scene(model, home=None):
     """The compiled model as XML. It holds only what physics needs."""
     m = model
     name = lambda kind, index: mujoco.mj_id2name(m, kind, index)
     obj = mujoco.mjtObj
     out = ['<mujoco model="wonderduck_demo">',
            '<compiler angle="radian" autolimits="false" inertiafromgeom="false" fusestatic="false"/>',
-           f'<option timestep="{PHYSICS_DT}" integrator="implicitfast" iterations="{m.opt.iterations}"'
+           f'<option timestep="{m.opt.timestep:.9g}" integrator="{INTEGRATORS[m.opt.integrator]}"'
+           f' cone="{mujoco.mjtCone(m.opt.cone).name[7:].lower()}" iterations="{m.opt.iterations}"'
            f' ls_iterations="{m.opt.ls_iterations}"/>', "<asset>"]
+    hulls, mesh_of = {}, {}
     solid = [g for g in range(m.ngeom) if m.geom_contype[g] | m.geom_conaffinity[g]]
     for g in solid:
         if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
@@ -61,7 +64,11 @@ def scene(model):
             turn = np.zeros(9)
             mujoco.mju_quat2Mat(turn, m.geom_quat[g])
             corners = hull(m, m.geom_dataid[g]) @ turn.reshape(3, 3).T + m.geom_pos[g]
-            out.append(f'<mesh name="{name(obj.mjOBJ_GEOM, g)}" inertia="convex" vertex="{numbers(corners)}"/>')
+            corners = numbers(corners)
+            if corners not in hulls:  # two ducks share theirs
+                hulls[corners] = name(obj.mjOBJ_GEOM, g)
+                out.append(f'<mesh name="{hulls[corners]}" inertia="convex" vertex="{corners}"/>')
+            mesh_of[g] = hulls[corners]
     out += ["</asset>", "<worldbody>"]
 
     def geoms(body):
@@ -73,7 +80,7 @@ def scene(model):
                     f' solimp="{numbers(m.geom_solimp[g])}" solmix="{m.geom_solmix[g]:.9g}"'
                     f' margin="{m.geom_margin[g]:.9g}" gap="{m.geom_gap[g]:.9g}"')
             if kind == mujoco.mjtGeom.mjGEOM_MESH:
-                out.append(text + f' type="mesh" mesh="{title}"/>')
+                out.append(text + f' type="mesh" mesh="{mesh_of[g]}"/>')
             else:
                 out.append(text + f' type="{kind.name[7:].lower()}" size="{numbers(m.geom_size[g])}"'
                            f' pos="{numbers(m.geom_pos[g])}" quat="{numbers(m.geom_quat[g])}"/>')
@@ -91,11 +98,16 @@ def scene(model):
                 continue
             dof = m.jnt_dofadr[j]
             out.append(f'<joint name="{title}" type="hinge" axis="{numbers(m.jnt_axis[j])}"'
-                       f' pos="{numbers(m.jnt_pos[j])}" limited="true" range="{numbers(m.jnt_range[j])}"'
+                       f' pos="{numbers(m.jnt_pos[j])}" limited="{str(bool(m.jnt_limited[j])).lower()}"'
+                       f' range="{numbers(m.jnt_range[j])}" stiffness="{m.jnt_stiffness[j]:.9g}"'
+                       f' springref="{m.qpos_spring[m.jnt_qposadr[j]]:.9g}" damping="{m.dof_damping[dof]:.9g}"'
+                       f' frictionloss="{m.dof_frictionloss[dof]:.9g}"'
                        f' armature="{m.dof_armature[dof]:.9g}" solreflimit="{numbers(m.jnt_solref[j])}"'
                        f' solimplimit="{numbers(m.jnt_solimp[j])}" solreffriction="{numbers(m.dof_solref[dof])}"'
                        f' solimpfriction="{numbers(m.dof_solimp[dof])}"/>')
         geoms(index)
+        for site in (w for w in m.wrap_objid if m.site_bodyid[w] == index):
+            out.append(f'<site name="{name(obj.mjOBJ_SITE, site)}" pos="{numbers(m.site_pos[site])}"/>')
         for child in range(1, m.nbody):
             if child != index and m.body_parentid[child] == index:
                 body(child)
@@ -105,16 +117,25 @@ def scene(model):
     for index in range(1, m.nbody):
         if m.body_parentid[index] == 0:
             body(index)
-    out += ["</worldbody>", "<actuator>"]
+    out += ["</worldbody>", "<contact>"]
+    for pair in m.exclude_signature:
+        one, two = (name(obj.mjOBJ_BODY, int(body)) for body in (pair >> 16, pair & 0xffff))
+        out.append(f'<exclude body1="{one}" body2="{two}"/>')
+    out += ["</contact>", "<tendon>"]
+    for t in range(m.ntendon):  # straps from site to site
+        ends = m.wrap_objid[m.tendon_adr[t]:m.tendon_adr[t] + m.tendon_num[t]]
+        out += [f'<spatial limited="true" range="{numbers(m.tendon_range[t])}"'
+                f' solreflimit="{numbers(m.tendon_solref_lim[t])}" solimplimit="{numbers(m.tendon_solimp_lim[t])}">',
+                *(f'<site site="{name(obj.mjOBJ_SITE, end)}"/>' for end in ends), "</spatial>"]
+    out += ["</tendon>", "<actuator>"]
     for a in range(m.nu):
-        title = name(obj.mjOBJ_ACTUATOR, a)
-        out.append(f'<motor name="{title}" joint="{title}" forcelimited="true"'
-                   f' forcerange="{numbers(m.actuator_forcerange[a])}"/>')
-    home = m.key_qpos[m.key("home").id].copy()
-    ball = m.joint("ball_free").qposadr[0]
-    home[ball:ball + 7] = (.8, 0., arena.BALL_RADIUS, 1., 0., 0., 0.)  # clear of the duck
-    out += ["</actuator>", f'<keyframe><key name="home" qpos="{numbers(home)}"/></keyframe>', "</mujoco>"]
-    return "\n".join(out)
+        limited = str(bool(m.actuator_forcelimited[a])).lower()
+        out.append(f'<motor name="{name(obj.mjOBJ_ACTUATOR, a)}" joint="{name(obj.mjOBJ_JOINT, m.actuator_trnid[a, 0])}"'
+                   f' forcelimited="{limited}" forcerange="{numbers(m.actuator_forcerange[a])}"/>')
+    out.append("</actuator>")
+    if home is not None:
+        out.append(f'<keyframe><key name="home" qpos="{numbers(home)}"/></keyframe>')
+    return "\n".join([*out, "</mujoco>"])
 
 
 def network(path):
@@ -136,7 +157,10 @@ def main():
     names = [model.joint(int(j)).name for j in model.actuator_trnid[:, 0]]
     if tuple(names) != JOINTS:
         raise ValueError("The browser code expects the policy's joint order")
-    (ASSETS / "scene.xml").write_text(scene(model))
+    home = model.key_qpos[model.key("home").id].copy()
+    ball = model.joint("ball_free").qposadr[0]
+    home[ball:ball + 7] = (.8, 0., arena.BALL_RADIUS, 1., 0., 0., 0.)  # clear of the duck
+    (ASSETS / "scene.xml").write_text(scene(model, home))
 
     motor = load_wonderduck_model(args.kp_fw, args.vin, None)
     settings = {

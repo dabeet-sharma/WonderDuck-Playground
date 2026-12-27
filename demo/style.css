@@ -39,13 +39,21 @@ button:active { translate: 0 2px; }
 #lift[aria-pressed=true] { background: var(--red); color: #fff; }
 #auto[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 
-#keys { position: fixed; left: 20px; bottom: 20px; margin: 0; max-width: 22rem; line-height: 2; }
+.keys { position: fixed; left: 20px; bottom: 20px; margin: 0; max-width: 22rem; line-height: 2; }
 kbd { display: inline-block; min-width: 26px; margin-right: 3px; padding: 0 6px; border-radius: 6px; background: var(--paper);
   text-align: center; font: inherit; line-height: 26px; }
+body:not(.racing) .race-only, .racing .garden-only { display: none !important; }
+#pedals { position: fixed; left: 20px; bottom: 66px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; width: 76px;
+  text-align: center; font-size: 13px; pointer-events: none; }
+#pedals i { width: 26px; height: 56px; border-radius: 8px; border: 3px solid var(--paper);
+  background: linear-gradient(var(--yellow) 0 0) bottom / 100% calc(var(--down, 0) * 100%) no-repeat #10366a66; }
+#pedals span { width: 100%; }
+.racing .keys, #pedals { color: var(--paper); text-shadow: 0 1px 3px #0009; }
+.racing kbd { color: var(--ink); text-shadow: none; }
 #stick { display: none; position: fixed; left: 20px; bottom: 20px; width: 132px; height: 132px; border-radius: 50%;
   background: #fffdf466; border: 3px solid var(--paper); touch-action: none; }
 #stick i { position: absolute; inset: 34px; border-radius: 50%; background: var(--paper); }
-@media (pointer: coarse) { #stick { display: block; } #keys { display: none; } }
+@media (pointer: coarse) { #stick { display: block; } #pedals { left: 42px; bottom: 156px; } .keys { display: none; } }
 
 dialog { width: min(36rem, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; border: 0; border-radius: 20px;
   padding: 24px 28px; background: var(--paper); color: var(--ink); line-height: 1.5; user-select: text; -webkit-user-select: text; }
@@ -70,5 +78,5 @@ progress::-moz-progress-bar { background: var(--ink); }
   nav { right: 14px; bottom: 14px; max-width: calc(100vw - 180px); }
   #stick { left: 14px; bottom: 14px; }
 }
-@media (max-width: 760px) and (pointer: fine) { #keys { left: 14px; bottom: 126px; } nav { max-width: calc(100vw - 28px); } }
+@media (max-width: 760px) and (pointer: fine) { .keys { left: 14px; bottom: 126px; } nav { max-width: calc(100vw - 28px); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

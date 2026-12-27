@@ -14,25 +14,29 @@
 <canvas id="view" aria-label="A robot duck on a small football pitch"></canvas>
 
 <header>
-  <h1>Don’t pick up the duck</h1>
+  <h1 id="title">Don’t pick up the duck</h1>
   <p id="status" role="status">It hates that. Drag it off the ground and see.</p>
 </header>
 
 <section id="score" aria-label="Score" hidden>
-  <div><b id="yours">0</b><span>you</span></div>
+  <div><b id="yours">0</b><span id="yours-label">you</span></div>
   <div class="clock"><b id="clock">0.0</b><span id="best">seconds</span></div>
-  <div><b id="ducks">0</b><span>duck</span></div>
+  <div><b id="ducks">0</b><span id="ducks-label">duck</span></div>
 </section>
 
 <div id="bubble" hidden></div>
 <div id="shout" aria-hidden="true"></div>
 
 <div id="stick" role="img" aria-label="Joystick: push to walk and turn"><i></i></div>
-<p id="keys"><kbd>↑</kbd><kbd>↓</kbd> walk <kbd>←</kbd><kbd>→</kbd> turn <kbd>Q</kbd><kbd>E</kbd> sidestep</p>
+<p class="keys garden-only"><kbd>↑</kbd><kbd>↓</kbd> walk <kbd>←</kbd><kbd>→</kbd> turn <kbd>Q</kbd><kbd>E</kbd> sidestep</p>
+<p class="keys race-only"><kbd>↑</kbd> pedal <kbd>←</kbd><kbd>→</kbd> steer <kbd>Space</kbd> quack</p>
+<div id="pedals" class="race-only" role="img" aria-label="How far each foot is down"><i id="left-foot"></i><i id="right-foot"></i><span>feet</span></div>
 
 <nav>
-  <button id="lift" aria-pressed="false">Pick it up</button>
-  <button id="auto" aria-pressed="false">Let it play</button>
+  <button id="lift" class="garden-only" aria-pressed="false">Pick it up</button>
+  <button id="auto" class="garden-only" aria-pressed="false">Let it play</button>
+  <button id="horn" class="race-only">Quack</button>
+  <button id="race">Race go-karts</button>
   <button id="again">Start over</button>
   <button id="sound" aria-pressed="true">Sound on</button>
   <button id="about">About</button>
@@ -44,11 +48,13 @@
   weight. Then it snaps, shouts and kicks until you put it down, or until it gives up and sulks.</p>
   <p>Nothing is a recorded animation. A physics model of Hiwonder's WonderDuck, a small two-legged robot, runs in your
   browser, and the robot's own networks balance it 50 times a second. Drop it and it gets up by itself.</p>
+  <p>In the go-kart, each foot pushes a pedal that drives the wheel on its own side, so the duck steers by easing off
+  one foot. Both ducks really sit in their karts and push real pedals in the simulation. The kart can be printed.</p>
   <p>It's a simulation. Nothing here has run on a real robot yet.</p>
   <p><a href="https://github.com/dabeet-sharma/WonderDuck-Playground">See the code, the other skills and the
   printable parts on GitHub</a>.</p>
   <h3>Credit</h3>
-  <p>Demo, temper and soccer steering by <a href="https://github.com/dabeet-sharma">dabeet-sharma</a>. Robot model,
+  <p>Demo, temper, soccer steering and go-kart by <a href="https://github.com/dabeet-sharma">dabeet-sharma</a>. Robot model,
   walking and standing networks, and duck sounds by <a href="https://github.com/Hiwonder">Hiwonder</a>, building on
   <a href="https://github.com/pollen-robotics/microduck_rl">Pollen Robotics' Microduck</a>. The robot model was
   simplified for this page. Models are under
