@@ -1,0 +1,33 @@
+// Put the page together in demo/site, ready for any static web host.
+//   npm ci && node build.mjs            compressed engine, for hosts such as GitHub Pages
+//   node build.mjs --plain              for hosts that refuse .gz files
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
+
+const here = (path) => new URL(path, import.meta.url), plain = process.argv.includes('--plain');
+await rm(here('site'), { recursive: true, force: true });
+await mkdir(here('site/vendor/'), { recursive: true });
+await mkdir(here('site/data/'), { recursive: true });
+for (const path of ['index.html', 'style.css', 'src']) await cp(here(path), here(`site/${path}`), { recursive: true });
+for (const file of ['three.module.min.js', 'three.core.min.js'])
+  await cp(here(`node_modules/three/build/${file}`), here(`site/vendor/${file}`));
+await cp(here('node_modules/three/LICENSE'), here('site/vendor/three-license.txt'));
+await cp(here('node_modules/@mujoco/mujoco/mujoco.js'), here('site/vendor/mujoco.js'));
+
+const files = [];
+async function add(name, source, file) {
+  const content = await readFile(here(source)), gzip = !plain && !file.endsWith('.mp3');
+  const url = `data/${file}${gzip ? '.gz' : ''}`, data = gzip ? gzipSync(content, { level: 9 }) : content;
+  await writeFile(here(`site/${url}`), data);
+  files.push({ name, url, bytes: data.length, gzip });
+}
+await add('engine', 'node_modules/@mujoco/mujoco/mujoco.wasm', 'mujoco.wasm');
+await add('scene', 'assets/scene.xml', 'scene.xml');
+await add('robot', 'assets/robot.json', 'robot.json');
+await add('networks', 'assets/networks.bin', 'networks.bin');
+await add('shell', 'assets/shell.json', 'shell.json');
+await add('shellData', 'assets/shell.bin', 'shell.bin');
+for (const file of (await readdir(here('assets/sounds'))).sort())
+  await add(file.replace('.mp3', ''), `assets/sounds/${file}`, file);
+await writeFile(here('site/files.json'), JSON.stringify(files, null, 1));
+console.log(`demo/site: ${(files.reduce((sum, file) => sum + file.bytes, 0) / 1e6).toFixed(1)} MB of data`);

@@ -147,5 +147,5 @@
 <motor name="right_knee" joint="right_knee" forcelimited="true" forcerange="-1.0823163 1.0823163"/>
 <motor name="right_ankle" joint="right_ankle" forcelimited="true" forcerange="-1.0823163 1.0823163"/>
 </actuator>
-<keyframe><key name="home" qpos="0 0 0.111848115 1 0 0 0 -0.0107378655 -0.0736310778 -0.386563159 0 0.386563159 0.411106851 0.34974762 0 0 0.0107378655 0.0736310778 0.386563159 0 -0.386563159 0 0 0 1 0 0 0"/></keyframe>
+<keyframe><key name="home" qpos="0 0 0.111848115 1 0 0 0 -0.0107378655 -0.0736310778 -0.386563159 0 0.386563159 0.411106851 0.34974762 0 0 0.0107378655 0.0736310778 0.386563159 0 -0.386563159 0.8 0 0.035 1 0 0 0"/></keyframe>
 </mujoco>

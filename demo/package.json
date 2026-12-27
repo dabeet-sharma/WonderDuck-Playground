@@ -1,0 +1,13 @@
+{
+  "name": "wonderduck-demo",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@mujoco/mujoco": "3.10.0",
+    "three": "0.180.0"
+  }
+}

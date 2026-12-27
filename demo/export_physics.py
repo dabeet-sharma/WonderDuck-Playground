@@ -110,8 +110,10 @@ def scene(model):
         title = name(obj.mjOBJ_ACTUATOR, a)
         out.append(f'<motor name="{title}" joint="{title}" forcelimited="true"'
                    f' forcerange="{numbers(m.actuator_forcerange[a])}"/>')
-    key = model.key("home").id
-    out += ["</actuator>", f'<keyframe><key name="home" qpos="{numbers(m.key_qpos[key])}"/></keyframe>', "</mujoco>"]
+    home = m.key_qpos[m.key("home").id].copy()
+    ball = m.joint("ball_free").qposadr[0]
+    home[ball:ball + 7] = (.8, 0., arena.BALL_RADIUS, 1., 0., 0., 0.)  # clear of the duck
+    out += ["</actuator>", f'<keyframe><key name="home" qpos="{numbers(home)}"/></keyframe>', "</mujoco>"]
     return "\n".join(out)
 
 

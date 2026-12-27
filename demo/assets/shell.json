@@ -1,0 +1,161 @@
+{
+ "unit": 1e-05,
+ "parts": [
+  {
+   "body": "trunk_base",
+   "colour": "yellow",
+   "vertices": 1074,
+   "triangles": 962
+  },
+  {
+   "body": "trunk_base",
+   "colour": "deep_blue",
+   "vertices": 2225,
+   "triangles": 2538
+  },
+  {
+   "body": "trunk_base",
+   "colour": "black",
+   "vertices": 11738,
+   "triangles": 8945
+  },
+  {
+   "body": "left_hip_yaw",
+   "colour": "black",
+   "vertices": 3610,
+   "triangles": 2684
+  },
+  {
+   "body": "left_hip_roll",
+   "colour": "black",
+   "vertices": 1563,
+   "triangles": 1486
+  },
+  {
+   "body": "left_hip_pitch",
+   "colour": "black",
+   "vertices": 6025,
+   "triangles": 4346
+  },
+  {
+   "body": "left_hip_pitch",
+   "colour": "deep_blue",
+   "vertices": 858,
+   "triangles": 1202
+  },
+  {
+   "body": "left_knee",
+   "colour": "black",
+   "vertices": 3518,
+   "triangles": 2750
+  },
+  {
+   "body": "left_ankle",
+   "colour": "yellow",
+   "vertices": 1286,
+   "triangles": 1997
+  },
+  {
+   "body": "left_ankle",
+   "colour": "black",
+   "vertices": 928,
+   "triangles": 878
+  },
+  {
+   "body": "head_pitch",
+   "colour": "black",
+   "vertices": 4974,
+   "triangles": 2914
+  },
+  {
+   "body": "neck_pitch",
+   "colour": "black",
+   "vertices": 1459,
+   "triangles": 1366
+  },
+  {
+   "body": "head_yaw",
+   "colour": "black",
+   "vertices": 4252,
+   "triangles": 2531
+  },
+  {
+   "body": "head_yaw",
+   "colour": "yellow",
+   "vertices": 526,
+   "triangles": 554
+  },
+  {
+   "body": "head_roll",
+   "colour": "black",
+   "vertices": 10335,
+   "triangles": 7487
+  },
+  {
+   "body": "head_roll",
+   "colour": "yellow",
+   "vertices": 2861,
+   "triangles": 2553
+  },
+  {
+   "body": "head_roll",
+   "colour": "deep_blue",
+   "vertices": 2355,
+   "triangles": 2183
+  },
+  {
+   "body": "mouth",
+   "colour": "yellow",
+   "vertices": 1504,
+   "triangles": 1767
+  },
+  {
+   "body": "mouth",
+   "colour": "black",
+   "vertices": 461,
+   "triangles": 400
+  },
+  {
+   "body": "right_hip_yaw",
+   "colour": "black",
+   "vertices": 3415,
+   "triangles": 2546
+  },
+  {
+   "body": "right_hip_roll",
+   "colour": "black",
+   "vertices": 1622,
+   "triangles": 1486
+  },
+  {
+   "body": "right_hip_pitch",
+   "colour": "black",
+   "vertices": 5895,
+   "triangles": 4339
+  },
+  {
+   "body": "right_hip_pitch",
+   "colour": "deep_blue",
+   "vertices": 850,
+   "triangles": 1202
+  },
+  {
+   "body": "right_knee",
+   "colour": "black",
+   "vertices": 3276,
+   "triangles": 2622
+  },
+  {
+   "body": "right_ankle",
+   "colour": "yellow",
+   "vertices": 820,
+   "triangles": 1018
+  },
+  {
+   "body": "right_ankle",
+   "colour": "black",
+   "vertices": 915,
+   "triangles": 878
+  }
+ ]
+}
