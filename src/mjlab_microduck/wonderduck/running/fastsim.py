@@ -125,6 +125,12 @@ class RobotPool:
         self.library.pool_reset(self.pool, _pointer(ids, ctypes.c_int), len(ids), _pointer(qpos),
                                 _pointer(qvel), _pointer(parameters), self.head_body)
 
+    def set_body_friction(self, ids, friction):
+        """Set the floor grip of the head, trunk and legs of robots ``ids``; it is 1 otherwise."""
+        ids, friction = np.ascontiguousarray(ids, np.int32), np.ascontiguousarray(friction, np.float64)
+        assert friction.shape == (len(ids),)
+        self.library.pool_body_friction(self.pool, _pointer(ids, ctypes.c_int), len(ids), _pointer(friction))
+
     def step(self, targets):
         """Advance one 20 ms policy step towards joint ``targets``; edits to qpos and qvel count."""
         targets = np.ascontiguousarray(targets[:, self.to_actuator], np.float64)

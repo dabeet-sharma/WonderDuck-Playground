@@ -72,10 +72,12 @@ def forward_turn(down, before):
     return (tilt - before + math.pi) % TURN - math.pi, tilt
 
 
-def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL, turning=forward_turn):
+def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL, turning=forward_turn,
+        body_grip=None):
     """One attempt. Returns what happened.
 
     ``skill`` is how many steps the policy is in charge, and ``turning`` measures the turn.
+    ``body_grip`` is the friction of everything but the feet, 1 if left out.
     """
     rng = np.random.default_rng(seed)
     simulation = load(policy)
@@ -89,6 +91,9 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL
     model.actuator_forcerange[:] = -limit, limit
     for foot in simulation.feet:
         model.geom_friction[foot, 0] = grip
+    if body_grip is not None:
+        parts = [g for g in np.flatnonzero(model.geom_priority == 1) if g not in simulation.feet]
+        model.geom_friction[parts, 0] = body_grip
     model.body_mass[trunk] *= weight
     model.body_inertia[trunk] *= weight
     model.body_ipos[trunk] += rng.uniform(-.005, .005, 3)

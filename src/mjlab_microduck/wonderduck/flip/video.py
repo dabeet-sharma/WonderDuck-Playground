@@ -30,12 +30,13 @@ def between(motion, at):
     return value
 
 
-def main(description=__doc__, policy=POLICY, attempt=run, azimuth=100, end=2.3):
+def main(description=__doc__, policy=POLICY, attempt=run, azimuth=100, end=2.3, seconds=3.5,
+         elevation=-9):
     parser = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("output", type=Path)
     parser.add_argument("--policy", type=Path, default=policy)
     parser.add_argument("--seed", type=int, default=FIRST_SEED)
-    parser.add_argument("--seconds", type=float, default=3.5)
+    parser.add_argument("--seconds", type=float, default=seconds)
     parser.add_argument("--slow", type=float, default=5., help="how many times slower to show it again; 0 for not")
     parser.add_argument("--size", type=int, nargs=2, default=(960, 640), metavar=("W", "H"))
     args = parser.parse_args()
@@ -60,7 +61,7 @@ def main(description=__doc__, policy=POLICY, attempt=run, azimuth=100, end=2.3):
     places = np.array(motion)[:, :2]
     camera = mujoco.MjvCamera()
     camera.lookat[:] = [*(places.min(0) + places.max(0)) / 2, .13]
-    camera.distance, camera.elevation, camera.azimuth = .95, -9, azimuth
+    camera.distance, camera.elevation, camera.azimuth = .95, elevation, azimuth
     with mujoco.Renderer(model, height, width) as renderer:
         for at in order:
             data.qpos[:] = between(motion, at)

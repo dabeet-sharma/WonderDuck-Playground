@@ -44,6 +44,8 @@ def load_motion(limits):
 class CartwheelTask(FlipTask):
     """``midair`` is the share of attempts that start part-way through the found motion."""
 
+    skill = SKILL
+
     def load_example(self):
         """Also play the motion once, to have poses to start from."""
         pool, targets = self.pool, load_motion(self.pool.limits)
@@ -68,7 +70,7 @@ class CartwheelTask(FlipTask):
             rng.integers(3, 7, n), u(6.8, 8.2, n), u(.9, 1.1, n), u(.5, 1.4, n), u(.95, 1.05, n),
             u(-.006, .006, (n, 3)), u(-.005, .005, (n, 3))])
         later = u(size=n) < self.midair
-        frame = np.where(later, rng.integers(5, SKILL, n), 0)
+        frame = np.where(later, rng.integers(5, self.skill, n), 0)
         qpos, qvel, turned = (values[frame].copy() for values in self.frames)
         qpos[:, 2] += u(0, .004, n)
         qpos[:, 7:] += u(-.05, .05, (n, 14))
@@ -97,7 +99,7 @@ class CartwheelTask(FlipTask):
         self.gyro[ids], self.down[ids], self.tilt[ids] = qvel[:, 3:6], down, lean_of(down)
         # Those that start part-way are treated as having begun ``frame`` steps ago.
         self.begin[ids] = np.where(later, -frame, rng.integers(10, 50, n))
-        self.end[ids] = self.begin[ids] + SKILL
+        self.end[ids] = self.begin[ids] + self.skill
 
     def example(self):
         since = self.age - self.begin

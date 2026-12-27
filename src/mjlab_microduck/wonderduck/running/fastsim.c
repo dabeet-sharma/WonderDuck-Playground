@@ -138,6 +138,16 @@ void pool_reset(Pool* p, const int* ids, int count, const double* qpos, const do
   }
 }
 
+// Grip of everything but the feet, which stays 1 unless this is called.
+void pool_body_friction(Pool* p, const int* ids, int count, const double* friction) {
+  for (int k = 0; k < count; k++) {
+    mjModel* m = p->env[ids[k]].m;
+    for (int g = 0; g < m->ngeom; g++)  // Parts that can touch the floor have priority 1.
+      if (m->geom_priority[g] == 1 && g != p->foot_geom[0] && g != p->foot_geom[1])
+        m->geom_friction[3 * g] = friction[k];
+  }
+}
+
 static double servo_update(const Pool* p, Env* e, const double* target) {
   const Servo* s = &p->servo;
   mjModel* m = e->m;
