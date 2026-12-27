@@ -4,9 +4,9 @@ https://github.com/dabeet-sharma/WonderDuck-Playground
 
 The copyright line above covers the parts that are original to this repository:
 the WonderDock charging dock and its docking program, the bicycle and its rider,
-the go-kart and its driver, the soccer, headstand, stair climbing, picked-up and
-skateboard projects, and the write-ups. It does not cover the work of others
-named below, which stays under their copyright.
+the go-kart and its driver, the soccer, headstand, stair climbing, picked-up,
+skateboard and swing projects, and the write-ups. It does not cover the work of
+others named below, which stays under their copyright.
 
 If you copy or adapt the original parts, please credit "dabeet-sharma" and link
 to the address above. The code is under the Apache License 2.0, which requires
@@ -53,6 +53,7 @@ noted):
   src/mjlab_microduck/tasks/microduck_sitstand_env_cfg.py
   src/mjlab_microduck/tasks/microduck_velstand_env_cfg.py
   src/mjlab_microduck/wonderduck/infer_velocity.py (support for the new tasks)
+  src/mjlab_microduck/wonderduck/robot/contact_profiles.py (support for the swing)
   src/mjlab_microduck/wonderduck/tasks/__init__.py (registers the new tasks)
   tests/test_hf_jobs_flag.py (entry point check)
 
@@ -70,6 +71,11 @@ The basketball balance task (basketball_terms.py and
 wonderduck_basketball_env_cfg.py) is adapted from the basketball experiment in
 Microduck Playground, copyright 2026 Hannes von Essen / Vottivott, used under
 the Apache License 2.0.
+
+The swing project follows the swing experiment in Microduck Playground, copyright
+2026 Hannes von Essen / Vottivott, used under the Apache License 2.0. Its
+tension-only cords (swing/model.py) and training goals (swing_terms.py) are
+adapted from there.
 
 The picture and videos in media/ and experiments/ show Hiwonder's WonderDuck
 model and are under CC BY-NC-SA 4.0. Credit dabeet-sharma and Hiwonder. See
