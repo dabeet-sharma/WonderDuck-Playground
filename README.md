@@ -30,6 +30,7 @@ has run on a real robot yet.
 | [Self-charging dock](hardware/wonderdock/README.md) | <img src="media/skills/dock.gif" width="200" alt="WonderDuck backing into its charging dock"> | Finds the dock and parks itself in 98 of 100 tries; dock not built yet | Not needed |
 | [Running](experiments/running/README.md) | <img src="media/skills/running.gif" width="200" alt="WonderDuck running"> | Runs at 1.09 m/s, 3.5 times the stock walk, with both feet leaving the ground; starts, stops and turns; upright in 399 of 400 runs | [Trained](policies/running/README.md) |
 | [Front flip](experiments/front-flip/README.md) | <img src="media/skills/front-flip.gif" width="200" alt="WonderDuck doing a front flip"> | Flips forward, springs off its head and lands on its feet: 100 of 100 landed, with 311 of the 360 degrees turned in the air | [Trained](policies/front-flip/README.md) |
+| [Cartwheel](experiments/cartwheel/README.md) | <img src="media/skills/cartwheel.gif" width="200" alt="WonderDuck doing a cartwheel"> | Goes over its head sideways and lands on its feet: 100 of 100 landed, and 97 of 100 on a slippery floor | [Trained](policies/cartwheel/README.md) |
 | [Soccer](experiments/soccer/README.md) | <img src="media/skills/soccer.gif" width="200" alt="WonderDuck walking a ball into a goal"> | Finds the goal and scores in 155 of 200 tries, with a steering program on Hiwonder's walking policy | None yet, ready to train |
 | [Headstand](experiments/headstand/README.md) | <img src="media/skills/headstand.gif" width="200" alt="WonderDuck holding a headstand"> | Holds the pose for 10 s when started upside down | None yet, ready to train |
 | [Stair climbing](experiments/stairs/README.md) | <img src="media/skills/stairs.gif" width="200" alt="WonderDuck failing to climb low steps"><br><sub>Before training: Hiwonder's walk</sub> | Training task and test | None yet, ready to train |
@@ -133,7 +134,7 @@ git config core.hooksPath .githooks
 ## License and credit
 
 The dock, the bicycle, the go-kart, the soccer, headstand, stairs, picked-up,
-skateboard, swing, running, front flip and roller skating projects are by
+skateboard, swing, running, front flip, cartwheel and roller skating projects are by
 [dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
 please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.

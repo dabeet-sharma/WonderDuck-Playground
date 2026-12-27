@@ -66,8 +66,17 @@ def floor_forces(simulation):
     return feet, rest, parts
 
 
-def run(policy, test, seed, *, seconds=4., start=START, record=None):
-    """One attempt. Returns what happened."""
+def forward_turn(down, before):
+    """The trunk's turn since it was tipped forward by ``before``, and how far it is tipped now."""
+    tilt = pitch_of(down)[0]
+    return (tilt - before + math.pi) % TURN - math.pi, tilt
+
+
+def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL, turning=forward_turn):
+    """One attempt. Returns what happened.
+
+    ``skill`` is how many steps the policy is in charge, and ``turning`` measures the turn.
+    """
     rng = np.random.default_rng(seed)
     simulation = load(policy)
     model, data, root, trunk = simulation.model, simulation.data, simulation.root_qpos, simulation.trunk
@@ -92,12 +101,12 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None):
     data.qpos[root + 3:root + 7] = [1, roll / 2, pitch / 2, 0]
     data.qpos[root + 3:root + 7] /= np.linalg.norm(data.qpos[root + 3:root + 7])
     begin = round((start + rng.uniform(-.3, .3)) / CONTROL_DT)
-    before, turned, furthest, flown = pitch, 0., 0., 0.
+    before, turned, furthest, flown = turning(world_down(data.qpos[None, root + 3:root + 7]), 0.)[1], 0., 0., 0.
     stretch, longest, high, lowest_foot = 0., 0., 0., 0.
     rest_time, rest_peak, foot_peak, parts, late_parts = 0., 0., 0., set(), set()
     landed_at, power = None, []
     for step in range(round(seconds / CONTROL_DT)):
-        flipping = begin <= step < begin + SKILL
+        flipping = begin <= step < begin + skill
         simulation.session = simulation.flipping if flipping else simulation.standing
         simulation.clip_targets = True  # The robot's software holds targets inside the joints' travel.
         simulation.control_step()
@@ -105,9 +114,8 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None):
             simulation.physics_step()
             power.append(np.abs(data.ctrl * data.qvel[joints]).sum())
             feet, rest, touching = floor_forces(simulation)
-            tilt = pitch_of(world_down(data.qpos[None, root + 3:root + 7]))[0]
-            turned += (tilt - before + math.pi) % TURN - math.pi
-            before = tilt
+            change, before = turning(world_down(data.qpos[None, root + 3:root + 7]), before)
+            turned += change
             foot_peak, rest_peak = max(foot_peak, feet), max(rest_peak, rest)
             rest_time += PHYSICS_DT * (rest > 0)
             if feet == rest == 0.:

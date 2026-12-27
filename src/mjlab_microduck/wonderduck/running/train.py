@@ -47,12 +47,13 @@ class Critic(nn.Module):
         return self.net(x)[:, 0]
 
 
-def learn(task, actor, critic, args, *, warmup=0, save=export):
+def learn(task, actor, critic, args, *, warmup=0, save=export, mirror=.5):
     """Improve ``actor`` on ``task`` until ``args.minutes`` or ``args.iterations`` run out.
 
     The task gives ``observe``, ``restart`` and ``step``; what ``step`` puts in
     ``info["tracked"]`` goes to the log. With ``in_charge`` it says which robots the
-    policy moves at the moment, if not all. ``save`` writes the ONNX file.
+    policy moves at the moment, if not all. ``save`` writes the ONNX file. ``mirror`` is
+    how strongly left and right must be treated alike; 0 for a one-sided motion.
     """
     observation, privileged = task.observe()
     optimizer = torch.optim.Adam([*actor.parameters(), *critic.parameters()], lr=args.rate)
@@ -121,7 +122,7 @@ def learn(task, actor, critic, args, *, warmup=0, save=export):
                 mirror_loss = (mirrored - (mean[some].detach()[:, act_perm] * act_sign)).square().mean()
                 loss = value_loss
                 if iteration >= warmup:
-                    loss = loss + policy_loss - args.entropy * distribution.entropy().sum(1).mean() + .5 * mirror_loss
+                    loss = loss + policy_loss - args.entropy * distribution.entropy().sum(1).mean() + mirror * mirror_loss
                 optimizer.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(actor.parameters(), 1.)

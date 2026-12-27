@@ -17,7 +17,7 @@ from ..running.train import Critic, learn
 from .task import FlipTask
 
 
-def export(actor, path):
+def export(actor, path, task="front_flip"):
     """Write the ONNX file, marked as a skill that also touches the floor with its body."""
     export_policy(actor, path)
     model = onnx.load(str(path))
@@ -25,7 +25,7 @@ def export(actor, path):
         if entry.key == "collision_profile":
             entry.value = "ground"
         if entry.key == "task":
-            entry.value = "front_flip"
+            entry.value = task
     onnx.save(model, str(path))
 
 

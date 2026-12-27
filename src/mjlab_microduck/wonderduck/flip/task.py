@@ -70,7 +70,7 @@ class FlipTask:
         self.midair = midair  # Share of attempts that start in the air, part-way round.
         self.airborne_bonus, self.tidiness, self.floor_cost = airborne_bonus, tidiness, floor_cost
         self.follow = follow  # Pay for copying the take-off, while learning it.
-        self.takeoff = load_takeoff(self.pool.home, self.pool.limits) - self.pool.home
+        self.takeoff = self.load_example()
         self.action, self.before, self.joint_velocity = (np.zeros((n, 14)) for _ in range(3))
         self.gyro, self.down = np.zeros((n, 3)), np.zeros((n, 3))
         self.standing = standing_policy()
@@ -85,6 +85,10 @@ class FlipTask:
         self.recent = {}
         self.restart(np.arange(n))
         self.age[:] = self.rng.integers(0, 10, n)
+
+    def load_example(self):
+        """The motion to copy at first, as offsets from the home pose."""
+        return load_takeoff(self.pool.home, self.pool.limits) - self.pool.home
 
     def restart(self, ids):
         rng, n = self.rng, len(ids)

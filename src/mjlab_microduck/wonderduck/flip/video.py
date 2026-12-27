@@ -30,10 +30,10 @@ def between(motion, at):
     return value
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(description=__doc__, policy=POLICY, attempt=run, azimuth=100, end=2.3):
+    parser = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--policy", type=Path, default=POLICY)
+    parser.add_argument("--policy", type=Path, default=policy)
     parser.add_argument("--seed", type=int, default=FIRST_SEED)
     parser.add_argument("--seconds", type=float, default=3.5)
     parser.add_argument("--slow", type=float, default=5., help="how many times slower to show it again; 0 for not")
@@ -41,7 +41,7 @@ def main():
     args = parser.parse_args()
     width, height = args.size
     motion = []
-    print(run(args.policy, "flip", args.seed, seconds=args.seconds, start=.7, record=motion))
+    print(attempt(args.policy, "flip", args.seed, seconds=args.seconds, start=.7, record=motion))
     spec = mujoco.MjSpec.from_file(str(VISUAL_SCENE_XML))
     spec.visual.global_.offwidth, spec.visual.global_.offheight = width, height
     coarsen(spec)
@@ -51,7 +51,7 @@ def main():
     option.sitegroup[:] = 0
     order = list(np.arange(len(motion), dtype=float))
     if args.slow:
-        order += list(np.arange(.5 * FPS, 2.3 * FPS, 1 / args.slow))
+        order += list(np.arange(.5 * FPS, end * FPS, 1 / args.slow))
     ffmpeg = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}",
          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -60,7 +60,7 @@ def main():
     places = np.array(motion)[:, :2]
     camera = mujoco.MjvCamera()
     camera.lookat[:] = [*(places.min(0) + places.max(0)) / 2, .13]
-    camera.distance, camera.elevation, camera.azimuth = .95, -9, 100
+    camera.distance, camera.elevation, camera.azimuth = .95, -9, azimuth
     with mujoco.Renderer(model, height, width) as renderer:
         for at in order:
             data.qpos[:] = between(motion, at)
