@@ -2,7 +2,8 @@
 
 The duck stands sideways, as skaters do, with its left foot in front. Leaning
 the deck turns both axles through their tilted pivots, so the board steers like
-a real one. Lengths are in metres, masses in kilograms.
+a real one. Lengths are in metres, masses in kilograms. Sizes and masses follow
+the printable design in hardware/skateboard.
 """
 
 import math
@@ -16,6 +17,7 @@ WHEEL_WIDTH = .010
 WHEELBASE = .110
 TRACK = .048                   # Between the middles of the left and right wheel.
 PIVOT_TILT = math.radians(45)  # Of the steering axis: 1 degree of lean, 1 degree of steer.
+PIVOT_OFFSET = .005            # The steering axis passes this far from the axle, up and inward.
 TRUCK_STIFFNESS = .3           # Nm/rad for each truck. Softer turns tighter but holds the duck less well.
 MAX_STEER = .2                 # The pivots stop here, before the deck can touch a wheel.
 TRUCK_DAMPING = .004
@@ -23,7 +25,7 @@ TRUCK_DAMPING = .004
 # floor: 0.01 * 0.93 kg * 9.81 * wheel radius, shared by four wheels.
 BEARING_FRICTION = 2.5e-4      # Nm for each wheel.
 BEARING_DAMPING = 1e-6
-DECK_MASS, TRUCK_MASS, WHEEL_MASS = .065, .018, .007
+DECK_MASS, TRUCK_MASS, WHEEL_MASS = .0691, .0103, .0079
 MASS = DECK_MASS + 2 * TRUCK_MASS + 4 * WHEEL_MASS
 
 
@@ -62,6 +64,7 @@ def add_skateboard(spec, prefix=""):
         _weigh(truck, TRUCK_MASS, .014, TRACK, .014)
         truck.add_joint(name=f"{prefix}{name}_steer", type=mujoco.mjtJoint.mjJNT_HINGE,
                         axis=[math.cos(PIVOT_TILT), 0., end * math.sin(PIVOT_TILT)],
+                        pos=[-end * math.sin(PIVOT_TILT) * PIVOT_OFFSET, 0., math.cos(PIVOT_TILT) * PIVOT_OFFSET],
                         stiffness=TRUCK_STIFFNESS, damping=TRUCK_DAMPING, armature=1e-6,
                         range=[-MAX_STEER, MAX_STEER], limited=True)
         truck.add_geom(type=cylinder, size=[.0025, (TRACK - WHEEL_WIDTH) / 2, 0.],

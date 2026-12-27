@@ -1,0 +1,17 @@
+partdown 3
+part "Bolt" {
+  material "8.8 steel" (density: 7850 kg/m3)
+  color "#8f979e"
+  bought
+  designation "ISO 4762 M3 x {length:mm}"
+  param length = 20 mm in 10..70 mm "Length"
+  sketch head_plan on xy { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 3 mm)
+  sketch key_plan on head.end { key = ngon(6, across: 2.5 mm) }
+  key = cut(key_plan, depth: 1.5 mm)
+  sketch shank_plan on xy(0.5 mm) { shank = circle(d: 2.98 mm) }
+  shank = extrude(shank_plan, length + 0.5 mm, down: true)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The axle's nut, on the far side of the wheels.
+  frame axle_nut = place(origin: [0, 0, -58 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
