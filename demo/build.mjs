@@ -12,6 +12,8 @@ for (const path of ['index.html', 'style.css', 'src']) await cp(here(path), here
 for (const file of ['three.module.min.js', 'three.core.min.js'])
   await cp(here(`node_modules/three/build/${file}`), here(`site/vendor/${file}`));
 await cp(here('node_modules/three/LICENSE'), here('site/vendor/three-license.txt'));
+// From MuJoCo 3.10.0; its web package comes without them.
+await cp(here('licenses'), here('site/vendor'), { recursive: true });
 await cp(here('node_modules/@mujoco/mujoco/mujoco.js'), here('site/vendor/mujoco.js'));
 
 const files = [];
