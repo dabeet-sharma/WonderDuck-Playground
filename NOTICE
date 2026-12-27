@@ -95,8 +95,10 @@ Hannes von Essen / Vottivott) and stairs.gif (walking policy by Hiwonder).
 The browser demo in demo/ contains a simplified copy of Hiwonder's WonderDuck
 model (the scenes demo/assets/*.xml and shell.*), under CC BY-NC-SA 4.0, and
 Hiwonder's standing and walking policies in another file format
-(demo/assets/networks.bin), under the Apache License 2.0. The published page also
-includes MuJoCo (https://github.com/google-deepmind/mujoco, Apache License 2.0)
+(demo/assets/networks.bin), under the Apache License 2.0. demo/assets/moves.bin holds
+the running policy described above, and the front flip and cartwheel policies. The
+published page also includes MuJoCo (https://github.com/google-deepmind/mujoco,
+Apache License 2.0)
 and three.js (https://github.com/mrdoob/three.js, MIT License).
 
 The duck sounds in experiments/picked-up/media/picked-up.mp4 and
