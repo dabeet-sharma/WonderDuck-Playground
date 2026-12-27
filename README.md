@@ -11,11 +11,6 @@ two-legged robot duck.
 
 This is an independent project, not an official Hiwonder release.
 
-[![Simulated clips: docking, scoring a goal, getting mad when lifted, and a headstand balance test](media/highlights.webp)](media/highlights.mp4)
-
-**These clips are from simulation, not a real robot.** Docking is shown at twice
-its real speed. The animation at the top is an illustration.
-
 This repository starts from a copy of
 [`Hiwonder/wonderduck_rl`](https://github.com/Hiwonder/wonderduck_rl) at commit
 [`df35901`](https://github.com/Hiwonder/wonderduck_rl/commit/df3590176f3f8a04c9e9f8626b9d01ae184bd7ae)
