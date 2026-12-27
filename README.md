@@ -16,8 +16,8 @@ This repository starts from a copy of
 [`df35901`](https://github.com/Hiwonder/wonderduck_rl/commit/df3590176f3f8a04c9e9f8626b9d01ae184bd7ae)
 (December 15, 2026), which itself builds on Pollen Robotics'
 [`microduck_rl`](https://github.com/pollen-robotics/microduck_rl). See those
-projects for the original history and authors. The layout follows
-[Microduck Playground](https://github.com/Vottivott/microduck-playground).
+projects for the original history and authors. The layout and the repo itself were
+inspired by [Microduck Playground](https://github.com/Vottivott/microduck-playground).
 [NOTICE](NOTICE) lists what was changed.
 
 ## Skill library
