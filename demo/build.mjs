@@ -1,6 +1,6 @@
 // Put the page together in demo/site, ready for any static web host.
 //   npm ci && node build.mjs            compressed engine, for hosts such as GitHub Pages
-//   node build.mjs --plain              for hosts that refuse .gz files
+//   node build.mjs --plain              for hosts that refuse .gz and .bin files
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 
@@ -17,9 +17,11 @@ await cp(here('node_modules/@mujoco/mujoco/mujoco.js'), here('site/vendor/mujoco
 const files = [];
 async function add(name, source, file) {
   const content = await readFile(here(source)), gzip = !plain && !file.endsWith('.mp3');
-  const url = `data/${file}${gzip ? '.gz' : ''}`, data = gzip ? gzipSync(content, { level: 9 }) : content;
+  const base64 = plain && file.endsWith('.bin');
+  const url = `data/${file}${gzip ? '.gz' : base64 ? '.json' : ''}`;
+  const data = gzip ? gzipSync(content, { level: 9 }) : base64 ? Buffer.from(JSON.stringify(content.toString('base64'))) : content;
   await writeFile(here(`site/${url}`), data);
-  files.push({ name, url, bytes: data.length, gzip });
+  files.push({ name, url, bytes: data.length, gzip, base64 });
 }
 await add('engine', 'node_modules/@mujoco/mujoco/mujoco.wasm', 'mujoco.wasm');
 await add('scene', 'assets/scene.xml', 'scene.xml');

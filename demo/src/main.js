@@ -16,7 +16,7 @@ async function download() {
   const files = await (await fetch('files.json')).json();
   const total = files.reduce((sum, file) => sum + file.bytes, 0);
   let received = 0;
-  const load = async ({ name, url, gzip }) => {
+  const load = async ({ name, url, gzip, base64 }) => {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`${url}: ${response.status}`);
     let body = response.body.pipeThrough(new TransformStream({
@@ -27,7 +27,8 @@ async function download() {
       },
     }));
     if (gzip) body = body.pipeThrough(new DecompressionStream('gzip'));
-    return [name, await new Response(body).arrayBuffer()];
+    const data = await new Response(body).arrayBuffer();
+    return [name, base64 ? Uint8Array.from(atob(JSON.parse(text(data))), (c) => c.charCodeAt(0)).buffer : data];
   };
   return Object.fromEntries(await Promise.all(files.map(load)));
 }
