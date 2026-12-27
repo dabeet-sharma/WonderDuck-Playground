@@ -38,6 +38,7 @@ has run on a real robot yet.
 | [Balancing on a basketball](experiments/basketball/README.md) | Training task, adapted from Microduck Playground | None yet, ready to train |
 | [Riding a bicycle](experiments/bicycle/README.md) | Pedals, balances and steers a [printable bicycle](hardware/bicycle/README.md): upright in 400 of 400 rides with side wheels; without them 99 of 100, but 46 of 100 when shoved; bicycle not built yet | Not needed |
 | [Skateboarding](experiments/skateboard/README.md) | Balances and steers by leaning once the board rolls: upright in 88 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built | None yet, ready to train |
+| [Racing a go-kart](experiments/kart-racing/README.md) | Drives a [printable go-kart](hardware/wonderkart/README.md) with its feet, one pedal for each side: 30 of 30 runs of three laps finished, and a slower duck overtaken in 27 of 30 races, with contact in 7; kart not built yet | Not needed |
 | [Getting mad when picked up](experiments/picked-up/README.md) | Notices, kicks and calms down again | Not needed |
 
 [**Best trained policies**](policies/README.md) tracks the best score for each
@@ -131,7 +132,7 @@ git config core.hooksPath .githooks
 
 ## License and credit
 
-The dock, the bicycle, the soccer, headstand, stairs, picked-up and skateboard projects are by
+The dock, the bicycle, the go-kart, the soccer, headstand, stairs, picked-up and skateboard projects are by
 [dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
 please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.

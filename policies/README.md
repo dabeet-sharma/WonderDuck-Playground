@@ -16,7 +16,8 @@ without training for that skill, measured in simulation.
 | [Skateboarding](../experiments/skateboard/README.md) | None yet | – | 88/100 upright for 10 s, by a written program, but only once the board rolls | Carving down a 1 degree slope; a trained policy also has to push off by itself |
 
 The [dock](../hardware/wonderdock/README.md),
-[riding a bicycle](../experiments/bicycle/README.md) and
+[riding a bicycle](../experiments/bicycle/README.md),
+[racing a go-kart](../experiments/kart-racing/README.md) and
 [getting mad when picked up](../experiments/picked-up/README.md) run on written
 programs and the policies the robot comes with, so there is nothing to train for
 them.

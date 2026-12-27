@@ -1,0 +1,12 @@
+[
+{"seed": 300, "finished": true, "crashed": false, "seconds": 41.38, "lap_times": [13.22, 14.26, 13.9], "line_error": 0.0302, "furthest": 0.066, "slip": 0.0026, "overtook": false, "contact": 0.0, "passing_lane": 0.0},
+{"seed": 301, "finished": true, "crashed": false, "seconds": 42.38, "lap_times": [12.98, 14.5, 14.9], "line_error": 0.0307, "furthest": 0.075, "slip": 0.0028, "overtook": false, "contact": 0.0, "passing_lane": 0.0},
+{"seed": 302, "finished": true, "crashed": false, "seconds": 46.26, "lap_times": [15.38, 15.44, 15.44], "line_error": 0.0641, "furthest": 0.299, "slip": 0.0024, "overtook": false, "contact": 0.0, "passing_lane": 5.1},
+{"seed": 303, "finished": true, "crashed": false, "seconds": 47.98, "lap_times": [14.56, 15.72, 17.7], "line_error": 0.0298, "furthest": 0.064, "slip": 0.0023, "overtook": false, "contact": 0.0, "passing_lane": 0.0},
+{"seed": 304, "finished": true, "crashed": false, "seconds": 42.72, "lap_times": [12.92, 14.64, 15.16], "line_error": 0.0315, "furthest": 0.067, "slip": 0.0026, "overtook": false, "contact": 0.0, "passing_lane": 0.0},
+{"seed": 305, "finished": true, "crashed": false, "seconds": 44.8, "lap_times": [13.28, 15.78, 15.74], "line_error": 0.0333, "furthest": 0.071, "slip": 0.0026, "overtook": false, "contact": 0.0, "passing_lane": 0.0},
+{"seed": 306, "finished": true, "crashed": false, "seconds": 48.02, "lap_times": [13.9, 17.0, 17.12], "line_error": 0.0341, "furthest": 0.076, "slip": 0.0026, "overtook": false, "contact": 0.0, "passing_lane": 0.0},
+{"seed": 307, "finished": true, "crashed": false, "seconds": 45.16, "lap_times": [13.86, 15.36, 15.94], "line_error": 0.0311, "furthest": 0.073, "slip": 0.0025, "overtook": false, "contact": 0.0, "passing_lane": 0.0},
+{"seed": 308, "finished": true, "crashed": false, "seconds": 49.02, "lap_times": [15.34, 16.36, 17.32], "line_error": 0.0336, "furthest": 0.082, "slip": 0.0023, "overtook": false, "contact": 0.0, "passing_lane": 0.0},
+{"seed": 309, "finished": true, "crashed": false, "seconds": 46.96, "lap_times": [14.04, 16.2, 16.72], "line_error": 0.0285, "furthest": 0.07, "slip": 0.0024, "overtook": false, "contact": 0.0, "passing_lane": 0.0}
+]

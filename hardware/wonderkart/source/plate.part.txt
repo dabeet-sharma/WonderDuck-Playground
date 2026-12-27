@@ -1,0 +1,15 @@
+partdown 3
+part "Racing plate" {
+  material "PETG"
+  color "#d6249f"
+  made by print(walls: 3, infill: 30)
+  param number: count = 7 in 0..99 "Racing number"
+  // A plain bright rear panel, so that a duck behind can find this kart by its color.
+  sketch plan on xz(-70 mm) {
+    wing = rect(110 mm, 40 mm, center: [0, 108 mm], corner: 9 mm)
+  }
+  plate = extrude(plan, 3 mm)
+  screws = hole(plate.back, at: [[-12 mm, 108 mm], [12 mm, 108 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame print_bed = place(plate.front, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

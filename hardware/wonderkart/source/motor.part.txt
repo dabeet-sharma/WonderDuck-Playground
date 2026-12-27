@@ -1,0 +1,16 @@
+partdown 3
+part "Gear motor" {
+  // rough: outline of a 6 V, 100:1 N20 gear motor from its published sizes.
+  material "304 stainless"
+  mass 9.5 g
+  bought
+  designation "N20 gear motor, 6 V, 100:1, about 310 rpm, 3 mm D shaft"
+  color "#c9a227"
+  sketch box_plan on xy { gearbox = rect(12 mm, 10 mm) }
+  gearbox = extrude(box_plan, 9 mm, down: true)
+  sketch can_plan on xy(-8.9 mm) { can = circle(d: 12 mm) & rect(12 mm, 10 mm) }
+  can = extrude(can_plan, 17.1 mm, down: true)
+  sketch shaft_plan on gearbox.top { shaft = circle(d: 3 mm) - rect(4 mm, 2 mm, center: [0, 2 mm]) }
+  shaft = extrude(shaft_plan, 9 mm)
+  frame face = place(gearbox.top, at: [0, 0], x: [1, 0, 0])
+}

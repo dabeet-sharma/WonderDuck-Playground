@@ -1,0 +1,97 @@
+partdown 3
+part "Chassis" {
+  material "PETG"
+  color "#e2452b"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param floor_t = 4 mm in 3..6 mm "Floor thickness"
+  param axle_y = 55 mm in 50..60 mm "Rear axle behind the duck's hips"
+  param axle_z = 32 mm in 30..34 mm "Rear axle height"
+  param motor_gap = 0.4 mm in 0.2..0.8 mm "Play around each motor"
+  let fz = 8 mm + floor_t
+  // Front is toward -Y. The duck's hips are above the origin.
+  // The floor: narrow at the back for the wheels, wide for the legs, narrow at the front for the swivelling wheels.
+  sketch floor_plan on xy(8 mm) {
+    half = polygon([[-1 mm, 66 mm], [52.6 mm, 66 mm], [52.6 mm, 20 mm], [84 mm, 12 mm], [89 mm, 4 mm], [89 mm, -78 mm], [80 mm, -91 mm], [71 mm, -98 mm], [27 mm, -98 mm], [27 mm, -166 mm], [-1 mm, -166 mm]])
+    tub = round(half + mirror(half, across: y), 3 mm)
+    nose = round(path([-68 mm, -176 mm], arc([68 mm, -176 mm], through: [0, -181 mm]), line([68 mm, -169 mm]), arc([-68 mm, -169 mm], through: [0, -172 mm])), 3 mm)
+    nose_neck = rect(54 mm, 24 mm, center: [0, -160 mm])
+    outline = tub + nose + nose_neck
+  }
+  floor = extrude(floor_plan, floor_t)
+  // The bumper stands up, so walls and other karts meet it before the wheels.
+  sketch bumper_plan on xy(fz - 1 mm) { bar = round(path([-68 mm, -176 mm], arc([68 mm, -176 mm], through: [0, -181 mm]), line([68 mm, -169 mm]), arc([-68 mm, -169 mm], through: [0, -172 mm])), 3 mm) }
+  bumper = extrude(bumper_plan, 13 mm)
+  // The nose rises from the bumper to the hood.
+  sketch snout_side on yz { snout = path([-165 mm, fz - 1 mm], line([-165 mm, 46 mm]), spline([[-171 mm, 41 mm], [-175.5 mm, 32 mm], [-177 mm, fz - 1 mm]])) }
+  snout = extrude(snout_side, 46 mm, both: true)
+  // Side pods, clear of the duck's knees, stiffen the floor lengthways.
+  sketch pod_side on yz(82.5 mm) {
+    pod = path([10 mm, 9 mm], line([10 mm, 20 mm]), spline([[-6 mm, 31 mm], [-30 mm, 34 mm], [-58 mm, 29 mm], [-78 mm, 18 mm]]), line([-78 mm, 9 mm]))
+  }
+  pod = extrude(pod_side, 6.5 mm)
+  pod_right = mirror(pod, across: yz)
+  // The block that holds both motors, open at the top.
+  sketch axle_plan on xy(fz - 1 mm) { block = rect(105.2 mm, 22 mm, center: [0, axle_y]) }
+  axle = extrude(axle_plan, 27 mm)
+  // A motor drops in from above, gearbox outward. The seat clamps it down.
+  sketch motor_plan on xy(60 mm) { bay = rect(26.3 mm, 12 mm + motor_gap, center: [37 mm, axle_y]) }
+  motor_bay = cut(motor_plan, depth: 60 mm - axle_z + 5.1 mm)
+  sketch shaft_plan on xy(60 mm) { notch = rect(8 mm, 5 mm, center: [52 mm, axle_y]) }
+  shaft_notch = cut(shaft_plan, depth: 60 mm - axle_z + 2.5 mm)
+  motor_bay_right = mirror(motor_bay + shaft_notch, across: yz)
+  // Room between the motors for their wires and the switch.
+  sketch wire_plan on xy(60 mm) { room = rect(49 mm, 8 mm, center: [0, axle_y]) }
+  wire_room = cut(wire_plan, depth: 60 mm - 20 mm)
+  sketch wire_way_plan on xy(60 mm) { way = rect(18 mm, 24 mm, center: [0, axle_y - 8 mm]) }
+  wire_way = cut(wire_way_plan, depth: 60 mm - 20 mm)
+  // The nose bay holds the controller and the motor driver. The front beam closes it.
+  sketch bay_plan on xy(fz - 1 mm) { outer = rect(54 mm, 62 mm, center: [0, -135 mm], corner: 3 mm) }
+  bay = extrude(bay_plan, 43 mm)
+  sketch bay_room_plan on xy(54 mm) { room = rect(48 mm, 56 mm, center: [0, -135 mm]) }
+  bay_room = cut(bay_room_plan, depth: 54 mm - fz)
+  // Corner posts take the beam's screws.
+  sketch post_plan on xy(fz - 1 mm) { posts = repeat(rect(9 mm, 9 mm), at: mirrored([[20.5 mm, -110.5 mm], [20.5 mm, -159.5 mm]], across: y)) }
+  posts = extrude(post_plan, 43 mm)
+  beam_screws = hole(bay.top, at: mirrored([[20.5 mm, -110.5 mm], [20.5 mm, -159.5 mm]], across: y), d: 2.6 mm, depth: 14 mm)
+  // Bosses that bring each Hall sensor closer to its pedal's magnet.
+  sketch sensor_plan on xz(104.5 mm) { boss = rect(9 mm, 10 mm, center: [13.5 mm, 47 mm], corner: 1 mm) }
+  sensor_boss = extrude(sensor_plan, 4 mm, down: true)
+  sketch sensor_room_plan on xz(107.1 mm) { room = rect(4.6 mm, 14 mm, center: [13.5 mm, 49.5 mm]) }
+  sensor_room = cut(sensor_room_plan, depth: 5.4 mm)
+  sensor_right = mirror(sensor_boss, across: yz)
+  sensor_room_right = mirror(sensor_room, across: yz)
+  // Each pedal's return spring sits in a blind pocket.
+  sketch spring_wall_plan on xz(106 mm) { pad = circle(d: 10 mm, center: [-22 mm, 36 mm]) + circle(d: 10 mm, center: [22 mm, 36 mm]) }
+  spring_pads = extrude(spring_wall_plan, 5 mm)
+  sketch spring_plan on xz(109.5 mm) { spring = circle(d: 6.4 mm, center: [-22 mm, 36 mm]) + circle(d: 6.4 mm, center: [22 mm, 36 mm]) }
+  spring_pockets = cut(spring_plan, depth: 6 mm)
+  // Cables from the battery come in low.
+  sketch cable_plan on xz(108 mm) { slot = rect(14 mm, 9 mm, center: [0, 20 mm], corner: 2 mm) }
+  cable_way = cut(cable_plan, depth: 5 mm)
+  // USB of the controller, from the front, for loading the program.
+  sketch usb_plan on xz(180 mm) { slot = rect(12 mm, 7 mm, center: [0, 32 mm], corner: 2 mm) }
+  usb = cut(usb_plan, depth: 18 mm)
+  // Lugs for the pedal hinges.
+  sketch lug_plan on yz(26.5 mm) { lug = circle(d: 9 mm, center: [-93 mm, 17 mm]) + rect(9 mm, 8 mm, center: [-93 mm, 12.5 mm]) }
+  lug_in = extrude(lug_plan, 4 mm)
+  sketch lug_out_plan on yz(61.4 mm) { lug = circle(d: 9 mm, center: [-93 mm, 17 mm]) + rect(9 mm, 8 mm, center: [-93 mm, 12.5 mm]) }
+  lug_out = extrude(lug_out_plan, 4.6 mm)
+  sketch pin_plan on yz(66.5 mm) { pin = circle(d: 3.2 mm, center: [-93 mm, 17 mm]) }
+  pin_out = cut(pin_plan, depth: 6 mm)
+  sketch pin_in_plan on yz(32 mm) { pin = circle(d: 2.6 mm, center: [-93 mm, 17 mm]) }
+  pin_in = cut(pin_in_plan, depth: 8 mm)
+  lugs_right = mirror(lug_in + lug_out, across: yz)
+  pins_right = mirror(pin_out + pin_in, across: yz)
+  // Screws from below hold the seat and the steering console.
+  seat_screws = hole(floor.bottom, at: [[-26 mm, 24 mm], [26 mm, 24 mm], [-26 mm, -12 mm], [26 mm, -12 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  console_screw = hole(floor.bottom, at: [0, 50 mm], d: 3.4 mm, countersink_d: 6.4 mm)
+  frame print_bed = place(floor.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame kingpin_left = place(origin: [62 mm, -132 mm, 54 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame kingpin_right = place(origin: [-62 mm, -132 mm, 54 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle_left = place(origin: [53.4 mm, axle_y, axle_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle_right = place(origin: [-53.4 mm, axle_y, axle_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hinge_left = place(origin: [46 mm, -93 mm, 17 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_right = place(origin: [-46 mm, -93 mm, 17 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

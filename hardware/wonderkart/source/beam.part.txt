@@ -1,0 +1,32 @@
+partdown 3
+part "Front beam" {
+  material "PETG"
+  color "#e2452b"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param beam_t = 8 mm in 7..10 mm "Beam thickness"
+  // It closes the nose bay and carries both swivelling front wheels.
+  sketch plan on xy(54 mm) {
+    hood = rect(54 mm, 62 mm, center: [0, -135 mm], corner: 6 mm)
+    arm = slot(from: [0, -132 mm], to: [62 mm, -132 mm], width: 34 mm, end_width: 22 mm)
+    outline = round(hood + arm + mirror(arm, across: y), 5 mm)
+  }
+  beam = extrude(plan, beam_t)
+  // A raised hood gives the kart its nose, and room for the wires.
+  sketch hood_low on xy(61 mm) { outline = rect(46 mm, 54 mm, center: [0, -135 mm], corner: 8 mm) }
+  sketch hood_high on xy(70 mm) { outline = rect(30 mm, 26 mm, center: [0, -124 mm], corner: 8 mm) }
+  hood = loft([hood_low, hood_high])
+  sketch room_low on xy(53.9 mm) { outline = rect(28 mm, 40 mm, center: [0, -135 mm], corner: 5 mm) }
+  sketch room_high on xy(66 mm) { outline = rect(20 mm, 18 mm, center: [0, -126 mm], corner: 5 mm) }
+  room = cut(loft: [room_low, room_high])
+  soft_top = fillet(edges(beam.top, beam.sides), 2 mm)
+  // Two 623 bearings sit in each arm, one from above and one from below.
+  bearing_low = hole(beam.bottom, at: [[62 mm, 132 mm], [-62 mm, 132 mm]], d: 10.1 mm, depth: 2.9 mm)
+  bearing_high = hole(beam.top, at: [[62 mm, -132 mm], [-62 mm, -132 mm]], d: 10.1 mm, depth: 4 mm)
+  kingpins = hole(beam.bottom, at: [[62 mm, 132 mm], [-62 mm, 132 mm]], d: 7.5 mm)
+  screw_holes = hole(beam.bottom, at: [[20.5 mm, 110.5 mm], [-20.5 mm, 110.5 mm], [20.5 mm, 159.5 mm], [-20.5 mm, 159.5 mm]], d: 3.4 mm)
+  sketch head_plan on xy(80 mm) { heads = repeat(circle(d: 6.4 mm), at: mirrored([[20.5 mm, -110.5 mm], [20.5 mm, -159.5 mm]], across: y)) }
+  heads = cut(head_plan, depth: 21.5 mm)
+  frame print_bed = place(beam.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

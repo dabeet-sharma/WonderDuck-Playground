@@ -1,0 +1,14 @@
+partdown 3
+part "Rear tire" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#26282b"
+  made by print(walls: 3, infill: 20)
+  param tire_r = 32 mm in 31..34 mm "Tire radius"
+  // Stretches 1 % over the rim, between its two lips.
+  sketch section on yz { half = polygon([[27.7 mm, 5.2 mm], [tire_r - 1.5 mm, 5.2 mm], [tire_r, 7 mm], [tire_r, 22.6 mm], [tire_r - 1.5 mm, 24.4 mm], [27.7 mm, 24.4 mm]]) }
+  tire = revolve(section, axis: y)
+  sketch groove_plan on xy(30 mm) { grooves = spin(rect(2.4 mm, 1.6 mm, center: [tire_r - 0.4 mm, 0]), count: 30) }
+  grooves = cut(groove_plan, depth: 30 mm)
+  frame print_bed = place(tire.bottom, at: [0, 0])
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
