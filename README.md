@@ -14,8 +14,7 @@ This is an independent project, not an official Hiwonder release.
 its real speed. Footage of trained skills is coming later. The animation at the
 top is an illustration.
 
-**Most of the training code here is Hiwonder's work, not mine.** This repository
-starts from a copy of
+This repository starts from a copy of
 [`Hiwonder/wonderduck_rl`](https://github.com/Hiwonder/wonderduck_rl) at commit
 [`df35901`](https://github.com/Hiwonder/wonderduck_rl/commit/df3590176f3f8a04c9e9f8626b9d01ae184bd7ae)
 (December 15, 2026), which itself builds on Pollen Robotics'
