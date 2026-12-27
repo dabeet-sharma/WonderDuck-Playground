@@ -14,14 +14,18 @@ part "Chassis" {
   sketch floor_plan on xy(8 mm) {
     half = polygon([[-1 mm, 66 mm], [52.6 mm, 66 mm], [52.6 mm, 20 mm], [84 mm, 12 mm], [89 mm, 4 mm], [89 mm, -78 mm], [80 mm, -91 mm], [71 mm, -98 mm], [27 mm, -98 mm], [27 mm, -166 mm], [-1 mm, -166 mm]])
     tub = round(half + mirror(half, across: y), 3 mm)
-    nose = round(path([-68 mm, -176 mm], arc([68 mm, -176 mm], through: [0, -181 mm]), line([68 mm, -169 mm]), arc([-68 mm, -169 mm], through: [0, -172 mm])), 3 mm)
+    nose = round(path([-68 mm, -176 mm], arc([68 mm, -176 mm], through: [0, -181 mm]), line([68 mm, -167 mm]), arc([-68 mm, -167 mm], through: [0, -170 mm])), 3 mm)
     nose_neck = rect(54 mm, 24 mm, center: [0, -160 mm])
     outline = tub + nose + nose_neck
   }
   floor = extrude(floor_plan, floor_t)
   // The bumper stands up, so walls and other karts meet it before the wheels.
-  sketch bumper_plan on xy(fz - 1 mm) { bar = round(path([-68 mm, -176 mm], arc([68 mm, -176 mm], through: [0, -181 mm]), line([68 mm, -169 mm]), arc([-68 mm, -169 mm], through: [0, -172 mm])), 3 mm) }
+  sketch bumper_plan on xy(fz - 1 mm) { bar = round(path([-68 mm, -176 mm], arc([68 mm, -176 mm], through: [0, -181 mm]), line([68 mm, -167 mm]), arc([-68 mm, -167 mm], through: [0, -170 mm])), 3 mm) }
   bumper = extrude(bumper_plan, 13 mm)
+  // Gussets behind it, clear of the swivelling wheels.
+  sketch gusset_plan on xy(8 mm) { gusset = polygon([[20 mm, -152 mm], [27 mm, -152 mm], [54 mm, -168.5 mm], [54 mm, -172 mm], [20 mm, -172 mm]]) }
+  gusset = extrude(gusset_plan, 16 mm)
+  gusset_right = mirror(gusset, across: yz)
   // The nose rises from the bumper to the hood.
   sketch snout_side on yz { snout = path([-165 mm, fz - 1 mm], line([-165 mm, 46 mm]), spline([[-171 mm, 41 mm], [-175.5 mm, 32 mm], [-177 mm, fz - 1 mm]])) }
   snout = extrude(snout_side, 46 mm, both: true)
@@ -83,6 +87,9 @@ part "Chassis" {
   pin_in = cut(pin_in_plan, depth: 8 mm)
   lugs_right = mirror(lug_in + lug_out, across: yz)
   pins_right = mirror(pin_out + pin_in, across: yz)
+  // Two ribs run from the nose into the seat, for bumps from the front.
+  sketch rib_plan on xy(11 mm) { ribs = rect(4 mm, 110 mm, center: [20 mm, -50 mm]) + rect(4 mm, 110 mm, center: [-20 mm, -50 mm]) }
+  ribs = extrude(rib_plan, 16 mm)
   // Screws from below hold the seat and the steering console.
   seat_screws = hole(floor.bottom, at: [[-26 mm, 24 mm], [26 mm, 24 mm], [-26 mm, -12 mm], [26 mm, -12 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
   console_screw = hole(floor.bottom, at: [0, 50 mm], d: 3.4 mm, countersink_d: 6.4 mm)

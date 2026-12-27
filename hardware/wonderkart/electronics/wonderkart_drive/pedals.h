@@ -7,8 +7,8 @@
 struct PedalSettings {
   float dead = 0.12f, full = 0.95f;   // share of the learned travel where the motor starts, and where it is at full power
   float up_s = 0.3f, down_s = 0.1f;   // from off to full power, and back
-  float low_v = 0.10f, high_v = 3.20f;// outside this the sensor's wire is loose
-  uint32_t stuck_ms = 15000;          // a pressed pedal that is this still for this long is jammed
+  float low_v = 0.30f, high_v = 2.40f;// outside this a wire of the sensor is loose or shorted
+  uint32_t stuck_ms = 5000;           // a pressed pedal that is this still for this long is jammed
   float empty_v = 4.0f;               // four NiMH cells at 1.0 V each
 };
 
@@ -33,12 +33,14 @@ class Pedal {
       const float t = travel(volts);
       if (t < set.dead) { armed = true; moved = now; still = t; }
       if (fabsf(t - still) > 0.02f) { still = t; moved = now; }
-      if (now - moved > set.stuck_ms) armed = false;              // drives again once it has been released
+      if (now - moved > set.stuck_ms) armed = false, jammed = true;
+      if (t < set.dead) jammed = false;                            // drives again once it has been released
       if (armed && allowed) goal = fminf(fmaxf((t - set.dead) / (set.full - set.dead), 0), 1);
     }
     const float step = dt / (goal > duty ? set.up_s : set.down_s);
     duty += fminf(fmaxf(goal - duty, -step), step);
   }
+  bool jammed = false;                // the sketch then stops both wheels, so that the kart doesn't spin
   bool ok = true, armed = false;      // a pedal that is already down at switch-on does nothing until it is released
 
  private:

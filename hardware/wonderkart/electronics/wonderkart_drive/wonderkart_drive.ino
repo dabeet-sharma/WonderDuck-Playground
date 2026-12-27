@@ -52,9 +52,9 @@ void loop() {
     seen[i] = volts(HALL[i]);
     if (learner[i].update(now, seen[i], pedal[i].range) && pedal[i].learned())
       store.putBytes(i ? "right" : "left", &pedal[i].range, sizeof(PedalRange));
-    // A loose sensor or a pedal that was never learned stops both wheels, not one, so the kart doesn't spin.
+    // A loose sensor, a jammed pedal or one that was never learned stops both wheels, not one, so the kart doesn't spin.
   }
-  const bool ready = pedal[0].learned() && pedal[1].learned() && pedal[0].ok && pedal[1].ok && !learning && !guard.empty;
+  const bool ready = pedal[0].learned() && pedal[1].learned() && pedal[0].ok && pedal[1].ok && !pedal[0].jammed && !pedal[1].jammed && !learning && !guard.empty;
   for (int i = 0; i < 2; ++i) {
     pedal[i].update(now, dt, seen[i], ready);
     drive(i, learning ? 0 : pedal[i].duty);

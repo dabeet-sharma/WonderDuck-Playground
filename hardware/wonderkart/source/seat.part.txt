@@ -2,7 +2,7 @@ partdown 3
 part "Seat" {
   material "PETG"
   color "#f1ece0"
-  made by print(walls: 3, infill: 20)
+  made by print(walls: 4, infill: 20)
   or made by print(process: "SLS"), material "PA12"
   param seat_z = 55 mm in 50..60 mm "Height of the seat"
   param back_h = 72 mm in 50..85 mm "Height of the backrest"
@@ -13,13 +13,13 @@ part "Seat" {
   sketch pad_plan on xy(seat_z - 1 mm) { pad = rect(56 mm, 30 mm, center: [0, -3 mm], corner: 5 mm) }
   pad = extrude(pad_plan, 6 mm)
   // The engine deck reaches back over the motors.
-  sketch deck_plan on xy(38.2 mm) { deck = rect(80 mm, 34 mm, center: [0, 50 mm], corner: 3 mm) }
+  sketch deck_plan on xy(38.2 mm) { deck = rect(80 mm, 36 mm, center: [0, 51 mm], corner: 3 mm) }
   deck = extrude(deck_plan, seat_z - 38.2 mm)
   // A shaped backrest with side bolsters.
   sketch back_plan on xz(-61 mm) {
     shape = path([-40 mm, 50 mm], line([40 mm, 50 mm]), line([42 mm, 84 mm]), spline([[46 mm, 100 mm], [38 mm, 114 mm], [22 mm, seat_z + back_h]], smooth: start), line([-22 mm, seat_z + back_h]), spline([[-38 mm, 114 mm], [-46 mm, 100 mm], [-42 mm, 84 mm]], smooth: end))
   }
-  back = extrude(back_plan, 6 mm, down: true)
+  back = extrude(back_plan, 8 mm, down: true)
   sketch bolster_side on yz(35 mm) { wing = path([66 mm, 50 mm], line([36 mm, 50 mm]), line([36 mm, 60 mm]), spline([[45 mm, 74 mm], [56 mm, 84 mm], [66 mm, 88 mm]])) }
   bolster = extrude(bolster_side, 4.5 mm)
   bolster_right = mirror(bolster, across: yz)
@@ -29,11 +29,14 @@ part "Seat" {
   // The battery holder slides in from the front.
   sketch battery_plan on xz(31 mm) { room = rect(34 mm, 38 mm, center: [0, 30 mm]) }
   battery_room = cut(battery_plan, depth: 66 mm)
+  // The chassis ribs run into the box beside the battery.
+  sketch rib_plan on xz(31 mm) { slots = rect(5.6 mm, 16 mm, center: [19.6 mm, 19.6 mm]) + rect(5.6 mm, 16 mm, center: [-19.6 mm, 19.6 mm]) }
+  rib_slots = cut(rib_plan, depth: 37 mm)
   // Hollow deck for the wires and the switch in the back.
-  sketch wires_plan on xy(52 mm) { room = rect(26 mm, 34 mm, center: [0, 47 mm]) }
+  sketch wires_plan on xy(52 mm) { room = rect(26 mm, 36 mm, center: [0, 48 mm]) }
   wire_room = cut(wires_plan, depth: 20 mm)
   sketch switch_plan on xz(-63 mm) { slot = rect(13.6 mm, 8.8 mm, center: [0, 44.5 mm]) }
-  switch_hole = cut(switch_plan, depth: 5 mm)
+  switch_hole = cut(switch_plan, depth: 7 mm)
   // Ribs that press the motors into their bays.
   sketch clamp_plan on xy(37.1 mm) { ribs = rect(22 mm, 9 mm, center: [37 mm, 55 mm]) + rect(22 mm, 9 mm, center: [-37 mm, 55 mm]) }
   clamps = extrude(clamp_plan, 2 mm)

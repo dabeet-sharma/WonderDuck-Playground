@@ -3,7 +3,7 @@ part "Front wheel" {
   material "PETG"
   color "#f1ece0"
   made by print(walls: 3, infill: 25)
-  param wheel_d = 44 mm in 40..46 mm "Front wheel diameter"
+  param wheel_d = 40 mm in 38..42 mm "Front wheel diameter"
   sketch section on yz { half = polygon([[0, -7 mm], [wheel_d / 2 - 2.5 mm, -7 mm], [wheel_d / 2, -4.5 mm], [wheel_d / 2, 4.5 mm], [wheel_d / 2 - 2.5 mm, 7 mm], [0, 7 mm]]) }
   wheel = revolve(section, axis: y)
   // One 623 bearing goes in from each side.

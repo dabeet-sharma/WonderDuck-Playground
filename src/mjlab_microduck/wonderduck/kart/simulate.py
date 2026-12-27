@@ -24,8 +24,8 @@ PRINTED_PARTS = Path(__file__).resolve().parents[4] / "hardware/wonderkart/print
 PHYSICS_DT, CONTROL_STEPS = .005, 4
 SEAT_HEIGHT = .0915                # the duck's trunk origin above the floor, on 1 mm of foam
 WHEEL_RADIUS, HALF_TRACK, REAR_AXLE = .032, .0682, -.055
-PEDAL_TRAVEL = math.radians(11.)
-MASS = .53                         # printed parts, battery, motors, electronics and screws, without wheels and pedals
+PEDAL_TRAVEL = math.radians(10.)
+MASS = .555                        # printed parts, battery, motors, electronics and screws, without wheels and pedals
 LINES, PLATE = ((.03, .62, .25, 1.), (.08, .31, .86, 1.)), (.84, .14, .62, 1.)
 
 
@@ -76,13 +76,15 @@ def kart_spec(setup, plate, paint=None):
     _box(kart, "neck", (90, -27, 8), (166, 27, 54))
     _box(kart, "bumper", (169, -68, 8), (180, 68, 24))
     _box(kart, "beam", (121, -73, 54), (143, 73, 62))
+    for side, s in (("left", 1), ("right", -1)):
+        _box(kart, f"rib_{side}", (-5, 20 * s - 2, 12), (105, 20 * s + 2, 27))
     _box(kart, "hood", (112, -18, 62), (146, 18, 69))
     _box(kart, "axle", (-66, -50, 12), (-44, 50, 38))
     _box(kart, "seat_rear", (-61, -31, 38), (-15, 31, 56), **seat)
     _box(kart, "seat_front", (-12, -28, 50), (18, 28, 62), **seat)
     _box(kart, "seat_box", (-43, -31, 12), (30, 31, 50), rgba=seat["rgba"])
-    _box(kart, "seat_back", (-67, -42, 50), (-61, 42, 127), **seat)
-    _box(kart, "plate", (-70, -55, 88), (-67, 55, 128), rgba=plate)
+    _box(kart, "seat_back", (-69, -42, 50), (-61, 42, 127), **seat)
+    _box(kart, "plate", (-72, -55, 88), (-69, 55, 128), rgba=plate)
     _box(kart, "column", (40, -8, 40), (52, 8, 62), rgba=(.17, .18, .2, 1.))
     for side, s in (("left", 1), ("right", -1)):
         y = sorted((s * 35, s * 39.5))
@@ -104,16 +106,16 @@ def kart_spec(setup, plate, paint=None):
         _still(fork, .012, (-.005, 0., -.015), (2e-6, 2e-6, 2e-6))
         swivel = fork.add_joint(name=f"swivel_{side}", type=mujoco.mjtJoint.mjJNT_HINGE, axis=(0, 0, 1))
         swivel.damping, swivel.frictionloss = [2e-5, 0, 0], 2e-4
-        front = fork.add_body(name=f"front_{side}", pos=(-.010, 0., -.032))
+        front = fork.add_body(name=f"front_{side}", pos=(-.010, 0., -.034))
         _still(front, .018, (0., 0., 0.), (2.5e-6, 4.4e-6, 2.5e-6))
         roll = front.add_joint(name=f"front_{side}", type=mujoco.mjtJoint.mjJNT_HINGE, axis=(0, 1, 0))
         roll.frictionloss = 1e-4
-        front.add_geom(name=f"front_{side}", type=mujoco.mjtGeom.mjGEOM_ELLIPSOID, size=(.022, .0085, .022), density=0.,
+        front.add_geom(name=f"front_{side}", type=mujoco.mjtGeom.mjGEOM_ELLIPSOID, size=(.020, .0085, .020), density=0.,
                        friction=(.45, .0003, .0001), priority=1, condim=4, rgba=(.93, .92, .88, 1.))
         spec.add_exclude(bodyname1="kart", bodyname2=f"front_{side}")
         # The pedal, hinged at the floor, with its return spring.
         pedal = kart.add_body(name=f"pedal_{side}", pos=(.093, s * .046, .017))
-        _still(pedal, .010, (-.003, -s * .008, .028), (5e-6, 4e-6, 2e-6))
+        _still(pedal, .014, (-.003, -s * .008, .028), (5e-6, 4e-6, 2e-6))
         hinge = pedal.add_joint(name=f"pedal_{side}", type=mujoco.mjtJoint.mjJNT_HINGE, axis=(0, 1, 0), limited=True,
                                 range=(0, PEDAL_TRAVEL))
         # 0.45 N/mm at 19 mm from the hinge, squeezed 1 mm at rest.

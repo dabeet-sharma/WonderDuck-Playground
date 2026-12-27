@@ -8,7 +8,7 @@ import numpy as np
 from ..soccer.vision import Colour, SoccerVision, VisionCfg, find_blobs
 
 LANE_GAP = .30                              # the passing lane runs this far outside the home lane
-PLATE_HEIGHT, PLATE_REAR = .108, -.070      # centre of a kart's plate above the floor, and behind the duck's hips
+PLATE_HEIGHT, PLATE_REAR = .108, -.072      # centre of a kart's plate above the floor, and behind the duck's hips
 
 
 @dataclass
