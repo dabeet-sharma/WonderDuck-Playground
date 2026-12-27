@@ -2,28 +2,29 @@ partdown 3
 part "Swivel fork" {
   material "PETG"
   color "#f5c518"
-  made by print(walls: 4, infill: 60)
+  made by print(walls: 6, infill: 100)
   or made by print(process: "SLS"), material "PA12"
   param trail = 10 mm in 6..14 mm "Trail, which keeps the wheel pointing straight"
   // The origin is on the swivel axis, level with the beam's underside. The wheel trails toward +Y.
-  sketch crown_plan on xy(-8 mm) { crown = slot(from: [0, 0], to: [0, trail], width: 22 mm) }
-  crown = extrude(crown_plan, 6.3 mm)
+  sketch crown_plan on xy(-11.5 mm) { crown = slot(from: [0, 0], to: [0, trail], width: 22 mm) }
+  crown = extrude(crown_plan, 9.8 mm)
   // The lower bearing stands 1.1 mm out of the beam. A small M3 washer between it and the crown takes up the last 0.6 mm.
   sketch leg_plan on yz(8 mm) {
-    leg = polygon([[-9 mm, -2 mm], [trail + 9 mm, -2 mm], [trail + 6 mm, -32 mm], [trail - 6 mm, -32 mm]], corner: 2 mm) + circle(r: 6 mm, center: [trail, -32 mm])
+    leg = polygon([[-9 mm, -2 mm], [trail + 9 mm, -2 mm], [trail + 6 mm, -34 mm], [trail - 6 mm, -34 mm]], corner: 2 mm) + circle(r: 6 mm, center: [trail, -34 mm])
   }
   leg = extrude(leg_plan, 4 mm)
-  sketch rub_plan on yz(7.4 mm) { rub = circle(d: 5.4 mm, center: [trail, -32 mm]) }
+  sketch rub_plan on yz(7.4 mm) { rub = circle(d: 5.4 mm, center: [trail, -34 mm]) }
   rub = extrude(rub_plan, 2 mm)
   other_leg = mirror(leg + rub, across: yz)
   // An M3 x 25 screw is the axle: loose in one leg, threaded into the other.
-  sketch axle_plan on yz(20 mm) { axle = circle(d: 3.2 mm, center: [trail, -32 mm]) }
+  sketch axle_plan on yz(20 mm) { axle = circle(d: 3.2 mm, center: [trail, -34 mm]) }
   axle_loose = cut(axle_plan, depth: 20 mm)
-  sketch axle_tight_plan on yz { axle = circle(d: 2.6 mm, center: [trail, -32 mm]) }
+  sketch axle_tight_plan on yz { axle = circle(d: 2.6 mm, center: [trail, -34 mm]) }
   axle_tight = cut(axle_tight_plan, depth: 20 mm)
-  // The kingpin, an M3 x 20 screw, comes up from inside the fork.
-  kingpin = hole(crown.bottom, at: [0, 0], d: 3.2 mm, counterbore_d: 6.4 mm, counterbore_depth: 3.4 mm)
-  frame print_bed = place(crown.top, at: [0, 0])
+  // The kingpin, an M3 x 30 countersunk screw, comes up from inside the fork.
+  kingpin = hole(crown.bottom, at: [0, 0], d: 3.2 mm, countersink_d: 6.6 mm)
+  // It lies on one leg, so that no layer line crosses the legs or the crown. Print it with supports.
+  frame print_bed = place(origin: [12 mm, 10 mm, -20 mm], z: [1, 0, 0])
   frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame axle = place(origin: [0, trail, -32 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle = place(origin: [0, trail, -34 mm], z: [1, 0, 0], x: [0, 1, 0])
 }

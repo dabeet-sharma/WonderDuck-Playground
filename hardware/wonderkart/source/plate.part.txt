@@ -5,7 +5,7 @@ part "Racing plate" {
   made by print(walls: 3, infill: 30)
   param number: count = 7 in 0..99 "Racing number"
   // A plain bright rear panel, so that a duck behind can find this kart by its color.
-  sketch plan on xz(-70 mm) {
+  sketch plan on xz(-72 mm) {
     wing = rect(110 mm, 40 mm, center: [0, 108 mm], corner: 9 mm)
   }
   plate = extrude(plan, 3 mm)

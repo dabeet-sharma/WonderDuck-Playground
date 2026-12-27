@@ -32,10 +32,11 @@ int main() {
   k.run(hall(7), 200);  assert(fabsf(k.pedal.duty - 0.46f) < 0.05f);
   k.run(hall(9), 150);  assert(k.pedal.duty == 0);
 
-  k.run(hall(5), 16000); assert(k.pedal.duty == 0);                // jammed
-  k.run(hall(9), 100); k.run(hall(5), 500); assert(k.pedal.duty == 1);        // works again once released
+  k.run(hall(5), 6000); assert(k.pedal.duty == 0 && k.pedal.jammed);         // jammed
+  k.run(hall(9), 100); assert(!k.pedal.jammed); k.run(hall(5), 500); assert(k.pedal.duty == 1);        // works again once released
   k.run(0.0f, 200);     assert(k.pedal.duty == 0 && !k.pedal.ok);  // wire off
   k.run(3.3f, 200);     assert(k.pedal.duty == 0 && !k.pedal.ok);
+  k.run(2.6f, 200);     assert(k.pedal.duty == 0 && !k.pedal.ok);  // the board can't read above this
   k.run(hall(5), 200, false); assert(k.pedal.duty == 0);           // the other pedal's fault stops this one too
 
   Kart down = learned();

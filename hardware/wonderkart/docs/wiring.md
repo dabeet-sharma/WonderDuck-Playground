@@ -21,6 +21,7 @@ The 470 µF capacitor goes across VIN and GND at the DRV8833, with its stripe to
 | GPIO 3 | the middle of the two resistors |
 | GPIO 4, 5 | DRV8833 AIN1, AIN2: left motor |
 | GPIO 6, 7 | DRV8833 BIN1, BIN2: right motor |
+| GPIO 0 and GPIO 1, each | also 100 kohm to GND, so that a loose sensor wire reads as zero |
 | 3V3 | both Hall sensors' supply, and SLEEP on the DRV8833 if your board has that pin |
 
 - Left and right are the duck's own, as it sits in the kart.
@@ -28,8 +29,10 @@ The 470 µF capacitor goes across VIN and GND at the DRV8833, with its stripe to
 - Twist each motor's two wires together and keep them away from the sensors' wires.
 - **Never connect USB while the switch is on.** Both would feed the 5V pin. Take the kart's battery out or switch it off
   before you load the program.
-- The motors draw up to about 1.5 A each when they are blocked. The DRV8833 limits the current or gets hot, so don't
-  hold a wheel for more than a second.
+- **Put a 0.5 A resettable fuse in one wire of each motor.** Driving takes about 0.2 A for each, with short peaks up to
+  about 0.6 A in simulation. A blocked wheel takes about 1.2 A, which would overheat the motor in its plastic bay, and the
+  3 A fuse at the battery would not stop that. The small fuse gets warm and lets go within seconds, and works again when it
+  has cooled. Keep it off the plastic. Even so, don't hold a wheel.
 
 ## Load the program
 
@@ -47,8 +50,7 @@ Wheels in the air.
 3. Press the left pedal: the left wheel turns forward, faster the further you press. If it turns backward, swap that
    motor's two wires. If the right wheel turns, swap the two sensor wires.
 4. The same on the right.
-5. Pull off one sensor's output wire. Both wheels should stop. A loose wire can pick up a voltage that looks valid, so
-   if they don't, add a 100 kohm resistor from each sensor pin to GND.
+5. Pull off one sensor's output wire. Both wheels must stop. If they don't, check that sensor's 100 kohm resistor.
 6. If the learning fails (two short blinks again), the magnet is too far from the sensor or the wrong way round. The
    voltage should fall when the pedal is pressed. It is printed on the USB port: time, left and right sensor, left and
    right power, battery.
@@ -58,7 +60,8 @@ Wheels in the air.
 | steady | ready |
 | fast blink | learning the pedals |
 | slow blink | battery empty, below 4.0 V; charge it, then switch off and on |
-| two short blinks | pedals not learned, or a loose sensor |
+| two short blinks | pedals not learned, a loose sensor or a stuck pedal |
 
-A pedal that is down when the kart is switched on does nothing until it is released. A pedal held still for 15 seconds
-counts as stuck and stops its wheel until it is released.
+A pedal that is down when the kart is switched on does nothing until it is released. A pedal held still for 5 seconds
+counts as stuck and stops both wheels until it is released. That also ends the drive if the robot's software crashes
+with a foot on a pedal.

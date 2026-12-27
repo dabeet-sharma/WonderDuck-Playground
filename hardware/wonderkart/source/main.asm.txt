@@ -34,8 +34,8 @@ assembly "WonderKart" {
   joint tire_left_place = fixed(rim_left.hub, tire_left.hub, same_way: true)
   joint tire_right_place = fixed(rim_right.hub, tire_right.hub, same_way: true)
   // Positive presses the pedal, away from the seat.
-  joint press_left = revolute(chassis.hinge_left, pedal_left.hinge, same_way: true, limit: 0..11 deg, at: 0 deg)
-  joint press_right = revolute(chassis.hinge_right, pedal_right.hinge, limit: 0..11 deg, at: 0 deg)
+  joint press_left = revolute(chassis.hinge_left, pedal_left.hinge, same_way: true, limit: 0..10 deg, at: 0 deg)
+  joint press_right = revolute(chassis.hinge_right, pedal_right.hinge, limit: 0..10 deg, at: 0 deg)
   frame motor_left_at = place(origin: [50.1 mm, 55 mm, 32 mm], z: [1, 0, 0], x: [0, 1, 0])
   frame motor_right_at = place(origin: [-50.1 mm, 55 mm, 32 mm], z: [-1, 0, 0], x: [0, 1, 0])
   joint motor_left_place = fixed(motor_left_at, motor_left.face, same_way: true)
