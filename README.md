@@ -30,20 +30,20 @@ projects for the original history and authors. The layout follows
 These are made for this project. All results so far are from simulation; nothing
 has run on a real robot yet.
 
-| Skill | What works now | Best trained policy |
-| --- | --- | --- |
-| [Self-charging dock](hardware/wonderdock/README.md) | Finds the dock and parks itself in 98 of 100 tries; dock not built yet | Not needed |
-| [Running](experiments/running/README.md) | Runs at 1.09 m/s, 3.5 times the stock walk, with both feet leaving the ground; starts, stops and turns; upright in 399 of 400 runs | [Trained](policies/running/README.md) |
-| [Soccer](experiments/soccer/README.md) | Finds the goal and scores in 155 of 200 tries, with a steering program on Hiwonder's walking policy | None yet, ready to train |
-| [Headstand](experiments/headstand/README.md) | Holds the pose for 10 s when started upside down | None yet, ready to train |
-| [Stair climbing](experiments/stairs/README.md) | Training task and test | None yet, ready to train |
-| [Balancing on a basketball](experiments/basketball/README.md) | Training task, adapted from Microduck Playground | None yet, ready to train |
-| [Riding a bicycle](experiments/bicycle/README.md) | Pedals, balances and steers a [printable bicycle](hardware/bicycle/README.md): upright in 400 of 400 rides with side wheels; without them 99 of 100, but 46 of 100 when shoved; bicycle not built yet | Not needed |
-| [Skateboarding](experiments/skateboard/README.md) | Balances and steers a [printable board](hardware/skateboard/README.md) by leaning, once it rolls: upright in 89 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built yet | None yet, ready to train |
-| [Roller skating and racing](experiments/skating/README.md) | Skates on inline skates at about 0.7 m/s and races three other ducks: 148 of 160 finish two laps, with 1.4 bumps per race; skates not built yet | None yet, ready to train |
-| [Racing a go-kart](experiments/kart-racing/README.md) | Drives a [printable go-kart](hardware/wonderkart/README.md) with its feet, one pedal for each side: 30 of 30 runs of three laps finished, and a slower duck overtaken in 27 of 30 races, with contact in 9; kart not built yet | Not needed |
-| [Getting mad when picked up](experiments/picked-up/README.md) | Notices, kicks and calms down again | Not needed |
-| [Swinging on a swing](experiments/swing/README.md) | Pumps itself up on a [printable swing](hardware/swing/README.md) from a standstill to about 48 degrees each way, cleanly in 100 of 100 runs, and brakes again; swing not built yet | None yet, ready to train |
+| Skill | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GIF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What works now | Best trained policy |
+| --- | --- | --- | --- |
+| [Self-charging dock](hardware/wonderdock/README.md) | <img src="media/skills/dock.gif" width="200" alt="WonderDuck backing into its charging dock"> | Finds the dock and parks itself in 98 of 100 tries; dock not built yet | Not needed |
+| [Running](experiments/running/README.md) | <img src="media/skills/running.gif" width="200" alt="WonderDuck running"> | Runs at 1.09 m/s, 3.5 times the stock walk, with both feet leaving the ground; starts, stops and turns; upright in 399 of 400 runs | [Trained](policies/running/README.md) |
+| [Soccer](experiments/soccer/README.md) | <img src="media/skills/soccer.gif" width="200" alt="WonderDuck walking a ball into a goal"> | Finds the goal and scores in 155 of 200 tries, with a steering program on Hiwonder's walking policy | None yet, ready to train |
+| [Headstand](experiments/headstand/README.md) | <img src="media/skills/headstand.gif" width="200" alt="WonderDuck holding a headstand"> | Holds the pose for 10 s when started upside down | None yet, ready to train |
+| [Stair climbing](experiments/stairs/README.md) | <img src="media/skills/stairs.gif" width="200" alt="WonderDuck failing to climb low steps"><br><sub>Before training: Hiwonder's walk</sub> | Training task and test | None yet, ready to train |
+| [Balancing on a basketball](experiments/basketball/README.md) | <img src="media/skills/basketball.gif" width="200" alt="WonderDuck balancing on a basketball"><br><sub>Before training: Microduck's policy</sub> | Training task, adapted from Microduck Playground | None yet, ready to train |
+| [Riding a bicycle](experiments/bicycle/README.md) | <img src="media/skills/bicycle.gif" width="200" alt="WonderDuck riding a bicycle"> | Pedals, balances and steers a [printable bicycle](hardware/bicycle/README.md): upright in 400 of 400 rides with side wheels; without them 99 of 100, but 46 of 100 when shoved; bicycle not built yet | Not needed |
+| [Skateboarding](experiments/skateboard/README.md) | <img src="media/skills/skateboard.gif" width="200" alt="WonderDuck riding a skateboard"> | Balances and steers a [printable board](hardware/skateboard/README.md) by leaning, once it rolls: upright in 89 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built yet | None yet, ready to train |
+| [Roller skating and racing](experiments/skating/README.md) | <img src="media/skills/roller-skating.gif" width="200" alt="Four WonderDucks racing on roller skates"> | Skates on inline skates at about 0.7 m/s and races three other ducks: 148 of 160 finish two laps, with 1.4 bumps per race; skates not built yet | None yet, ready to train |
+| [Racing a go-kart](experiments/kart-racing/README.md) | <img src="media/skills/go-kart.gif" width="200" alt="Two WonderDucks racing go-karts"> | Drives a [printable go-kart](hardware/wonderkart/README.md) with its feet, one pedal for each side: 30 of 30 runs of three laps finished, and a slower duck overtaken in 27 of 30 races, with contact in 9; kart not built yet | Not needed |
+| [Getting mad when picked up](experiments/picked-up/README.md) | <img src="media/skills/picked-up.gif" width="200" alt="WonderDuck kicking while it is held in the air"> | Notices, kicks and calms down again | Not needed |
+| [Swinging on a swing](experiments/swing/README.md) | <img src="media/skills/swing.gif" width="200" alt="WonderDuck swinging on a swing"> | Pumps itself up on a [printable swing](hardware/swing/README.md) from a standstill to about 48 degrees each way, cleanly in 100 of 100 runs, and brakes again; swing not built yet | None yet, ready to train |
 
 [**Best trained policies**](policies/README.md) tracks the best score for each
 skill and what a new policy has to beat.
@@ -56,12 +56,12 @@ standing, picking up from the ground, and kicking with either foot.
 The best WonderDuck work by other people, tested here where possible. **None of
 this is mine**, so please credit its authors.
 
-| Project | By | What it does |
-| --- | --- | --- |
-| [Carpet walking](community/carpet-walking/README.md) | [frankfeigit](https://github.com/frankfeigit/wonderduck-carpet-walk) | Trained policy that stays up on thick and deep carpet in 80 of 80 simulated walks; Hiwonder's walking policy managed 11 |
-| [Dances and other skills](community/dances/README.md#released-dances) | [vplanes](https://huggingface.co/vplanes/wonderduck-policies) | 15 trained dances and clips, a forward roll and more, tried by the author on a real robot |
-| [Squat-kick dance](community/dances/README.md#squat-kick-training-task) | [Viam](https://github.com/viam-devrel/viam-wonderduck) | Training task for making your own dances |
-| [Flight kit](https://github.com/ZecousJ/WonderDuck-Flight) | [ZecousJ](https://github.com/ZecousJ) | Printable backpack with two propellers; its author says it has not flown yet |
+| Project | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GIF&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | By | What it does |
+| --- | --- | --- | --- |
+| [Carpet walking](community/carpet-walking/README.md) | <img src="media/skills/carpet-walking.gif" width="200" alt="WonderDuck walking on carpet"> | [frankfeigit](https://github.com/frankfeigit/wonderduck-carpet-walk) | Trained policy that stays up on thick and deep carpet in 80 of 80 simulated walks; Hiwonder's walking policy managed 11 |
+| [Dances and other skills](community/dances/README.md#released-dances) | <img src="media/skills/dances.gif" width="200" alt="WonderDuck dancing"> | [vplanes](https://huggingface.co/vplanes/wonderduck-policies) | 15 trained dances and clips, a forward roll and more, tried by the author on a real robot |
+| [Squat-kick dance](community/dances/README.md#squat-kick-training-task) | <img src="media/skills/squat-kick.gif" width="200" alt="WonderDuck doing a squat and a kick"><br><sub>The target moves, not a trained policy</sub> | [Viam](https://github.com/viam-devrel/viam-wonderduck) | Training task for making your own dances |
+| [Flight kit](https://github.com/ZecousJ/WonderDuck-Flight) | None yet | [ZecousJ](https://github.com/ZecousJ) | Printable backpack with two propellers; its author says it has not flown yet |
 
 See the [**full community list**](community/README.md) with licenses, sources
 and what was tested here.

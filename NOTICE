@@ -87,6 +87,11 @@ The picture and videos in media/ and experiments/ show Hiwonder's WonderDuck
 model and are under CC BY-NC-SA 4.0. Credit dabeet-sharma and Hiwonder. See
 LICENSE-WONDERDUCK-MODELS.md.
 
+Some of the clips in media/skills/ show other people's work on that model:
+carpet-walking.gif (policy by frankfeigit), dances.gif (policy by vplanes, dance by
+Pollen Robotics), squat-kick.gif (target motion by Viam), basketball.gif (policy by
+Hannes von Essen / Vottivott) and stairs.gif (walking policy by Hiwonder).
+
 The browser demo in demo/ contains a simplified copy of Hiwonder's WonderDuck
 model (demo/assets/scene.xml, race.xml and shell.*), under CC BY-NC-SA 4.0, and
 Hiwonder's standing and walking policies in another file format
