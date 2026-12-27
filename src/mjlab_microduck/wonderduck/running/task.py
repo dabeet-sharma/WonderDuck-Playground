@@ -141,7 +141,9 @@ class RunningTask:
         if len(due):
             self._new_commands(due)
         self.command += COMMAND_FILTER * (self.request - self.command)
-        info = dict(rewards=rewards, velocity=velocity, fell=fell)
+        sprinting = (self.request[:, 0] > 1.4) & (self.age > 100)
+        tracked = dict(sprint=velocity[sprinting, 0].mean() if sprinting.any() else 0.)
+        info = dict(rewards=rewards, velocity=velocity, fell=fell, tracked=tracked)
         return reward, fell, ended & ~fell, info
 
     def _rewards(self, action, velocity, down):

@@ -173,15 +173,16 @@ static double servo_update(const Pool* p, Env* e, const double* target) {
   return power;
 }
 
-// extra (per robot): foot force L R (peak), foot height L R, foot speed L R, touching parts, motor power
+// extra (per robot): foot force L R (peak), foot height L R, foot speed L R, touching parts, motor power,
+// force of the floor on anything but the feet (peak)
 void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, double* extra) {
 #pragma omp parallel for schedule(dynamic, 8)
   for (int i = 0; i < p->n; i++) {
     Env* e = p->env + i;
     mjModel* m = e->m;
     mjData* d = e->d;
-    double* x = extra + 8 * i;
-    mju_zero(x, 8);
+    double* x = extra + 9 * i;
+    mju_zero(x, 9);
     // Pushes and edits come in through the shared arrays.
     memcpy(d->qpos, qpos + m->nq * i, m->nq * sizeof(double));
     memcpy(d->qvel, qvel + m->nv * i, m->nv * sizeof(double));
@@ -191,7 +192,7 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
       e->head = (e->head + 1) % MAX_LAG;
       x[7] += servo_update(p, e, now) / p->substeps;
       mj_step(m, d);
-      double force[2] = {0, 0};
+      double force[2] = {0, 0}, other = 0;
       for (int c = 0; c < d->ncon; c++) {
         const mjContact* con = d->contact + c;
         if (con->efc_address < 0) continue;
@@ -202,10 +203,13 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
         }
         double f[6];
         mj_contactForce(m, d, c, f);
+        int foot = 0;
         for (int s = 0; s < 2; s++)
-          if (con->geom1 == p->foot_geom[s] || con->geom2 == p->foot_geom[s]) force[s] += f[0];
+          if (con->geom1 == p->foot_geom[s] || con->geom2 == p->foot_geom[s]) force[s] += f[0], foot = 1;
+        if (!foot) other += f[0];
       }
       for (int s = 0; s < 2; s++) x[s] = fmax(x[s], force[s]);
+      x[8] = fmax(x[8], other);
     }
     for (int s = 0; s < 2; s++) {
       double v[6];

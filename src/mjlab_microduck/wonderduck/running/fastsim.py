@@ -60,13 +60,13 @@ def lighten(spec):
     _keep_only_hulls(spec)
 
 
-def light_model():
-    """The model that infer_velocity.py replays walking policies with, made light."""
+def light_model(profile="walk"):
+    """The model that infer_velocity.py replays policies with, made light."""
     def customize(spec):
         lighten(spec)
         spec.memory = 2**20  # Room for contacts, per robot.
 
-    args = parse_args(["velocity", str(WALKING), "--collision-profile", "walk", "--kp-fw", "15"], replay=True)
+    args = parse_args(["velocity", str(WALKING), "--collision-profile", profile, "--kp-fw", "15"], replay=True)
     args.customize_scene = customize
     model, _, controller = build_model(args, None, None)
     return model, controller
@@ -79,9 +79,9 @@ def _pointer(array, kind=ctypes.c_double):
 class RobotPool:
     """``count`` robots. Joints are in the policy's order everywhere in Python."""
 
-    def __init__(self, count):
+    def __init__(self, count, profile="walk"):
         self.library = library = _library()
-        self.model, controller = light_model()
+        self.model, controller = light_model(profile)
         model, motor = self.model, controller.model
         joints = model.actuator_trnid[:, 0].astype(np.int32)
         self.to_policy = np.argsort(joints)  # policy joint -> actuator
@@ -101,7 +101,7 @@ class RobotPool:
         self.count = count
         self.qpos = np.tile(self.home_qpos, (count, 1))
         self.qvel = np.zeros((count, model.nv))
-        self.extra = np.zeros((count, 8))
+        self.extra = np.zeros((count, 9))
         self.head_body = model.body("head_roll").id
         integer = ctypes.c_int
         library.pool_new.restype = ctypes.c_void_p

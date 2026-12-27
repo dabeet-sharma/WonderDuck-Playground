@@ -10,6 +10,7 @@ current policy where there is one. All scores are measured in simulation.
 | Skill | Best trained policy | Its score | To beat | Test |
 | --- | --- | --- | --- | --- |
 | [Running](../experiments/running/README.md) | [December 27, 2026](running/README.md) | 1.09 m/s, 399/400 upright | The same; the stock walk does 0.31 m/s | 10 s straight, shoved, stopping and turning |
+| [Front flip](../experiments/front-flip/README.md) | [December 27, 2026](front-flip/README.md) | 100/100 landed | The same; then a landing on the feet alone, 2/100 now | One flip from standing, on random robots |
 | [Soccer](../experiments/soccer/README.md) | None yet | – | 152/200 goals, by the walking policy with a steering program | Told where the goal is, with camera limits |
 | [Headstand](../experiments/headstand/README.md) | None yet | – | 64/64 held for 10 s, but starting upside down | A trained policy also has to get up there from standing |
 | [Stair climbing](../experiments/stairs/README.md) | None yet | – | 0/20 climbs at 8 mm steps, by the released walking policy | Six steps, 120 mm deep |
