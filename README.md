@@ -9,8 +9,6 @@ Reinforcement-learning experiments, policies and printable hardware add-ons for
 the [Hiwonder WonderDuck](https://github.com/Hiwonder/wonderduck), a small
 two-legged robot duck.
 
-This is an independent project, not an official Hiwonder release.
-
 This repository starts from a copy of
 [`Hiwonder/wonderduck_rl`](https://github.com/Hiwonder/wonderduck_rl) at commit
 [`df35901`](https://github.com/Hiwonder/wonderduck_rl/commit/df3590176f3f8a04c9e9f8626b9d01ae184bd7ae)
