@@ -40,6 +40,7 @@ has run on a real robot yet.
 | [Skateboarding](experiments/skateboard/README.md) | Balances and steers a [printable board](hardware/skateboard/README.md) by leaning, once it rolls: upright in 89 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built yet | None yet, ready to train |
 | [Racing a go-kart](experiments/kart-racing/README.md) | Drives a [printable go-kart](hardware/wonderkart/README.md) with its feet, one pedal for each side: 30 of 30 runs of three laps finished, and a slower duck overtaken in 27 of 30 races, with contact in 7; kart not built yet | Not needed |
 | [Getting mad when picked up](experiments/picked-up/README.md) | Notices, kicks and calms down again | Not needed |
+| [Swinging on a swing](experiments/swing/README.md) | Pumps itself from a standstill to about 48 degrees each way, cleanly in 100 of 100 runs; swing not built yet | None yet, ready to train |
 
 [**Best trained policies**](policies/README.md) tracks the best score for each
 skill and what a new policy has to beat.
@@ -132,13 +133,15 @@ git config core.hooksPath .githooks
 
 ## License and credit
 
-The dock, the bicycle, the go-kart, the soccer, headstand, stairs, picked-up and skateboard projects are by
+The dock, the bicycle, the go-kart, the soccer, headstand, stairs, picked-up,
+skateboard and swing projects are by
 [dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
 please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.
 
-The basketball task is adapted from Microduck Playground, and the base code and
-robot models are by Hiwonder and Pollen Robotics. Credit them for those parts,
+The basketball task and the goals of the swing training task are adapted from
+Microduck Playground, and the base code and robot models are by Hiwonder and
+Pollen Robotics. Credit them for those parts,
 and the authors in [Community](community/README.md) for theirs.
 
 Code is licensed under [Apache-2.0](LICENSE). The

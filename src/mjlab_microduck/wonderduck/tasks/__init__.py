@@ -189,6 +189,19 @@ register_mjlab_task(
     runner_cls=WonderduckOnPolicyRunner,
 )
 
+# Swing
+from .wonderduck_swing_env_cfg import make_swing_config
+
+_swing_env, _swing_agent = make_swing_config()
+_swing_play_env, _ = make_swing_config(play=True)
+register_mjlab_task(
+    task_id="Mjlab-Swing-Wonderduck",
+    env_cfg=_swing_env,
+    play_env_cfg=_swing_play_env,
+    rl_cfg=_swing_agent,
+    runner_cls=WonderduckOnPolicyRunner,
+)
+
 if (any(arg.startswith('Mjlab-') and arg.endswith('-Wonderduck') for arg in sys.argv[1:])
         and any(arg.split('=', 1)[0] == '--init-checkpoint' for arg in sys.argv[1:])):
     # With ``python -m``, mjlab discovers plugins before argv[0] names train.py.

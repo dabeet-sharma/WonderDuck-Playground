@@ -16,6 +16,8 @@ def training_contact_profile(spec_factory):
         "get_wonderduck_walk_spec": "walk",
         "get_wonderduck_contact_spec": "ground",
         "get_full_contact_spec": "full",
+        "get_swing_spec": "full",
+        "get_swing_display_spec": "full",
     }
     name = spec_factory.__name__
     if name not in profiles:
