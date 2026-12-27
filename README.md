@@ -20,7 +20,7 @@ projects for the original history and authors. The layout follows
 [Microduck Playground](https://github.com/Vottivott/microduck-playground).
 [NOTICE](NOTICE) lists what was changed.
 
-## My skills
+## Skill library
 
 These are made for this project. All results so far are from simulation; nothing
 has run on a real robot yet.
