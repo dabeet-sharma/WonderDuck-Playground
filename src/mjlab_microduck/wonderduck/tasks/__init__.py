@@ -176,6 +176,19 @@ for _path in list_dances():
         runner_cls=WonderduckOnPolicyRunner,
     )
 
+# Roller skating
+from .wonderduck_skating_env_cfg import make_skating_config
+
+_skating_env, _skating_agent = make_skating_config()
+_skating_play_env, _ = make_skating_config(play=True)
+register_mjlab_task(
+    task_id="Mjlab-Skating-Flat-Wonderduck",
+    env_cfg=_skating_env,
+    play_env_cfg=_skating_play_env,
+    rl_cfg=_skating_agent,
+    runner_cls=WonderduckOnPolicyRunner,
+)
+
 # Skateboard
 from .wonderduck_skateboard_env_cfg import make_skateboard_config
 

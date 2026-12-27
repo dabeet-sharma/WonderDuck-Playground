@@ -18,6 +18,7 @@ def training_contact_profile(spec_factory):
         "get_full_contact_spec": "full",
         "get_swing_spec": "full",
         "get_swing_display_spec": "full",
+        "get_skating_spec": "ground",  # With skates added; skating.rink puts them on for replay.
     }
     name = spec_factory.__name__
     if name not in profiles:

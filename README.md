@@ -40,6 +40,7 @@ has run on a real robot yet.
 | [Balancing on a basketball](experiments/basketball/README.md) | Training task, adapted from Microduck Playground | None yet, ready to train |
 | [Riding a bicycle](experiments/bicycle/README.md) | Pedals, balances and steers a [printable bicycle](hardware/bicycle/README.md): upright in 400 of 400 rides with side wheels; without them 99 of 100, but 46 of 100 when shoved; bicycle not built yet | Not needed |
 | [Skateboarding](experiments/skateboard/README.md) | Balances and steers a [printable board](hardware/skateboard/README.md) by leaning, once it rolls: upright in 89 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built yet | None yet, ready to train |
+| [Roller skating and racing](experiments/skating/README.md) | Skates on inline skates at about 0.7 m/s and races three other ducks: 148 of 160 finish two laps, with 1.4 bumps per race; skates not built yet | None yet, ready to train |
 | [Racing a go-kart](experiments/kart-racing/README.md) | Drives a [printable go-kart](hardware/wonderkart/README.md) with its feet, one pedal for each side: 30 of 30 runs of three laps finished, and a slower duck overtaken in 27 of 30 races, with contact in 9; kart not built yet | Not needed |
 | [Getting mad when picked up](experiments/picked-up/README.md) | Notices, kicks and calms down again | Not needed |
 | [Swinging on a swing](experiments/swing/README.md) | Pumps itself up on a [printable swing](hardware/swing/README.md) from a standstill to about 48 degrees each way, cleanly in 100 of 100 runs, and brakes again; swing not built yet | None yet, ready to train |
@@ -136,7 +137,7 @@ git config core.hooksPath .githooks
 ## License and credit
 
 The dock, the bicycle, the go-kart, the soccer, headstand, stairs, picked-up,
-skateboard, swing and running projects are by
+skateboard, swing, running and roller skating projects are by
 [dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
 please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.

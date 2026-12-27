@@ -16,6 +16,7 @@ current policy where there is one. All scores are measured in simulation.
 | [Basketball](../experiments/basketball/README.md) | None yet | – | 1.6% still up after 10 s, by Microduck's policy unchanged | Balancing on a basketball |
 | [Skateboarding](../experiments/skateboard/README.md) | None yet | – | 89/100 upright for 10 s, by a written program, but only once the board rolls | Carving down a 1 degree slope; a trained policy also has to push off by itself |
 | [Swing](../experiments/swing/README.md) | None yet | – | 48.1 degrees each way and 100/100 clean runs, by the pumping controller | 60 s from a standstill |
+| [Roller skating](../experiments/skating/README.md) | None yet | – | 148/160 ducks finish a two-lap race of four, by a written program | `evaluate race` on seeds 5000–5039; the test can't run a trained policy yet |
 
 The [dock](../hardware/wonderdock/README.md),
 [riding a bicycle](../experiments/bicycle/README.md),

@@ -1,0 +1,2020 @@
+{
+ "summary": {
+  "races": 40,
+  "finished": {
+   "count": 127,
+   "of": 160,
+   "rate": 0.794,
+   "interval_95": [
+    0.725,
+    0.849
+   ]
+  },
+  "fell": 21,
+  "left_track": 3,
+  "winner_seconds": {
+   "median": 28.9,
+   "p10": 25.06,
+   "p90": 31.38
+  },
+  "contacts_per_race": 11.05,
+  "passes_per_race": 1.43
+ },
+ "attempts": [
+  {
+   "seed": 5000,
+   "places": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "ranking": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "seconds": 20.34,
+   "finish": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out": [
+    "fell",
+    "fell",
+    "fell",
+    "fell"
+   ],
+   "out_time": [
+    16.08,
+    4.38,
+    18.52,
+    20.34
+   ],
+   "metres": [
+    11.7,
+    0.53,
+    11.55,
+    11.41
+   ],
+   "contacts": 7,
+   "passes": []
+  },
+  {
+   "seed": 5001,
+   "places": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "ranking": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "seconds": 31.16,
+   "finish": [
+    25.7,
+    27.22,
+    31.04,
+    31.16
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    24.61,
+    24.44,
+    22.27,
+    22.17
+   ],
+   "contacts": 6,
+   "passes": [
+    [
+     5.06,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "seed": 5002,
+   "places": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "ranking": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "seconds": 31.52,
+   "finish": [
+    31.52,
+    27.06,
+    26.36,
+    29.56
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.18,
+    24.51,
+    24.56,
+    23.75
+   ],
+   "contacts": 0,
+   "passes": [
+    [
+     4.3,
+     2,
+     0
+    ],
+    [
+     4.4,
+     1,
+     3
+    ],
+    [
+     5.58,
+     1,
+     0
+    ],
+    [
+     12.22,
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5003,
+   "places": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "ranking": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "seconds": 44.8,
+   "finish": [
+    44.8,
+    31.02,
+    31.16,
+    32.02
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.18,
+    23.71,
+    23.64,
+    23.62
+   ],
+   "contacts": 15,
+   "passes": [
+    [
+     22.98,
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5004,
+   "places": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ranking": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "seconds": 48.84,
+   "finish": [
+    24.64,
+    30.22,
+    30.4,
+    48.84
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    24.85,
+    24.4,
+    24.34,
+    22.17
+   ],
+   "contacts": 5,
+   "passes": []
+  },
+  {
+   "seed": 5005,
+   "places": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "ranking": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "seconds": 39.62,
+   "finish": [
+    27.28,
+    24.52,
+    32.88,
+    39.62
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    24.41,
+    24.63,
+    23.66,
+    22.18
+   ],
+   "contacts": 0,
+   "passes": []
+  },
+  {
+   "seed": 5006,
+   "places": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "ranking": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "seconds": 36.98,
+   "finish": [
+    36.98,
+    31.34,
+    30.82,
+    30.64
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.17,
+    24.21,
+    24.51,
+    24.57
+   ],
+   "contacts": 7,
+   "passes": [
+    [
+     5.98,
+     3,
+     0
+    ],
+    [
+     12.08,
+     2,
+     0
+    ],
+    [
+     25.14,
+     3,
+     1
+    ],
+    [
+     25.8,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "seed": 5007,
+   "places": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "ranking": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "seconds": 34.88,
+   "finish": [
+    33.66,
+    33.96,
+    24.5,
+    34.88
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.95,
+    22.79,
+    24.45,
+    22.18
+   ],
+   "contacts": 8,
+   "passes": [
+    [
+     4.56,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "seed": 5008,
+   "places": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "ranking": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "seconds": 70.36,
+   "finish": [
+    65.38,
+    null,
+    70.36,
+    26.52
+   ],
+   "out": [
+    null,
+    "fell",
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    6.04,
+    null,
+    null
+   ],
+   "metres": [
+    23.95,
+    1.73,
+    22.17,
+    24.76
+   ],
+   "contacts": 11,
+   "passes": []
+  },
+  {
+   "seed": 5009,
+   "places": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "ranking": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "seconds": 60.62,
+   "finish": [
+    33.34,
+    60.62,
+    34.62,
+    33.18
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    24.04,
+    22.18,
+    23.99,
+    23.98
+   ],
+   "contacts": 27,
+   "passes": [
+    [
+     8.28,
+     0,
+     1
+    ],
+    [
+     10.1,
+     3,
+     1
+    ],
+    [
+     11.06,
+     3,
+     0
+    ],
+    [
+     13.38,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "seed": 5010,
+   "places": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "ranking": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "seconds": 36.9,
+   "finish": [
+    32.74,
+    31.18,
+    25.84,
+    36.9
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    24.28,
+    24.22,
+    24.45,
+    22.17
+   ],
+   "contacts": 1,
+   "passes": [
+    [
+     7.42,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5011,
+   "places": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "ranking": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "seconds": 32.1,
+   "finish": [
+    31.5,
+    30.9,
+    32.1,
+    30.68
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.65,
+    23.14,
+    22.17,
+    23.32
+   ],
+   "contacts": 5,
+   "passes": [
+    [
+     4.84,
+     3,
+     0
+    ],
+    [
+     5.24,
+     1,
+     2
+    ],
+    [
+     11.86,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5012,
+   "places": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "ranking": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "seconds": 34.8,
+   "finish": [
+    34.8,
+    28.34,
+    33.32,
+    25.66
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.18,
+    24.48,
+    23.58,
+    24.67
+   ],
+   "contacts": 13,
+   "passes": [
+    [
+     3.16,
+     3,
+     0
+    ],
+    [
+     10.4,
+     3,
+     1
+    ],
+    [
+     28.62,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5013,
+   "places": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "ranking": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "seconds": 36.88,
+   "finish": [
+    36.72,
+    31.48,
+    36.88,
+    31.3
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.27,
+    24.01,
+    22.17,
+    23.33
+   ],
+   "contacts": 21,
+   "passes": []
+  },
+  {
+   "seed": 5014,
+   "places": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "ranking": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "seconds": 119.98,
+   "finish": [
+    null,
+    null,
+    null,
+    26.42
+   ],
+   "out": [
+    null,
+    "fell",
+    "fell",
+    null
+   ],
+   "out_time": [
+    null,
+    4.86,
+    36.32,
+    null
+   ],
+   "metres": [
+    12.21,
+    0.92,
+    12.31,
+    24.74
+   ],
+   "contacts": 7,
+   "passes": [
+    [
+     4.4,
+     3,
+     0
+    ],
+    [
+     36.1,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5015,
+   "places": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "ranking": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "seconds": 119.98,
+   "finish": [
+    null,
+    null,
+    null,
+    42.54
+   ],
+   "out": [
+    "fell",
+    null,
+    "fell",
+    null
+   ],
+   "out_time": [
+    10.46,
+    null,
+    10.28,
+    null
+   ],
+   "metres": [
+    5.81,
+    16.73,
+    5.94,
+    22.77
+   ],
+   "contacts": 6,
+   "passes": [
+    [
+     10.26,
+     2,
+     0
+    ],
+    [
+     33.74,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "seed": 5016,
+   "places": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "ranking": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "seconds": 32.46,
+   "finish": [
+    32.46,
+    29.76,
+    30.94,
+    31.1
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.18,
+    23.88,
+    23.36,
+    23.21
+   ],
+   "contacts": 12,
+   "passes": [
+    [
+     4.34,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "seed": 5017,
+   "places": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "ranking": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "seconds": 107.48,
+   "finish": [
+    107.48,
+    null,
+    31.78,
+    32.06
+   ],
+   "out": [
+    null,
+    "fell",
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    25.7,
+    null,
+    null
+   ],
+   "metres": [
+    22.17,
+    17.15,
+    23.53,
+    23.31
+   ],
+   "contacts": 27,
+   "passes": [
+    [
+     7.38,
+     0,
+     1
+    ],
+    [
+     25.64,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5018,
+   "places": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "ranking": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "seconds": 41.7,
+   "finish": [
+    29.22,
+    35.54,
+    34.56,
+    41.7
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    24.43,
+    23.18,
+    23.64,
+    22.17
+   ],
+   "contacts": 1,
+   "passes": [
+    [
+     3.8,
+     1,
+     3
+    ],
+    [
+     4.68,
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "seed": 5019,
+   "places": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "ranking": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "seconds": 33.76,
+   "finish": [
+    33.62,
+    33.38,
+    28.32,
+    33.76
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.29,
+    22.43,
+    24.56,
+    22.17
+   ],
+   "contacts": 5,
+   "passes": [
+    [
+     4.94,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "seed": 5020,
+   "places": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "ranking": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "seconds": 35.16,
+   "finish": [
+    31.22,
+    35.16,
+    33.6,
+    34.94
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    23.95,
+    22.18,
+    23.28,
+    22.32
+   ],
+   "contacts": 6,
+   "passes": []
+  },
+  {
+   "seed": 5021,
+   "places": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "ranking": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "seconds": 29.84,
+   "finish": [
+    29.58,
+    29.44,
+    29.72,
+    29.84
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.43,
+    22.56,
+    22.32,
+    22.18
+   ],
+   "contacts": 17,
+   "passes": []
+  },
+  {
+   "seed": 5022,
+   "places": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "ranking": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "seconds": 33.06,
+   "finish": [
+    32.72,
+    24.66,
+    30.38,
+    33.06
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.46,
+    24.63,
+    24.08,
+    22.17
+   ],
+   "contacts": 9,
+   "passes": [
+    [
+     6.34,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5023,
+   "places": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "ranking": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "seconds": 32.94,
+   "finish": [
+    32.44,
+    32.94,
+    32.74,
+    26.14
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.4,
+    22.17,
+    22.26,
+    24.42
+   ],
+   "contacts": 18,
+   "passes": [
+    [
+     4.0,
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5024,
+   "places": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "ranking": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "seconds": 37.9,
+   "finish": [
+    37.9,
+    27.12,
+    32.02,
+    37.56
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.18,
+    24.6,
+    23.82,
+    22.36
+   ],
+   "contacts": 15,
+   "passes": [
+    [
+     3.3,
+     1,
+     3
+    ],
+    [
+     14.48,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "seed": 5025,
+   "places": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "ranking": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "seconds": 34.38,
+   "finish": [
+    34.38,
+    28.66,
+    32.02,
+    28.94
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.17,
+    24.24,
+    23.78,
+    24.31
+   ],
+   "contacts": 4,
+   "passes": [
+    [
+     4.24,
+     3,
+     0
+    ],
+    [
+     13.44,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5026,
+   "places": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "ranking": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "seconds": 35.98,
+   "finish": [
+    30.88,
+    35.78,
+    35.98,
+    31.8
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    23.82,
+    22.3,
+    22.18,
+    24.09
+   ],
+   "contacts": 10,
+   "passes": [
+    [
+     5.56,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "seed": 5027,
+   "places": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "ranking": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "seconds": 119.98,
+   "finish": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out": [
+    null,
+    null,
+    "left the track",
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    11.08,
+    null
+   ],
+   "metres": [
+    13.62,
+    13.33,
+    2.48,
+    13.47
+   ],
+   "contacts": 23,
+   "passes": [
+    [
+     5.26,
+     2,
+     1
+    ],
+    [
+     6.44,
+     0,
+     3
+    ],
+    [
+     7.38,
+     2,
+     3
+    ],
+    [
+     8.44,
+     3,
+     2
+    ],
+    [
+     9.3,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "seed": 5028,
+   "places": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "ranking": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "seconds": 32.94,
+   "finish": [
+    32.94,
+    31.62,
+    30.82,
+    30.62
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.18,
+    23.22,
+    23.51,
+    23.67
+   ],
+   "contacts": 7,
+   "passes": [
+    [
+     5.66,
+     1,
+     0
+    ],
+    [
+     9.46,
+     0,
+     1
+    ],
+    [
+     10.96,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5029,
+   "places": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "ranking": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "seconds": 31.48,
+   "finish": [
+    28.1,
+    29.48,
+    31.36,
+    31.48
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    24.16,
+    23.63,
+    22.28,
+    22.17
+   ],
+   "contacts": 4,
+   "passes": [
+    [
+     5.08,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "seed": 5030,
+   "places": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "ranking": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "seconds": 119.98,
+   "finish": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out": [
+    "fell",
+    "fell",
+    "fell",
+    null
+   ],
+   "out_time": [
+    48.76,
+    14.56,
+    18.38,
+    null
+   ],
+   "metres": [
+    21.34,
+    10.47,
+    10.49,
+    21.48
+   ],
+   "contacts": 14,
+   "passes": []
+  },
+  {
+   "seed": 5031,
+   "places": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "ranking": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "seconds": 31.74,
+   "finish": [
+    31.5,
+    26.56,
+    26.74,
+    31.74
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.39,
+    24.64,
+    24.61,
+    22.17
+   ],
+   "contacts": 9,
+   "passes": [
+    [
+     3.86,
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "seed": 5032,
+   "places": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "ranking": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "seconds": 62.12,
+   "finish": [
+    31.38,
+    null,
+    null,
+    62.12
+   ],
+   "out": [
+    null,
+    "left the track",
+    "left the track",
+    null
+   ],
+   "out_time": [
+    null,
+    21.44,
+    11.76,
+    null
+   ],
+   "metres": [
+    23.79,
+    11.17,
+    5.28,
+    22.17
+   ],
+   "contacts": 11,
+   "passes": [
+    [
+     3.74,
+     0,
+     3
+    ]
+   ]
+  },
+  {
+   "seed": 5033,
+   "places": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "ranking": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "seconds": 31.64,
+   "finish": [
+    29.22,
+    29.46,
+    31.64,
+    29.6
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    23.9,
+    23.89,
+    22.17,
+    23.81
+   ],
+   "contacts": 12,
+   "passes": [
+    [
+     7.22,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "seed": 5034,
+   "places": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "ranking": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "seconds": 119.98,
+   "finish": [
+    30.0,
+    null,
+    null,
+    null
+   ],
+   "out": [
+    null,
+    "fell",
+    "fell",
+    null
+   ],
+   "out_time": [
+    null,
+    7.12,
+    6.74,
+    null
+   ],
+   "metres": [
+    23.9,
+    1.85,
+    1.76,
+    1.67
+   ],
+   "contacts": 14,
+   "passes": []
+  },
+  {
+   "seed": 5035,
+   "places": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "ranking": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "seconds": 34.92,
+   "finish": [
+    31.38,
+    31.56,
+    34.92,
+    34.72
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    23.78,
+    23.65,
+    22.18,
+    22.29
+   ],
+   "contacts": 24,
+   "passes": [
+    [
+     5.32,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "seed": 5036,
+   "places": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "ranking": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "seconds": 35.78,
+   "finish": [
+    28.9,
+    29.04,
+    35.78,
+    35.6
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    24.47,
+    24.41,
+    22.17,
+    22.3
+   ],
+   "contacts": 18,
+   "passes": [
+    [
+     3.4,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "seed": 5037,
+   "places": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "ranking": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "seconds": 37.36,
+   "finish": [
+    37.36,
+    28.24,
+    30.06,
+    34.28
+   ],
+   "out": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out_time": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "metres": [
+    22.17,
+    24.58,
+    24.35,
+    23.47
+   ],
+   "contacts": 0,
+   "passes": [
+    [
+     4.32,
+     2,
+     0
+    ],
+    [
+     4.4,
+     1,
+     3
+    ],
+    [
+     10.12,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "seed": 5038,
+   "places": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "ranking": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "seconds": 119.98,
+   "finish": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out": [
+    "fell",
+    "fell",
+    "fell",
+    null
+   ],
+   "out_time": [
+    66.5,
+    6.16,
+    6.4,
+    null
+   ],
+   "metres": [
+    1.76,
+    1.73,
+    2.09,
+    2.07
+   ],
+   "contacts": 14,
+   "passes": []
+  },
+  {
+   "seed": 5039,
+   "places": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "ranking": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "seconds": 119.98,
+   "finish": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "out": [
+    "fell",
+    "fell",
+    null,
+    "fell"
+   ],
+   "out_time": [
+    7.78,
+    7.1,
+    null,
+    17.42
+   ],
+   "metres": [
+    2.05,
+    1.92,
+    13.02,
+    13.0
+   ],
+   "contacts": 29,
+   "passes": [
+    [
+     6.78,
+     2,
+     0
+    ]
+   ]
+  }
+ ]
+}
