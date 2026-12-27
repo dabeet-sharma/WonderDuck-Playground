@@ -2,8 +2,8 @@
 
 **[▶ Play with the duck in your browser](https://dabeet-sharma.github.io/WonderDuck-Playground/)**
 
-Pick it up and watch it throw a tantrum, or race it in go-karts. Works on your phone
-or computer, no install needed. [See how it works](demo/README.md).
+Ten skills to try: tantrums, soccer, go-karts, front flips, cartwheels, running, a swing, a
+bicycle, a skateboard and roller skates. Works on your phone or computer, no install needed. [See how it works](demo/README.md).
 
 ![Four WonderDucks on giant letters: one balances on a basketball, one stands on its head, one looks around and one juggles a ball, while a fifth rides past on a bicycle](media/wonderduck-playground.gif)
 

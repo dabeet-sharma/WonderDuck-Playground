@@ -25,7 +25,9 @@ from mjlab_microduck.wonderduck.picked_up.tantrum import JOINTS
 from mjlab_microduck.wonderduck.soccer import arena
 
 ASSETS = Path(__file__).parent / "assets"
+POLICIES = Path(__file__).parents[1] / "policies"
 TEACHERS = arena.WALKING_POLICY.parent
+MOVES = {"run": "running", "flip": "front-flip", "cartwheel": "cartwheel"}   # in policies/
 LAYERS = ("mlp.0", "mlp.2", "mlp.4", "mlp.6")
 INTEGRATORS = "Euler", "RK4", "implicit", "implicitfast"
 MOTOR = ("kt", "R", "error_gain_ratio", "max_velocity", "friction_base", "friction_stribeck",
@@ -55,8 +57,13 @@ def scene(model, home=None):
            '<compiler angle="radian" autolimits="false" inertiafromgeom="false" fusestatic="false"/>',
            f'<option timestep="{m.opt.timestep:.9g}" integrator="{INTEGRATORS[m.opt.integrator]}"'
            f' cone="{mujoco.mjtCone(m.opt.cone).name[7:].lower()}" iterations="{m.opt.iterations}"'
-           f' ls_iterations="{m.opt.ls_iterations}"/>', "<asset>"]
+           f' ls_iterations="{m.opt.ls_iterations}" impratio="{m.opt.impratio:.9g}"/>', "<asset>"]
     hulls, mesh_of = {}, {}
+    wraps = [w for w in range(m.nwrap) if m.wrap_type[w] == mujoco.mjtWrap.mjWRAP_SITE]
+    sites = {int(m.wrap_objid[w]) for w in wraps}
+    for e in range(m.neq):
+        if m.eq_objtype[e] == obj.mjOBJ_SITE:
+            sites |= {int(m.eq_obj1id[e]), int(m.eq_obj2id[e])}
     solid = [g for g in range(m.ngeom) if m.geom_contype[g] | m.geom_conaffinity[g]]
     for g in solid:
         if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH:
@@ -73,7 +80,7 @@ def scene(model, home=None):
 
     def geoms(body):
         for g in (g for g in solid if m.geom_bodyid[g] == body):
-            title, kind = name(obj.mjOBJ_GEOM, g), mujoco.mjtGeom(m.geom_type[g])
+            title, kind = name(obj.mjOBJ_GEOM, g) or f"geom{g}", mujoco.mjtGeom(m.geom_type[g])
             text = (f'<geom name="{title}" contype="{m.geom_contype[g]}" conaffinity="{m.geom_conaffinity[g]}"'
                     f' condim="{m.geom_condim[g]}" priority="{m.geom_priority[g]}"'
                     f' friction="{numbers(m.geom_friction[g])}" solref="{numbers(m.geom_solref[g])}"'
@@ -84,6 +91,9 @@ def scene(model, home=None):
             else:
                 out.append(text + f' type="{kind.name[7:].lower()}" size="{numbers(m.geom_size[g])}"'
                            f' pos="{numbers(m.geom_pos[g])}" quat="{numbers(m.geom_quat[g])}"/>')
+
+        for site in sorted(s for s in sites if m.site_bodyid[s] == body):
+            out.append(f'<site name="{name(obj.mjOBJ_SITE, site)}" pos="{numbers(m.site_pos[site])}"/>')
 
     def body(index):
         out.append(f'<body name="{name(obj.mjOBJ_BODY, index)}" pos="{numbers(m.body_pos[index])}"'
@@ -106,8 +116,6 @@ def scene(model, home=None):
                        f' solimplimit="{numbers(m.jnt_solimp[j])}" solreffriction="{numbers(m.dof_solref[dof])}"'
                        f' solimpfriction="{numbers(m.dof_solimp[dof])}"/>')
         geoms(index)
-        for site in (w for w in m.wrap_objid if m.site_bodyid[w] == index):
-            out.append(f'<site name="{name(obj.mjOBJ_SITE, site)}" pos="{numbers(m.site_pos[site])}"/>')
         for child in range(1, m.nbody):
             if child != index and m.body_parentid[child] == index:
                 body(child)
@@ -122,12 +130,28 @@ def scene(model, home=None):
         one, two = (name(obj.mjOBJ_BODY, int(body)) for body in (pair >> 16, pair & 0xffff))
         out.append(f'<exclude body1="{one}" body2="{two}"/>')
     out += ["</contact>", "<tendon>"]
-    for t in range(m.ntendon):  # straps from site to site
-        ends = m.wrap_objid[m.tendon_adr[t]:m.tendon_adr[t] + m.tendon_num[t]]
-        out += [f'<spatial limited="true" range="{numbers(m.tendon_range[t])}"'
+    for t in range(m.ntendon):  # cords from site to site, or joints that move together
+        parts = range(m.tendon_adr[t], m.tendon_adr[t] + m.tendon_num[t])
+        cord = m.wrap_type[parts[0]] == mujoco.mjtWrap.mjWRAP_SITE
+        out += [f'<{"spatial" if cord else "fixed"} name="{name(obj.mjOBJ_TENDON, t) or f"tendon{t}"}"'
+                f' limited="{str(bool(m.tendon_limited[t])).lower()}" range="{numbers(m.tendon_range[t])}"'
+                f' stiffness="{m.tendon_stiffness[t]:.9g}" springlength="{numbers(m.tendon_lengthspring[t])}"'
                 f' solreflimit="{numbers(m.tendon_solref_lim[t])}" solimplimit="{numbers(m.tendon_solimp_lim[t])}">',
-                *(f'<site site="{name(obj.mjOBJ_SITE, end)}"/>' for end in ends), "</spatial>"]
-    out += ["</tendon>", "<actuator>"]
+                *(f'<site site="{name(obj.mjOBJ_SITE, m.wrap_objid[w])}"/>' if cord else
+                  f'<joint joint="{name(obj.mjOBJ_JOINT, m.wrap_objid[w])}" coef="{m.wrap_prm[w]:.9g}"/>' for w in parts),
+                "</spatial>" if cord else "</fixed>"]
+    out += ["</tendon>", "<equality>"]
+    for e in range(m.neq):
+        solver = f'solref="{numbers(m.eq_solref[e])}" solimp="{numbers(m.eq_solimp[e])}"'
+        if m.eq_type[e] == mujoco.mjtEq.mjEQ_TENDON:
+            out.append(f'<tendon tendon1="{name(obj.mjOBJ_TENDON, m.eq_obj1id[e])}"'
+                       f' polycoef="{numbers(m.eq_data[e, :5])}" {solver}/>')
+        elif m.eq_type[e] == mujoco.mjtEq.mjEQ_CONNECT and m.eq_objtype[e] == obj.mjOBJ_SITE:
+            one, two = (name(obj.mjOBJ_SITE, index) for index in (m.eq_obj1id[e], m.eq_obj2id[e]))
+            out.append(f'<connect site1="{one}" site2="{two}" {solver}/>')
+        else:
+            raise ValueError("The browser scene cannot hold this kind of constraint")
+    out += ["</equality>", "<actuator>"]
     for a in range(m.nu):
         limited = str(bool(m.actuator_forcelimited[a])).lower()
         out.append(f'<motor name="{name(obj.mjOBJ_ACTUATOR, a)}" joint="{name(obj.mjOBJ_JOINT, m.actuator_trnid[a, 0])}"'
@@ -139,8 +163,13 @@ def scene(model, home=None):
 
 
 def network(path):
-    values = {item.name: numpy_helper.to_array(item) for item in onnx.load(path).graph.initializer}
-    parts = [values["obs_normalizer._mean"], values["onnx::Div_24"]]
+    graph = onnx.load(path).graph
+    values = {item.name: numpy_helper.to_array(item) for item in graph.initializer}
+    for node in graph.node:
+        if node.op_type == "Constant":
+            values[node.output[0]] = numpy_helper.to_array(node.attribute[0].t)
+    centre, scale = (node for node in graph.node if node.op_type in ("Sub", "Div"))
+    parts = [values[centre.input[1]], values[scale.input[1]]]
     for layer in LAYERS:
         parts += [values[f"{layer}.weight"], values[f"{layer}.bias"]]
     return parts
@@ -170,6 +199,7 @@ def main():
         "home": model.key_ctrl[model.key("home").id].tolist(),
         "joints": names,
         "networks": ["stand", "walk"],
+        "moves": list(MOVES),
         "layers": [61, 512, 256, 128, 14],
         "detector": json.loads(DETECTOR.read_text())["modes"],
     }
@@ -179,7 +209,16 @@ def main():
             load_session(TEACHERS / file)
             for part in network(TEACHERS / file):
                 target.write(np.ascontiguousarray(part, "<f4").tobytes())
-    for file in ("scene.xml", "robot.json", "networks.bin"):
+    with (ASSETS / "moves.bin").open("wb") as target:
+        for folder in MOVES.values():
+            path = POLICIES / folder / "policy.onnx"
+            load_session(path)
+            home = {entry.key: entry.value for entry in onnx.load(path).metadata_props}["default_joint_pos"]
+            if not np.allclose([float(value) for value in home.split(",")], settings["home"], atol=1e-6):
+                raise ValueError(f"{folder} counts from another pose")
+            for part in network(path):
+                target.write(np.ascontiguousarray(part, "<f4").tobytes())
+    for file in ("scene.xml", "robot.json", "networks.bin", "moves.bin"):
         print(f"{file}: {(ASSETS / file).stat().st_size / 1e3:.0f} kB")
 
 

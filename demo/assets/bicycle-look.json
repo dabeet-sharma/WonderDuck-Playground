@@ -1,0 +1,77 @@
+{
+ "unit": 1e-05,
+ "parts": [
+  {
+   "body": "bike_frame",
+   "colour": "yellow",
+   "vertices": 6500,
+   "triangles": 6484
+  },
+  {
+   "body": "bike_frame",
+   "colour": "black",
+   "vertices": 1471,
+   "triangles": 1482
+  },
+  {
+   "body": "bike_rear_wheel",
+   "colour": "blue",
+   "vertices": 1815,
+   "triangles": 1822
+  },
+  {
+   "body": "bike_rear_wheel",
+   "colour": "black",
+   "vertices": 1238,
+   "triangles": 1986
+  },
+  {
+   "body": "bike_front_wheel",
+   "colour": "blue",
+   "vertices": 1765,
+   "triangles": 1822
+  },
+  {
+   "body": "bike_front_wheel",
+   "colour": "black",
+   "vertices": 1238,
+   "triangles": 1986
+  },
+  {
+   "body": "bike_fork",
+   "colour": "blue",
+   "vertices": 1800,
+   "triangles": 1802
+  },
+  {
+   "body": "bike_fork",
+   "colour": "yellow",
+   "vertices": 1856,
+   "triangles": 1840
+  },
+  {
+   "body": "bike_helmet",
+   "colour": "yellow",
+   "vertices": 1408,
+   "triangles": 2384
+  },
+  {
+   "body": "bike_rear_wheel",
+   "colour": "grey",
+   "vertices": 1242,
+   "triangles": 1168
+  },
+  {
+   "body": "left_ankle",
+   "colour": "yellow",
+   "vertices": 840,
+   "triangles": 852
+  },
+  {
+   "body": "right_ankle",
+   "colour": "yellow",
+   "vertices": 840,
+   "triangles": 852
+  }
+ ]
+}

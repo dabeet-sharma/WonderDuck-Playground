@@ -66,8 +66,14 @@ function ballTexture() {
 
 const lambert = (color) => new THREE.MeshLambertMaterial({ color });
 
+// Bushes in a ring around the middle.
+const ring = (i) => {
+  const angle = i * 2.399963, far = 5 + 2.6 * ((i * .618) % 1);
+  return [far * Math.cos(angle), far * Math.sin(angle)];
+};
+
 // Lawn, bushes, sky and light. Returns the sun, which has to follow whatever is being watched.
-export function plant(scene) {
+export function plant(scene, bush = ring) {
   scene.background = new THREE.Color(0xa9dcf5);
   scene.fog = new THREE.Fog(0xa9dcf5, 6, 16);
   const lawn = new THREE.Mesh(new THREE.CircleGeometry(18, 48), lambert(0x519f45));
@@ -77,8 +83,8 @@ export function plant(scene) {
   const bushes = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 3), lambert(0xffffff), 84);
   const place = new THREE.Matrix4(), tints = [0x3f8f49, 0x4d9e4c, 0x35803f].map((c) => new THREE.Color(c));
   for (let i = 0; i < 84; i++) {
-    const angle = i * 2.399963, far = 5 + 2.6 * ((i * .618) % 1), size = .22 + .26 * ((i * .414) % 1);
-    place.makeScale(size, size, size * (.8 + .5 * ((i * .73) % 1))).setPosition(far * Math.cos(angle), far * Math.sin(angle), .1);
+    const size = .22 + .26 * ((i * .414) % 1);
+    place.makeScale(size, size, size * (.8 + .5 * ((i * .73) % 1))).setPosition(...bush(i), .1);
     bushes.setMatrixAt(i, place);
     bushes.setColorAt(i, tints[i % 3]);
   }
@@ -128,6 +134,7 @@ export class View {
     this.heading = 0;
     this.orbit = 0;
     this.distance = .72;
+    this.far = .95;    // when it follows the duck
     this.lifted = 0;
     this.raycaster = new THREE.Raycaster();
     this.garden();
@@ -188,7 +195,11 @@ export class View {
     const net = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
     group.add(new THREE.LineSegments(net, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .6 })));
     this.scene.add(group);
+    this.net = group;
   }
+
+  // Whether the goal and the ball are to be seen.
+  set pitch(on) { this.net.visible = this.ball.visible = on; }
 
   robot(index, data) {
     const materials = shellMaterials();
@@ -247,7 +258,7 @@ export class View {
       this.heading += Math.atan2(Math.sin(turn), Math.cos(turn)) * ease(2.2);
       this.orbit *= 1 - ease(1.5);
     }
-    this.distance += ((chase ? .95 : .72) * (upright ? 1.15 : 1) - this.distance) * ease(2);
+    this.distance += ((chase ? this.far : .72) * (upright ? 1.15 : 1) - this.distance) * ease(2);
     this.lifted += (Math.max(0, trunk.z - .13) - this.lifted) * ease(5);
     this.look.x += (trunk.x - this.look.x) * ease(this.duck.hand.holding ? 2 : 7);
     this.look.y += (trunk.y - this.look.y) * ease(this.duck.hand.holding ? 2 : 7);

@@ -8,7 +8,7 @@ const here = (path) => new URL(path, import.meta.url), plain = process.argv.incl
 await rm(here('site'), { recursive: true, force: true });
 await mkdir(here('site/vendor/'), { recursive: true });
 await mkdir(here('site/data/'), { recursive: true });
-for (const path of ['index.html', 'style.css', 'src']) await cp(here(path), here(`site/${path}`), { recursive: true });
+for (const path of ['index.html', 'style.css', 'src', 'pictures']) await cp(here(path), here(`site/${path}`), { recursive: true });
 for (const file of ['three.module.min.js', 'three.core.min.js'])
   await cp(here(`node_modules/three/build/${file}`), here(`site/vendor/${file}`));
 await cp(here('node_modules/three/LICENSE'), here('site/vendor/three-license.txt'));
@@ -32,7 +32,12 @@ await add('networks', 'assets/networks.bin', 'networks.bin');
 await add('shell', 'assets/shell.json', 'shell.json');
 await add('shellData', 'assets/shell.bin', 'shell.bin');
 for (const [name, file] of [['raceScene', 'race.xml'], ['race', 'race.json'], ['kart', 'kart.json'], ['kartData', 'kart.bin']])
-  await add(name, `assets/${file}`, file, 'race');   // only for people who race
+  await add(name, `assets/${file}`, file, 'race');
+// Each of these is downloaded only by people who open that skill.
+await add('moves', 'assets/moves.bin', 'moves.bin', 'moves');
+for (const skill of ['swing', 'bicycle', 'skateboard', 'skating'])
+  for (const [name, file] of [['scene', '.xml'], ['settings', '.json'], ['look', '-look.json'], ['lookData', '-look.bin']])
+    await add(name, `assets/${skill}${file}`, skill + file, skill);
 for (const file of (await readdir(here('assets/sounds'))).sort())
   await add(file.replace('.mp3', ''), `assets/sounds/${file}`, file);
 await writeFile(here('site/files.json'), JSON.stringify(files, null, 1));

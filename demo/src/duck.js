@@ -11,6 +11,8 @@ const JOINTS = 14;
 const LAG = 4;                 // physics steps between a command and the motor
 const LATENCY = 2;             // control steps between the temper and the robot
 const SKILL_SECONDS = .8, CHAIN_WINDOW = .15;
+const MOVE_SECONDS = 1;         // a flip or cartwheel is in charge for this long
+const RUN_OUT = 1.5;            // seconds that the running network needs to come to a stop
 const STANDING_THRESHOLD = .05;
 const TAU = 2 * Math.PI;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -110,6 +112,7 @@ class LiftDetector {
       return this.lifted;
     }
     const part = this.modes[this.mode];
+    if (!part) return this.lifted;     // both feet leave the ground when it runs and flips
     // Hiwonder's legs are joints 0-4 and 9-13; the right leg's axes are mirrored.
     const gap = (i) => state.targets[i] - state.joints[i], legs = [0, 1, 2, 3, 4];
     this.rows.push([
@@ -252,13 +255,9 @@ export class Duck {
     this.home = robot.home;
     this.servos = new Servos(this.model, this.data, robot.motor,
       robot.joints.map((_, i) => ({ q: 7 + i, dof: 6 + i, ctrl: i })));
-    const values = new Float32Array(networks);
+    this.robot = robot;
     this.networks = {};
-    let at = 0;
-    for (const name of robot.networks) {
-      this.networks[name] = new Network(robot.layers, values.subarray(at));
-      at += this.networks[name].size;
-    }
+    this.learn(robot.networks, networks);
     this.tantrum = new Tantrum(this.networks.stand);
     this.temper = new Temper(robot.detector, random);
     const { model } = this, { mjOBJ_BODY, mjOBJ_GEOM } = mujoco.mjtObj;
@@ -269,6 +268,8 @@ export class Duck {
     this.ball = this.body('ball');
     this.ballQ = 7 + JOINTS;
     this.ballV = 6 + JOINTS;
+    this.furniture = ['goal_post_right', 'goal_post_left', 'goal_bar', 'goal_net_back', 'goal_net_right', 'goal_net_left']
+      .map(this.geom).filter((geom) => geom >= 0);
     model.geom_friction[3 * this.geom('ball_geom') + 2] = .02 * .035;  // hard floor
     this.lower = [], this.upper = [];
     for (let i = 0; i < JOINTS; i++) {
@@ -279,6 +280,30 @@ export class Duck {
     this.observation = new Float32Array(61);
     this.onSound = () => {};
     this.reset();
+  }
+
+  // Adds networks from a file that holds them one after the other.
+  learn(names, file) {
+    const values = new Float32Array(file);
+    let at = 0;
+    for (const name of names) {
+      this.networks[name] = new Network(this.robot.layers, values.subarray(at));
+      at += this.networks[name].size;
+    }
+  }
+
+  // Whether the goal is there to bump into.
+  set pitch(on) {
+    for (const geom of this.furniture) this.model.geom_contype[geom] = this.model.geom_conaffinity[geom] = on ? 1 : 0;
+  }
+
+  // Starts a trained move, 'flip' or 'cartwheel', if the duck stands ready for it.
+  perform(move) {
+    if (this.skill || this.label !== 'stand' || this.upright < .97 || this.hand.holding || this.mood !== 'calm') return false;
+    this.skill = move;
+    this.skillLeft = MOVE_SECONDS;
+    this.skillAsked = 0;
+    return true;
   }
 
   // Put the duck on its feet at (x, y), facing `yaw`.
@@ -292,6 +317,8 @@ export class Duck {
     data.qpos.set([Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)], 3);
     this.targetVelocity = [0, 0, 0];
     this.velocity = new Float32Array(3);
+    this.running = false;
+    this.runOut = 0;
     this.headOffset = [0, 0, 0, 0];  // neck pitch, head pitch, yaw, roll
     this.lastAction = new Float32Array(JOINTS);
     this.targets = Float32Array.from(this.home);
@@ -324,8 +351,10 @@ export class Duck {
   }
   get ballPosition() { return this.data.qpos.subarray(this.ballQ, this.ballQ + 3); }
 
-  setVelocity(forward, left, turn) {
-    this.targetVelocity = [clamp(forward, -.4, .4), clamp(left, -.3, .3), clamp(turn, -1, 1)].map(Math.fround);
+  // `running` uses the running network, which only goes forward.
+  setVelocity(forward, left, turn, running = false) {
+    this.running = running && forward >= 0 && !left;
+    this.targetVelocity = [clamp(forward, -.4, this.running ? 1.6 : .4), clamp(left, -.3, .3), clamp(turn, -1, 1)].map(Math.fround);
   }
 
   serve() {
@@ -352,7 +381,10 @@ export class Duck {
   controlStep() {
     this.serve();
     const { data, observation: obs } = this;
-    this.label = this.skill ?? (Math.hypot(...this.targetVelocity) > STANDING_THRESHOLD ? 'walk' : 'stand');
+    const moving = Math.hypot(...this.targetVelocity) > STANDING_THRESHOLD;
+    this.runOut = this.running && moving && this.networks.run ? RUN_OUT : Math.max(0, this.runOut - CONTROL_DT);
+    if (moving && !this.running) this.runOut = 0;
+    this.label = this.skill ?? (this.runOut ? 'run' : moving ? 'walk' : 'stand');
     for (let i = 0; i < 3; i++) this.velocity[i] += .2 * (this.targetVelocity[i] - this.velocity[i]);
     this.mujoco.mj_forward(this.model, data);
     this.delayedSpeed.set(this.previousSpeed);
@@ -368,8 +400,9 @@ export class Duck {
       obs[34 + i] = this.lastAction[i];
     }
     for (let i = 0; i < 4; i++) obs[51 + i] = this.headOffset[i];
-    if (this.label !== 'walk') obs.fill(0, 48, 61);
-    this.lastAction.set((this.skill ? this.tantrum : this.networks[this.label]).act(obs));
+    if (this.label === 'run') obs.fill(0, 51, 61);
+    else if (this.label !== 'walk') obs.fill(0, 48, 61);
+    this.lastAction.set((this.skill === 'tantrum' ? this.tantrum : this.networks[this.label]).act(obs));
     this.targets = new Float32Array(JOINTS);
     for (let i = 0; i < JOINTS; i++)
       this.targets[i] = clamp(this.home[i] + this.lastAction[i], this.lower[i], this.upper[i]);

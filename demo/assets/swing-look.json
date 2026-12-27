@@ -1,0 +1,17 @@
+{
+ "unit": 2.383443680909096e-05,
+ "parts": [
+  {
+   "body": "world",
+   "colour": "wood",
+   "vertices": 854,
+   "triangles": 1680
+  },
+  {
+   "body": "swing_seat",
+   "colour": "red",
+   "vertices": 912,
+   "triangles": 772
+  }
+ ]
+}

@@ -3,16 +3,14 @@
 import loadMujoco from '@mujoco/mujoco';
 import { Autopilot, gaze, toRobot } from './autopilot.js';
 import { CONTROL_DT, Duck } from './duck.js';
-import { KartWorld } from './kart.js';
-import { RaceGame } from './race-game.js';
-import { RaceView } from './race-view.js';
-import { Race } from './race.js';
 import { View } from './scene.js';
+import { SKILLS } from './skills.js';
 
 const $ = (id) => document.getElementById(id);
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const GOAL_LINE = 1.535, GOAL_HALF = .25;   // the whole ball over the line
 const HAND_SPEED = .9, HAND_TURN = 3.5;     // m/s, rad/s
+const RUN = 1.6;                            // m/s asked for; the duck reaches about 1.1
 const CARRY = .16;                          // m
 const FACE = Math.PI - .55;                 // the first view, from the front
 
@@ -88,24 +86,39 @@ class Game {
     Object.assign(this, { duck, view, sounds, input, pilot: new Autopilot() });
     this.auto = false;
     this.best = null;
-    this.say = '';
+    this.kind = 'mad';
     duck.onSound = () => sounds.quack();
     this.startOver();
   }
 
+  // What the garden is for: 'mad', 'soccer', 'running', 'front-flip' or 'cartwheel'.
+  set kind(kind) {
+    this.doing = kind;
+    this.move = { 'front-flip': 'flip', cartwheel: 'cartwheel' }[kind];
+    this.runs = kind === 'running';
+    this.plays = !this.move && !this.runs;
+    this.duck.pitch = this.view.pitch = this.plays;
+    this.view.far = this.runs ? 1.15 : .95;
+    this.labels = this.plays ? ['you', 'seconds', 'duck'] : this.runs ? ['km/h', 'metres', 'fastest'] : ['landed', 'in a row', 'tries'];
+  }
+
   startOver() {
     this.score = { yours: 0, ducks: 0 };
+    this.tricks = { landed: 0, row: 0, tries: 0 };
+    this.metres = this.fastest = this.speed = this.landing = this.shouting = 0;
     this.letGo();
-    this.duck.reset(-.55, 0, 0);
-    this.duck.placeBall(.15, 0);
+    this.duck.reset(...this.home);
+    this.duck.placeBall(...this.plays ? [.15, 0] : [0, 4]);
     this.newRound(false);
-    this.view.look.set(-.55, 0, .14);
-    this.view.heading = FACE;
+    this.view.look.set(this.home[0], 0, .14);
+    this.view.heading = this.runs ? 0 : FACE;
     this.view.orbit = 0;
     this.chase = false;
     this.view.stepped(true);
     this.show();
   }
+
+  get home() { return this.runs ? [-2.4, 0, 0] : [-.55, 0, 0]; }
 
   newRound(moveBall = true) {
     if (moveBall) {
@@ -122,6 +135,7 @@ class Game {
   }
 
   show() {
+    if (!this.plays) return;
     $('yours').textContent = this.score.yours;
     $('ducks').textContent = this.score.ducks;
     $('best').textContent = this.best ? `your best ${this.best.toFixed(1)}` : 'seconds';
@@ -168,6 +182,7 @@ class Game {
     const forward = held('ArrowUp', 'KeyW') - held('ArrowDown', 'KeyS') + stick[1];
     const turn = held('ArrowLeft', 'KeyA') - held('ArrowRight', 'KeyD') - stick[0];
     const left = held('KeyQ') - held('KeyE');
+    if (this.runs) return [forward > .1 ? RUN * clamp(forward, .6, 1) : .22 * Math.min(forward, 0), 0, .8 * clamp(turn, -1, 1)];
     return [forward > 0 ? .38 * Math.min(forward, 1) : .22 * Math.max(forward, -1), .2 * left, clamp(turn, -1, 1)];
   }
 
@@ -184,20 +199,55 @@ class Game {
     if (this.auto && !this.over) command = this.pilot.command(ball, toRobot([1.58, 0], pose));
     this.chase = !duck.hand.holding && (this.chase || command.some(Boolean));
     const free = !duck.hand.holding && !this.down;
-    duck.setVelocity(...free ? command : [0, 0, 0]);
-    const [pitch, yaw] = Math.abs(Math.atan2(ball[1], ball[0])) < 1.2 && Math.hypot(...ball) < 1.2 ? gaze(ball) : [0, 0];
+    duck.setVelocity(...free ? command : [0, 0, 0], this.runs);
+    const [pitch, yaw] = this.plays && Math.abs(Math.atan2(ball[1], ball[0])) < 1.2 && Math.hypot(...ball) < 1.2 ? gaze(ball) : [0, 0];
     const head = duck.headOffset;
     duck.headOffset = [0, head[1] + .1 * (pitch - head[1]), head[2] + .1 * (yaw - head[2]), 0];
     this.moveHand();
     duck.step();
-    this.referee();
-    if (Math.hypot(duck.data.qpos[0], duck.data.qpos[1]) > 3.6 || !Number.isFinite(duck.data.qpos[2])) {
+    if (this.plays) this.referee();
+    else this.judge(pose);
+    if (Math.hypot(duck.data.qpos[0], duck.data.qpos[1]) > (this.runs ? 4.6 : 3.6) || !Number.isFinite(duck.data.qpos[2])) {
       this.letGo();
-      duck.reset(-.55, 0, 0);
+      duck.reset(...this.home);
+      this.view.heading = this.runs ? 0 : this.view.heading;
       this.jump = true;
     }
     this.view.stepped(this.jump);
     this.jump = false;
+  }
+
+  // The yellow button.
+  act() {
+    if (!this.duck.perform(this.move)) return;
+    this.tricks.tries++;
+    this.landing = 3;
+    this.chase = false;
+  }
+
+  // Counts what was run or landed.
+  judge([x, y]) {
+    const { duck, tricks } = this;
+    if (this.runs) {
+      const [nx, ny] = duck.pose, speed = Math.hypot(nx - x, ny - y) / CONTROL_DT;
+      if (!duck.hand.holding && !this.down && speed < 3) {
+        this.speed += .05 * (speed - this.speed);
+        if (this.speed > .1) this.metres += speed * CONTROL_DT;
+        this.fastest = Math.max(this.fastest, this.speed);
+      }
+    } else if (this.landing > 0) {
+      this.landing -= CONTROL_DT;
+      if (duck.hand.holding) this.landing = 0;
+      else if (this.landing < 1.4 && duck.upright > .95 && !this.down) {
+        this.landing = 0;
+        tricks.landed++;
+        tricks.row++;
+        this.shout('Landed!');
+        this.shouting = 1;
+        this.sounds.quack();
+      } else if (this.landing <= 0) tricks.row = 0;
+    }
+    if (this.shouting > 0 && (this.shouting -= CONTROL_DT) <= 0) $('shout').classList.remove('on');
   }
 
   referee() {
@@ -237,14 +287,24 @@ class Game {
     if (duck.mood === 'mad') return 'Its feet are off the ground, and it is mad.';
     if (duck.mood === 'sulking') return 'It gave up kicking. Now it is sulking.';
     if (duck.hand.holding) return 'You are holding the duck.';
+    if (this.move && this.landing > 0) return 'Here it goes.';
     if (this.down) return 'It fell. Give it a moment to get up.';
     if (this.auto) return 'The duck is playing by itself.';
+    if (this.runs) return 'A trained run: both feet leave the ground in every stride.';
+    if (this.move) return this.move === 'flip' ? 'It goes over its head and lands on its feet.' : 'It rolls sideways, right over its back.';
+    if (this.doing === 'soccer') return 'Walk the ball into the goal, or let the duck do it.';
     return this.started ? 'Walk the ball into the goal.' : 'It hates that. Drag it off the ground and see.';
   }
 
   hud() {
-    $('score').hidden = !this.started && !this.score.yours && !this.score.ducks;
-    $('clock').textContent = this.clock.toFixed(1);
+    $('score').hidden = this.doing === 'mad' && !this.started && !this.score.yours && !this.score.ducks;
+    if (this.plays) $('clock').textContent = this.clock.toFixed(1);
+    else {
+      const { landed, row, tries } = this.tricks;
+      const numbers = this.runs ? [(3.6 * this.speed).toFixed(1), this.metres.toFixed(1), (3.6 * this.fastest).toFixed(1)]
+        : [landed, row, tries];
+      ['yours', 'clock', 'ducks'].forEach((id, i) => { $(id).textContent = numbers[i]; });
+    }
     const status = this.status();
     if (status !== this.said) $('status').textContent = this.said = status;
     const { mood } = this.duck, bubble = $('bubble');
@@ -258,13 +318,13 @@ class Game {
   }
 }
 
-// `page.mode` is what the person is playing: the duck in the garden or the race.
+// `page.mode` is the game that the person is playing.
 function controls(page) {
   const { input, sounds, garden } = page, { view, duck } = garden, canvas = $('view');
   const drives = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE']);
   addEventListener('keydown', (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey || $('info').open) return;
-    if (event.code === 'Space' && page.mode === page.racing && event.target.tagName !== 'BUTTON' && !event.repeat) input.horn = true;
+    if (event.ctrlKey || event.metaKey || event.altKey || page.paused) return;
+    if (event.code === 'Space' && page.skill.act && event.target.tagName !== 'BUTTON') { if (!event.repeat) page.mode.act(); }
     else if (drives.has(event.code)) input.keys.add(event.code);
     else return;
     event.preventDefault();
@@ -328,8 +388,8 @@ function controls(page) {
 
   $('lift').onclick = () => { if (duck.hand.holding) garden.lowering = true; else garden.grab(); };
   $('auto').onclick = () => garden.setAuto(!garden.auto);
-  $('horn').onclick = () => { input.horn = true; };
-  $('race').onclick = () => page.toggle();
+  $('act').onclick = () => page.mode.act();
+  $('menu').onclick = () => page.openMenu();
   $('again').onclick = () => { if (page.mode === garden) garden.setAuto(false); page.mode.startOver(); };
   $('sound').onclick = () => {
     const on = sounds.on = !sounds.on;
@@ -342,48 +402,67 @@ function controls(page) {
 
 class Page {
   constructor(garden, sounds, input, mujoco, robot) {
-    Object.assign(this, { garden, sounds, input, mujoco, robot, mode: garden });
+    Object.assign(this, { garden, sounds, input, mujoco, robot, mode: garden, skill: SKILLS[0], parts: {} });
+    for (const skill of SKILLS) {
+      const card = document.createElement('button'), name = document.createElement('span');
+      const picture = Object.assign(new Image(480, 320), { src: `pictures/${skill.id}.jpg`, alt: '', loading: 'lazy' });
+      name.textContent = skill.name;
+      card.append(picture, name);
+      card.onclick = () => this.open(skill, name);
+      $('cards').append(card);
+    }
   }
 
-  // Between the garden and the race. The race is downloaded the first time.
-  async toggle() {
-    const button = $('race');
-    if (this.mode === this.garden && !this.racing) {
-      button.disabled = true;
-      try {
-        const files = await download('race', (share) => { button.textContent = `Loading ${Math.round(100 * share)}%`; });
-        const world = new KartWorld(this.mujoco, text(files.raceScene), JSON.parse(text(files.race)), this.robot);
-        const race = new Race(world);
-        this.racing = new RaceGame(race, new RaceView(this.garden.view, race, JSON.parse(text(files.kart)), files.kartData),
-          this.sounds, this.input);
-      } catch (error) {
-        console.error(error);
-        button.textContent = 'The race did not load. Try again';
-        return;
-      } finally { button.disabled = false; }
-      this.show(this.racing);
-    } else this.show(this.mode === this.garden ? this.racing : this.garden);
-  }
+  get paused() { return $('info').open || $('skills').open; }
 
-  show(mode) {
-    const racing = mode === this.racing;
-    this.garden.letGo();
-    this.garden.setAuto(false);
+  openMenu() {
+    this.input.keys.clear();
     this.sounds.hush();
-    this.mode = mode;
-    document.body.classList.toggle('racing', racing);
-    $('race').textContent = racing ? 'Back to the garden' : 'Race go-karts';
-    $('title').textContent = racing ? 'Race the duck' : 'Don’t pick up the duck';
-    $('yours-label').textContent = racing ? 'lap of 3' : 'you';
-    $('ducks-label').textContent = racing ? 'place' : 'duck';
+    [...$('cards').children].forEach((card, i) => card.toggleAttribute('aria-current', SKILLS[i] === this.skill));
+    $('skills').showModal();
+  }
+
+  // Downloads what a skill needs the first time, then shows it.
+  async open(skill, label) {
+    if (this.loading) return;
+    try {
+      if (skill.part && !this.parts[skill.part]) {
+        this.loading = true;
+        const files = await download(skill.part, (share) => { label.textContent = `Loading ${Math.round(100 * share)}%`; });
+        this.parts[skill.part] = skill.make(this, files);
+      }
+      label.textContent = skill.name;
+      $('skills').close();
+      this.show(skill);
+    } catch (error) {
+      console.error(error);
+      label.textContent = 'Did not load. Try again';
+    } finally { this.loading = false; }
+  }
+
+  show(skill) {
+    const { garden } = this, mode = skill.garden ? garden : this.parts[skill.part];
+    garden.letGo();
+    garden.setAuto(false);
+    this.sounds.hush();
+    Object.assign(this, { skill, mode });
+    if (skill.garden) garden.kind = skill.id;
+    document.body.classList.toggle('road', Boolean(skill.road));
+    for (const element of document.querySelectorAll('[data-for]')) element.hidden = !element.dataset.for.split(' ').includes(skill.id);
+    $('title').textContent = skill.title;
+    $('keys').innerHTML = skill.keys;
+    $('stick').hidden = !skill.stick;
+    $('act').hidden = !skill.act;
+    $('act').textContent = skill.act ?? '';
+    ['yours-label', 'best', 'ducks-label'].forEach((id, i) => { $(id).textContent = mode.labels[i]; });
     $('again').textContent = 'Start over';
     $('shout').classList.remove('on');
     $('bubble').hidden = true;
     $('score').hidden = false;
-    document.activeElement?.blur();    // so that the space bar quacks
-    this.garden.said = null;
-    if (racing) mode.startOver();
-    else { this.garden.show(); this.garden.view.stepped(true); }
+    document.activeElement?.blur();    // so that the space bar plays
+    garden.said = null;
+    history.replaceState(null, '', skill === SKILLS[0] ? location.pathname + location.search : `#${skill.id}`);
+    mode.startOver();
   }
 }
 
@@ -394,16 +473,20 @@ async function main() {
   const duck = new Duck(mujoco, text(files.scene), robot, files.networks);
   const view = new View($('view'), JSON.parse(text(files.shell)), files.shellData, duck);
   const quacks = Object.keys(files).filter((name) => name.startsWith('quack')).map((name) => files[name]);
-  const sounds = new Sounds(quacks), input = { keys: new Set(), stick: [0, 0], horn: false };
+  const sounds = new Sounds(quacks), input = { keys: new Set(), stick: [0, 0] };
   const page = new Page(new Game(duck, view, sounds, input), sounds, input, mujoco, robot);
   controls(page);
+  // A link such as #swing opens that skill.
+  const asked = SKILLS.find(({ id }) => `#${id}` === location.hash);
+  page.show(SKILLS[0]);
+  if (asked) await page.open(asked, $('loaded'));
   $('loading').remove();
   let before = performance.now(), owed = 0;
   const frame = (now) => {
     // The first frame can carry a time from before the page had finished loading.
     const seconds = Math.min(Math.max(now - before, 0) / 1000, .1);
     before = now;
-    if (!$('info').open) owed += seconds;
+    if (!page.paused) owed += seconds;
     while (owed >= CONTROL_DT) {
       owed -= CONTROL_DT;
       page.mode.step();

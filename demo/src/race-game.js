@@ -10,8 +10,8 @@ const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 export class RaceGame {
   constructor(race, view, sounds, input) {
     Object.assign(this, { race, view, sounds, input });
+    this.labels = ['lap of 3', 'seconds', 'place'];
     this.level = 0;
-    this.startOver();
   }
 
   startOver() {
@@ -38,6 +38,8 @@ export class RaceGame {
     this.quacks[index] = .35;
   }
 
+  act() { this.quack(0); }
+
   drive() {
     const { keys, stick } = this.input, held = (...names) => names.some((name) => keys.has(name)) ? 1 : 0;
     return [clamp(held('ArrowUp', 'KeyW') - held('ArrowDown', 'KeyS') + 1.3 * stick[1], -1, 1),
@@ -54,8 +56,6 @@ export class RaceGame {
       this.count = count;
     }
     race.step(...this.drive(), this.countdown <= 0);
-    if (this.input.horn) this.quack(0);
-    this.input.horn = false;
     race.world.karts.forEach((kart, i) => {
       kart.mouth = Math.sin(Math.PI * Math.max(this.quacks[i], 0) / .35);
       this.quacks[i] -= DT;

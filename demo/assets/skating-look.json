@@ -1,0 +1,89 @@
+{
+ "unit": 1e-05,
+ "parts": [
+  {
+   "body": "left_skate",
+   "colour": "red",
+   "vertices": 72,
+   "triangles": 36
+  },
+  {
+   "body": "left_front_wheel",
+   "colour": "black",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "left_front_wheel",
+   "colour": "white",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "left_front_wheel",
+   "colour": "red",
+   "vertices": 24,
+   "triangles": 12
+  },
+  {
+   "body": "left_rear_wheel",
+   "colour": "black",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "left_rear_wheel",
+   "colour": "white",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "left_rear_wheel",
+   "colour": "red",
+   "vertices": 24,
+   "triangles": 12
+  },
+  {
+   "body": "right_skate",
+   "colour": "red",
+   "vertices": 72,
+   "triangles": 36
+  },
+  {
+   "body": "right_front_wheel",
+   "colour": "black",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "right_front_wheel",
+   "colour": "white",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "right_front_wheel",
+   "colour": "red",
+   "vertices": 24,
+   "triangles": 12
+  },
+  {
+   "body": "right_rear_wheel",
+   "colour": "black",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "right_rear_wheel",
+   "colour": "white",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "right_rear_wheel",
+   "colour": "red",
+   "vertices": 24,
+   "triangles": 12
+  }
+ ]
+}

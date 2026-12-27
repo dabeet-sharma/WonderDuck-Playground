@@ -1,0 +1,77 @@
+{
+ "unit": 1e-05,
+ "parts": [
+  {
+   "body": "skateboard",
+   "colour": "black",
+   "vertices": 348,
+   "triangles": 332
+  },
+  {
+   "body": "skateboard",
+   "colour": "yellow",
+   "vertices": 348,
+   "triangles": 332
+  },
+  {
+   "body": "front_truck",
+   "colour": "grey",
+   "vertices": 186,
+   "triangles": 172
+  },
+  {
+   "body": "front_left_wheel",
+   "colour": "yellow",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "front_left_wheel",
+   "colour": "white",
+   "vertices": 24,
+   "triangles": 12
+  },
+  {
+   "body": "front_right_wheel",
+   "colour": "yellow",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "front_right_wheel",
+   "colour": "white",
+   "vertices": 24,
+   "triangles": 12
+  },
+  {
+   "body": "rear_truck",
+   "colour": "grey",
+   "vertices": 186,
+   "triangles": 172
+  },
+  {
+   "body": "rear_left_wheel",
+   "colour": "yellow",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "rear_left_wheel",
+   "colour": "white",
+   "vertices": 24,
+   "triangles": 12
+  },
+  {
+   "body": "rear_right_wheel",
+   "colour": "yellow",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "rear_right_wheel",
+   "colour": "white",
+   "vertices": 24,
+   "triangles": 12
+  }
+ ]
+}

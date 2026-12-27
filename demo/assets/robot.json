@@ -56,6 +56,11 @@
   "stand",
   "walk"
  ],
+ "moves": [
+  "run",
+  "flip",
+  "cartwheel"
+ ],
  "layers": [
   61,
   512,

@@ -46,18 +46,20 @@ def reduce(path, scale=1.):
 def write(name, groups):
     """`groups` maps (body, colour) to meshes in the body's frame."""
     index, blob = [], b""
+    size = max(np.abs(mesh.vertices).max() for meshes in groups.values() for mesh in meshes)
+    unit = max(UNIT, size / 32767)
     for (body, colour), meshes in groups.items():
         mesh = trimesh.util.concatenate(meshes)
-        position = np.round(mesh.vertices / UNIT).astype("<i2")
+        position = np.round(mesh.vertices / unit).astype("<i2")
         normal = np.round(mesh.vertex_normals * 127).astype("i1")
         triangles = mesh.faces.astype("<u2")
-        if len(position) > 65535 or np.abs(mesh.vertices / UNIT).max() > 32767:
+        if len(position) > 65535:
             raise ValueError(f"{body} is too large for 16 bits")
         index.append({"body": body, "colour": colour, "vertices": len(position), "triangles": len(triangles)})
         for part in (position, triangles, normal):
             blob += part.tobytes()
         blob += bytes(-len(blob) % 2)
-    (ASSETS / f"{name}.json").write_text(json.dumps({"unit": UNIT, "parts": index}, indent=1) + "\n")
+    (ASSETS / f"{name}.json").write_text(json.dumps({"unit": unit, "parts": index}, indent=1) + "\n")
     (ASSETS / f"{name}.bin").write_bytes(blob)
     print(f"{name}: {sum(item['triangles'] for item in index)} triangles, {len(blob) / 1e6:.2f} MB")
 

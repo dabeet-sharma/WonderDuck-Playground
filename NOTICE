@@ -93,7 +93,7 @@ Pollen Robotics), squat-kick.gif (target motion by Viam), basketball.gif (policy
 Hannes von Essen / Vottivott) and stairs.gif (walking policy by Hiwonder).
 
 The browser demo in demo/ contains a simplified copy of Hiwonder's WonderDuck
-model (demo/assets/scene.xml, race.xml and shell.*), under CC BY-NC-SA 4.0, and
+model (the scenes demo/assets/*.xml and shell.*), under CC BY-NC-SA 4.0, and
 Hiwonder's standing and walking policies in another file format
 (demo/assets/networks.bin), under the Apache License 2.0. The published page also
 includes MuJoCo (https://github.com/google-deepmind/mujoco, Apache License 2.0)

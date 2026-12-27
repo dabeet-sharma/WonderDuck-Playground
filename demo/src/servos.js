@@ -1,7 +1,6 @@
 // Servo control, motor and load-dependent gear friction (the BAM "M6" model).
 
 const FRICTION_ROW = 1;        // mjCNSTR_FRICTION_DOF
-const PHYSICS_DT = .005;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
 export class Servos {
@@ -19,7 +18,7 @@ export class Servos {
     const type = data.efc_type, id = data.efc_id, efc = data.efc_force, actuator = data.qfrc_actuator;
     const friction = new Float64Array(model.nv);
     for (let row = 0; row < data.nefc; row++) if (type[row] === FRICTION_ROW) friction[id[row]] += efc[row];
-    const first = !this.smooth, reach = m.max_velocity * PHYSICS_DT;
+    const first = !this.smooth, reach = m.max_velocity * model.opt.timestep;
     if (first) this.smooth = places.map(({ q }) => qpos[q]);
     const loss = model.dof_frictionloss, damping = model.dof_damping;
     places.forEach(({ q, dof, ctrl: out }, i) => {

@@ -7,8 +7,9 @@ body { margin: 0; overflow: hidden; background: #a9dcf5; color: var(--ink); font
 #view { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; }
 
 header { position: fixed; top: 16px; left: 20px; max-width: min(24rem, 44vw); pointer-events: none; }
-h1 { margin: 0; font-size: clamp(22px, 3vw, 34px); font-weight: 600; line-height: 1.05; }
-#status { margin: 6px 0 0; min-height: 2.8em; }
+h1 { margin: 0; font-size: clamp(22px, 3vw, 34px); font-weight: 600; line-height: 1.05;
+  -webkit-text-stroke: 5px var(--paper); paint-order: stroke fill; }
+#status { margin: 6px 0 0; min-height: 2.8em; -webkit-text-stroke: 4px var(--paper); paint-order: stroke fill; }
 
 #score { position: fixed; top: 16px; right: 20px; display: flex; gap: 4px; pointer-events: none; text-align: center;
   background: var(--ink); color: var(--paper); border-radius: 14px; padding: 8px 6px; }
@@ -32,31 +33,35 @@ h1 { margin: 0; font-size: clamp(22px, 3vw, 34px); font-weight: 600; line-height
 nav { position: fixed; right: 20px; bottom: 20px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: calc(100vw - 40px); }
 button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink);
   font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
-button:hover { background: #fff; }
+button:hover { filter: brightness(1.06); }
 button:active { translate: 0 2px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-#lift, dialog button { background: var(--yellow); }
+#act, #lift, dialog form button { background: var(--yellow); }
 #lift[aria-pressed=true] { background: var(--red); color: #fff; }
-#auto[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+#menu, #auto[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 
-.keys { position: fixed; left: 20px; bottom: 20px; margin: 0; max-width: 22rem; line-height: 2; }
+#keys { position: fixed; left: 20px; bottom: 20px; margin: 0; max-width: 22rem; line-height: 2; }
 kbd { display: inline-block; min-width: 26px; margin-right: 3px; padding: 0 6px; border-radius: 6px; background: var(--paper);
   text-align: center; font: inherit; line-height: 26px; }
-body:not(.racing) .race-only, .racing .garden-only { display: none !important; }
 #pedals { position: fixed; left: 20px; bottom: 66px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; width: 76px;
   text-align: center; font-size: 13px; pointer-events: none; }
 #pedals i { width: 26px; height: 56px; border-radius: 8px; border: 3px solid var(--paper);
   background: linear-gradient(var(--yellow) 0 0) bottom / 100% calc(var(--down, 0) * 100%) no-repeat #10366a66; }
 #pedals span { width: 100%; }
-.racing .keys, #pedals { color: var(--paper); text-shadow: 0 1px 3px #0009; }
-.racing kbd { color: var(--ink); text-shadow: none; }
+.road #keys, #pedals { color: var(--paper); text-shadow: 0 1px 3px #0009; }
+.road kbd { color: var(--ink); text-shadow: none; }
 #stick { display: none; position: fixed; left: 20px; bottom: 20px; width: 132px; height: 132px; border-radius: 50%;
   background: #fffdf466; border: 3px solid var(--paper); touch-action: none; }
 #stick i { position: absolute; inset: 34px; border-radius: 50%; background: var(--paper); }
-@media (pointer: coarse) { #stick { display: block; } #pedals { left: 42px; bottom: 156px; } .keys { display: none; } }
+@media (pointer: coarse) { #stick { display: block; } #pedals { left: 42px; bottom: 156px; } #keys { display: none; } }
 
 dialog { width: min(36rem, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; border: 0; border-radius: 20px;
   padding: 24px 28px; background: var(--paper); color: var(--ink); line-height: 1.5; user-select: text; -webkit-user-select: text; }
+#skills { width: min(60rem, calc(100vw - 32px)); }
+#cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+#cards button { padding: 0 0 8px; overflow: hidden; background: #fff; line-height: 1.2; }
+#cards img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 8px; background: #a9dcf5; }
+#cards [aria-current] { outline: 3px solid var(--ink); }
 dialog::backdrop { background: #10366a88; }
 dialog h2 { margin: 0; font-size: 28px; line-height: 1.1; }
 dialog h3 { margin: 20px 0 0; font-size: 18px; }
@@ -71,6 +76,7 @@ progress::-webkit-progress-bar { background: #10366a33; }
 progress::-webkit-progress-value { background: var(--ink); }
 progress::-moz-progress-bar { background: var(--ink); }
 
+@media (max-width: 1200px) and (pointer: fine) { #keys { bottom: 76px; } #pedals { bottom: 122px; } }
 @media (max-width: 760px) {
   header { top: 12px; left: 14px; max-width: calc(100vw - 28px); }
   #status { min-height: 0; margin-top: 84px; font-size: 15px; max-width: 20rem; }
@@ -78,5 +84,5 @@ progress::-moz-progress-bar { background: var(--ink); }
   nav { right: 14px; bottom: 14px; max-width: calc(100vw - 180px); }
   #stick { left: 14px; bottom: 14px; }
 }
-@media (max-width: 760px) and (pointer: fine) { .keys { left: 14px; bottom: 126px; } nav { max-width: calc(100vw - 28px); } }
+@media (max-width: 760px) and (pointer: fine) { #keys { left: 14px; bottom: 126px; } nav { max-width: calc(100vw - 28px); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

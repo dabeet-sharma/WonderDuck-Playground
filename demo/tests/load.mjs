@@ -15,3 +15,8 @@ export async function loadKarts() {
   return new KartWorld(await loadMujoco(), await asset('race.xml').then(String), JSON.parse(await asset('race.json')),
     JSON.parse(await asset('robot.json')));
 }
+
+export async function loadSkill(Type, name) {
+  return new Type(await loadMujoco(), await asset(`${name}.xml`).then(String), JSON.parse(await asset(`${name}.json`)),
+    JSON.parse(await asset('robot.json')));
+}
