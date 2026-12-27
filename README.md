@@ -20,7 +20,7 @@ projects for the original history and authors. The layout and the repo itself we
 inspired by [Microduck Playground](https://github.com/Vottivott/microduck-playground).
 [NOTICE](NOTICE) lists what was changed.
 
-## Skill library
+## Main experiments
 
 These are made for this project. All results so far are from simulation; nothing
 has run on a real robot yet.
@@ -48,7 +48,7 @@ skill and what a new policy has to beat.
 The base already includes training tasks for walking, standing up, sitting and
 standing, picking up from the ground, and kicking with either foot.
 
-## Community
+## Community experiments
 
 The best WonderDuck work by other people, tested here where possible. **None of
 this is mine**, so please credit its authors.
