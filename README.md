@@ -1,15 +1,32 @@
 # WonderDuck Playground
 
-**[▶ Play with the duck in your browser](https://dabeet-sharma.github.io/WonderDuck-Playground/)**
+---
 
-Ten skills to try: tantrums, soccer, go-karts, front flips, cartwheels, running, a swing, a
-bicycle, a skateboard and roller skates. Works on your phone or computer, no install needed. [See how it works](demo/README.md).
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellow)](LICENSE)
+[![Models: CC BY-NC-SA 4.0](https://img.shields.io/badge/Models-CC_BY--NC--SA_4.0-orange)](LICENSE-WONDERDUCK-MODELS.md)
+[![Robot: WonderDuck](https://img.shields.io/badge/Robot-WonderDuck-blue)](https://github.com/Hiwonder/wonderduck)
+[![Simulator: MuJoCo](https://img.shields.io/badge/Simulator-MuJoCo-teal)](https://mujoco.org)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![Tests](https://github.com/dabeet-sharma/WonderDuck-Playground/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dabeet-sharma/WonderDuck-Playground/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/dabeet-sharma/WonderDuck-Playground?style=social)](https://github.com/dabeet-sharma/WonderDuck-Playground/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/dabeet-sharma/WonderDuck-Playground?style=social)](https://github.com/dabeet-sharma/WonderDuck-Playground/forks)
 
 ![Four WonderDucks on giant letters: one balances on a basketball, one stands on its head, one looks around and one juggles a ball, while a fifth rides past on a bicycle](media/wonderduck-playground.gif)
 
-Reinforcement-learning experiments, policies and printable hardware add-ons for
-the [Hiwonder WonderDuck](https://github.com/Hiwonder/wonderduck), a small
-two-legged robot duck.
+<a href="https://dabeet-sharma.github.io/WonderDuck-Playground/"><img src="media/button-play.png" width="49%" alt="Play with the duck in your browser"></a>
+<a href="hardware/README.md"><img src="media/button-print.png" width="49%" alt="Print its gear: the kart, bike, board, swing and dock"></a>
+
+---
+
+**Quack. Please don't pick me up.**
+
+WonderDuck Playground teaches the [Hiwonder WonderDuck](https://github.com/Hiwonder/wonderduck),
+a small two-legged robot duck, to flip, breakdance, race go-karts and throw tantrums. Here you'll
+find the experiments, the trained policies and gear you can 3D print.
+
+[**Try ten of its skills in your browser**](https://dabeet-sharma.github.io/WonderDuck-Playground/):
+tantrums, soccer, go-karts, front flips, cartwheels, running, a swing, a bicycle, a skateboard and
+roller skates. It works on your phone or computer, no install needed. [See how it works](demo/README.md).
 
 This repository starts from a copy of
 [`Hiwonder/wonderduck_rl`](https://github.com/Hiwonder/wonderduck_rl) at commit
@@ -108,7 +125,7 @@ src/mjlab_microduck/wonderduck/       WonderDuck model, motor model and training
 src/mjlab_microduck/                  shared Microduck code that the WonderDuck tasks use
 scripts/                              export, replay and evaluation tools
 tests/                                tests that run on a CPU
-media/                                the picture and video on this page
+media/                                the pictures on this page
 docs/hiwonder/                        Hiwonder's original README files
 ```
 
