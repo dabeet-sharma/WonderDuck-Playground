@@ -60,10 +60,12 @@ def lighten(spec):
     _keep_only_hulls(spec)
 
 
-def light_model(profile="walk"):
-    """The model that infer_velocity.py replays policies with, made light."""
+def light_model(profile="walk", change=None):
+    """The model that infer_velocity.py replays policies with, made light. ``change`` can edit it further."""
     def customize(spec):
         lighten(spec)
+        if change:
+            change(spec)
         spec.memory = 2**20  # Room for contacts, per robot.
 
     args = parse_args(["velocity", str(WALKING), "--collision-profile", profile, "--kp-fw", "15"], replay=True)
@@ -79,9 +81,9 @@ def _pointer(array, kind=ctypes.c_double):
 class RobotPool:
     """``count`` robots. Joints are in the policy's order everywhere in Python."""
 
-    def __init__(self, count, profile="walk"):
+    def __init__(self, count, profile="walk", change=None):
         self.library = library = _library()
-        self.model, controller = light_model(profile)
+        self.model, controller = light_model(profile, change)
         model, motor = self.model, controller.model
         joints = model.actuator_trnid[:, 0].astype(np.int32)
         self.to_policy = np.argsort(joints)  # policy joint -> actuator

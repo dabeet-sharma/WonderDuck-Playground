@@ -61,14 +61,19 @@ class CartwheelTask(FlipTask):
         self.frames = [np.array(item) for item in zip(*frames)]
         return targets - pool.home
 
+    def random_robots(self, n):
+        """One row per robot, see PARAMETERS in fastsim.py."""
+        rng, u = self.rng, self.rng.uniform
+        return np.column_stack([
+            rng.integers(3, 7, n), u(6.8, 8.2, n), u(.9, 1.1, n), u(.5, 1.4, n), u(.95, 1.05, n),
+            u(-.006, .006, (n, 3)), u(-.005, .005, (n, 3))])
+
     def restart(self, ids):
         rng, n = self.rng, len(ids)
         if not n:
             return
         u = rng.uniform
-        self.parameters[ids] = np.column_stack([
-            rng.integers(3, 7, n), u(6.8, 8.2, n), u(.9, 1.1, n), u(.5, 1.4, n), u(.95, 1.05, n),
-            u(-.006, .006, (n, 3)), u(-.005, .005, (n, 3))])
+        self.parameters[ids] = self.random_robots(n)
         later = u(size=n) < self.midair
         frame = np.where(later, rng.integers(5, self.skill, n), 0)
         qpos, qvel, turned = (values[frame].copy() for values in self.frames)

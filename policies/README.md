@@ -14,6 +14,7 @@ current policy where there is one. All scores are measured in simulation.
 | [Cartwheel](../experiments/cartwheel/README.md) | [December 27, 2026](cartwheel/README.md) | 100/100 landed | The same; then 97/100 on a slippery floor | One cartwheel from standing, on random robots |
 | [Breakdance](../experiments/breakdance/README.md) | [December 27, 2026](breakdance/README.md) | 100/100 done, 3.0 windmills | The same; then 94/100 on a slippery floor | Windmills from standing and getting up, on random robots |
 | [Moonwalk](../experiments/moonwalk/README.md) | [December 27, 2026](moonwalk/README.md) | 62% of the way slid, 100/100 upright | The same; then 90/100 upright when shoved, and 50% slid on a slippery floor | 10 s backward on random robots |
+| [Pirouette](../experiments/pirouette/README.md) | [December 28, 2026](pirouette/README.md) | 100/100 standing and facing the start, 77/100 with 300° or more on one foot | The same; then 0/100 with 300° on a slippery floor | One pirouette from standing, on random robots |
 | [Soccer](../experiments/soccer/README.md) | None yet | – | 152/200 goals, by the walking policy with a steering program | Told where the goal is, with camera limits |
 | [Headstand](../experiments/headstand/README.md) | None yet | – | 64/64 held for 10 s, but starting upside down | A trained policy also has to get up there from standing |
 | [Stair climbing](../experiments/stairs/README.md) | None yet | – | 0/20 climbs at 8 mm steps, by the released walking policy | Six steps, 120 mm deep |

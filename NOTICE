@@ -5,7 +5,7 @@ https://github.com/dabeet-sharma/WonderDuck-Playground
 The copyright line above covers the parts that are original to this repository:
 the WonderDock charging dock and its docking program, the bicycle and its rider,
 the go-kart and its driver, the soccer, headstand, stair climbing, picked-up,
-skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk and roller skating projects, the browser
+skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk, pirouette and roller skating projects, the browser
 demo, and the write-ups. It does not cover the work of others named below, which stays under
 their copyright.
 
@@ -77,6 +77,9 @@ The swing project follows the swing experiment in Microduck Playground, copyrigh
 2026 Hannes von Essen / Vottivott, used under the Apache License 2.0. Its
 tension-only cords (swing/model.py) and training goals (swing_terms.py) are
 adapted from there.
+
+The pirouette policy (policies/pirouette/policy.onnx) was trained further from
+Hiwonder's standing policy, under the Apache License 2.0.
 
 The running policy (policies/running/policy.onnx) was trained further from the
 weights of microduck-running

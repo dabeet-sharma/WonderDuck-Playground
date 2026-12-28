@@ -31,7 +31,7 @@ def between(motion, at):
 
 
 def main(description=__doc__, policy=POLICY, attempt=run, azimuth=100, end=2.3, seconds=3.5,
-         elevation=-9):
+         elevation=-9, distance=.95):
     parser = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("output", type=Path)
     parser.add_argument("--policy", type=Path, default=policy)
@@ -61,7 +61,7 @@ def main(description=__doc__, policy=POLICY, attempt=run, azimuth=100, end=2.3, 
     places = np.array(motion)[:, :2]
     camera = mujoco.MjvCamera()
     camera.lookat[:] = [*(places.min(0) + places.max(0)) / 2, .13]
-    camera.distance, camera.elevation, camera.azimuth = .95, elevation, azimuth
+    camera.distance, camera.elevation, camera.azimuth = distance, elevation, azimuth
     with mujoco.Renderer(model, height, width) as renderer:
         for at in order:
             data.qpos[:] = between(motion, at)

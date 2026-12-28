@@ -63,9 +63,11 @@ def pitch_of(down):
 
 
 class FlipTask:
+    change = None  # An edit to the robot model, see ``light_model``.
+
     def __init__(self, count, *, seed=0, midair=.4, airborne_bonus=3., tidiness=.3, floor_cost=1., follow=0.):
         self.rng = np.random.default_rng(seed)
-        self.pool = RobotPool(count, "ground")
+        self.pool = RobotPool(count, "ground", self.change)
         self.count = n = count
         self.midair = midair  # Share of attempts that start in the air, part-way round.
         self.airborne_bonus, self.tidiness, self.floor_cost = airborne_bonus, tidiness, floor_cost

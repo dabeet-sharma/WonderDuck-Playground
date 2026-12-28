@@ -35,9 +35,10 @@ TESTS = ("flip", "weak battery", "slippery floor")
 
 
 @lru_cache(maxsize=2)
-def load(policy):
+def load(policy, change=None):
+    """The simulator with a policy in it. ``change`` can edit the robot model."""
     args = parse_args(["velocity", str(policy), "--velocity-limits", "3", "1", "2"], replay=True)
-    args.customize_scene = lighten
+    args.customize_scene = lambda spec: [step(spec) for step in (lighten, change) if step]
     simulation = VelocitySimulation(args)
     model = simulation.model
     simulation.flipping, simulation.standing = simulation.session, load_session(STANDING)
@@ -72,15 +73,8 @@ def forward_turn(down, before):
     return (tilt - before + math.pi) % TURN - math.pi, tilt
 
 
-def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL, turning=forward_turn,
-        body_grip=None):
-    """One attempt. Returns what happened.
-
-    ``skill`` is how many steps the policy is in charge, and ``turning`` measures the turn.
-    ``body_grip`` is the friction of everything but the feet, 1 if left out.
-    """
-    rng = np.random.default_rng(seed)
-    simulation = load(policy)
+def randomize(simulation, test, rng, body_grip=None):
+    """Start again with another random robot, tilted a little."""
     model, data, root, trunk = simulation.model, simulation.data, simulation.root_qpos, simulation.trunk
     model.body_mass[:], model.body_inertia[:], model.body_ipos[:] = simulation.nominal
     volts, grip, weight = rng.uniform(7., 8.2), rng.uniform(.6, 1.3), rng.uniform(.95, 1.05)
@@ -105,6 +99,20 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL
     roll, pitch = np.radians(rng.uniform(-2, 2, 2))
     data.qpos[root + 3:root + 7] = [1, roll / 2, pitch / 2, 0]
     data.qpos[root + 3:root + 7] /= np.linalg.norm(data.qpos[root + 3:root + 7])
+
+
+def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL, turning=forward_turn,
+        body_grip=None):
+    """One attempt. Returns what happened.
+
+    ``skill`` is how many steps the policy is in charge, and ``turning`` measures the turn.
+    ``body_grip`` is the friction of everything but the feet, 1 if left out.
+    """
+    rng = np.random.default_rng(seed)
+    simulation = load(policy)
+    randomize(simulation, test, rng, body_grip)
+    model, data, root, trunk = simulation.model, simulation.data, simulation.root_qpos, simulation.trunk
+    joints = model.jnt_dofadr[model.actuator_trnid[:, 0]]
     begin = round((start + rng.uniform(-.3, .3)) / CONTROL_DT)
     before, turned, furthest, flown = turning(world_down(data.qpos[None, root + 3:root + 7]), 0.)[1], 0., 0., 0.
     stretch, longest, high, lowest_foot = 0., 0., 0., 0.
