@@ -83,6 +83,10 @@ weights of microduck-running
 (https://huggingface.co/HannesVonEssen/microduck-running), copyright 2026 Hannes
 von Essen, used under the Apache License 2.0. The weights were changed.
 
+The moonwalk policy (policies/moonwalk/policy.onnx) was trained further from the
+weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
+were changed.
+
 The picture and videos in media/ and experiments/ show Hiwonder's WonderDuck
 model and are under CC BY-NC-SA 4.0. Credit dabeet-sharma and Hiwonder. See
 LICENSE-WONDERDUCK-MODELS.md.
