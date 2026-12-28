@@ -148,6 +148,16 @@ void pool_body_friction(Pool* p, const int* ids, int count, const double* fricti
   }
 }
 
+// values: stiffness, damping, friction loss
+void pool_spring(Pool* p, const int* ids, int count, int joint, const double* values) {
+  for (int k = 0; k < count; k++) {
+    mjModel* m = p->env[ids[k]].m;
+    m->jnt_stiffness[joint] = values[3 * k];
+    m->dof_damping[m->jnt_dofadr[joint]] = values[3 * k + 1];
+    m->dof_frictionloss[m->jnt_dofadr[joint]] = values[3 * k + 2];
+  }
+}
+
 static double servo_update(const Pool* p, Env* e, const double* target) {
   const Servo* s = &p->servo;
   mjModel* m = e->m;

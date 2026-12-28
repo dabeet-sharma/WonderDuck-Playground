@@ -79,9 +79,14 @@ def _pointer(array, kind=ctypes.c_double):
 
 
 class RobotPool:
-    """``count`` robots. Joints are in the policy's order everywhere in Python."""
+    """``count`` robots. Joints are in the policy's order everywhere in Python.
 
-    def __init__(self, count, profile="walk", change=None):
+    ``change`` can edit each robot's scene, such as put more things in it. Then ``feet`` and
+    ``sites`` can name other parts whose floor contact is measured.
+    """
+
+    def __init__(self, count, profile="walk", change=None, *,
+                 feet=("left_foot_collision", "right_foot_collision"), sites=("left_foot", "right_foot")):
         self.library = library = _library()
         self.model, controller = light_model(profile, change)
         model, motor = self.model, controller.model
@@ -98,8 +103,8 @@ class RobotPool:
         values = {name: getattr(motor, name).value for name in SERVO_FIELDS if name != "gain"}
         values["gain"] = actuator.error_gain * motor.error_gain_ratio.value * actuator.kp
         servo = np.array([values[name] for name in SERVO_FIELDS])
-        feet = np.array([model.geom(f"{side}_foot_collision").id for side in ("left", "right")], np.int32)
-        sites = np.array([model.site(f"{side}_foot").id for side in ("left", "right")], np.int32)
+        feet = np.array([model.geom(name).id for name in feet], np.int32)
+        sites = np.array([model.site(name).id for name in sites], np.int32)
         self.count = count
         self.qpos = np.tile(self.home_qpos, (count, 1))
         self.qvel = np.zeros((count, model.nv))
@@ -121,7 +126,7 @@ class RobotPool:
         """Restart robots ``ids``; ``parameters`` has one column per entry of PARAMETERS."""
         ids = np.ascontiguousarray(ids, np.int32)
         qpos, qvel, parameters = (np.ascontiguousarray(a, np.float64) for a in (qpos, qvel, parameters))
-        assert qpos.shape == (len(ids), 21) and qvel.shape == (len(ids), 20)
+        assert qpos.shape == (len(ids), self.model.nq) and qvel.shape == (len(ids), self.model.nv)
         assert parameters.shape == (len(ids), len(PARAMETERS))
         self.qpos[ids], self.qvel[ids] = qpos, qvel
         self.library.pool_reset(self.pool, _pointer(ids, ctypes.c_int), len(ids), _pointer(qpos),
@@ -132,6 +137,14 @@ class RobotPool:
         ids, friction = np.ascontiguousarray(ids, np.int32), np.ascontiguousarray(friction, np.float64)
         assert friction.shape == (len(ids),)
         self.library.pool_body_friction(self.pool, _pointer(ids, ctypes.c_int), len(ids), _pointer(friction))
+
+    def set_spring(self, ids, joint, stiffness, damping, friction):
+        """Give the spring joint of robots ``ids`` other properties, one value for each robot."""
+        ids = np.ascontiguousarray(ids, np.int32)
+        values = np.ascontiguousarray(np.column_stack([stiffness, damping, friction]), np.float64)
+        assert values.shape == (len(ids), 3)
+        self.library.pool_spring(self.pool, _pointer(ids, ctypes.c_int), len(ids),
+                                 self.model.joint(joint).id, _pointer(values))
 
     def step(self, targets):
         """Advance one 20 ms policy step towards joint ``targets``; edits to qpos and qvel count."""

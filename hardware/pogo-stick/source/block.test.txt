@@ -1,0 +1,48 @@
+{
+ "title": "Bar block",
+ "format": "5.160",
+ "target": 2,
+ "body": "frame_part",
+ "inputs": [
+  "handlebar.tall",
+  "frame_part.lean"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d168ra802166136261;axis=z;parts=155qd,1,0 49k5b,1,1 a1ti3,1,0 a70sg,1,1 bvyrz,1,1 cie9w,1,0 talwn,2,0;49k5b:contact=-29,46,-15.5,-0.5 -70,70,-7.5,7.5 -6,45,-6,36.5;a70sg:contact=-29,46,-21.5,5.5 -70,70,-13.5,13.5 -6,45,-6,-6;bvyrz:contact=-29,46,36.2,46 -70,70,-42,42 -6,45,0.5,45;a70sg:material=PETG;handlebar.tall @ handlebar.tall:mm1:100 @ handlebar.tall=100;frame_part.lean @ frame_part.lean:deg1:8 @ frame_part.lean=8;bvyrz:layout=8600,0,47.3,0,51.7,75,140,51;#=2oy4ak",
+  "touches": "0=1;0:a70sg=1;1=0.98;1:bvyrz=0.98",
+  "strength": "formed=",
+  "answer": "source=d168ra802166136261;axis=z;solid=2490875707;strength=2863377978;up=[0,0,1];asked=2952492456;seconds=37",
+  "edges": "1rhhi01=x -21.5~5.5 -29~46 middle min0:-16.2 max0:0.2,y -13.5~13.5 -70~70 middle min0:-8.2 max0:8.2|spring_room hole [0,0,-1] from [-16.2,-8.2,-6] to [0.2,8.2,39] 0t7z-m3x4-314-4w93-@s1lu;1dnw9zz=x 53~53 36~38.95 near max:38.95 max:38.95,y 34~34 -12~12 near max:12 max:12,z 121~121 0~21 near max:21 max:21"
+ },
+ "partBox": [
+  [-29,-70,-6],
+  [46,70,45]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Lower tube",
+   "faces": [
+    "plate flat [0,0,-1] from [-29,-70,-6] to [46,70,-6] 0t7z-lpm3-74-@cva5"
+   ],
+   "between": {
+    "x": ["-21.5 mm","5.5 mm"],
+    "y": ["-13.5 mm","13.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand on the bar",
+   "faces": [
+    "bar_block flat [0.99,0,-0.14] from [36,-16,0] to [38.95,16,21] 0t7z-lpm3-98-@vvro"
+   ],
+   "through": ["53 mm","38 mm","121 mm"],
+   "force": ["-20 N",0,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "title": "Caught by the bar",
+ "format": "5.160",
+ "target": 2,
+ "body": "handlebar",
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d168ra802166136261;axis=z;parts=155qd,1,0 49k5b,1,0 8emjx,1,1 a1ti3,1,0 a70sg,1,0 cie9w,1,0 talwn,2,0;8emjx:contact=-42,42,-42,42 1.6,104,1.6,46 0,8,0,8;8emjx:material=PETG;155qd:all=1c2egz7/1bzasz1;49k5b:all=1m1wwa4/16vz2kc;8emjx:all=1q9mbsa/1qfd5jq;a1ti3:all=1y3t06z/2nta8d;a70sg:all=gnupmy/11cgsem;cie9w:all=1wgd31u/ig4x1t;talwn:all=u533fx/1d15c1a;#=f8qfh9",
+  "touches": "0=1;0:8emjx=1;1=0",
+  "strength": "formed=",
+  "answer": "source=d168ra802166136261;axis=z;solid=688537741;strength=2957819743;up=[0,0.99,-0.139];asked=3413976298;seconds=15",
+  "edges": "z5mxl1=y 2.4~20 2.4~103.2 near min0:11.3 min:2.4|screws hole [0,0,-1] from [-11.7,11.3,0] to [-8.3,14.7,8] 0t7z-m3x4-314-1cgh-@p8lg;mutuy9=none"
+ },
+ "partBox": [
+  [-42,1.6,0],
+  [42,104,8]
+ ],
+ "partUp": [0,0.99,-0.139],
+ "down": [0,-0.99,0.139],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Two screws",
+   "faces": [
+    "body flat [0,0,-1] from [-41.2,2.4,0] to [41.2,103.2,0] 0t7z-lpm3-24-@rkz7"
+   ],
+   "between": {
+    "y": ["2.4 mm","20 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand",
+   "faces": [
+    "body flat [0,0,-1] from [-41.2,2.4,0] to [41.2,103.2,0] 0t7z-lpm3-24-@rkz7"
+   ],
+   "spot": ["25 mm","100.05 mm",0],
+   "force": [0,0,"20 N"]
+  }
+ ]
+}

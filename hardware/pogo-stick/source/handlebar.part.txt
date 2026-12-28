@@ -1,0 +1,22 @@
+partdown 3
+part "Handlebar" {
+  material "PETG"
+  color "#2b2f36"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // For looks, and for a hand to catch the duck by. The duck has no hands.
+  param tall = 100 mm in 90..125 mm "Height"
+  param wide = 84 mm in 60..100 mm "Width"
+  // why: flat, so that it prints lying down and its layers run along the mast.
+  param deep = 8 mm in 7..10 mm "Thickness"
+  sketch plan on xy {
+    mast = polygon([[-16 mm, 1.6 mm], [16 mm, 1.6 mm], [16 mm, 21 mm], [6 mm, 44 mm], [4.5 mm, tall], [-4.5 mm, tall], [-6 mm, 44 mm], [-16 mm, 21 mm]])
+    bar = slot(from: [4 mm - wide / 2, tall], to: [wide / 2 - 4 mm, tall], width: 8 mm)
+    outline = round(mast + bar, 2.5 mm)
+  }
+  body = extrude(plan, deep)
+  soft = chamfer(edges(body.start + body.end, body.sides), 0.8 mm)
+  screws = hole(body.top, at: [[-10 mm, 13 mm], [10 mm, 13 mm]], d: 3.4 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 60 mm])
+}

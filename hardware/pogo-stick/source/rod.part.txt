@@ -1,0 +1,16 @@
+partdown 3
+part "Rod" {
+  // An 8 x 8 mm square aluminium tube with 1 mm walls, cut to length and drilled twice.
+  material "6061-T6"
+  color "#c9ced6"
+  made by saw then drill
+  param long = 80 mm in 76..84 mm "Length"
+  sketch plan on xy { tube = rect(8 mm, 8 mm, corner: 0.4 mm) - rect(6 mm, 6 mm) }
+  rod = extrude(plan, long)
+  frame side = place(origin: [4 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  pin_holes = hole(side, at: [[0, 5 mm], [0, long - 5 mm]], d: 3.05 mm)
+  frame foot_end = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame top_end = place(origin: [0, 0, long], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_pin = place(origin: [-12 mm, 0, 5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame high_pin = place(origin: [-8 mm, 0, long - 5 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

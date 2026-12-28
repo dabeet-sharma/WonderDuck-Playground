@@ -1,0 +1,29 @@
+partdown 3
+assembly "WonderDuck pogo stick" {
+  // Shown standing on the floor with the spring fully out, 106 mm from the floor to the soles.
+  use frame_part = part("frame.part")
+  use lower_tube = part("lower_tube.part")
+  use rod = part("rod.part")
+  use piston = part("piston.part")
+  use foot = part("foot.part")
+  use spring = part("spring.part")
+  use handlebar = part("handlebar.part")
+  use piston_pin = part("pin.part", long: 16 mm)
+  use foot_pin = part("pin.part", long: 24 mm)
+
+  frame standing = place(origin: [0, 0, 106 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint stand = fixed(standing, frame_part.soles, same_way: true)
+  joint tube_joint = fixed(frame_part.below, lower_tube.top, same_way: true)
+  joint bar_joint = fixed(frame_part.bar_plane, handlebar.back, same_way: true)
+
+  // The rod slides 45 mm up into the tube.
+  joint squeeze = prismatic(frame_part.rod_axis, rod.top_end, limit: 0..45 mm, at: 0, offset_a: place(origin: [0, 0, -23 mm], z: [0, 0, 1]), same_way: true)
+  joint piston_joint = fixed(rod.top_end, piston.rod_top, same_way: true)
+  joint piston_pin_joint = fixed(rod.high_pin, piston_pin.start, same_way: true)
+  joint foot_joint = fixed(foot.rod_seat, rod.foot_end)
+  joint foot_pin_joint = fixed(rod.low_pin, foot_pin.start, same_way: true)
+  joint spring_joint = fixed(rod.top_end, spring.low)
+
+  fit foot_pin_fit = pressed(foot_pin, foot, by: 0.2 mm)
+  check no_collisions(sweep: [])
+}

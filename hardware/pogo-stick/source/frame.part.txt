@@ -1,0 +1,69 @@
+partdown 3
+part "Pegs and tube" {
+  material "PETG"
+  color "#f2b51d"
+  made by print(walls: 5, infill: 70)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The origin is between the soles, on top of the pegs. X points to the duck's front.
+  param thick = 6 mm in 5..7 mm "Thickness of the pegs"
+  param peg_long = 54 mm in 50..60 mm "Length of a peg"
+  param bore = 16.4 mm in 16..17 mm "Inside of the tube"
+  param tall = 45 mm in 44..48 mm "Tube above the soles"
+  let wall = 2.4 mm
+  let axis_x = -8 mm
+  let tube_r = bore / 2 + wall
+
+  // why: the tube stands 8 behind the middle of the feet, right below the duck's weight.
+  sketch plan on xy(-thick) {
+    right_peg = rect(peg_long, 50 mm, center: [-2 mm, -45 mm], corner: 11 mm)
+    left_peg = rect(peg_long, 50 mm, center: [-2 mm, 45 mm], corner: 11 mm)
+    middle = rect(54 mm, 60 mm, center: [-2 mm, 0])
+    nose = rect(39 mm, 34 mm, center: [26.5 mm, 0], corner: 3 mm)
+    outline = round(right_peg + left_peg + middle + nose, 3 mm)
+  }
+  plate = extrude(plan, thick)
+
+  sketch tube_plan on xy(-thick) { ring_shape = circle(r: tube_r, center: [axis_x, 0]) }
+  tube = extrude(tube_plan, tall + thick)
+
+  // Two webs tie the tube to the plate, front and back.
+  sketch web_side on xz { web = polygon([[axis_x - 18 mm, -1 mm], [axis_x + 18 mm, -1 mm], [axis_x + 9 mm, 22 mm], [axis_x - 9 mm, 22 mm]]) }
+  webs = extrude(web_side, 3.2 mm, both: true)
+  // why: no web runs toward the feet. Its tip would peel off the plate when a peg is loaded.
+  tube_root = fillet(edges(plate.end, tube.sides, concave), 4 mm)
+
+  // The spring sits in the cone at the top. The hole above it lets air in and out.
+  sketch room on xz { half = polygon([[axis_x, -thick - 1 mm], [axis_x + bore / 2, -thick - 1 mm], [axis_x + bore / 2, tall - 6 mm], [axis_x + 5 mm, tall - 6 mm + bore / 2 - 5 mm], [axis_x + 5 mm, tall + 1 mm], [axis_x, tall + 1 mm]]) }
+  spring_room = cut(room, axis: y, at: axis_x)
+  soft_top = chamfer(edges(tube.end, tube.sides), 1 mm)
+
+  // Four countersunk M3 screws hold the lower tube.
+  frame top_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  flange_screws = hole(top_face, at: ring(center: [axis_x, 0], d: 28.6 mm, count: 4, start: 45 deg), d: 3.4 mm, countersink_d: 6.4 mm)
+
+  // Slots for a 12 mm hook-and-loop strap over each foot.
+  sketch strap_plan on xy(5 mm) {
+    outer = rect(13.5 mm, 3 mm, center: [0 mm, 66 mm], corner: 1.4 mm) + rect(13.5 mm, 3 mm, center: [0 mm, -66 mm], corner: 1.4 mm)
+    inner = rect(13.5 mm, 3 mm, center: [0 mm, 22.5 mm], corner: 1.4 mm) + rect(13.5 mm, 3 mm, center: [0 mm, -22.5 mm], corner: 1.4 mm)
+    slots = outer + inner
+  }
+  strap_slots = cut(strap_plan, depth: 20 mm)
+
+  // A block that the handlebar is screwed to, leaning to the front.
+  param lean = 8 deg in 4..12 deg "Lean of the handlebar"
+  sketch block_side on xz { block = polygon([[10 mm, -1 mm], [36 mm, -1 mm], [36 mm, 0], [36 mm + 21 mm * tan(lean), 21 mm], [28 mm + 21 mm * tan(lean), 21 mm], [24 mm, 12 mm], [10 mm, 3 mm]]) }
+  bar_block = extrude(block_side, 32 mm, both: true)
+  frame bar_plane = place(origin: [36 mm, 0, 0], z: [cos(lean), 0, -sin(lean)], x: [0, 1, 0])
+  sketch bar_holes on bar_plane { holes = repeat(circle(d: 3.4 mm), at: [[-10 mm, 13 mm], [10 mm, 13 mm]]) }
+  bar_screws = cut(bar_holes, depth: 20 mm)
+  // Room for the two lock nuts behind the block.
+  sketch nut_plan on bar_plane { nuts = repeat(circle(d: 8 mm), at: [[-10 mm, 13 mm], [10 mm, 13 mm]]) }
+  nut_room = cut(nut_plan, from: 7 mm, depth: 12 mm)
+
+  frame soles = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame below = place(origin: [axis_x, 0, -thick], z: [0, 0, -1], x: [1, 0, 0])
+  frame spring_top = place(origin: [axis_x, 0, tall - 5.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame rod_axis = place(origin: [axis_x, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

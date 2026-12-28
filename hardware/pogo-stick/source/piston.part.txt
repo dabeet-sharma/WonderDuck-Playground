@@ -1,0 +1,16 @@
+partdown 3
+part "Piston" {
+  material "PETG"
+  color "#2f6f8f"
+  made by print(walls: 5, infill: 100)
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  param d = 16 mm in 15.6..16.2 mm "Diameter"
+  sketch plan on xy { disc = circle(d: d) - rect(8.2 mm, 8.2 mm, corner: 0.3 mm) }
+  body = extrude(plan, 10 mm)
+  // Sits in the cone of the lower tube.
+  cone = chamfer(edges(body.start, body.sides), 1.4 mm)
+  // The pin can't slide out, because the tube is all around it.
+  frame side = place(origin: [d / 2, 0, 5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  pin_hole = hole(side, at: [0, 0], d: 3.1 mm)
+  frame rod_top = place(origin: [0, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

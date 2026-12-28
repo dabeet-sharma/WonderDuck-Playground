@@ -1,0 +1,49 @@
+{
+ "title": "One-peg landing",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "frame_part",
+ "inputs": [
+  "(frame_part.mass + 800 g) * gravity",
+  "frame_part.thick"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d168ra802166136261;axis=z;parts=155qd,1,0 49k5b,1,1 a1ti3,1,0 a70sg,1,1 bvyrz,1,1 cie9w,1,0 talwn,2,0;49k5b:contact=-29,46,-15.5,-0.5 -70,70,-7.5,7.5 -6,45,-6,36.5;a70sg:contact=-29,46,-21.5,5.5 -70,70,-13.5,13.5 -6,45,-6,-6;bvyrz:contact=-29,46,36.2,46 -70,70,-42,42 -6,45,0.5,45;a70sg:material=PETG;(frame_part.mass + 800 g) * gravity @ frame_part.mass:g1:69.40142 @ (((frame_part.mass+800)*9806.65)/1000000)=8.525915;frame_part.thick @ frame_part.thick:mm1:6 @ frame_part.thick=6;making=5pddvb;weighed=1ah0tvb,1pwshzv;#=1j98p3s",
+  "touches": "0=1;0:a70sg=1;1=0",
+  "strength": "formed=",
+  "answer": "source=d168ra802166136261;axis=z;solid=2490875707;strength=2863377978;up=[0,0,1];asked=1139841396;seconds=26",
+  "edges": "1rhhi01=x -21.5~5.5 -29~46 middle min0:-16.2 max0:0.2,y -13.5~13.5 -70~70 middle min0:-8.2 max0:8.2|spring_room hole [0,0,-1] from [-16.2,-8.2,-6] to [0.2,8.2,39] 0t7z-m3x4-314-4w93-@s1lu;1pnh4pg=x -4~-4 -29~46 median max0:-5.35 min1:5.35,y 45~45 -70~70 middle min2:64.5 min3:24,z 0~0 0~0 near min:0 min:0|strap_slots concave [0,0,-1] from [-6.75,64.5,-6] to [-5.35,65.9,0] 0t7z-yc6k-157-y086-17t4-@pll2|strap_slots concave [0,0,-1] from [5.35,64.5,-6] to [6.75,65.9,0] 0t7z-bp3o-157-5bzd-errj-@jymd|strap_slots flat [0,1,0] from [-5.35,64.5,-6] to [5.35,64.5,0] 0t7z-u0wb-100-nlf2-7asn-@rcrw|strap_slots flat [0,-1,0] from [-5.35,24,-6] to [5.35,24,0] 0t7z-bkrc-100-e6vn-7hed-@6k7t"
+ },
+ "partBox": [
+  [-29,-70,-6],
+  [46,70,45]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Lower tube",
+   "faces": [
+    "plate flat [0,0,-1] from [-29,-70,-6] to [46,70,-6] 0t7z-lpm3-74-@cva5"
+   ],
+   "between": {
+    "x": ["-21.5 mm","5.5 mm"],
+    "y": ["-13.5 mm","13.5 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "One foot",
+   "faces": [
+    "plate flat [0,0,1] from [-29,-70,0] to [46,70,0] 0t7z-lpm3-61-@69vo"
+   ],
+   "spot": ["-4 mm","45 mm",0],
+   "force": [0,0,"-60 N"],
+   "supports": false
+  }
+ ]
+}

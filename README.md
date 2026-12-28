@@ -51,6 +51,7 @@ has run on a real robot yet.
 | [Breakdance](experiments/breakdance/README.md) | <img src="media/skills/breakdance.gif" width="200" alt="WonderDuck doing windmills"> | Drops to the floor, does three windmills with its legs in the air and gets up again: 100 of 100 did at least two | [Trained](policies/breakdance/README.md) |
 | [Moonwalk](experiments/moonwalk/README.md) | <img src="media/skills/moonwalk.gif" width="200" alt="WonderDuck moonwalking"> | Glides backward at 0.11 m/s while its legs seem to walk forward: 62% of the way is sliding, against 9% for a normal backward walk; upright in 100 of 100 runs, and 90 of 100 when shoved | [Trained](policies/moonwalk/README.md) |
 | [Pirouette](experiments/pirouette/README.md) | <img src="media/skills/pirouette.gif" width="200" alt="WonderDuck spinning on one foot"> | Spins once on one foot and stops facing the way it started: 100 of 100 stayed up and ended within 15 degrees, with 319 of the 360 degrees in one go on one foot | [Trained](policies/pirouette/README.md) |
+| [Pogo stick](experiments/pogo-stick/README.md) | <img src="media/skills/pogo-stick.gif" width="200" alt="WonderDuck bouncing on a pogo stick"> | Bounces in place on a [printable pogo stick](hardware/pogo-stick/README.md), three hops a second: 96 of 100 kept it up for 20 s, 95 when shoved, 62 on a slippery floor; stick not built yet | [Trained](policies/pogo-stick/README.md) |
 | [Soccer](experiments/soccer/README.md) | <img src="media/skills/soccer.gif" width="200" alt="WonderDuck walking a ball into a goal"> | Finds the goal and scores in 155 of 200 tries, with a steering program on Hiwonder's walking policy | None yet, ready to train |
 | [Headstand](experiments/headstand/README.md) | <img src="media/skills/headstand.gif" width="200" alt="WonderDuck holding a headstand"> | Holds the pose for 10 s when started upside down | None yet, ready to train |
 | [Stair climbing](experiments/stairs/README.md) | <img src="media/skills/stairs.gif" width="200" alt="WonderDuck failing to climb low steps"><br><sub>Before training: Hiwonder's walk</sub> | Training task and test | None yet, ready to train |
@@ -154,7 +155,7 @@ git config core.hooksPath .githooks
 ## License and credit
 
 The dock, the bicycle, the go-kart, the soccer, headstand, stairs, picked-up,
-skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk, pirouette and roller skating projects are by
+skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk, pirouette, pogo stick and roller skating projects are by
 [dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
 please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.

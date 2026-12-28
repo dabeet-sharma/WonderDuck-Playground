@@ -1,0 +1,11 @@
+partdown 3
+part "Dowel pin" {
+  material "1018 steel"
+  color "#9aa0a8"
+  bought
+  param long = 16 mm in 12..30 mm "Length"
+  designation "ISO 2338 3 x {long:mm}"
+  sketch plan on xy { rod = circle(d: 3 mm) }
+  pin = extrude(plan, long)
+  frame start = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

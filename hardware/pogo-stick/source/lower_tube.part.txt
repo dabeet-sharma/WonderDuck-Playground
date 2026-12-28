@@ -1,0 +1,31 @@
+partdown 3
+part "Lower tube" {
+  material "PETG"
+  color "#f2b51d"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Printed flange down. Z runs down the stick when it is built.
+  param long = 39 mm in 36..45 mm "Length"
+  param bore = 16.4 mm in 16..17 mm "Inside of the tube"
+  param rod_hole = 8.5 mm in 8.2..8.8 mm "Square hole for the rod"
+  let r = bore / 2 + 2.4 mm
+
+  sketch flange_plan on xy { disc = round(rect(27 mm, 27 mm, corner: 6 mm) + circle(r: 10.6 mm), 1 mm) }
+  flange_plate = extrude(flange_plan, 4 mm)
+  sketch tube_plan on xy { ring_shape = circle(r: r) }
+  tube = extrude(tube_plan, long)
+  foot = fillet(edges(flange_plate.end, tube.sides), 2 mm)
+
+  // why: the cone needs no supports, and it is where the piston stops when the stick leaves the floor.
+  sketch room on xz { half = polygon([[0, -1 mm], [bore / 2, -1 mm], [bore / 2, long - 13.6 mm], [4 mm, long - 13.6 mm + bore / 2 - 4 mm], [0, long - 13.6 mm + bore / 2 - 4 mm]]) }
+  spring_room = cut(room, axis: y)
+  sketch rod_plan on xy { square = rect(rod_hole, rod_hole, corner: 0.4 mm) }
+  rod_way = cut(rod_plan)
+  soft_end = chamfer(edges(tube.end, tube.sides), 1.2 mm)
+  flange_screws = hole(flange_plate.start, at: ring(center: [0, 0], d: 28.6 mm, count: 4, start: 45 deg), d: 3.4 mm)
+
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nuts = axis(flange_screws, at: flange_plate.end)
+  frame print_bed = place(flange_plate.start, at: [0, 0])
+}
