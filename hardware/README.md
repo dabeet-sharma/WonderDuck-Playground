@@ -9,6 +9,7 @@ has been printed or tried on a real robot yet.
 | <img src="bicycle/renders/riding.jpg" width="200" alt="WonderDuck on its bicycle"> | [Bicycle](bicycle/README.md) | The duck pedals it, and steers and balances with its head |
 | <img src="skateboard/renders/views.png" width="200" alt="The skateboard from above and below"> | [Skateboard](skateboard/README.md) | The duck steers it by leaning, as on a real board |
 | <img src="swing/renders/views.png" width="200" alt="The swing from four sides"> | [Swing](swing/README.md) | A tabletop swing that the duck pumps by itself |
+| <img src="pogo-stick/renders/views.png" width="200" alt="The pogo stick from four sides"> | [Pogo stick](pogo-stick/README.md) | A small stick with a steel spring that the duck bounces on |
 | <img src="wonderdock/renders/docked.jpg" width="200" alt="WonderDuck sitting in its charging dock"> | [WonderDock](wonderdock/README.md) | A dock that charges the duck when it sits down |
 
 ## What is in each folder
