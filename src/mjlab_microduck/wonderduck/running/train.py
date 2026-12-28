@@ -106,6 +106,9 @@ def learn(task, actor, critic, args, *, warmup=0, save=export, mirror=.5):
         flat = {name: data[name].flatten(0, 1) for name in ("obs", "priv", "action", "logp", "mean")}
         old_std = actor.log_std.detach().exp().clone()
         kls = []
+        if iteration == warmup:  # The critic learned at a faster rate, which would wreck the policy.
+            for group in optimizer.param_groups:
+                group["lr"] = rate
         for _ in range(4):
             order = torch.randperm(n * STEPS)
             for part in order.chunk(4):
