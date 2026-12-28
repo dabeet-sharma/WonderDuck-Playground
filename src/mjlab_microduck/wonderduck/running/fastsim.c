@@ -27,6 +27,7 @@ typedef struct {
   double smooth[NJ];
   int head, lag;
   double vin, friction_scale;
+  double gap[2];  // No contact should fall between these two places along x.
 } Env;
 
 typedef struct {
@@ -106,9 +107,10 @@ Pool* pool_new(const char* path, int n, int substeps, const double* servo, const
   return p;
 }
 
+// targets: what the joints were last asked for, or NULL if that is where they are.
 // params: lag, volts, joint friction scale, foot friction, trunk mass scale, trunk shift xyz, head shift xyz
 void pool_reset(Pool* p, const int* ids, int count, const double* qpos, const double* qvel,
-                const double* params, int head_body) {
+                const double* params, int head_body, const double* targets) {
 #pragma omp parallel for schedule(dynamic, 8)
   for (int k = 0; k < count; k++) {
     Env* e = p->env + ids[k];
@@ -131,7 +133,7 @@ void pool_reset(Pool* p, const int* ids, int count, const double* qpos, const do
     memcpy(e->d->qvel, qvel + m->nv * k, m->nv * sizeof(double));
     e->head = 0;
     for (int j = 0; j < NJ; j++) {
-      e->smooth[j] = e->d->qpos[p->qadr[j]];
+      e->smooth[j] = targets ? targets[NJ * k + j] : e->d->qpos[p->qadr[j]];
       for (int h = 0; h < MAX_LAG; h++) e->history[h][j] = e->smooth[j];
     }
     mj_forward(m, e->d);
@@ -193,16 +195,24 @@ static double servo_update(const Pool* p, Env* e, const double* target) {
   return power;
 }
 
+// near and far edge of each robot's gap in the floor. The floor stays solid; pool_step reports touches.
+void pool_gaps(Pool* p, const double* gaps) {
+  for (int i = 0; i < p->n; i++) memcpy(p->env[i].gap, gaps + 2 * i, sizeof(p->env[i].gap));
+}
+
 // extra (per robot): foot force L R (peak), foot height L R, foot speed L R, touching parts, motor power,
-// force of the floor on anything but the feet (peak)
+// force of the floor on anything but the feet (peak), how far inside the gap the floor was touched (peak),
+// first and last place along x where the floor was touched (1e9 and -1e9 if nowhere)
 void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, double* extra) {
 #pragma omp parallel for schedule(dynamic, 8)
   for (int i = 0; i < p->n; i++) {
     Env* e = p->env + i;
     mjModel* m = e->m;
     mjData* d = e->d;
-    double* x = extra + 9 * i;
-    mju_zero(x, 9);
+    double* x = extra + 12 * i;
+    mju_zero(x, 12);
+    x[10] = 1e9;
+    x[11] = -1e9;
     // Pushes and edits come in through the shared arrays.
     memcpy(d->qpos, qpos + m->nq * i, m->nq * sizeof(double));
     memcpy(d->qvel, qvel + m->nv * i, m->nv * sizeof(double));
@@ -227,6 +237,11 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
         for (int s = 0; s < 2; s++)
           if (con->geom1 == p->foot_geom[s] || con->geom2 == p->foot_geom[s]) force[s] += f[0], foot = 1;
         if (!foot) other += f[0];
+        if (f[0] > 0) {
+          x[9] = fmax(x[9], fmin(con->pos[0] - e->gap[0], e->gap[1] - con->pos[0]));
+          x[10] = fmin(x[10], con->pos[0]);
+          x[11] = fmax(x[11], con->pos[0]);
+        }
       }
       for (int s = 0; s < 2; s++) x[s] = fmax(x[s], force[s]);
       x[8] = fmax(x[8], other);

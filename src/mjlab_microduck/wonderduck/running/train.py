@@ -47,7 +47,8 @@ class Critic(nn.Module):
         return self.net(x)[:, 0]
 
 
-def learn(task, actor, critic, args, *, warmup=0, save=export, mirror=.5, average=0., stride=1.):
+def learn(task, actor, critic, args, *, warmup=0, save=export, mirror=.5, average=0., stride=1.,
+          critic_rate=None):
     """Improve ``actor`` on ``task`` until ``args.minutes`` or ``args.iterations`` run out.
 
     The task gives ``observe``, ``restart`` and ``step``; what ``step`` puts in
@@ -56,10 +57,12 @@ def learn(task, actor, critic, args, *, warmup=0, save=export, mirror=.5, averag
     how strongly left and right must be treated alike; 0 for a one-sided motion. With
     ``average``, such as 0.98, ``save`` gets a running average of the policy, which is
     steadier than the policy at any one moment. ``stride`` below 1 makes smaller changes
-    at a time, to finish a policy that no longer gets better in big steps.
+    at a time, to finish a policy that no longer gets better in big steps. The critic
+    learns at the policy's own, changing rate unless ``critic_rate`` is given.
     """
     observation, privileged = task.observe()
-    optimizer = torch.optim.Adam([*actor.parameters(), *critic.parameters()], lr=args.rate)
+    optimizer = torch.optim.Adam([dict(params=list(actor.parameters())), dict(params=list(critic.parameters()))],
+                                 lr=args.rate)
     rate = args.rate
     obs_perm, obs_sign = torch.tensor(_OBS_PERM), torch.tensor(_OBS_SIGN)
     act_perm, act_sign = torch.tensor(_JOINT_PERM), torch.tensor(_JOINT_SIGN)
@@ -107,6 +110,7 @@ def learn(task, actor, critic, args, *, warmup=0, save=export, mirror=.5, averag
             advantage = advantage.flatten()
             used = data["used"].flatten()  # Steps that another policy took teach only the critic.
             advantage = (advantage - advantage[used].mean()) / (advantage[used].std() + 1e-8)
+        teach = iteration >= warmup and int(used.sum()) >= 200  # Else the policy hardly had a say.
         flat = {name: data[name].flatten(0, 1) for name in ("obs", "priv", "action", "logp", "mean")}
         old_std = actor.log_std.detach().exp().clone()
         kls = []
@@ -128,7 +132,7 @@ def learn(task, actor, critic, args, *, warmup=0, save=export, mirror=.5, averag
                 mirrored = actor(obs[some][:, obs_perm] * obs_sign)
                 mirror_loss = (mirrored - (mean[some].detach()[:, act_perm] * act_sign)).square().mean()
                 loss = value_loss
-                if iteration >= warmup:
+                if teach:
                     loss = loss + policy_loss - args.entropy * distribution.entropy().sum(1).mean() + mirror * mirror_loss
                 optimizer.zero_grad()
                 loss.backward()
@@ -138,17 +142,16 @@ def learn(task, actor, critic, args, *, warmup=0, save=export, mirror=.5, averag
                 with torch.no_grad():
                     old_mean = flat["mean"][part]
                     kl = (torch.log(std / old_std) + (old_std**2 + (old_mean - mean)**2) / (2 * std**2) - .5).sum(1)[mine].mean()
-                    kls.append(float(kl))
-                if iteration >= warmup:
+                    kls.append(float(kl) if teach else 0.)
+                if teach:
                     if kl > .025 * stride:
                         rate = max(rate / 1.5, 2e-5 * stride)
                     elif 0 < kl < .007 * stride:
                         rate = min(rate * 1.5, 1e-3)
-                    for group in optimizer.param_groups:
-                        group["lr"] = rate
+                    for group, fixed in zip(optimizer.param_groups, (None, critic_rate)):
+                        group["lr"] = fixed or rate
                 else:
-                    for group in optimizer.param_groups:
-                        group["lr"] = 1e-3
+                    optimizer.param_groups[1]["lr"] = 1e-3  # Only the critic learns yet.
         with torch.no_grad():
             for kept, new in zip(steady.parameters(), actor.parameters()):
                 kept.lerp_(new, 1 - average)

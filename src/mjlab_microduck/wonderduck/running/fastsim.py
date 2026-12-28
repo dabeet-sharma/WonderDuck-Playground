@@ -108,7 +108,7 @@ class RobotPool:
         self.count = count
         self.qpos = np.tile(self.home_qpos, (count, 1))
         self.qvel = np.zeros((count, model.nv))
-        self.extra = np.zeros((count, 9))
+        self.extra = np.zeros((count, 12))
         self.head_body = model.body("head_roll").id
         integer = ctypes.c_int
         library.pool_new.restype = ctypes.c_void_p
@@ -122,15 +122,27 @@ class RobotPool:
         if not self.pool:
             raise RuntimeError("The robot model could not be loaded")
 
-    def reset(self, ids, qpos, qvel, parameters):
-        """Restart robots ``ids``; ``parameters`` has one column per entry of PARAMETERS."""
+    def reset(self, ids, qpos, qvel, parameters, targets=None):
+        """Restart robots ``ids``; ``parameters`` has one column per entry of PARAMETERS.
+
+        For a robot that is already moving, ``targets`` is what its joints were last asked for.
+        """
         ids = np.ascontiguousarray(ids, np.int32)
         qpos, qvel, parameters = (np.ascontiguousarray(a, np.float64) for a in (qpos, qvel, parameters))
         assert qpos.shape == (len(ids), self.model.nq) and qvel.shape == (len(ids), self.model.nv)
         assert parameters.shape == (len(ids), len(PARAMETERS))
+        if targets is not None:
+            targets = np.ascontiguousarray(targets[:, self.to_actuator], np.float64)
         self.qpos[ids], self.qvel[ids] = qpos, qvel
         self.library.pool_reset(self.pool, _pointer(ids, ctypes.c_int), len(ids), _pointer(qpos),
-                                _pointer(qvel), _pointer(parameters), self.head_body)
+                                _pointer(qvel), _pointer(parameters), self.head_body,
+                                None if targets is None else _pointer(targets))
+
+    def set_gaps(self, gaps):
+        """Near and far edge of every robot's gap, along x. Touches in it show up in ``extra[:, 9]``."""
+        gaps = np.ascontiguousarray(gaps, np.float64)
+        assert gaps.shape == (self.count, 2)
+        self.library.pool_gaps(self.pool, _pointer(gaps))
 
     def set_body_friction(self, ids, friction):
         """Set the floor grip of the head, trunk and legs of robots ``ids``; it is 1 otherwise."""
