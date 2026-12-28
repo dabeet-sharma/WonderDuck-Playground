@@ -18,7 +18,7 @@
 
 ---
 
-**Quack. Please don't pick me up.**
+**One duck. Zero chill.**
 
 WonderDuck Playground teaches the [Hiwonder WonderDuck](https://github.com/Hiwonder/wonderduck),
 a small two-legged robot duck, to flip, breakdance, race go-karts and throw tantrums. Here you'll
