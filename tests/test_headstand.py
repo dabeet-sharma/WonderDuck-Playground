@@ -1,5 +1,6 @@
 """The headstand task must match the robot runtime and the measured pose."""
 
+import json
 import math
 
 import mujoco
@@ -8,7 +9,7 @@ import pytest
 import torch
 from tensordict import TensorDict
 
-from mjlab_microduck.wonderduck.headstand_pose import GOAL_PITCH, GOAL_POSE, HEAD_GEOMS
+from mjlab_microduck.wonderduck.headstand_pose import GOAL_PITCH, GOAL_POSE, HEAD_GEOMS, MOTION_FILE
 from mjlab_microduck.wonderduck.robot.wonderduck_constants import get_wonderduck_contact_spec
 from mjlab_microduck.wonderduck.tasks import headstand_terms as terms
 from mjlab_microduck.wonderduck.tasks.wonderduck_headstand_env_cfg import (
@@ -110,3 +111,27 @@ def test_config_matches_the_deployed_policy_contract():
     assert agent.algorithm.symmetry_cfg["data_augmentation_func"].endswith("headstand_symmetry")
     play, _ = make_headstand_config(play=True)
     assert play.events["set_headstand_state"].params["standing_prob"] == 1.0
+    assert play.events["set_headstand_state"].params["motion_prob"] == 0.0
+    for stage in env.curriculum["headstand_starts"].params["param_stages"]:
+        assert sum(stage["params"].values()) < 1.0  # The rest start on the head.
+    assert (env.sim.nconmax, env.sim.njmax) == (48, 300)
+
+
+def test_joint_targets_stop_at_the_joint_limits():
+    env, _ = make_headstand_config()
+    robot = env.scene.entities["robot"]
+    spec, clip = robot.spec_fn(), env.actions["joint_pos"].clip
+    assert len(clip) == 14
+    for name in robot.init_state.joint_pos:
+        assert clip[f"^{name}$"] == pytest.approx(tuple(spec.joint(name).range))
+
+
+def test_tip_over_motion_goes_from_standing_onto_the_head():
+    motion = json.loads(MOTION_FILE.read_text())
+    frames = torch.tensor(motion["frames"])
+    assert frames.shape[1] == 39 and set(motion["joints"]) == set(GOAL_POSE)
+    assert torch.allclose(frames[:, 1:5].norm(dim=1), torch.ones(len(frames)), atol=1e-3)
+    pitch = terms.body_pitch(terms.gravity_from_quaternion(frames[:, 1:5]))
+    assert abs(pitch[0]) < 0.2 and abs(pitch[-1] - GOAL_PITCH) < 0.2
+    # It goes straight over the head, not over a shoulder.
+    assert terms.gravity_from_quaternion(frames[:, 1:5])[:, 1].abs().max() < 0.1

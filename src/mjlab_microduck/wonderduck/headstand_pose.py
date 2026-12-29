@@ -6,6 +6,7 @@ as reached. See "Pose" in experiments/headstand/README.md.
 """
 
 import math
+from pathlib import Path
 
 from mjlab_microduck.wonderduck.robot.wonderduck_contact import GROUND_CONTACT_GEOMS
 
@@ -19,3 +20,5 @@ GOAL_POSE = {
     "neck_pitch": 0.90, "head_pitch": 1.20, "head_yaw": 0.0, "head_roll": 0.0,
 }
 GOAL_PITCH = math.radians(174.0)
+# A tip-over from standing, found by experiments/headstand/find_tip_over.py.
+MOTION_FILE = Path(__file__).with_name("headstand_motion.json")
