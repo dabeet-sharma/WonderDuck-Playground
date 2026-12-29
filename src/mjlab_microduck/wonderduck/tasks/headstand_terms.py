@@ -8,6 +8,7 @@ policy exactly these three numbers, so any change here breaks deployment.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import json
 import math
 
 import mujoco
@@ -18,6 +19,7 @@ from tensordict import TensorDict
 
 from mjlab_microduck.tasks.symmetry import microduck_vel_symmetry
 
+from ..headstand_pose import MOTION_FILE
 from .stand_ground_reset import GroundedReset
 
 HEAD_SENSOR = "head_ground_contact"
@@ -170,13 +172,23 @@ class HeadstandPhaseCommandCfg(CommandTermCfg):
 
 
 class HeadstandReset(GroundedReset):
-    """Start standing, part-way over, or already on the head.
+    """Start standing, part-way over, along a found tip-over, or on the head.
 
     Later starts teach the balance first; the standing start is the one the
     robot really uses. Every start is placed on the floor before stepping.
     """
 
-    def __call__(self, env, env_ids, *, standing_prob, tipping_prob, goal_pose, goal_pitch,
+    def __init__(self, cfg, env):
+        super().__init__(cfg, env)
+        motion = json.loads(MOTION_FILE.read_text())
+        frames = torch.tensor(motion["frames"], device=env.device)
+        order = [motion["joints"].index(name) for name in env.scene["robot"].joint_names]
+        self._motion_height, self._motion_quat = frames[:, 0], frames[:, 1:5]
+        self._motion_joints = frames[:, 5:19][:, order]
+        self._motion_root_vel = frames[:, 19:25]
+        self._motion_joint_vel = frames[:, 25:39][:, order]
+
+    def __call__(self, env, env_ids, *, standing_prob, tipping_prob, motion_prob, goal_pose, goal_pitch,
                  tipping_pitch_range=(math.radians(50.0), math.radians(165.0)),
                  tipping_rate_range=(0.0, 2.0), standing_tilt=math.radians(4.0),
                  inverted_tilt=math.radians(4.0), joint_noise=0.05, rate_noise=0.2):
@@ -196,6 +208,8 @@ class HeadstandReset(GroundedReset):
         draw = torch.rand(count, device=device)
         standing = draw < standing_prob
         tipping = ~standing & (draw < standing_prob + tipping_prob)
+        moving = ~standing & ~tipping & (draw < standing_prob + tipping_prob + motion_prob)
+        frame = torch.randint(len(self._motion_height), (count,), device=device)
 
         pitch = goal_pitch + uniform(-inverted_tilt, inverted_tilt)
         pitch = torch.where(tipping, uniform(*tipping_pitch_range), pitch)
@@ -208,6 +222,9 @@ class HeadstandReset(GroundedReset):
         quaternion = torch.stack([
             cr * cp * cy + sr * sp * sy, sr * cp * cy - cr * sp * sy,
             cr * sp * cy + sr * cp * sy, cr * cp * sy - sr * sp * cy], dim=-1)
+        w, x, y, z = self._motion_quat[frame].unbind(-1)
+        turned = torch.stack([cy * w - sy * z, cy * x - sy * y, cy * y + sy * x, cy * z + sy * w], dim=-1)
+        quaternion = torch.where(moving[:, None], turned, quaternion)
 
         # Tipping starts blend from HOME to the goal pose with progress.
         home = robot.data.default_joint_pos[env_ids]
@@ -215,6 +232,7 @@ class HeadstandReset(GroundedReset):
         blend = torch.where(tipping, (pitch / goal_pitch).clamp(0.0, 1.0), 1.0)
         blend = torch.where(standing, 0.0, blend)[:, None]
         joints = home + blend * (goal - home)
+        joints = torch.where(moving[:, None], self._motion_joints[frame], joints)
         joints += torch.randn_like(joints) * joint_noise * (~standing)[:, None]
         limits = robot.data.joint_pos_limits[env_ids]
         joints = joints.clamp(limits[..., 0], limits[..., 1])
@@ -225,14 +243,20 @@ class HeadstandReset(GroundedReset):
         # Begin below the floor: the projection lifts to exact first contact.
         # HOME starts use the measured standing height instead.
         height = torch.where(standing, robot.data.default_root_state[env_ids, 2], -0.3)
+        height = torch.where(moving, self._motion_height[frame], height)
         qpos[env_ids, free_q[2]] = height + env.scene.env_origins[env_ids, 2]
         qpos[rows, free_q[3:7]] = quaternion
         qpos[rows, robot.indexing.joint_q_adr] = joints
         velocity = torch.zeros(count, 6, device=device)
         velocity[:, 3:6] = torch.randn(count, 3, device=device) * rate_noise * (~standing)[:, None]
         velocity[:, 4] += torch.where(tipping, uniform(*tipping_rate_range), 0.0)
-        qvel[rows, free_v] = velocity
-        qvel[rows, robot.indexing.joint_v_adr] = 0.0
+        # Free-joint linear velocity is in the world frame, angular in the body's.
+        pushed = self._motion_root_vel[frame].clone()
+        vx, vy = pushed[:, 0].clone(), pushed[:, 1].clone()
+        pushed[:, 0], pushed[:, 1] = yaw.cos() * vx - yaw.sin() * vy, yaw.sin() * vx + yaw.cos() * vy
+        qvel[rows, free_v] = velocity + torch.where(moving[:, None], pushed, 0.0)
+        qvel[rows, robot.indexing.joint_v_adr] = torch.where(
+            moving[:, None], self._motion_joint_vel[frame], 0.0)
 
         with wp.ScopedDevice(env.device):
             self._project(env, wp.from_torch(env_ids, dtype=wp.int64), len(env_ids))

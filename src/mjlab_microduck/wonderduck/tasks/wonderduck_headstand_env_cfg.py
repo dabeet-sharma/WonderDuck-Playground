@@ -28,6 +28,7 @@ from . import headstand_terms as terms
 
 EPISODE_LENGTH_S = 8.0
 STEPS_PER_ITERATION = 24
+PUSH_SPEED = 0.05
 
 HEAD_BODIES = ("head_pitch", "neck_pitch", "head_yaw", "head_roll", "mouth")
 OTHER_GEOMS = tuple(name for name in (*GROUND_CONTACT_GEOMS.values(), *GROUND_UPPER_FOOT_GEOMS)
@@ -48,7 +49,8 @@ def make_headstand_config(*, play=False):
     env = make_microduck_roulade_env_cfg(play=play)
     agent = deepcopy(MicroduckRouladeRlCfg)
 
-    env.scene.entities = {"robot": make_wonderduck_contact_robot_cfg(delay_min_lag=3, delay_max_lag=6)}
+    robot = make_wonderduck_contact_robot_cfg(delay_min_lag=3, delay_max_lag=6)
+    env.scene.entities = {"robot": robot}
     configure_calibration(env, require_current_calibration(), "official")
     kept = tuple(sensor for sensor in env.scene.sensors
                  if sensor.name in ("feet_ground_contact", "self_collision"))
@@ -56,6 +58,16 @@ def make_headstand_config(*, play=False):
         _ground_sensor(terms.HEAD_SENSOR, HEAD_GEOMS, fields=("found", "force"), reduce="netforce"),
         _ground_sensor(terms.OTHER_SENSOR, OTHER_GEOMS, fields=("found",), reduce="none"),
     )
+    # The robot's own program stops every joint target at the joint's limits.
+    spec = robot.spec_fn()
+    env.actions["joint_pos"].clip = {
+        f"^{name}$": tuple(float(limit) for limit in spec.joint(name).range)
+        for name in robot.init_state.joint_pos}
+    # GPU memory grows with these limits. The most seen with robots thrashing
+    # on the floor was 22 contact candidates per robot on average and 138
+    # constraints for a single robot.
+    env.sim.nconmax = 48
+    env.sim.njmax = 300
     env.episode_length_s = EPISODE_LENGTH_S
 
     env.commands = {"twist": terms.HeadstandPhaseCommandCfg()}
@@ -64,11 +76,14 @@ def make_headstand_config(*, play=False):
     del env.events["set_roulade_state"]
     env.events["set_headstand_state"] = EventTermCfg(
         func=terms.HeadstandReset, mode="reset", params=dict(
-            standing_prob=0.3, tipping_prob=0.3, goal_pose=GOAL_POSE, goal_pitch=GOAL_PITCH))
+            standing_prob=0.3, tipping_prob=0.2, motion_prob=0.25, goal_pose=GOAL_POSE, goal_pitch=GOAL_PITCH))
     env.events["randomize_head_com"].params["asset_cfg"].body_names = HEAD_BODIES
     friction = env.events["foot_friction"].params
     friction["asset_cfg"].geom_names = HEAD_GEOMS + OTHER_GEOMS
     friction["ranges"] = (0.4, 1.3)
+    env.events["push_robot"] = EventTermCfg(
+        func=envs_mdp.push_by_setting_velocity, mode="interval", interval_range_s=(2.0, 4.0),
+        params=dict(velocity_range={axis: (-PUSH_SPEED, PUSH_SPEED) for axis in ("x", "y")}))
     env.observations["actor"].terms["joint_pos"].noise = replace(
         env.observations["actor"].terms["joint_pos"].noise, n_min=-0.01, n_max=0.01)
 
@@ -96,15 +111,16 @@ def make_headstand_config(*, play=False):
     env.curriculum["headstand_starts"] = CurriculumTermCfg(
         func=microduck_mdp.event_param_curriculum, params=dict(
             event_name="set_headstand_state", param_stages=[
-                dict(step=0, params=dict(standing_prob=0.3, tipping_prob=0.3)),
+                dict(step=0, params=dict(standing_prob=0.3, tipping_prob=0.2, motion_prob=0.25)),
                 dict(step=2000 * STEPS_PER_ITERATION,
-                     params=dict(standing_prob=0.5, tipping_prob=0.3)),
+                     params=dict(standing_prob=0.5, tipping_prob=0.1, motion_prob=0.25)),
                 dict(step=5000 * STEPS_PER_ITERATION,
-                     params=dict(standing_prob=0.8, tipping_prob=0.1)),
+                     params=dict(standing_prob=0.75, tipping_prob=0.05, motion_prob=0.15)),
             ]))
     if play:
         env.curriculum.pop("headstand_starts")
-        env.events["set_headstand_state"].params.update(standing_prob=1.0, tipping_prob=0.0)
+        env.events["set_headstand_state"].params.update(
+            standing_prob=1.0, tipping_prob=0.0, motion_prob=0.0)
 
     env.scene.num_envs = env.scene.terrain.num_envs = 4096
     env.seed = agent.seed = 42
