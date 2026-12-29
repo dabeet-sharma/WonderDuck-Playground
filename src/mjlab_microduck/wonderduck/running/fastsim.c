@@ -265,3 +265,11 @@ void pool_free(Pool* p) {
   mj_deleteModel(p->base);
   free(p->env); free(p->body_mass); free(p->body_inertia); free(p->body_ipos); free(p);
 }
+
+// Grip of chosen parts, such as wheels: one value for each robot in ids.
+void pool_geom_friction(Pool* p, const int* ids, int count, const int* geoms, int ngeom, const double* friction) {
+  for (int k = 0; k < count; k++) {
+    mjModel* m = p->env[ids[k]].m;
+    for (int g = 0; g < ngeom; g++) m->geom_friction[3 * geoms[g]] = friction[k];
+  }
+}

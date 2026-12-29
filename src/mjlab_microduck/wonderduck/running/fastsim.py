@@ -150,6 +150,14 @@ class RobotPool:
         assert friction.shape == (len(ids),)
         self.library.pool_body_friction(self.pool, _pointer(ids, ctypes.c_int), len(ids), _pointer(friction))
 
+    def set_geom_friction(self, ids, geoms, friction):
+        """Set the grip of the parts named in ``geoms`` on robots ``ids``, one value for each robot."""
+        ids, friction = np.ascontiguousarray(ids, np.int32), np.ascontiguousarray(friction, np.float64)
+        geoms = np.array([self.model.geom(name).id for name in geoms], np.int32)
+        assert friction.shape == (len(ids),)
+        self.library.pool_geom_friction(self.pool, _pointer(ids, ctypes.c_int), len(ids),
+                                        _pointer(geoms, ctypes.c_int), len(geoms), _pointer(friction))
+
     def set_spring(self, ids, joint, stiffness, damping, friction):
         """Give the spring joint of robots ``ids`` other properties, one value for each robot."""
         ids = np.ascontiguousarray(ids, np.int32)

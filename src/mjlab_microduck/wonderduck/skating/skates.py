@@ -33,6 +33,11 @@ def wheel_names(prefix=""):
     return [f"{prefix}passive_{side}_{wheel}_wheel" for side in SIDES for wheel in WHEELS]
 
 
+def _named(items, name):
+    """Look a part up by going through the list: after parts were deleted, the lookup by name can be off."""
+    return next(item for item in items if item.name == name)
+
+
 def fit_hips(spec):
     """Correct the hips for wide strokes.
 
@@ -42,7 +47,7 @@ def fit_hips(spec):
     for side, mirror in zip(SIDES, (1, -1)):
         spec.add_exclude(name=f"{side}_hip_room", bodyname1="trunk_base", bodyname2=f"{side}_hip_roll")
         for part, limit, sign in (("hip_roll", MAX_SPREAD, mirror), ("hip_yaw", MAX_TOE_OUT, -mirror)):
-            joint = spec.joint(f"{side}_{part}")
+            joint = _named(spec.joints, f"{side}_{part}")
             low, high = joint.range
             joint.range = (low, min(high, limit)) if sign > 0 else (max(low, -limit), high)
     return spec
@@ -64,7 +69,7 @@ def add_skates(spec: mujoco.MjSpec, cfg: SkateCfg = SkateCfg()) -> mujoco.MjSpec
     fit_hips(spec)
     axle = cfg.wheel_radius - cfg.sole_height  # Below the sole.
     for side, mirror in zip(SIDES, (1, -1)):
-        foot = spec.body(f"{side}_foot")
+        foot = _named(spec.bodies, f"{side}_foot")
         x, y = cfg.centre[0], mirror * cfg.centre[1]
         rail = cfg.axle_spacing / 2 - .001
         # The robot model takes masses from its files, never from shapes, so give them here.

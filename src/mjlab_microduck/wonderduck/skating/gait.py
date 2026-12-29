@@ -138,3 +138,60 @@ class Skater:
             targets[start:start + 5] = (-side * toe, side * spread, side * hip, side * knee, side * ankle)
         targets[5:9] = np.asarray(HOME_HEAD) + head
         return targets
+
+
+def leg_angles_of_many(forward, up, foot_pitch):
+    """``leg_angles`` for arrays."""
+    distance = np.clip(np.hypot(forward, up), .05, .999 * (THIGH_LENGTH + SHANK_LENGTH))
+    line = np.arctan2(-forward, -up)
+    bend = np.arccos((THIGH_LENGTH**2 + distance**2 - SHANK_LENGTH**2) / (2 * THIGH_LENGTH * distance))
+    knee = np.arccos((SHANK_LENGTH**2 + distance**2 - THIGH_LENGTH**2) / (2 * SHANK_LENGTH * distance))
+    hip = line + bend - math.atan2(-THIGH[0], -THIGH[1])
+    shank = line - knee
+    return hip, hip - shank, foot_pitch - shank
+
+
+class Skaters:
+    """Many ``Skater`` objects at once, for training: every argument has one row per duck."""
+
+    def __init__(self, count, cfg=None, dt=.02):
+        self.cfg, self.dt = cfg or GaitCfg(), dt
+        self.phase, self.push, self.turn = np.zeros(count), np.zeros(count), np.zeros(count)
+
+    def reset(self, ids, phase):
+        self.phase[ids], self.push[ids], self.turn[ids] = phase, 0., 0.
+
+    def step(self, gyro, gravity, joints, push, turn):
+        c = self.cfg
+        self.push += np.clip(np.clip(push, 0., 1.) - self.push, -2. * self.dt, 1. * self.dt)
+        self.turn += .15 * (np.clip(turn, -1., 1.) - self.turn)
+        self.phase = (self.phase + 2 * math.pi * c.frequency * self.dt) % (2 * math.pi)
+        s, a = self.phase, self.push
+        steer = self.turn + c.yaw_d * (self.turn * c.turn_rate - gyro[:, 2])
+        pitch = np.arctan2(gravity[:, 0], -gravity[:, 2])
+        roll = np.arctan2(-gravity[:, 1], -gravity[:, 2])
+        pitch_error = pitch - c.lean
+        foot_x = c.foot_p * pitch_error + c.foot_d * gyro[:, 1]
+        foot_pitch = c.ankle_p * pitch_error + c.ankle_d * gyro[:, 1] - c.lean
+        lean = c.roll_p * roll + c.roll_d * gyro[:, 0] + c.turn_lean * steer
+        targets = np.empty((len(s), 14))
+        for start, side in ((0, 1.), (9, -1.)):
+            outer = 1. - side * c.turn_push * steer
+            spread = (c.spread + a * outer * c.spread_size * (1 - np.cos(s)) / 2
+                      - side * lean + side * steer * a * c.turn_rock * np.sin(s + c.turn_rock_lead))
+            toe = (c.toe + a * outer * c.toe_size * np.sin(s + c.toe_lead)
+                   + c.turn_toe * np.abs(steer) + side * c.turn_yaw * steer)
+            x = (HOME_ANKLE[0] + c.forward + foot_x + a * c.sway * np.sin(s + c.sway_lead)
+                 + side * steer * (c.stagger + a * c.stagger_stroke * np.sin(s)))
+            z = HOME_ANKLE[1] - c.height - a * c.bob * np.sin(s + c.bob_lead)
+            z = z - side * steer * a * c.turn_shift * np.sin(s + c.turn_shift_lead)
+            spread_now, toe_now = side * joints[:, start + 1], -side * joints[:, start]
+            toe = toe + c.toe_fix * (spread - spread_now)
+            toe = toe + c.toe_boost * (toe - toe_now)
+            spread = spread + c.spread_boost * (spread - spread_now)
+            toe, spread = np.clip(toe, *TOE_LIMITS), np.clip(spread, *SPREAD_LIMITS)
+            hip, knee, ankle = leg_angles_of_many(x, z, foot_pitch)
+            targets[:, start:start + 5] = np.stack(
+                (-side * toe, side * spread, side * hip, side * knee, side * ankle), 1)
+        targets[:, 5:9] = HOME_HEAD
+        return targets
