@@ -66,7 +66,7 @@ def save(name, model, data, groups, settings):
 
 def export_swing():
     sim = swing.SwingSimulation()
-    sim.restart(randomize=False)
+    sim.restart(randomize=False, pose=pump.HOME)
     parameters = json.loads(pump.PARAMETERS.read_text())
     display = swing.build_swing_spec().compile()
     groups = shapes(display, lambda geom, body, g: geom.startswith(("swing_frame", "seat_")))
@@ -75,7 +75,7 @@ def export_swing():
         "joints": swing.JOINTS, "lag": sim.lag, "smoothing": swing._NEWEST.tolist(), "cords": cords,
         "gyroSmoothing": swing.GYRO_SMOOTHING, "anchorHeight": swing_model.ANCHOR_HEIGHT,
         "rest": (pump._SEATED * ~pump._PUMPED).tolist(), "pumpMap": pump._PUMP_MAP.tolist(),
-        "steadyMap": pump._STEADY_MAP.tolist(), "poseLimits": pump.POSE_LIMITS.tolist(),
+        "home": pump.HOME.tolist(), "steadyMap": pump._STEADY_MAP.tolist(), "poseLimits": pump.POSE_LIMITS.tolist(),
         "steadyLimits": pump.STEADY_LIMITS.tolist(), "brakeShare": pump.BRAKE_SHARE.tolist(), **parameters})
 
 

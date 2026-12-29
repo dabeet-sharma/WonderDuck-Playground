@@ -53,11 +53,11 @@ The race, on 2026-12-27: after 9 s of driving and bumping, the karts were at mos
 had them. The other duck drives with exact positions instead of its camera. It has four speeds, and the simple driver
 beat the first two and lost to the last two.
 
-The other skills, also on 2026-12-27. Distance between the duck here and in the Python version, after the same start and commands:
+The other skills, also on 2026-12-27 (the swing again on 2026-12-30). Distance between the duck here and in the Python version, after the same start and commands:
 
 | | after 1 s | after 5 s |
 |---|---|---|
-| Swing | 0.2 cm | 1.3 cm |
+| Swing | 0.0 cm | 0.6 cm |
 | Bicycle | 0.1 cm | 0.2 cm |
 | Skateboard | 0.4 cm | 3.1 cm |
 | Roller skates | 0.0 cm | 2.2 cm |

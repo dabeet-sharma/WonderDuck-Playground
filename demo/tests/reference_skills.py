@@ -24,7 +24,7 @@ class NoNoise:
 
 def ride_swing():
     sim, controller = swing.SwingSimulation(), pump.Pump()
-    sim.restart(randomize=False)
+    sim.restart(randomize=False, pose=pump.HOME)
     for step in range(1500):
         sim.step(controller.act(sim.gyro(), brake=step >= 1000))
         yield sim.data.qpos
