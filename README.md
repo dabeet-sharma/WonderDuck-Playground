@@ -53,10 +53,10 @@ has run on a real robot yet.
 | [Pirouette](experiments/pirouette/README.md) | <img src="media/skills/pirouette.gif" width="200" alt="WonderDuck spinning on one foot"> | Spins once on one foot and stops facing the way it started: 100 of 100 stayed up and ended within 15 degrees, with 319 of the 360 degrees in one go on one foot | [Trained](policies/pirouette/README.md) |
 | [Pogo stick](experiments/pogo-stick/README.md) | <img src="media/skills/pogo-stick.gif" width="200" alt="WonderDuck bouncing on a pogo stick"> | Bounces in place on a [printable pogo stick](hardware/pogo-stick/README.md), three hops a second: 96 of 100 kept it up for 20 s, 95 when shoved, 62 on a slippery floor; stick not built yet | [Trained](policies/pogo-stick/README.md) |
 | [Long jump](experiments/long-jump/README.md) | <img src="media/skills/long-jump.gif" width="200" alt="WonderDuck leaping over a gap"> | Takes a running start and leaps about 22 cm, twice its hip height: cleared a 14 cm gap in 96 of 100 tries and a 10 cm gap in all 100; has to be told where the gap is | [Trained](policies/long-jump/README.md) |
+| [Balancing on a basketball](experiments/basketball/README.md) | <img src="media/skills/basketball.gif" width="200" alt="WonderDuck balancing on a basketball"> | Stands on a free-rolling basketball through small pushes: still up after 60 s in 95.9% of 3,072 tries; keeps turning and can't be steered yet | [Trained](policies/basketball/README.md) |
 | [Soccer](experiments/soccer/README.md) | <img src="media/skills/soccer.gif" width="200" alt="WonderDuck walking a ball into a goal"> | Finds the goal and scores in 155 of 200 tries, with a steering program on Hiwonder's walking policy | None yet, ready to train |
 | [Headstand](experiments/headstand/README.md) | <img src="media/skills/headstand.gif" width="200" alt="WonderDuck holding a headstand"> | Holds the pose for 10 s when started upside down | None yet, ready to train |
 | [Stair climbing](experiments/stairs/README.md) | <img src="media/skills/stairs.gif" width="200" alt="WonderDuck failing to climb low steps"><br><sub>Before training: Hiwonder's walk</sub> | Training task and test | None yet, ready to train |
-| [Balancing on a basketball](experiments/basketball/README.md) | <img src="media/skills/basketball.gif" width="200" alt="WonderDuck balancing on a basketball"><br><sub>Before training: Microduck's policy</sub> | Training task, adapted from Microduck Playground | None yet, ready to train |
 | [Riding a bicycle](experiments/bicycle/README.md) | <img src="media/skills/bicycle.gif" width="200" alt="WonderDuck riding a bicycle"> | Pedals, balances and steers a [printable bicycle](hardware/bicycle/README.md): upright in 400 of 400 rides with side wheels; without them 99 of 100, but 46 of 100 when shoved; bicycle not built yet | Not needed |
 | [Skateboarding](experiments/skateboard/README.md) | <img src="media/skills/skateboard.gif" width="200" alt="WonderDuck riding a skateboard"> | Balances and steers a [printable board](hardware/skateboard/README.md) by leaning, once it rolls: upright in 89 of 100 rides carving down a gentle slope; can't push off by itself yet; board not built yet | None yet, ready to train |
 | [Roller skating and racing](experiments/skating/README.md) | <img src="media/skills/roller-skating.gif" width="200" alt="Four WonderDucks racing on roller skates"> | Skates on inline skates at about 0.7 m/s and races three other ducks: 148 of 160 finish two laps, with 1.4 bumps per race; skates not built yet | None yet, ready to train |
@@ -162,7 +162,8 @@ please credit dabeet-sharma and link to this repository. Keep the
 [NOTICE](NOTICE) file with any copy of the code.
 
 The basketball task and the goals of the swing training task are adapted from
-Microduck Playground, the running policy was trained from its running weights,
+Microduck Playground, the running and basketball policies were trained from its
+author's released weights,
 and the base code and robot models are by Hiwonder and Pollen Robotics. Credit
 them for those parts, and the authors in [Community](community/README.md) for theirs.
 

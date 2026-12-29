@@ -17,10 +17,10 @@ current policy where there is one. All scores are measured in simulation.
 | [Pirouette](../experiments/pirouette/README.md) | [December 28, 2026](pirouette/README.md) | 100/100 standing and facing the start, 77/100 with 300° or more on one foot | The same; then 0/100 with 300° on a slippery floor | One pirouette from standing, on random robots |
 | [Pogo stick](../experiments/pogo-stick/README.md) | [December 28, 2026](pogo-stick/README.md) | 96/100 kept bouncing | The same; then 62/100 on a slippery floor | 20 s in place, on random robots |
 | [Long jump](../experiments/long-jump/README.md) | [December 28, 2026](long-jump/README.md) | 96/100 cleared a 14 cm gap | The same; then 85/100 at 18 cm | A running start and a leap over a trench, on random robots |
+| [Basketball](../experiments/basketball/README.md) | [December 29, 2026](basketball/README.md) | 95.9% still up after 60 s | The same; then steering, as it ignores speed commands now | 60 s on a free ball with pushes, 3,072 random robots |
 | [Soccer](../experiments/soccer/README.md) | None yet | – | 152/200 goals, by the walking policy with a steering program | Told where the goal is, with camera limits |
 | [Headstand](../experiments/headstand/README.md) | None yet | – | 64/64 held for 10 s, but starting upside down | A trained policy also has to get up there from standing |
 | [Stair climbing](../experiments/stairs/README.md) | None yet | – | 0/20 climbs at 8 mm steps, by the released walking policy | Six steps, 120 mm deep |
-| [Basketball](../experiments/basketball/README.md) | None yet | – | 1.6% still up after 10 s, by Microduck's policy unchanged | Balancing on a basketball |
 | [Skateboarding](../experiments/skateboard/README.md) | None yet | – | 89/100 upright for 10 s, by a written program, but only once the board rolls | Carving down a 1 degree slope; a trained policy also has to push off by itself |
 | [Swing](../experiments/swing/README.md) | None yet | – | 48.1 degrees each way and 100/100 clean runs, by the pumping controller | 60 s from a standstill |
 | [Roller skating](../experiments/skating/README.md) | None yet | – | 148/160 ducks finish a two-lap race of four, by a written program | `evaluate race` on seeds 5000–5039; the test can't run a trained policy yet |

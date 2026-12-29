@@ -86,6 +86,11 @@ weights of microduck-running
 (https://huggingface.co/HannesVonEssen/microduck-running), copyright 2026 Hannes
 von Essen, used under the Apache License 2.0. The weights were changed.
 
+The basketball policy (policies/basketball/policy.onnx) was trained further from the
+weights of microduck-basketball
+(https://huggingface.co/HannesVonEssen/microduck-basketball), copyright 2026 Hannes
+von Essen, used under the Apache License 2.0. The weights were changed.
+
 The moonwalk policy (policies/moonwalk/policy.onnx) was trained further from the
 weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
 were changed.
@@ -96,8 +101,8 @@ LICENSE-WONDERDUCK-MODELS.md.
 
 Some of the clips in media/skills/ show other people's work on that model:
 carpet-walking.gif (policy by frankfeigit), dances.gif (policy by vplanes, dance by
-Pollen Robotics), squat-kick.gif (target motion by Viam), basketball.gif (policy by
-Hannes von Essen / Vottivott) and stairs.gif (walking policy by Hiwonder).
+Pollen Robotics), squat-kick.gif (target motion by Viam)
+and stairs.gif (walking policy by Hiwonder).
 
 The browser demo in demo/ contains a simplified copy of Hiwonder's WonderDuck
 model (the scenes demo/assets/*.xml and shell.*), under CC BY-NC-SA 4.0, and

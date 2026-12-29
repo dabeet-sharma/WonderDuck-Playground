@@ -1,38 +1,50 @@
 # Balancing on a basketball
 
 The WonderDuck stands on top of a free-rolling size 7 basketball, keeps its
-balance through small pushes, and rolls the ball slowly on command.
+balance through small pushes.
 
-**Status: the training task is ready, but no policy has been trained for the
-WonderDuck yet.** All numbers below come from simulation. Nothing here has run
-on a real robot.
+**Status: trained, in simulation only.** The [policy](../../policies/basketball/README.md)
+was still on the ball after 60 seconds in 95.9% of 3,072 tries. It cannot be
+steered yet, and nothing here has run on a real robot.
 
-## Results so far
+[Watch 20 seconds of it](media/basketball.mp4) (simulation, seed 404).
+
+## Results
 
 | Controller | Trials | Up after 1 s | Up after 2 s | Up after 5 s | Up after 10 s | Mean time up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Standing pose, no policy | 384 | 5.5% | 0% | 0% | 0% | 0.72 s |
 | Microduck's policy, unchanged | 192 | 96.4% | 67.2% | 11.5% | 0.5% | 2.91 s |
+| **Trained policy** | 3,072 | 100% | 99.97% | 99.9% | 99.6% | 58.8 s |
+
+The trained policy's tries ran for 60 seconds: 98.8% were up after 20 seconds,
+98.0% after 30 and 95.9% after 60.
+
+**What it can't do yet: steer.** It was asked for speeds of up to 0.15 m/s
+forward, 0.10 m/s sideways and turns of up to 0.5 rad/s. Its average error was
+0.08 m/s in both directions, about what ignoring the request would give, and
+1.37 rad/s in turning, because it keeps spinning while it balances.
 
 The second row is the
 [policy released](https://huggingface.co/HannesVonEssen/microduck-basketball)
 for the similar Microduck, run on the WonderDuck model without any retraining.
-It clearly balances, but not for long, so it is a starting point and not a
-usable policy. On its own robot, its author
+It balances, but not for long; training started from it. On its own robot, its author
 [reports](https://github.com/Vottivott/microduck-playground/tree/main/experiments/basketball)
 97% of simulated trials still up after 60 seconds.
 
-Trials are split evenly over seeds 101, 202 and 303, with random speed commands
-and random pushes of up to 0.09 m/s every 0.5 to 1 seconds. The first row's
-trials ran for 3 seconds, which every robot had fallen before, and the second
-row's for 10. Its mean counts the one robot still up as 10 seconds. Per-seed
-results are in [`eval/`](eval).
+All trials had random speed commands and random pushes of up to 0.09 m/s every
+0.5 to 1 seconds. The first two rows are split evenly over seeds 101, 202 and
+303, and the last over 404, 505 and 606, which were not used to choose the
+policy. The first row's trials ran for 3 seconds, by which time every robot had
+fallen, and the second row's for 10. Means count robots still up as the full
+test length. Per-seed results are in [`eval/`](eval).
 
 ## Train
 
-This needs an NVIDIA GPU. Run the short check first; it also prints the steps
-per second. A full run is about 786 million steps, so dividing by that speed
-gives the training time.
+This needs an NVIDIA GPU. A full run is about 786 million steps, which took
+about 8 hours on an RTX 3080 Ti at roughly 28,000 steps per second. 4,096 robots
+fit in its 12 GB of memory. On Windows, train inside WSL2, because the PyTorch
+version installed on Windows itself has no GPU support. Run the short check first.
 
 ```bash
 uv sync --frozen
@@ -48,9 +60,10 @@ MICRODUCK_WARM_START=1 uv run train Mjlab-Basketball-Flat-Wonderduck \
 uv run train Mjlab-Basketball-Flat-Wonderduck
 ```
 
-Starting from the released policy should need fewer steps than learning from
-scratch, but that has not been measured. Evaluate the checkpoints as they appear
-and stop once they no longer improve.
+The trained policy came from the first of the two full commands. Learning from
+scratch has not been tried. Balance stopped improving about halfway: of six
+checkpoints between 2500 and 7999, tested for 20 seconds, 4000 and 5750 did best.
+Over 60 seconds, 4000 won with 95.6% still up against 92.6%.
 
 If the GPU runs out of memory, add `--env.scene.num-envs 2048`. Checkpoints go
 to `logs/rsl_rl/wonderduck_basketball/` every 250 iterations, each with an ONNX
@@ -110,5 +123,5 @@ The last checkpoint is not always the best one, so compare a few.
 The task is a port of the basketball experiment in
 [Microduck Playground](https://github.com/Vottivott/microduck-playground) by
 Hannes von Essen / Vottivott (Apache-2.0). The released policy is
-Apache-2.0 as well; it is downloaded, not stored here. The ball model, robot, spawn pose,
+Apache-2.0 as well; the trained policy here started from its weights. The ball model, robot, spawn pose,
 friction variation, evaluation script and tests are specific to this repository.
