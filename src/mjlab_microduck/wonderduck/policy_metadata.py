@@ -1,5 +1,6 @@
 """ONNX metadata in action-channel order, excluding passive coordinates."""
 
+import torch
 from mjlab.rl.exporter_utils import get_base_metadata
 
 
@@ -24,4 +25,8 @@ def get_policy_metadata(env, run_path):
         joint_stiffness=env.sim.mj_model.actuator_gainprm[control_ids, 0].tolist(),
         joint_damping=(-env.sim.mj_model.actuator_biasprm[control_ids, 2]).tolist(),
     )
+    if action.cfg.clip is not None:
+        limits = robot.data.joint_pos_limits[0, indices]
+        if torch.allclose(action._clip[0], limits):
+            metadata["absolute_position_target_bounds"] = "public_hard_limits"
     return metadata

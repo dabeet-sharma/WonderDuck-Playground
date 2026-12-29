@@ -117,3 +117,14 @@ def test_assist_fades_after_long_episodes_and_returns_after_falls():
     state = terms._state(env)
     assert state.level.tolist() == [2, 0, 1]
     assert state.hold.tolist() == pytest.approx([levels[2], levels[0], levels[1]])
+
+
+def test_joint_targets_stop_at_the_joint_limits():
+    cfg = load_env_cfg(TASK)
+    robot = cfg.scene.entities["robot"]
+    spec, clip = robot.spec_fn(), cfg.actions["joint_pos"].clip
+    assert len(clip) == 14
+    for name, home in robot.init_state.joint_pos.items():
+        low, high = clip[f"^{name}$"]
+        assert (low, high) == pytest.approx(tuple(spec.joint(name).range))
+        assert low < home < high

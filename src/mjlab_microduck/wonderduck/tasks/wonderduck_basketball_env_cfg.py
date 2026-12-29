@@ -47,9 +47,19 @@ def make_basketball_config(*, play=False, blind=True):
     cfg.scene.entities = {"robot": robot, "ball": EntityCfg(spec_fn=terms.basketball_spec)}
     configure_calibration(cfg, parameters, "official")
     cfg.scene.env_spacing = max(cfg.scene.env_spacing, 2.5)
-    cfg.sim.nconmax = max(cfg.sim.nconmax or 0, 200)
+    # GPU memory grows with these limits. The most seen, with robots flailing on
+    # the floor, was 24 contact candidates per robot on average and 113
+    # constraints for a single robot.
+    cfg.sim.nconmax = 48
+    cfg.sim.njmax = 300
     cfg.episode_length_s = EPISODE_S
     cfg.viewer.distance = 1.2
+    # The robot's own program stops every joint target at the joint's limits, so
+    # the policy has to learn with the same stop.
+    spec = robot.spec_fn()
+    cfg.actions["joint_pos"].clip = {
+        f"^{name}$": tuple(float(limit) for limit in spec.joint(name).range)
+        for name in robot.init_state.joint_pos}
     cfg.actions["ball_assist"] = terms.BallAssistCfg(levels=(0.0,) if play else ASSIST_LEVELS)
 
     # The support surface is the ball, so foot contact is measured against it.

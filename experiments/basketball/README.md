@@ -12,7 +12,7 @@ on a real robot.
 | Controller | Trials | Up after 1 s | Up after 2 s | Up after 5 s | Up after 10 s | Mean time up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Standing pose, no policy | 384 | 5.5% | 0% | 0% | 0% | 0.72 s |
-| Microduck's policy, unchanged | 192 | 94.8% | 58.9% | 9.4% | 1.6% | 2.96 s |
+| Microduck's policy, unchanged | 192 | 96.4% | 67.2% | 11.5% | 0.5% | 2.91 s |
 
 The second row is the
 [policy released](https://huggingface.co/HannesVonEssen/microduck-basketball)
@@ -25,7 +25,7 @@ usable policy. On its own robot, its author
 Trials are split evenly over seeds 101, 202 and 303, with random speed commands
 and random pushes of up to 0.09 m/s every 0.5 to 1 seconds. The first row's
 trials ran for 3 seconds, which every robot had fallen before, and the second
-row's for 10. Its mean counts the three robots still up as 10 seconds. Per-seed
+row's for 10. Its mean counts the one robot still up as 10 seconds. Per-seed
 results are in [`eval/`](eval).
 
 ## Train
@@ -90,6 +90,8 @@ The last checkpoint is not always the best one, so compare a few.
   standing tall, following the requested speed, and small, smooth movements.
 - **Ball:** 0.24 m across and 0.62 kg, with the inertia of a hollow shell. Its
   friction varies between 0.6 and 1.3.
+- **Joint limits:** joint targets stop at the joint limits, as they do in the
+  robot's own program.
 - **Robot:** Hiwonder's model with calibrated servos, plus the same sensor noise
   and variation in servo delay, friction, weight and balance as the walking task.
 

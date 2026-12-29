@@ -10,20 +10,20 @@
   "pushes": true,
   "survived": {
     "1s": 59,
-    "2s": 35,
-    "5s": 6,
-    "10s": 1
+    "2s": 41,
+    "5s": 8,
+    "10s": 0
   },
   "first_fall_s": {
-    "mean": 2.804062604904175,
-    "median": 2.2799999713897705,
+    "mean": 2.901562452316284,
+    "median": 2.3999998569488525,
     "note": "trials still up count as the full horizon"
   },
   "mean_while_up": {
-    "forward_error_m_s": 0.13688261806964874,
-    "sideways_error_m_s": 0.17286762595176697,
-    "turn_error_rad_s": 1.6666456460952759,
-    "tilt_rad": 0.07814809679985046,
-    "offset_m": 0.019364818930625916
+    "forward_error_m_s": 0.1436786949634552,
+    "sideways_error_m_s": 0.17239169776439667,
+    "turn_error_rad_s": 1.4846867322921753,
+    "tilt_rad": 0.07154417037963867,
+    "offset_m": 0.019081011414527893
   }
 }
