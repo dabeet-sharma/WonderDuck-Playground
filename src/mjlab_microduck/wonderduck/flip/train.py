@@ -84,6 +84,8 @@ def main():
     parser.add_argument("--floor-cost", type=float, default=1., help="cost of touching the floor with the head or body")
     parser.add_argument("--tidiness", type=float, default=.3, help="weight of the smooth-motion costs")
     parser.add_argument("--follow", type=float, default=5., help="pay for copying the take-off of search.py")
+    parser.add_argument("--clean", type=float, default=0., help="cost of landing on more than the feet")
+    parser.add_argument("--knock", type=float, default=1., help="weight of the cost of a hard knock on the head or body")
     parser.add_argument("--std", type=float, help="exploration noise at the start; default: 0.4, or as --start left it")
     parser.add_argument("--entropy", type=float, default=.002)
     parser.add_argument("--rate", type=float, default=3e-4)
@@ -92,7 +94,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
     task = FlipTask(args.robots, seed=args.seed, midair=args.midair, airborne_bonus=args.airborne_bonus,
-                    tidiness=args.tidiness, floor_cost=args.floor_cost, follow=args.follow)
+                    tidiness=args.tidiness, floor_cost=args.floor_cost, follow=args.follow, clean=args.clean, knock=args.knock)
     actor, critic = fresh_actor(), Critic(task.observe()[1].shape[1])
     if args.start:
         saved = torch.load(args.start, map_location="cpu", weights_only=True)

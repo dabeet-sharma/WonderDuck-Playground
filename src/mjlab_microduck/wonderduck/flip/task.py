@@ -24,6 +24,7 @@ SKILL = round(1. / CONTROL_DT)  # How long the flip policy is in charge.
 EPISODE = round(3. / CONTROL_DT)
 TURN = 2 * math.pi
 NEARLY = TURN - 1.3  # From here on, landing is paid.
+LANDING = 4.7  # From here on, only the feet should touch the floor.
 TOUCH = .1  # Newtons.
 
 
@@ -65,13 +66,17 @@ def pitch_of(down):
 class FlipTask:
     change = None  # An edit to the robot model, see ``light_model``.
 
-    def __init__(self, count, *, seed=0, midair=.4, airborne_bonus=3., tidiness=.3, floor_cost=1., follow=0.):
+    def __init__(self, count, *, seed=0, midair=.4, airborne_bonus=3., tidiness=.3, floor_cost=1., follow=0.,
+                 clean=0., knock=1.):
         self.rng = np.random.default_rng(seed)
         self.pool = RobotPool(count, "ground", self.change)
         self.count = n = count
         self.midair = midair  # Share of attempts that start in the air, part-way round.
         self.airborne_bonus, self.tidiness, self.floor_cost = airborne_bonus, tidiness, floor_cost
         self.follow = follow  # Pay for copying the take-off, while learning it.
+        # Costs of touching the floor with anything but the feet when landing, and of a hard knock.
+        self.clean, self.knock = clean, knock
+        self.brushed = np.zeros(n, bool)
         self.takeoff = self.load_example()
         self.action, self.before, self.joint_velocity = (np.zeros((n, 14)) for _ in range(3))
         self.gyro, self.down = np.zeros((n, 3)), np.zeros((n, 3))
@@ -132,7 +137,7 @@ class FlipTask:
             qvel[air, 4] = spin[air]
         self.pool.reset(ids, qpos, qvel, self.parameters[ids])
         for value in (self.action, self.before, self.joint_velocity, self.age,
-                      self.furthest, self.flown, self.airtime):
+                      self.furthest, self.flown, self.airtime, self.brushed):
             value[ids] = 0
         self.action[ids] = self.before[ids] = np.where(air[:, None], qpos[:, 7:] - self.pool.home, 0)
         self.from_air[ids] = air
@@ -205,6 +210,7 @@ class FlipTask:
         self.furthest += gain
         self.flown += gain * flying
         self.airtime += CONTROL_DT * (flying & started & (self.furthest < TURN - .1))
+        self.brushed |= (extra[:, 8] > TOUCH) & (self.furthest > LANDING)
         done = self.furthest > NEARLY
         late = ~done & (self.age >= self.end)
         crooked = np.abs(down[:, 1]) > .75
@@ -229,7 +235,7 @@ class FlipTask:
         if not over.any():
             return
         good = ended & (self.furthest > TURN - .3) & (down[:, 2] < -.9)
-        for name, value in dict(landed=good, turned=np.degrees(self.furthest), flown=np.degrees(self.flown),
+        for name, value in dict(landed=good, clean=good & ~self.brushed, turned=np.degrees(self.furthest), flown=np.degrees(self.flown),
                                 airtime=self.airtime).items():
             now, part = float(np.mean(value[over])), min(1., over.sum() / 300)
             self.recent[name] = (1 - part) * self.recent.get(name, now) + part * now
@@ -263,8 +269,10 @@ class FlipTask:
             posture=4. * upright * planted * posture * standing,
             sideways=-3. * np.square(down[:, 1]) - .02 * np.square(pool.qvel[:, [3, 5]]).sum(1).clip(0, 100),
             legs_apart=-.5 * np.square(joints[:, [0, 1, 7, 8, 9, 10]]).sum(1),
-            floor=-self.floor_cost * (.5 * (extra[:, 8] > TOUCH) + .15 * np.clip(extra[:, 8] - 15, 0, 100)
+            floor=-self.floor_cost * (.5 * (extra[:, 8] > TOUCH)
+                                      + .15 * self.knock * np.clip(extra[:, 8] - 15, 0, 100)
                                       + 2. * (extra[:, 8] > TOUCH) * (self.furthest > 3.8)),
+            brush=-self.clean * (extra[:, 8] > TOUCH) * (self.furthest > LANDING),
             landing=-.01 * np.clip(extra[:, :2] - 30, 0, 150).sum(1),
             smooth=-.05 * k * np.minimum(change, 40),
             limits=-.1 * k * beyond,
