@@ -61,7 +61,20 @@ The robot's fall protection is paused while the skill runs, so the first real
 attempts need a soft surface and a hand ready to catch it. This task does not
 teach the robot to come back down.
 
+## Can it get there from standing?
+
+Yes in simulation. [`find_tip_over.py`](find_tip_over.py) searches for a motion
+that takes the robot from standing onto its head. The one it found gets to 174
+degrees in about 1.5 seconds, with a hardest knock of about 19 N on one average
+robot. It is played without feedback, so the robot topples soon after. The
+motion is saved in
+[`headstand_motion.json`](../../src/mjlab_microduck/wonderduck/headstand_motion.json),
+and training uses moments along it as practice starts.
+
 ## Train
+
+This needs an NVIDIA GPU. On Windows, train inside WSL2. Run the short check
+first.
 
 ```bash
 # Short check on a CPU
@@ -72,10 +85,23 @@ uv run train Mjlab-Headstand-Flat-Wonderduck \
 uv run train Mjlab-Headstand-Flat-Wonderduck --env.scene.num-envs 4096
 ```
 
-Training mixes three starts: standing, part-way over, and already on the head.
-Standing starts become more common as training goes on. Watch
-`Metrics/twist/longest_hold_s`; it covers all three starts, so judge the final
+Training mixes four starts: standing, part-way over, a moment from the found
+tip-over, and already on the head. Standing starts become more common as
+training goes on. Joint targets stop at the joint limits, as they do in the
+robot's own program, and every robot gets small random pushes. Watch
+`Metrics/twist/longest_hold_s`; it covers all the starts, so judge the final
 policy from standing starts only.
+
+## Test from a standing start
+
+```bash
+uv run python experiments/headstand/evaluate.py PATH/model_9999.pt \
+  --out experiments/headstand/eval/policy_seed101.json --video headstand.mp4
+```
+
+It reports how many robots reached the headstand, how many are still on their
+head after 2, 5, 10 and 20 seconds, and how hard the head hit the floor. The
+last checkpoint is not always the best one, so compare a few.
 
 ## Export and repeat the balance check
 
