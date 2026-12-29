@@ -29,7 +29,9 @@ def load_waves():
 
 
 class MoonwalkTask(RunningTask):
-    def __init__(self, count, *, partway=.5, slip_cost=2., lift_cost=1., guided=False, teacher=None, waves=True, **settings):
+    def __init__(self, count, *, partway=.5, slip_cost=2., lift_cost=1., guided=False, teacher=None, waves=True,
+                 slippery=0., **settings):
+        self.slippery = slippery  # Share of robots that get a floor with little grip.
         self.slip_cost, self.lift_cost = slip_cost, lift_cost
         self.partway = partway  # Share of attempts that start in the middle of a step.
         # A guided policy is told the beat and only corrects the drawing. The robot can't do that,
@@ -50,6 +52,10 @@ class MoonwalkTask(RunningTask):
         if self.legs is None:
             self.legs = Legs(pool.model)
             self.drawn = corrected(poses(self.legs, pool.home, pool.limits, .1), self.waves)
+        slick = rng.uniform(size=len(ids)) < self.slippery
+        if slick.any():
+            self.parameters[ids[slick], 3] = rng.uniform(.3, .5, int(slick.sum()))
+            pool.reset(ids[slick], pool.qpos[ids[slick]], pool.qvel[ids[slick]], self.parameters[ids[slick]])
         self.phase[ids] = rng.integers(0, 2, len(ids)) / 2 + .25
         self.settling[ids] = 0
         some = ids[rng.uniform(size=len(ids)) < self.partway]
