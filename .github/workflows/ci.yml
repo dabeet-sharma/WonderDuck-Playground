@@ -24,8 +24,8 @@ jobs:
       - name: Install frozen environment
         run: uv sync --frozen
 
-      # The tests and the training run each peak at about 10 GB of memory, which
-      # is more than GitHub's standard machine for private repositories has.
+      # The tests and the training run each peak at about 10 GB of memory, so
+      # swap space keeps them safe on GitHub's standard machine.
       - name: Add swap space
         run: |
           free -h && df -h /
