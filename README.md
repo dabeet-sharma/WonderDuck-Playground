@@ -14,7 +14,7 @@
 ![Four WonderDucks on giant letters: one balances on a basketball, one stands on its head, one looks around and one juggles a ball, while a fifth rides past on a bicycle](media/wonderduck-playground.gif)
 
 <a href="https://dabeet-sharma.github.io/WonderDuck-Playground/"><img src="media/button-play.png" width="49%" alt="Play with the duck in your browser"></a>
-<a href="hardware/README.md"><img src="media/button-print.png" width="49%" alt="Print its gear: the kart, bike, board, swing and dock"></a>
+<a href="hardware/README.md"><img src="media/button-print.png" width="49%" alt="Print its gear: the kart, bike, board, pogo stick and more"></a>
 
 ---
 
@@ -27,6 +27,10 @@ find the experiments, the trained policies and gear you can 3D print.
 [**Try ten of its skills in your browser**](https://dabeet-sharma.github.io/WonderDuck-Playground/):
 tantrums, soccer, go-karts, front flips, cartwheels, running, a swing, a bicycle, a skateboard and
 roller skates. It works on your phone or computer, no install needed. [See how it works](demo/README.md).
+
+[Skills](#main-experiments) · [Use a skill](#use-a-skill) · [Community](#community-experiments) ·
+[Getting started](#getting-started) · [Printable gear](hardware/README.md) ·
+[Best trained policies](policies/README.md) · [Contributing](CONTRIBUTING.md)
 
 This repository starts from a copy of
 [`Hiwonder/wonderduck_rl`](https://github.com/Hiwonder/wonderduck_rl) at commit
@@ -69,6 +73,35 @@ skill and what a new policy has to beat.
 
 The base already includes training tasks for walking, standing up, sitting and
 standing, picking up from the ground, and kicking with either foot.
+
+## Use a skill
+
+Every trained skill is a single file, `policies/<skill>/policy.onnx`. You don't
+need to train anything, or own a graphics card, to use one.
+
+**Watch it in simulation.** After the [install](#getting-started) below, each
+skill's page has a "Try it" section with its own commands. For example, this
+lets you drive the running duck from your browser at `http://localhost:8765`:
+
+```bash
+uv run replay-policy velocity policies/running/policy.onnx --velocity-limits 1.6 0 1
+```
+
+**Put it on your duck.** Hiwonder's software loads `.onnx` files; their guide
+shows [how to upload one](docs/hiwonder/README.md#deploy-to-real-wonderduck-sim2real).
+None of these skills has run on a real robot yet, so treat the first try as an
+experiment: read what the skill's page says about the real robot first, start
+on something soft, and keep a hand near the duck. Some skills need more than the
+file, such as a small change to the robot's software or a printed part, and
+their pages say so.
+
+**Train it further.** Each skill's page lists the commands that made its policy.
+Several of them trained in one to three hours on an ordinary processor, with
+no graphics card.
+
+If you try one on a real WonderDuck, please
+[open an issue](https://github.com/dabeet-sharma/WonderDuck-Playground/issues)
+and say how it went. A video is even better.
 
 ## Community experiments
 
@@ -122,15 +155,16 @@ robot](docs/hiwonder/README.md).
 
 ```text
 experiments/                          one folder per skill: write-up, evaluation, media
-community/                            work by other people, with credit and licenses
-hardware/                             one folder per printable add-on
 policies/                             the best trained policy for each skill
+hardware/                             one folder per printable add-on
+community/                            work by other people, with credit and licenses
+demo/                                 the browser demo
 src/mjlab_microduck/wonderduck/       WonderDuck model, motor model and training tasks
 src/mjlab_microduck/                  shared Microduck code that the WonderDuck tasks use
 scripts/                              export, replay and evaluation tools
 tests/                                tests that run on a CPU
 media/                                the pictures on this page
-docs/hiwonder/                        Hiwonder's original README files
+docs/                                 Hiwonder's guide and other notes that came with the base code
 ```
 
 The Python package keeps its original name, `mjlab_microduck`, so that it stays
@@ -139,13 +173,18 @@ easy to compare with Hiwonder's version. See [experiments](experiments/README.md
 
 ## Tests
 
+The tests run on a CPU and take about ten minutes. Run them in two parts, as
+below: a single run can need more than 15 GB of memory.
+
 ```bash
-uv run --with pytest pytest -q
+uv run --with pytest --with opencv-python-headless pytest -q --ignore tests/test_community.py
+uv run --with pytest --with opencv-python-headless pytest -q tests/test_community.py
 uv run python scripts/check_relative_links.py
 python3 scripts/check_blocked_words.py
 ```
 
-The last check also runs on GitHub for every push and pull request. To run it
+To test one skill, name its file, such as `tests/test_running.py`. All of this
+also runs on GitHub for every push and pull request. To run the last check
 automatically before each push from your computer, turn on the Git hook once per
 clone:
 
@@ -153,13 +192,18 @@ clone:
 git config core.hooksPath .githooks
 ```
 
+## Contributing
+
+New skills, fixes and reports from real robots are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License and credit
 
-The dock, the bicycle, the go-kart, the soccer, headstand, stairs, picked-up,
-skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk, pirouette, pogo stick, long jump and roller skating projects are by
-[dabeet-sharma](https://github.com/dabeet-sharma). If you copy or adapt them,
-please credit dabeet-sharma and link to this repository. Keep the
-[NOTICE](NOTICE) file with any copy of the code.
+The skills under [Main experiments](#main-experiments), with their trained
+policies, printable gear and write-ups, and the browser demo are by
+[dabeet-sharma](https://github.com/dabeet-sharma), apart from the parts by
+others named below. If you copy or adapt them, please credit dabeet-sharma and
+link to this repository. Keep the [NOTICE](NOTICE) file with any copy of the code.
 
 The basketball task and the goals of the swing training task are adapted from
 Microduck Playground, the running and basketball policies were trained from its

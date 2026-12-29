@@ -3,7 +3,7 @@
 The WonderDuck stands on clip-on inline skates, pushes itself along without lifting its feet, steers, and races up to
 three other ducks around an oval.
 
-**Simulation only so far.** The skates have not been designed for printing or built, and nothing here has run on a real
+**Status:** works in simulation only. The skates have not been designed for printing or built, and nothing here has run on a real
 robot. What skates and races now is a written program. A learned version is ready to train, but not trained yet.
 
 [Video of one race](media/race.mp4) (seed 5011, real speed): four ducks, two laps, seven overtakes and no contact. It was

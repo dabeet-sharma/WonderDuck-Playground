@@ -60,6 +60,8 @@ noted):
 
 Removed:
   A one-line pointer file that referred to a missing document
+  docs/superpowers/plans/ (seven step-by-step work plans for tasks that were already
+  finished; the design notes in docs/superpowers/specs/ are kept)
 
 Later changes are recorded in this repository's Git history.
 

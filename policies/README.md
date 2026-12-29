@@ -4,6 +4,20 @@ This page tracks the best policy trained in this project for each skill. Only
 policies trained here are listed. Work by other people is credited where it is
 used.
 
+## Using a policy file
+
+Each policy is a `policy.onnx` file that any ONNX runtime can load. Fifty times
+a second it takes 61 numbers (the motion sensor, the commands, the joints and
+its own last action) and returns 14 joint targets. These are the same inputs and
+outputs as Hiwonder's walking policy.
+The exceptions are on each policy's page: basketball also carries a memory from
+step to step, and long jump uses four of the command inputs for the gap.
+
+The front page shows how to [watch one in simulation or put it on a
+robot](../README.md#use-a-skill). None has run on a real robot yet.
+
+## Scores
+
 "To beat" is the best result so far without training for that skill, or the
 current policy where there is one. All scores are measured in simulation.
 

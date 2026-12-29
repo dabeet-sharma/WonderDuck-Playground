@@ -4,7 +4,7 @@ Pick the WonderDuck up and it snaps its beak, shouts, shakes its head and kicks.
 Put it back on its feet and it stops and stands. If you hold it for more than
 ten seconds it stops kicking and sulks, with a complaint every few seconds.
 
-**Everything here was measured in simulation. It has not run on a real robot.**
+**Status:** works in simulation. It has not run on a real robot.
 
 [Watch the video](media/picked-up.mp4). The duck sounds in it are Hiwonder's,
 from `assets/prompt-sounds` in

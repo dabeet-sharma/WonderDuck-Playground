@@ -4,8 +4,8 @@ The duck sits in [WonderKart](../../hardware/wonderkart/README.md), a printable 
 left pedal drives the left rear wheel and the right pedal the right one. It follows a taped track by its own camera and
 overtakes slower ducks.
 
-**Simulation only so far; the kart has not been built.** Nothing is trained: a seated duck has no balance to keep, so
-the feet follow a written rule, and the driving is a program too.
+**Status:** works in simulation; the kart has not been built, and nothing has run on a real robot. Nothing is
+trained: a seated duck has no balance to keep, so the feet follow a written rule, and the driving is a program too.
 
 [![Two ducks in go-karts, side by side](../../hardware/wonderkart/renders/kart.jpg)](media/race.mp4)
 

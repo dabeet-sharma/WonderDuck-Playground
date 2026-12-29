@@ -2,7 +2,8 @@
 
 WonderDuck pedals a [small printed bicycle](../../hardware/bicycle/README.md), keeps it upright and steers it with its head.
 
-**Everything here was measured in simulation. The bicycle has not been built.**
+**Status:** works in simulation with a written program; nothing is trained. The bicycle has not been built, and
+nothing has run on a real robot.
 
 [![The duck riding its bicycle in simulation](media/bicycle.jpg)](media/bicycle.mp4)
 

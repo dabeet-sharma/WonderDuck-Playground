@@ -3,7 +3,10 @@
 The duck finds the goal and a ball, walks around behind the ball and dribbles it
 into the goal.
 
-There are two versions. **Simulation only so far; neither has run on a real robot.**
+**Status:** the planner works in simulation, and the learned version is not trained yet. Neither has run on a
+real robot.
+
+There are two versions:
 
 | Version | What it is | Status |
 | --- | --- | --- |
