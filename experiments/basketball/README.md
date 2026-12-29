@@ -1,6 +1,6 @@
 # Balancing on a basketball
 
-The WonderDuck stands on top of a free-rolling size 7 basketball, keeps its
+The WonderDuck stands on top of a free-rolling size 7 basketball and keeps its
 balance through small pushes.
 
 **Status: trained, in simulation only.** The [policy](../../policies/basketball/README.md)
