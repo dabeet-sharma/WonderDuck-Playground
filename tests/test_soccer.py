@@ -133,7 +133,7 @@ def test_task_config_keeps_the_shared_contract():
     cfg, agent = make_soccer_config()
     assert next(iter(cfg.scene.entities)) == "robot"
     assert list(cfg.observations["actor"].terms)[-3:] == ["command", "head_command", "body_command"]
-    assert cfg.terminations["goal"].time_out and not cfg.terminations["shot_wide"].time_out
+    assert cfg.terminations["goal"].time_out and cfg.terminations["shot_wide"].time_out
     # The ball's true position is for the critic only.
     assert not any("ball" in name for name in cfg.observations["actor"].terms)
     assert cfg.rewards["ball_progress"].weight > 0 > cfg.rewards["shot_wide"].weight
