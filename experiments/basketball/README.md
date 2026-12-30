@@ -73,6 +73,21 @@ export. Follow progress with
 
 Continue from a checkpoint with `--init-checkpoint PATH/model_XXXX.pt`.
 
+### Steering
+
+`Mjlab-Basketball-Steer-Flat-Wonderduck` is a second stage meant to fix the
+steering. It has not been trained yet. It continues from the first policy with
+the same robot, ball, sensors and commands, pays more for following the requested
+speed, and charges for turning errors. The first task paid 80% of the tracking
+reward for ignoring its fastest forward command; this one pays 11%.
+
+```bash
+experiments/basketball/train_steer.sh PATH/model_4000.pt
+```
+
+`share_of_command_followed` in the evaluation output shows whether it works:
+1 is following the request fully, 0 is ignoring it.
+
 ## Evaluate
 
 ```bash

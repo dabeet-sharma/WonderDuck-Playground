@@ -14,6 +14,7 @@ from mjlab_microduck.wonderduck.tasks import wonderduck_basketball_env_cfg as ba
 
 TASK = "Mjlab-Basketball-Flat-Wonderduck"
 REFERENCE = "Mjlab-Basketball-BallState-Flat-Wonderduck"
+STEER = "Mjlab-Basketball-Steer-Flat-Wonderduck"
 
 
 def fake_env(root, ball, *, gravity=(0.0, 0.0, -1.0), quat=(1.0, 0.0, 0.0, 0.0), episode_steps=None):
@@ -117,6 +118,34 @@ def test_assist_fades_after_long_episodes_and_returns_after_falls():
     state = terms._state(env)
     assert state.level.tolist() == [2, 0, 1]
     assert state.hold.tolist() == pytest.approx([levels[2], levels[0], levels[1]])
+
+
+def test_steering_task_pays_more_for_following_commands():
+    first, steer = load_env_cfg(TASK), load_env_cfg(STEER)
+    for name in ("track_linear_velocity", "track_angular_velocity"):
+        assert steer.rewards[name].weight > first.rewards[name].weight
+        assert steer.rewards[name].params["std"] < first.rewards[name].params["std"]
+    # Standing still must cost a clear part of the reward at the largest command.
+    fastest = max(abs(bound) for bound in basketball.COMMAND_RANGES["lin_vel_x"])
+    assert torch.exp(torch.tensor(-(fastest / basketball.STEER_LINEAR_STD) ** 2)) < 0.2
+    assert "turn_error" in steer.rewards and "turn_error" not in first.rewards
+    assert steer.episode_length_s > first.episode_length_s
+    # Same robot, ball, sensors and commands, so the first policy can continue.
+    assert steer.observations == first.observations
+    assert steer.actions["joint_pos"] == first.actions["joint_pos"]
+    assert steer.actions["ball_assist"].levels == basketball.STEER_ASSIST_LEVELS
+    assert steer.commands == first.commands
+    assert load_rl_cfg(STEER).actor == load_rl_cfg(TASK).actor
+    assert load_env_cfg(STEER, play=True).actions["ball_assist"].levels == (0.0,)
+
+
+def test_turn_error_grows_with_the_miss_and_is_capped():
+    env = fake_env([[0, 0, .35]] * 4, [[0, 0, .12]] * 4)
+    env.scene["robot"].data.root_link_ang_vel_b = torch.tensor(
+        [[0, 0, .3], [0, 0, 1.3], [0, 0, 9.0], [0, 0, float("nan")]])
+    env.command_manager = SimpleNamespace(get_command=lambda name: torch.tensor([[0.0, 0.0, 0.3]] * 4))
+    cost = terms.turn_error_l2(env, "twist", limit=2.0)
+    assert cost.tolist() == pytest.approx([0.0, 1.0, 4.0, 0.09])
 
 
 def test_joint_targets_stop_at_the_joint_limits():
