@@ -41,3 +41,14 @@ def test_released_come_down_policy_loads_as_a_skill():
     metadata = {item.key: item.value for item in onnx.load(str(path)).metadata_props}
     assert metadata["task"] == "headstand_down"
     assert metadata["absolute_position_target_bounds"] == "public_hard_limits"
+
+
+def test_going_on_over_onto_the_back_is_a_failure():
+    pytest.importorskip("onnx")
+    for same_way, expected in ((True, True), (False, False)):
+        task = down.DownTask(4, seed=0, same_way=same_way)
+        task.age[:] = task.begin
+        task.observe()
+        task.turned[:] = 3.9  # Past upside down, on the way onto the back.
+        _, failed, _, _ = task.step(np.zeros((4, 14)))
+        assert failed.all() == expected and failed.any() == expected

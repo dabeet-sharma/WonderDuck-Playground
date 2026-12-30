@@ -8,9 +8,10 @@
    "summary": {
     "trials": 100,
     "stood_up": 100,
-    "median_seconds_to_feet": 2.02,
-    "median_knock_n": 16.4,
-    "hardest_knock_n": 23.4,
+    "back_the_way_it_went_up": 100,
+    "median_seconds_to_feet": 0.38,
+    "median_knock_n": 12.9,
+    "hardest_knock_n": 19.3,
     "knocks_over_30_n": 0
    },
    "trials": [
@@ -18,801 +19,901 @@
      "seed": 800000,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.9,
-     "seconds_on_the_floor": 1.79
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.3,
+     "seconds_on_the_floor": 1.33
     },
     {
      "seed": 800001,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 19.3,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.9,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800002,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.9,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.1,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800003,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.0,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.1,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800004,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 16.6,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800005,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 15.8,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800006,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 14.4,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800007,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.4,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.0,
+     "seconds_on_the_floor": 1.43
     },
     {
      "seed": 800008,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 21.4,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.3,
+     "seconds_on_the_floor": 1.41
     },
     {
      "seed": 800009,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.9,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.3,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800010,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.8,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.5,
+     "seconds_on_the_floor": 1.45
     },
     {
      "seed": 800011,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 20.1,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.6,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800012,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 18.0,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.0,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800013,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.5,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.2,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800014,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 14.9,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.1,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800015,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 19.3,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.8,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800016,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 19.2,
-     "seconds_on_the_floor": 1.81
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.7,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800017,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.4,
-     "seconds_on_the_floor": 1.87
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.9,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800018,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.3,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800019,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 14.3,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.1,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800020,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.1,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800021,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.6,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.4,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800022,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.2,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.0,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800023,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.9,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800024,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 20.3,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.2,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800025,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.8,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.8,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800026,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 23.4,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.5,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800027,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.0,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800028,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.7,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800029,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.8,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.6,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800030,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.0,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.6,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800031,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.2,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800032,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.2,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.4,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800033,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.9,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.8,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800034,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.5,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.1,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800035,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 13.3,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800036,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.8,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.3,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800037,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.3,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800038,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.4,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.8,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800039,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 15.8,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.5,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800040,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 15.2,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800041,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.5,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800042,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 18.4,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.8,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800043,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.7,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.2,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800044,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 20.6,
-     "seconds_on_the_floor": 1.79
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.7,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800045,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 18.4,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.9,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800046,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.0,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.5,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800047,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.9,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.3,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800048,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.8,
-     "seconds_on_the_floor": 1.87
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.5,
+     "seconds_on_the_floor": 1.41
     },
     {
      "seed": 800049,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 15.6,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.2,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800050,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.0,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.6,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800051,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.1,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800052,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.3,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.4,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800053,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.0,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.9,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800054,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 14.8,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800055,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 18.5,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.0,
+     "seconds_on_the_floor": 1.41
     },
     {
      "seed": 800056,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.1,
-     "hardest_knock_n": 15.4,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.8,
+     "seconds_on_the_floor": 1.43
     },
     {
      "seed": 800057,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.3,
-     "seconds_on_the_floor": 1.79
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.4,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800058,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 14.2,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800059,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.3,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.9,
+     "seconds_on_the_floor": 1.43
     },
     {
      "seed": 800060,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.1,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800061,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 15.8,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.0,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800062,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 17.9,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.0,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800063,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 13.8,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.1,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800064,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.8,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.2,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800065,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.4,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.1,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800066,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 18.5,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.1,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800067,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 15.9,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.8,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800068,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.7,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800069,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.0,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.1,
+     "seconds_on_the_floor": 1.45
     },
     {
      "seed": 800070,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.0,
-     "seconds_on_the_floor": 1.87
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800071,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.1,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.6,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800072,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 17.6,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.8,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800073,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.0,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.8,
+     "seconds_on_the_floor": 1.45
     },
     {
      "seed": 800074,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.9,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.6,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800075,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.3,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800076,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.2,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800077,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 15.4,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.0,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800078,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.7,
-     "seconds_on_the_floor": 1.84
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.0,
+     "seconds_on_the_floor": 1.43
     },
     {
      "seed": 800079,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.1,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.3,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800080,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 18.9,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.3,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800081,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 14.6,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.2,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800082,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.0,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.2,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800083,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.0,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.4,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800084,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.2,
-     "seconds_on_the_floor": 1.78
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.43
     },
     {
      "seed": 800085,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.7,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.8,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800086,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.5,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.54
     },
     {
      "seed": 800087,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.2,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.9,
+     "seconds_on_the_floor": 1.55
     },
     {
      "seed": 800088,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.08,
-     "hardest_knock_n": 15.2,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800089,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 13.9,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.8,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800090,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.4,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.1,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800091,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 21.6,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.7,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800092,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 20.8,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.2,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800093,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 16.0,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.1,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800094,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.0,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.9,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800095,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 15.0,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800096,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.9,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800097,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 18.9,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.9,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800098,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.9,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800099,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.94,
-     "hardest_knock_n": 15.6,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.3,
+     "seconds_on_the_floor": 1.4
     }
    ]
   },
@@ -820,6 +921,7 @@
    "summary": {
     "trials": 100,
     "stood_up": 100,
+    "back_the_way_it_went_up": 0,
     "median_seconds_to_feet": 0.98,
     "median_knock_n": 39.0,
     "hardest_knock_n": 72.1,
@@ -831,6 +933,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 51.0,
      "seconds_on_the_floor": 0.55
     },
@@ -839,6 +942,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.74,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 27.8,
      "seconds_on_the_floor": 0.51
     },
@@ -847,6 +951,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.88,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 30.5,
      "seconds_on_the_floor": 0.56
     },
@@ -855,6 +960,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.18,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 52.4,
      "seconds_on_the_floor": 0.55
     },
@@ -863,6 +969,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 47.0,
      "seconds_on_the_floor": 0.67
     },
@@ -871,6 +978,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.06,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 47.2,
      "seconds_on_the_floor": 0.62
     },
@@ -879,6 +987,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.1,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 43.0,
      "seconds_on_the_floor": 0.68
     },
@@ -887,6 +996,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.16,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 51.3,
      "seconds_on_the_floor": 0.68
     },
@@ -895,6 +1005,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.9,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 46.9,
      "seconds_on_the_floor": 0.62
     },
@@ -903,6 +1014,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.94,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 46.6,
      "seconds_on_the_floor": 0.62
     },
@@ -911,6 +1023,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.02,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 45.9,
      "seconds_on_the_floor": 0.62
     },
@@ -919,6 +1032,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.88,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 31.7,
      "seconds_on_the_floor": 0.64
     },
@@ -927,6 +1041,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.18,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 41.3,
      "seconds_on_the_floor": 0.67
     },
@@ -935,6 +1050,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.82,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 30.0,
      "seconds_on_the_floor": 0.54
     },
@@ -943,6 +1059,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.76,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 30.4,
      "seconds_on_the_floor": 0.45
     },
@@ -951,6 +1068,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.8,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 40.1,
      "seconds_on_the_floor": 0.53
     },
@@ -959,6 +1077,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.94,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 37.9,
      "seconds_on_the_floor": 0.57
     },
@@ -967,6 +1086,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.14,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 32.5,
      "seconds_on_the_floor": 0.59
     },
@@ -975,6 +1095,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.06,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 38.3,
      "seconds_on_the_floor": 0.6
     },
@@ -983,6 +1104,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.2,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 57.3,
      "seconds_on_the_floor": 0.67
     },
@@ -991,6 +1113,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.74,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 35.9,
      "seconds_on_the_floor": 0.51
     },
@@ -999,6 +1122,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.3,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 32.3,
      "seconds_on_the_floor": 0.82
     },
@@ -1007,6 +1131,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.98,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 50.9,
      "seconds_on_the_floor": 0.65
     },
@@ -1015,6 +1140,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.1,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 59.4,
      "seconds_on_the_floor": 0.48
     },
@@ -1023,6 +1149,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 41.7,
      "seconds_on_the_floor": 0.61
     },
@@ -1031,6 +1158,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.76,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 40.4,
      "seconds_on_the_floor": 0.47
     },
@@ -1039,6 +1167,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.92,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 38.9,
      "seconds_on_the_floor": 0.56
     },
@@ -1047,6 +1176,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.32,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 35.6,
      "seconds_on_the_floor": 0.69
     },
@@ -1055,6 +1185,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.8,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 32.7,
      "seconds_on_the_floor": 0.5
     },
@@ -1063,6 +1194,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.94,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 42.3,
      "seconds_on_the_floor": 0.55
     },
@@ -1071,6 +1203,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.06,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 37.9,
      "seconds_on_the_floor": 0.62
     },
@@ -1079,6 +1212,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.1,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 27.4,
      "seconds_on_the_floor": 0.71
     },
@@ -1087,6 +1221,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.62,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 37.7,
      "seconds_on_the_floor": 0.82
     },
@@ -1095,6 +1230,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.9,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 28.2,
      "seconds_on_the_floor": 0.6
     },
@@ -1103,6 +1239,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.12,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 30.5,
      "seconds_on_the_floor": 0.74
     },
@@ -1111,6 +1248,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.2,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 36.9,
      "seconds_on_the_floor": 0.82
     },
@@ -1119,6 +1257,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.92,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 33.3,
      "seconds_on_the_floor": 0.63
     },
@@ -1127,6 +1266,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.86,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 35.2,
      "seconds_on_the_floor": 0.54
     },
@@ -1135,6 +1275,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.52,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 29.7,
      "seconds_on_the_floor": 0.92
     },
@@ -1143,6 +1284,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.98,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 29.7,
      "seconds_on_the_floor": 0.56
     },
@@ -1151,6 +1293,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.58,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 46.7,
      "seconds_on_the_floor": 0.79
     },
@@ -1159,6 +1302,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.78,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 26.9,
      "seconds_on_the_floor": 0.54
     },
@@ -1167,6 +1311,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.1,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 34.4,
      "seconds_on_the_floor": 0.53
     },
@@ -1175,6 +1320,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.78,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 29.6,
      "seconds_on_the_floor": 0.56
     },
@@ -1183,6 +1329,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.12,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 45.3,
      "seconds_on_the_floor": 0.52
     },
@@ -1191,6 +1338,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.98,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 42.7,
      "seconds_on_the_floor": 0.61
     },
@@ -1199,6 +1347,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.92,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 54.1,
      "seconds_on_the_floor": 0.63
     },
@@ -1207,6 +1356,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.06,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 40.0,
      "seconds_on_the_floor": 0.62
     },
@@ -1215,6 +1365,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.88,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 44.2,
      "seconds_on_the_floor": 0.55
     },
@@ -1223,6 +1374,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.08,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 33.7,
      "seconds_on_the_floor": 0.7
     },
@@ -1231,6 +1383,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 41.0,
      "seconds_on_the_floor": 0.51
     },
@@ -1239,6 +1392,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.76,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 26.8,
      "seconds_on_the_floor": 0.5
     },
@@ -1247,6 +1401,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.16,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 39.2,
      "seconds_on_the_floor": 0.6
     },
@@ -1255,6 +1410,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 2.08,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 52.6,
      "seconds_on_the_floor": 1.22
     },
@@ -1263,6 +1419,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.94,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 37.6,
      "seconds_on_the_floor": 0.61
     },
@@ -1271,6 +1428,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.22,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 49.7,
      "seconds_on_the_floor": 0.58
     },
@@ -1279,6 +1437,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.94,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 45.6,
      "seconds_on_the_floor": 0.64
     },
@@ -1287,6 +1446,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.24,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 58.0,
      "seconds_on_the_floor": 0.63
     },
@@ -1295,6 +1455,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.76,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 23.6,
      "seconds_on_the_floor": 0.57
     },
@@ -1303,6 +1464,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.92,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 45.9,
      "seconds_on_the_floor": 0.46
     },
@@ -1311,6 +1473,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.88,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 33.3,
      "seconds_on_the_floor": 0.55
     },
@@ -1319,6 +1482,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 39.4,
      "seconds_on_the_floor": 0.64
     },
@@ -1327,6 +1491,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.24,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 31.5,
      "seconds_on_the_floor": 0.62
     },
@@ -1335,6 +1500,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 36.6,
      "seconds_on_the_floor": 0.55
     },
@@ -1343,6 +1509,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.76,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 33.8,
      "seconds_on_the_floor": 0.45
     },
@@ -1351,6 +1518,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.04,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 44.8,
      "seconds_on_the_floor": 0.61
     },
@@ -1359,6 +1527,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.62,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 41.1,
      "seconds_on_the_floor": 1.13
     },
@@ -1367,6 +1536,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.66,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 35.0,
      "seconds_on_the_floor": 1.15
     },
@@ -1375,6 +1545,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.92,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 50.6,
      "seconds_on_the_floor": 0.48
     },
@@ -1383,6 +1554,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.1,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 46.6,
      "seconds_on_the_floor": 0.56
     },
@@ -1391,6 +1563,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.38,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 34.6,
      "seconds_on_the_floor": 0.85
     },
@@ -1399,6 +1572,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.8,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 43.8,
      "seconds_on_the_floor": 0.39
     },
@@ -1407,6 +1581,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.18,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 47.4,
      "seconds_on_the_floor": 0.56
     },
@@ -1415,6 +1590,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.9,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 72.1,
      "seconds_on_the_floor": 0.76
     },
@@ -1423,6 +1599,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.18,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 32.0,
      "seconds_on_the_floor": 0.9
     },
@@ -1431,6 +1608,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.08,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 35.4,
      "seconds_on_the_floor": 0.6
     },
@@ -1439,6 +1617,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.78,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 24.8,
      "seconds_on_the_floor": 0.51
     },
@@ -1447,6 +1626,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.0,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 31.0,
      "seconds_on_the_floor": 0.55
     },
@@ -1455,6 +1635,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.08,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 44.4,
      "seconds_on_the_floor": 0.78
     },
@@ -1463,6 +1644,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 54.8,
      "seconds_on_the_floor": 0.61
     },
@@ -1471,6 +1653,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.02,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 34.5,
      "seconds_on_the_floor": 0.61
     },
@@ -1479,6 +1662,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.82,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 30.2,
      "seconds_on_the_floor": 0.51
     },
@@ -1487,6 +1671,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.42,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 48.0,
      "seconds_on_the_floor": 0.78
     },
@@ -1495,6 +1680,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.34,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 57.0,
      "seconds_on_the_floor": 0.7
     },
@@ -1503,6 +1689,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.0,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 49.3,
      "seconds_on_the_floor": 0.6
     },
@@ -1511,6 +1698,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.0,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 42.4,
      "seconds_on_the_floor": 0.58
     },
@@ -1519,6 +1707,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.08,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 28.4,
      "seconds_on_the_floor": 0.75
     },
@@ -1527,6 +1716,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.12,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 37.9,
      "seconds_on_the_floor": 0.88
     },
@@ -1535,6 +1725,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.08,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 27.7,
      "seconds_on_the_floor": 0.65
     },
@@ -1543,6 +1734,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.92,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 29.1,
      "seconds_on_the_floor": 0.63
     },
@@ -1551,6 +1743,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.98,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 47.1,
      "seconds_on_the_floor": 0.68
     },
@@ -1559,6 +1752,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.92,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 28.8,
      "seconds_on_the_floor": 0.58
     },
@@ -1567,6 +1761,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.98,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 39.0,
      "seconds_on_the_floor": 0.57
     },
@@ -1575,6 +1770,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 47.3,
      "seconds_on_the_floor": 0.69
     },
@@ -1583,6 +1779,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.0,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 40.3,
      "seconds_on_the_floor": 0.68
     },
@@ -1591,6 +1788,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.96,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 38.2,
      "seconds_on_the_floor": 0.55
     },
@@ -1599,6 +1797,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.1,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 35.8,
      "seconds_on_the_floor": 0.6
     },
@@ -1607,6 +1806,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.78,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 34.1,
      "seconds_on_the_floor": 0.47
     },
@@ -1615,6 +1815,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 0.92,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 53.1,
      "seconds_on_the_floor": 0.58
     },
@@ -1623,6 +1824,7 @@
      "was_on_head": true,
      "stood_up": true,
      "seconds_to_feet": 1.04,
+     "back_the_way_it_went_up": false,
      "hardest_knock_n": 40.3,
      "seconds_on_the_floor": 0.5
     }
@@ -1632,9 +1834,10 @@
    "summary": {
     "trials": 100,
     "stood_up": 100,
-    "median_seconds_to_feet": 2.04,
-    "median_knock_n": 15.1,
-    "hardest_knock_n": 20.3,
+    "back_the_way_it_went_up": 100,
+    "median_seconds_to_feet": 0.38,
+    "median_knock_n": 11.8,
+    "hardest_knock_n": 16.5,
     "knocks_over_30_n": 0
    },
    "trials": [
@@ -1642,801 +1845,901 @@
      "seed": 800000,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.2,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.1,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800001,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 16.9,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800002,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 19.3,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.4,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800003,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 17.5,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.9,
+     "seconds_on_the_floor": 1.41
     },
     {
      "seed": 800004,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.5,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.3,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800005,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.1,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.4,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800006,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 15.1,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800007,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.7,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.4,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800008,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.6,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800009,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 15.9,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.2,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800010,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.0,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800011,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 18.0,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.45
     },
     {
      "seed": 800012,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 13.3,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.4,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800013,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 17.3,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.55
     },
     {
      "seed": 800014,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.08,
-     "hardest_knock_n": 13.1,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800015,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.3,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.5,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800016,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.7,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800017,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 15.5,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800018,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 12.9,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800019,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.7,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.9,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800020,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.08,
-     "hardest_knock_n": 14.3,
-     "seconds_on_the_floor": 1.99
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.54
     },
     {
      "seed": 800021,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.9,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800022,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 19.9,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.7,
+     "seconds_on_the_floor": 1.41
     },
     {
      "seed": 800023,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.6,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.8,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800024,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 15.8,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.1,
+     "seconds_on_the_floor": 1.45
     },
     {
      "seed": 800025,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 15.7,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800026,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 20.3,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.5,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800027,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.2,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800028,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.9,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800029,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.2,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800030,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 19.0,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800031,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.2,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800032,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.8,
-     "seconds_on_the_floor": 1.87
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800033,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.0,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.3,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800034,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.7,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800035,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 15.3,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.54
     },
     {
      "seed": 800036,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.8,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800037,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.8,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800038,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.3,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.0,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800039,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.7,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800040,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.0,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800041,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 16.1,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.2,
+     "seconds_on_the_floor": 1.54
     },
     {
      "seed": 800042,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.5,
-     "seconds_on_the_floor": 1.87
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.6,
+     "seconds_on_the_floor": 1.45
     },
     {
      "seed": 800043,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.0,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.1,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800044,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.4,
-     "seconds_on_the_floor": 1.84
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.9,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800045,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.0,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.7,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800046,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 13.5,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.0,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800047,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.0,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.3,
+     "seconds_on_the_floor": 1.45
     },
     {
      "seed": 800048,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.0,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800049,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.7,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.2,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800050,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 13.0,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800051,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.08,
-     "hardest_knock_n": 13.8,
-     "seconds_on_the_floor": 2.01
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800052,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.08,
-     "hardest_knock_n": 14.4,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800053,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 15.8,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.5,
+     "seconds_on_the_floor": 1.41
     },
     {
      "seed": 800054,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 15.2,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.4,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800055,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.4,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800056,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 13.8,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800057,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.6,
-     "seconds_on_the_floor": 1.84
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.42
     },
     {
      "seed": 800058,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 13.0,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.54
     },
     {
      "seed": 800059,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.5,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800060,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 15.3,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800061,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.1,
-     "seconds_on_the_floor": 1.87
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.8,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800062,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 14.8,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800063,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.08,
-     "hardest_knock_n": 12.6,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.0,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800064,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 13.5,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800065,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.8,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.3,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800066,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 19.2,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.9,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800067,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 19.2,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.0,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800068,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.1,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800069,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 13.8,
-     "seconds_on_the_floor": 1.9
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.5,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800070,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 15.3,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800071,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.2,
-     "seconds_on_the_floor": 1.87
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800072,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.9,
-     "seconds_on_the_floor": 1.92
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.3,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800073,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.7,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.8,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800074,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 14.1,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800075,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 14.4,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800076,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 13.1,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.55
     },
     {
      "seed": 800077,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.7,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.0,
+     "seconds_on_the_floor": 1.41
     },
     {
      "seed": 800078,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 14.2,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800079,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.5,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.9,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800080,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 20.3,
-     "seconds_on_the_floor": 1.81
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.7,
+     "seconds_on_the_floor": 1.44
     },
     {
      "seed": 800081,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 13.1,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800082,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 18.1,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.0,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800083,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.8,
-     "seconds_on_the_floor": 1.91
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800084,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.6,
-     "seconds_on_the_floor": 1.83
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.43
     },
     {
      "seed": 800085,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.8,
-     "seconds_on_the_floor": 1.83
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.1,
+     "seconds_on_the_floor": 1.43
     },
     {
      "seed": 800086,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.08,
-     "hardest_knock_n": 14.6,
-     "seconds_on_the_floor": 2.0
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.4,
+     "seconds_on_the_floor": 1.56
     },
     {
      "seed": 800087,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.14,
-     "hardest_knock_n": 14.0,
-     "seconds_on_the_floor": 2.03
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 12.3,
+     "seconds_on_the_floor": 1.55
     },
     {
      "seed": 800088,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 13.8,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800089,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 12.9,
-     "seconds_on_the_floor": 1.98
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.2,
+     "seconds_on_the_floor": 1.55
     },
     {
      "seed": 800090,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 12.6,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.52
     },
     {
      "seed": 800091,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 15.3,
-     "seconds_on_the_floor": 1.96
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.7,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800092,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 14.7,
-     "seconds_on_the_floor": 1.93
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.9,
+     "seconds_on_the_floor": 1.48
     },
     {
      "seed": 800093,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 17.5,
-     "seconds_on_the_floor": 1.97
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.6,
+     "seconds_on_the_floor": 1.49
     },
     {
      "seed": 800094,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 20.2,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.3,
+     "seconds_on_the_floor": 1.53
     },
     {
      "seed": 800095,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 13.1,
-     "seconds_on_the_floor": 1.94
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.5
     },
     {
      "seed": 800096,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.4,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.42,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.4,
+     "seconds_on_the_floor": 1.46
     },
     {
      "seed": 800097,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 14.1,
-     "seconds_on_the_floor": 1.95
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.51
     },
     {
      "seed": 800098,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 18.9,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 11.8,
+     "seconds_on_the_floor": 1.47
     },
     {
      "seed": 800099,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.1,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.2,
+     "seconds_on_the_floor": 1.41
     }
    ]
   },
@@ -2444,9 +2747,10 @@
    "summary": {
     "trials": 100,
     "stood_up": 100,
-    "median_seconds_to_feet": 2.0,
-    "median_knock_n": 17.9,
-    "hardest_knock_n": 23.3,
+    "back_the_way_it_went_up": 100,
+    "median_seconds_to_feet": 0.32,
+    "median_knock_n": 17.1,
+    "hardest_knock_n": 22.4,
     "knocks_over_30_n": 0
    },
    "trials": [
@@ -2454,801 +2758,901 @@
      "seed": 800000,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.6,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.7,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800001,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 18.2,
-     "seconds_on_the_floor": 1.71
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.7,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800002,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 21.3,
-     "seconds_on_the_floor": 1.7
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 22.4,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800003,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 18.4,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.4,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800004,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 15.9,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.6,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800005,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 21.6,
-     "seconds_on_the_floor": 1.71
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.2,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800006,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 19.1,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.2,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800007,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 18.3,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.3,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800008,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 15.8,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.9,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800009,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.3,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.9,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800010,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 19.9,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.8,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800011,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 20.1,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.0,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800012,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 18.5,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.8,
+     "seconds_on_the_floor": 1.35
     },
     {
      "seed": 800013,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.9,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.1,
+     "seconds_on_the_floor": 1.3
     },
     {
      "seed": 800014,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.6,
-     "seconds_on_the_floor": 1.78
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 18.8,
+     "seconds_on_the_floor": 1.33
     },
     {
      "seed": 800015,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 19.2,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.8,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800016,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.1,
-     "seconds_on_the_floor": 1.81
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.2,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800017,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.2,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.7,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800018,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 19.1,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.1,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800019,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 19.4,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.9,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800020,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 17.9,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.3,
+     "seconds_on_the_floor": 1.35
     },
     {
      "seed": 800021,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 15.9,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.3,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800022,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.0,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.7,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800023,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.6,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.7,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800024,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.9,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.8,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800025,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.1,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.7,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800026,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.0,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.1,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800027,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 18.8,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.5,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800028,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.7,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.2,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800029,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 16.7,
-     "seconds_on_the_floor": 1.69
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 18.0,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800030,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.8,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.1,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800031,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 20.7,
-     "seconds_on_the_floor": 1.71
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 21.8,
+     "seconds_on_the_floor": 1.35
     },
     {
      "seed": 800032,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 18.2,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.9,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800033,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 21.0,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.5,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800034,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 17.9,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.3,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800035,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 21.0,
-     "seconds_on_the_floor": 1.78
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.7,
+     "seconds_on_the_floor": 1.34
     },
     {
      "seed": 800036,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 22.7,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 18.5,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800037,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.8,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.3,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800038,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.7,
-     "seconds_on_the_floor": 1.81
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 18.5,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800039,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.7,
-     "seconds_on_the_floor": 1.79
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.4,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800040,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 18.3,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.5,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800041,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.0,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.28,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.0,
+     "seconds_on_the_floor": 1.31
     },
     {
      "seed": 800042,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 20.5,
-     "seconds_on_the_floor": 1.7
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.0,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800043,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 19.6,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.8,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800044,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 17.0,
-     "seconds_on_the_floor": 1.82
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.2,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800045,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.4,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.5,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800046,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.08,
-     "hardest_knock_n": 16.4,
-     "seconds_on_the_floor": 1.84
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.5,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800047,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 19.4,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.6,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800048,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.4,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.8,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800049,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 16.9,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.7,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800050,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 17.3,
-     "seconds_on_the_floor": 1.7
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.4,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800051,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 19.9,
-     "seconds_on_the_floor": 1.7
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 20.8,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800052,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.94,
-     "hardest_knock_n": 20.4,
-     "seconds_on_the_floor": 1.71
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 20.6,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800053,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 17.0,
-     "seconds_on_the_floor": 1.85
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.3,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800054,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 23.3,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.6,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800055,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 19.7,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.8,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800056,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.7,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 13.7,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800057,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.3,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.0,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800058,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.2,
-     "seconds_on_the_floor": 1.79
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.9,
+     "seconds_on_the_floor": 1.32
     },
     {
      "seed": 800059,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 18.6,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.4,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800060,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 18.7,
-     "seconds_on_the_floor": 1.77
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 20.5,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800061,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
      "hardest_knock_n": 17.3,
-     "seconds_on_the_floor": 1.77
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800062,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 18.2,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.6,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800063,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.7,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.8,
+     "seconds_on_the_floor": 1.34
     },
     {
      "seed": 800064,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.4,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.1,
+     "seconds_on_the_floor": 1.35
     },
     {
      "seed": 800065,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.5,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.9,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800066,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.8,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 18.2,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800067,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 19.7,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.7,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800068,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.6,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.3,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800069,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 16.9,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.3,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800070,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 18.1,
-     "seconds_on_the_floor": 1.71
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.5,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800071,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 19.3,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.2,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800072,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.04,
-     "hardest_knock_n": 16.7,
-     "seconds_on_the_floor": 1.8
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.0,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800073,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 18.2,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 18.0,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800074,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 20.1,
-     "seconds_on_the_floor": 1.7
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.3,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800075,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 17.1,
-     "seconds_on_the_floor": 1.78
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.8,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800076,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 19.8,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.0,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800077,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.1,
-     "hardest_knock_n": 18.4,
-     "seconds_on_the_floor": 1.88
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.7,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800078,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 17.8,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 20.1,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800079,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.2,
-     "seconds_on_the_floor": 1.76
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.6,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800080,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.4,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.34,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.1,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800081,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 18.9,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.1,
+     "seconds_on_the_floor": 1.33
     },
     {
      "seed": 800082,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 19.2,
-     "seconds_on_the_floor": 1.81
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 18.8,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800083,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.4,
-     "seconds_on_the_floor": 1.78
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.0,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800084,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.06,
-     "hardest_knock_n": 19.1,
-     "seconds_on_the_floor": 1.86
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.2,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800085,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 15.7,
-     "seconds_on_the_floor": 1.78
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.3,
+     "seconds_on_the_floor": 1.4
     },
     {
      "seed": 800086,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.94,
-     "hardest_knock_n": 17.8,
-     "seconds_on_the_floor": 1.72
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 20.6,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800087,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 18.1,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.6,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800088,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 16.6,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.3,
+     "seconds_on_the_floor": 1.33
     },
     {
      "seed": 800089,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 20.9,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.8,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800090,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 18.6,
-     "seconds_on_the_floor": 1.69
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 18.0,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800091,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 20.0,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.8,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800092,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.1,
-     "seconds_on_the_floor": 1.74
+     "seconds_to_feet": 0.38,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.1,
+     "seconds_on_the_floor": 1.39
     },
     {
      "seed": 800093,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 17.2,
-     "seconds_on_the_floor": 1.78
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.2,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800094,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 16.5,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 19.4,
+     "seconds_on_the_floor": 1.37
     },
     {
      "seed": 800095,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.96,
-     "hardest_knock_n": 18.1,
-     "seconds_on_the_floor": 1.7
+     "seconds_to_feet": 0.32,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 15.7,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800096,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.02,
-     "hardest_knock_n": 18.8,
-     "seconds_on_the_floor": 1.79
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.0,
+     "seconds_on_the_floor": 1.36
     },
     {
      "seed": 800097,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.0,
-     "hardest_knock_n": 21.8,
-     "seconds_on_the_floor": 1.75
+     "seconds_to_feet": 0.3,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 16.0,
+     "seconds_on_the_floor": 1.35
     },
     {
      "seed": 800098,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 1.98,
-     "hardest_knock_n": 19.7,
-     "seconds_on_the_floor": 1.73
+     "seconds_to_feet": 0.36,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 17.2,
+     "seconds_on_the_floor": 1.38
     },
     {
      "seed": 800099,
      "was_on_head": true,
      "stood_up": true,
-     "seconds_to_feet": 2.1,
-     "hardest_knock_n": 18.2,
-     "seconds_on_the_floor": 1.89
+     "seconds_to_feet": 0.4,
+     "back_the_way_it_went_up": true,
+     "hardest_knock_n": 14.9,
+     "seconds_on_the_floor": 1.4
     }
    ]
   }

@@ -43,6 +43,7 @@ POLICY = Path(__file__).resolve().parents[2] / "policies/headstand/policy.onnx"
 FIRST_SEED = 800000
 DOWN = POLICY.with_name("down.onnx")
 TESTS = ("headstand", "weak battery", "slippery floor", "shoved")
+OVER = 3.7  # tipped further forward than this, the duck is going on over onto its back
 DOWN_TESTS = ("come down", "topple", "come down, weak battery", "come down, slippery floor")
 DOWN_STEPS = round(1.5 / CONTROL_DT)
 START = 1.0  # Seconds of standing before the headstand begins.
@@ -120,6 +121,8 @@ def come_down(policy, test, seed, *, down=None, record=None):
     off = begin + round(rng.uniform(4.0, 7.0) / CONTROL_DT)
     skill = DOWN_STEPS if test.startswith("come down") else 0
     was_up, knock, feet_at, body_time = False, 0.0, None, 0.0
+    # Forward tip of the trunk, counted through the turn: about 3 on the head, 0 standing.
+    tilt = turned = furthest = None
     for step in range(off + round(4.0 / CONTROL_DT)):
         if step == begin:
             sim.last_action[:] = settled - sim.adapter.policy_reference
@@ -141,10 +144,20 @@ def come_down(policy, test, seed, *, down=None, record=None):
                 body_time += 0.005 * (rest > 0)
                 if feet_at is None and feet > 0 and rest == 0 and data.xmat[trunk][8] > 0.95:
                     feet_at = round((step - off) * CONTROL_DT, 2)
+        if step >= off - 1:
+            gravity = -data.xmat[trunk].reshape(3, 3)[2]
+            now = float(np.arctan2(gravity[0], -gravity[2]))
+            if tilt is None:
+                turned = furthest = now + 2 * np.pi * (now < 0)
+            else:
+                turned += (now - tilt + np.pi) % (2 * np.pi) - np.pi
+                furthest = max(furthest, turned)
+            tilt = now
         if record is not None:
             record.append(data.qpos.copy())
     standing = bool(data.xmat[trunk][8] > 0.95 and np.linalg.norm(data.qvel[:6]) < 0.5 and data.qpos[root + 2] > 0.09)
     return dict(seed=seed, was_on_head=bool(was_up), stood_up=standing, seconds_to_feet=feet_at,
+                back_the_way_it_went_up=bool(furthest < OVER and abs(turned) < 0.5),
                 hardest_knock_n=round(float(knock), 1), seconds_on_the_floor=round(body_time, 2))
 
 
@@ -154,6 +167,7 @@ def summarize(trials):
         times = [t["seconds_to_feet"] for t in tried if t["seconds_to_feet"] is not None]
         knocks = [t["hardest_knock_n"] for t in tried]
         return dict(trials=len(tried), stood_up=sum(t["stood_up"] for t in tried),
+                    back_the_way_it_went_up=sum(t["back_the_way_it_went_up"] for t in tried),
                     median_seconds_to_feet=round(float(np.median(times)), 2) if times else None,
                     median_knock_n=round(float(np.median(knocks)), 1), hardest_knock_n=max(knocks),
                     knocks_over_30_n=sum(k > 30 for k in knocks))
