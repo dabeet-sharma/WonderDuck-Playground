@@ -12,7 +12,8 @@
 | Real robot | Not tried yet |
 
 It balances but cannot be steered: it spins and mostly ignores speed commands.
-Someone has to place the robot on the ball.
+The [steering policy](../basketball-steer/README.md) follows them and falls a
+little more often. Someone has to place the robot on the ball.
 
 The network has memory. Feed the outputs `h_out` and `c_out` back in as `h_in`
 and `c_in` at every step, 50 times a second, and start with zeros. Chosen from six

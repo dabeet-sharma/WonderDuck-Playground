@@ -88,7 +88,8 @@ weights of microduck-running
 (https://huggingface.co/HannesVonEssen/microduck-running), copyright 2026 Hannes
 von Essen, used under the Apache License 2.0. The weights were changed.
 
-The basketball policy (policies/basketball/policy.onnx) was trained further from the
+The basketball policies (policies/basketball/policy.onnx and
+policies/basketball-steer/policy.onnx) were trained further from the
 weights of microduck-basketball
 (https://huggingface.co/HannesVonEssen/microduck-basketball), copyright 2026 Hannes
 von Essen, used under the Apache License 2.0. The weights were changed.
