@@ -136,3 +136,109 @@ def test_evaluation_accepts_harder_steps_than_training():
     trial = evaluate.simulate(policy, Staircase(.02, .12, 3), 0, seconds=.2, contact_time=.01, on_step=record)
     assert trial["outcome"] == "timeout"
     assert hard_steps == [pytest.approx(.01)]
+
+
+def test_descending_robots_start_high_face_downhill_and_count_treads_downward():
+    cfg = load_env_cfg("Mjlab-StairsUpDown-Wonderduck")
+    cfg.scene.num_envs = cfg.scene.terrain.num_envs = 16
+    env = ManagerBasedRlEnv(cfg, device="cpu")
+    try:
+        env.reset()
+        stairs, robot = terms.stair_map(env), env.scene["robot"]
+        down = stairs.descending
+        assert down.any() and (~down).any()
+        assert robot.data.heading_w[down].abs().min() > 2.5
+        assert robot.data.heading_w[~down].abs().max() < .6
+        # A climbing robot never starts past the top; a descending one never starts on the approach.
+        local = stairs.local(robot.data.root_link_pos_w)
+        assert local[down, 0].min() > FIRST_RISER_X
+        index = torch.tensor([0., 3., NUM_STEPS]).repeat(env.num_envs, 1)
+        progress = stairs.progress(index)
+        assert progress[~down].tolist() == [[0., 3., NUM_STEPS]] * int((~down).sum())
+        assert progress[down].tolist() == [[NUM_STEPS, NUM_STEPS - 3., 0.]] * int(down.sum())
+        # Past the far end the command stops, whatever was sampled.
+        top = FIRST_RISER_X + (NUM_STEPS - 1) * stairs.tread_depth
+        x = torch.where(down, torch.full_like(top, .1), top + .4)
+        assert stairs.finished(x).all()
+        assert not stairs.finished(torch.where(down, top + .4, torch.full_like(top, .1))).any()
+        critic = env.observation_manager.compute()["critic"]
+        assert critic.shape[1] == 87
+    finally:
+        env.close()
+
+
+def test_the_climbing_task_is_unchanged_by_the_descent_option(env):
+    assert not terms.stair_map(env).descending.any()
+    assert env.observation_manager.compute()["critic"].shape[1] == 85
+
+
+def _run_health():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "experiments/stairs/run_health.py"
+    spec = importlib.util.spec_from_file_location("stairs_run_health", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _training_log(iterations, *, up, down_mm, reward="12.5", nan="0.0000"):
+    return "".join(
+        f"\x1b[1m Learning iteration {i}/4000 \x1b[0m\n   Mean reward: {reward}\n"
+        f"  Curriculum/stair_levels/up/success: {up}\n Curriculum/stair_levels/down/success: 0.5\n"
+        f" Curriculum/stair_levels/down/mean_step_mm: {down_mm}\n Episode_Termination/nan_state: {nan}\n"
+        for i in iterations)
+
+
+@pytest.mark.parametrize("log, verdict", (
+    (_training_log(range(1600), up=.9, down_mm=14.), "ok"),
+    (_training_log(range(1600), up=.9, down_mm=6.), "bad"),         # never got past the lowest steps
+    (_training_log(range(1300), up=.2, down_mm=20.), "bad"),        # forgot how to climb
+    (_training_log(range(100), up=.1, down_mm=5.), "ok"),           # too early to judge
+    (_training_log(range(2000, 2300), up=.2, down_mm=5.), "ok"),    # just resumed
+    (_training_log(range(100), up=.9, down_mm=14., reward="nan"), "bad"),
+    (_training_log(range(100), up=.9, down_mm=14., nan="0.0417"), "bad"),
+))
+def test_early_stop_only_condemns_runs_that_cannot_recover(tmp_path, log, verdict):
+    file = tmp_path / "train.log"
+    file.write_text(log)
+    assert _run_health().health(file).startswith(verdict)
+
+
+def test_checkpoint_pick_wants_descents_without_giving_up_the_climb(tmp_path):
+    import json
+
+    scores = {"run1_1500": (40, 15), "run1_2000": (38, 33), "run1_2500": (22, 40)}
+    (tmp_path / "list.txt").write_text("\n".join(scores))
+    for name, counts in scores.items():
+        for direction, wins in zip(("up", "down"), counts):
+            trials = [dict(outcome="success")] * wins + [dict(outcome="fell")] * (40 - wins)
+            (tmp_path / f"pick_{name}_{direction}_120.json").write_text(json.dumps(
+                dict(results=[dict(step_height_mm=30., trials=trials), dict(step_height_mm=10., trials=trials)])))
+    assert _run_health().pick(tmp_path) == "run1_2000"
+
+
+def test_evaluation_can_walk_down_and_asks_for_a_stand():
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("stairs_evaluate_down", root / "experiments/stairs/evaluate.py")
+    evaluate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(evaluate)
+    stairs = Staircase(.01, .12, 2)
+    first = []
+
+    def record(sim, step):
+        if not first:
+            position = sim.data.qpos[sim.root_qpos:sim.root_qpos + 3].copy()
+            rotation = sim.data.xmat[sim.trunk].reshape(3, 3)
+            first.append((position, rotation[0, 0]))
+
+    trial = evaluate.simulate(root / "policies/stairs/policy.onnx", stairs, 0, down=True, stand=1., on_step=record)
+    position, facing = first[0]
+    assert position[0] > stairs.top_x and position[2] > stairs.top_z
+    assert facing < -.9  # Facing down the flight.
+    assert trial["outcome"] in ("success", "fell", "kept_moving")
+    assert trial["treads"] <= 2

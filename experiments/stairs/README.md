@@ -145,6 +145,39 @@ uv run python experiments/stairs/evaluate.py path/to/policy.onnx --heights 30 40
 Lower `--workers` if memory is short; each worker loads its own simulator and
 uses about 3 GB. Do not run it beside training on the same computer.
 
+## Climbing down (not trained yet)
+
+The trained policy only practised going up. Walking down is a second task,
+`Mjlab-StairsUpDown-Wonderduck`, which starts from the climbing policy. Its
+robots walk up or down, each in one direction for the whole run, and are told to
+stand still once they are 30 cm past the end of the flight. Descending robots
+start on the landing or partway down, facing downhill.
+
+What the climbing policy does on the way down already, with no training for it.
+20 trials per height, seeds 0 to 19, six steps with 120 mm treads, then two
+seconds of standing. Raw trials are in
+[`eval/down_baseline.json`](eval/down_baseline.json).
+
+| Step height | Reached the floor and stood | Fell |
+|---|---|---|
+| 10 mm | 19/20 | 1 |
+| 20 mm | 15/20 | 5 |
+| 30 mm | 12/20 | 8 |
+| 40 mm | 4/20 | 16 |
+
+```bash
+# Train; about 3.5 hours on an RTX 3080 Ti
+uv run train Mjlab-StairsUpDown-Wonderduck --env.scene.num-envs 4096 \
+  --env.sim.nconmax 48 --env.sim.njmax 300 --agent.max-iterations 4000
+
+# Test walking down, then standing still for two seconds
+uv run python experiments/stairs/evaluate.py path/to/policy.onnx --heights 20 30 40 --down --stand 2
+```
+
+[`run_updown.sh`](run_updown.sh) does the whole job unattended: it waits for the
+graphics card, trains, stops a run that is going nowhere, and then tests the
+checkpoints on the processor.
+
 ## How the task works
 
 - **Blind policy.** The policy gets the same 61 values as the walking policy and
