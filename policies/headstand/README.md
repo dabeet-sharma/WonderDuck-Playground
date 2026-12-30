@@ -34,13 +34,13 @@ training simulator but sometimes tipped over onto their back in the second one.
 | Trained from | the commit that adds this file; see the [write-up](../../experiments/headstand/README.md#coming-back-down) for the commands |
 | Starting weights | None, learned from scratch |
 | Hardware | 4-core cloud processor, no graphics card |
-| Training | 55 minutes, 897 updates, 22 million robot steps |
-| Score | 100 of 100 came down and ended standing, with a hardest knock of 16 N in the middle trial and 23 N at worst; the same with a weak battery and on a slippery floor |
+| Training | 55 minutes; the file is from update 700 of 1,061 |
+| Score | 100 of 100 came back down over the front, the way they went up, and ended standing, with a hardest knock of 13 N in the middle trial and 19 N at worst; 100 of 100 too with a weak battery and on a slippery floor |
 | Trials | 100 per test, seeds 800000 to 800099, in simulation |
 | Real robot | Not tried yet |
 
 Run it for 1.5 seconds with all commands at zero, straight after the headstand
-policy, then switch to Hiwonder's standing policy. It lowers the duck onto its
-back and tucks the legs in; the standing policy gets it up. Without it, the
+policy, then switch to Hiwonder's standing policy. It tips the duck back
+over its front into a deep crouch on its feet; the standing policy straightens it up. Without it, the
 duck topples with a knock of about 39 N, and up to 72 N. Whether the robot's own
 program can chain the three policies like this is untested.

@@ -42,22 +42,29 @@ the score.
 
 ## Coming back down
 
-A second, small policy takes the duck off its head. It lowers the duck onto its
-back, tucks the legs in, and after a second and a half hands over to Hiwonder's
-standing policy, which gets it onto its feet.
+A second, small policy takes the duck off its head the way it went up. It tips
+the duck back over its front, puts the feet down in a deep crouch with the head
+resting on the floor, and after a second and a half hands over to Hiwonder's
+standing policy, which straightens it up.
 
-| Test, 100 random robots each | Stood up | On its feet after | Hardest knock, median | Hardest knock, worst |
-| --- | ---: | ---: | ---: | ---: |
-| Come down | 100 | 2.0 s | 16 N | 23 N |
-| Come down, weak battery (6.6 V) | 100 | 2.0 s | 15 N | 20 N |
-| Come down, slippery floor (grip 0.4) | 100 | 2.0 s | 18 N | 23 N |
-| For comparison: just switching to the standing policy | 100 | 1.0 s | 39 N | 72 N |
+| Test, 100 random robots each | Stood up | Came back over its front | Feet down after | Hardest knock, median | Hardest knock, worst |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Come down | 100 | 100 | 0.4 s | 13 N | 19 N |
+| Come down, weak battery (6.6 V) | 100 | 100 | 0.4 s | 12 N | 17 N |
+| Come down, slippery floor (grip 0.4) | 100 | 100 | 0.3 s | 17 N | 22 N |
+| For comparison: just switching to the standing policy | 100 | 0 | 1.0 s | 39 N | 72 N |
 
 Without it the duck still ends up standing, but it topples first. With it, no
 trial had a knock over 30 N, against 85 of 100 without. For scale, the head
 carries about 8 N in a quiet headstand. These are from `replay_check.py` too, on
 seeds 800000 to 800099, after 4 to 7 seconds on the head; all trials are in
-[`eval/come_down.json`](eval/come_down.json).
+[`eval/come_down.json`](eval/come_down.json). The duck is fully upright about two
+seconds after the command, as in the video.
+
+An earlier come-down was free to pick its own way and rolled the duck on over
+onto its back: 100 of 100 stood up as well, but with the feet down only after
+2.0 s and a knock of 16 N. This one counts going on over as a failure and is
+paid for turning back. Train with `--any-way` for the old behaviour.
 
 It was trained on a processor in 55 minutes, with the three policies taking
 turns as they do on the robot:
@@ -70,12 +77,14 @@ uv run python experiments/headstand/replay_check.py --down runs/down/model_XXXXX
 ```
 
 The come-down is paid for how soon the duck stands again and charged for the
-hardest knock on the way. The last of four checkpoints did best on seeds 1000 to
-1099, which are not part of the score.
+hardest knock on the way. Four checkpoints were compared on seeds 1000 to 1099,
+which are not part of the score; all four brought 100 of 100 back over the
+front, and the one after 700 updates had the softest knocks.
 
 Not covered: a real floor, the real robot's head shell, and whether the robot's
-own program can switch between the three policies like this. The duck comes
-down onto its back, not straight onto its feet.
+own program can switch between the three policies like this. The head rests
+on the floor during the crouch, so the duck is not on its feet alone until the
+standing policy takes over.
 
 ## Before training: can it balance on its head?
 

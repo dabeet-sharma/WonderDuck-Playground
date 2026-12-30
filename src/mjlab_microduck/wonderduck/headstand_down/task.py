@@ -40,11 +40,14 @@ def load_policy(path):
 
 
 class DownTask:
-    def __init__(self, count, *, seed=0, knock_cost=1.0, tidiness=0.3):
+    def __init__(self, count, *, seed=0, knock_cost=1.0, tidiness=0.3, same_way=True):
         self.rng = np.random.default_rng(seed)
         self.pool = RobotPool(count, "ground")
         self.count = n = count
         self.knock_cost, self.tidiness = knock_cost, tidiness
+        # Come back the way it went up, over the front, and not on over onto the back.
+        self.same_way = same_way
+        self.turned, self.lowest, self.tilt = (np.zeros(n) for _ in range(3))
         self.states = np.array(json.loads(STATES.read_text())["states"])
         self.headstand, self.standing = load_policy(HEADSTAND), load_policy(STANDING)
         self.action, self.before, self.joint_velocity = (np.zeros((n, 14)) for _ in range(3))
@@ -71,6 +74,9 @@ class DownTask:
         self.action[ids] = self.before[ids] = state[:, 39:53] - self.pool.home
         self.joint_velocity[ids] = state[:, 25:39]
         self.phase[ids] = state[:, 53]
+        down = world_down(qpos[:, 3:7])
+        self.tilt[ids] = np.arctan2(down[:, 0], -down[:, 2])
+        self.turned[ids] = self.lowest[ids] = np.where(self.tilt[ids] < 0, self.tilt[ids] + 2 * math.pi, self.tilt[ids])
         self.age[ids], self.knock[ids], self.stood[ids] = 0, 0, 0
         self.begin[ids] = rng.integers(10, 40, n)
         self.encoder_offset[ids] = u(-.015, .015, (n, 14))
@@ -106,7 +112,7 @@ class DownTask:
         since = np.clip(self.age - self.begin, -40, SKILL + AFTER) * CONTROL_DT
         critic = np.concatenate([
             gyro * .2, down, joints, velocity * .1, self.action, self.in_charge()[:, None], since[:, None],
-            (since > SKILL * CONTROL_DT)[:, None], pool.qpos[:, 2:3] * 10, pool.qvel[:, :3],
+            (since > SKILL * CONTROL_DT)[:, None], self.turned[:, None] / 3, pool.qpos[:, 2:3] * 10, pool.qvel[:, :3],
             extra[:, :2] * .1, extra[:, 2:4] * 10, extra[:, 8:9] * .1, self.knock[:, None] * .05,
             self.stood[:, None], p[:, :1] - 4.5, p[:, 1:2] - 7.5, p[:, 3:4], p[:, 5:6] * 100], 1)
         return actor, critic.astype(np.float32)
@@ -124,6 +130,13 @@ class DownTask:
         down, extra = np.nan_to_num(world_down(pool.qpos[:, 3:7])), pool.extra
         joints = pool.qpos[:, 7:] - pool.home
         bell = lambda x, width: np.exp(-np.square(x / width))
+        # How far the trunk is tipped forward: about 3 on the head, 0 standing, more than 3.6 on the back.
+        tilt = np.arctan2(down[:, 0], -down[:, 2])
+        self.turned += (tilt - self.tilt + math.pi) % (2 * math.pi) - math.pi
+        self.tilt = tilt
+        unwound = np.clip(self.lowest - np.maximum(self.turned, 0), 0, 1) * started
+        self.lowest = np.where(started, np.minimum(self.lowest, np.maximum(self.turned, 0)), self.lowest)
+        over = started & (self.turned > 3.7)
         # A robot that lost its headstand before its turn came is not a come-down.
         lost = ~started & (down[:, 2] < .7)
         feet = (extra[:, :2] > TOUCH).mean(1)
@@ -141,7 +154,9 @@ class DownTask:
         target = pool.home + action
         beyond = (np.clip(pool.limits[:, 0] - target, 0, 6) + np.clip(target - pool.limits[:, 1], 0, 6)).sum(1)
         k = self.tidiness
+        way = float(self.same_way)
         rewards = dict(
+            unwind=way * 1.5 * unwound / CONTROL_DT,
             upright=1.5 * upright * started,
             standing=5. * upright * feet * tall * (.5 + .5 * still) * (.5 + .5 * posture) * started,
             knock=-.1 * self.knock_cost * worse,
@@ -152,15 +167,15 @@ class DownTask:
             power=-.02 * k * extra[:, 7] * mine,
         )
         ended = (self.age >= self.begin + SKILL + AFTER) & ~broken
-        failed = broken | (ended & (self.stood < .3))
+        failed = broken | (ended & (self.stood < .3)) | (over & self.same_way)
         reward = np.nan_to_num(sum(rewards.values())) * CONTROL_DT - 3. * failed
         ended &= ~failed
         self.before, self.action = self.action, action.copy()
-        over = failed | ended
-        if over.any():
-            part = min(1., over.sum() / 300)
-            for name, value in dict(stood_up=ended, hardest_knock=self.knock).items():
-                now = float(np.mean(value[over]))
+        finished = failed | ended
+        if finished.any():
+            part = min(1., finished.sum() / 300)
+            for name, value in dict(stood_up=ended, hardest_knock=self.knock, went_over=over).items():
+                now = float(np.mean(value[finished]))
                 self.recent[name] = (1 - part) * self.recent.get(name, now) + part * now
         # Count a lost headstand as an ordinary end, so that nothing is learned from it.
         return reward * ~lost, failed & ~lost, ended | lost, dict(rewards=rewards, tracked=self.recent)
