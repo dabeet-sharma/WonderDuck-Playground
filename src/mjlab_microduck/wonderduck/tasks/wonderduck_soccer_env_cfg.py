@@ -132,7 +132,17 @@ def make_soccer_config(*, play=False):
     ball.spec_fn = rolling_ball_spec
     cfg.scene.entities["ball"] = ball  # The robot must stay first.
     cfg.episode_length_s = EPISODE_LENGTH_S
+    # Measured with flailing robots: 14 contacts on average, and at most 72
+    # constraints for a single robot.
     cfg.sim.nconmax = 50
+    cfg.sim.njmax = 300
+    # The robot's own program stops every joint target at the joint's limits, so
+    # the policy has to learn with the same stop.
+    robot = cfg.scene.entities["robot"]
+    spec = robot.spec_fn()
+    cfg.actions["joint_pos"].clip = {
+        f"^{name}$": tuple(float(limit) for limit in spec.joint(name).range)
+        for name in robot.init_state.joint_pos}
 
     cfg.commands = {"twist": SoccerCommandCfg(),
                     "head_pose": SoccerViewCfg(attribute="head"),
