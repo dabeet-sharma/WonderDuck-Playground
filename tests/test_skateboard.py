@@ -10,7 +10,7 @@ import torch
 
 import mjlab_microduck.tasks  # noqa: F401  (registers tasks)
 from mjlab.tasks.registry import load_env_cfg, load_rl_cfg
-from mjlab_microduck.wonderduck.skateboard import board
+from mjlab_microduck.wonderduck.skateboard import board, session
 from mjlab_microduck.wonderduck.skateboard.simulate import SkateSimulation
 from mjlab_microduck.wonderduck.tasks import skateboard_terms as terms
 
@@ -60,48 +60,132 @@ def test_board_coasts_straight_and_slows_down(simulation):
     assert simulation.board_speed() < .3
 
 
-def fake_env(robot, board_position, *, gravity=(0., 0., -1.), speed=0., command=0., board_yaw=0.):
+class SceneStandIn(dict):
+    pass
+
+
+ON = ((.0425, 0., .033), (-.0425, 0., .033))
+
+
+def fake_env(robot, board_position, *, gravity=(0., 0., -1.), speed=0., command=0., board_yaw=0.,
+             soles=ON, board_tilt=0., beat=(1., 0.)):
     quat = torch.tensor([[math.cos(board_yaw / 2), 0., 0., math.sin(board_yaw / 2)]])
     velocity = speed * torch.tensor([[math.cos(board_yaw), math.sin(board_yaw), 0.]])
+    if board_tilt:
+        quat = torch.tensor([[math.cos(board_tilt / 2), math.sin(board_tilt / 2), 0., 0.]])
     entity = lambda position: SimpleNamespace(data=SimpleNamespace(
         root_link_pos_w=torch.tensor([position], dtype=torch.float32), root_link_quat_w=quat,
         root_link_lin_vel_w=velocity, root_link_ang_vel_w=torch.zeros(1, 3),
-        projected_gravity_b=torch.tensor([gravity])))
-    return SimpleNamespace(num_envs=1, device="cpu", scene={"robot": entity(robot), "board": entity(board_position)},
-                           command_manager=SimpleNamespace(
-                               get_command=lambda name: torch.tensor([[0., command, 0.]])))
+        projected_gravity_b=torch.tensor([gravity]), site_pos_w=torch.tensor([soles], dtype=torch.float32)))
+    scene = SceneStandIn(robot=entity(robot), board=entity(board_position))
+    scene.env_origins = torch.zeros(1, 3)
+    twist = torch.tensor([[0., command, 0.]])
+    plan = SimpleNamespace(command=twist, extra=torch.tensor([beat]))
+    return SimpleNamespace(num_envs=1, device="cpu", scene=scene, command_manager=SimpleNamespace(
+        get_command=lambda name: twist, get_term=lambda name: plan))
+
+
+FEET = SimpleNamespace(site_ids=[0, 1])
 
 
 @pytest.mark.parametrize("yaw", (0., 1., math.pi))
 def test_speed_is_measured_along_the_board(yaw):
-    env = fake_env((0., 0., .14), (0., 0., .028), speed=-.2, command=-.2, board_yaw=yaw)
+    env = fake_env((0., 0., .14), (0., 0., .03), speed=-.2, command=-.2, board_yaw=yaw)
     assert terms.ride_speed(env).item() == pytest.approx(-.2, abs=1e-6)
-    assert terms.track_ride_speed(env, std=.15).item() == pytest.approx(1.)
+    right = terms.track_ride_speed(env, std=.12).item()
+    standing = terms.track_ride_speed(fake_env((0., 0., .14), (0., 0., .03), command=-.2), std=.12).item()
+    assert right == pytest.approx(2.) and standing < .1
 
 
 def test_falling_is_detected():
-    params = load_env_cfg(TASK).terminations["fell"].params
-    fell = lambda *args, **kwargs: terms.fell_off(fake_env(*args, **kwargs), **params).item()
-    assert not fell((0., 0., .14), (0., 0., .028))
-    assert fell((.15, 0., .14), (0., 0., .028))
-    assert fell((0., 0., .06), (0., 0., .028))
-    assert fell((0., 0., .14), (0., 0., .028), gravity=(.9, 0., -.43))
+    params = dict(load_env_cfg(TASK).terminations["fell"].params, asset_cfg=FEET)
+    fell = lambda robot, **kwargs: terms.fell(fake_env(robot, (0., 0., .03), **kwargs), **params).item()
+    assert not fell((0., 0., .14))
+    assert not fell((0., .02, .12), soles=(ON[0], (-.0425, .06, 0.)))          # Pushing with one foot.
+    assert fell((0., .085, .14))
+    assert fell((0., .045, .105), soles=((.0425, .083, 0.), (-.0425, .083, 0.)))  # Only leaning over the board.
+    assert fell((0., 0., .05))
+    assert fell((0., 0., .14), gravity=(.9, 0., -.43))
+    assert not fell((0., 0., .14), board_tilt=.2) and fell((0., 0., .14), board_tilt=.6)
+
+
+def test_every_part_of_a_push_pays():
+    def paid(y, z, backwards=0.):
+        env = fake_env((0., 0., .14), (0., 0., .03), command=.3, soles=(ON[0], (-.0425, y, z)))
+        env.scene["robot"].data.site_lin_vel_w = torch.tensor([[[0., 0., 0.], [-backwards, 0., 0.]]])
+        return terms.push_with_rear_foot(env, FEET, speed=.3).item()
+
+    assert paid(0., .033) < 1e-6
+    assert 0. < paid(.03, .033) < paid(.06, .033) < paid(.06, .01) < paid(.06, 0.) < paid(.06, 0., .3) == pytest.approx(1., abs=.05)
+
+
+def test_a_push_is_only_asked_for_in_its_part_of_the_beat_and_when_too_slow():
+    asked = lambda **kwargs: terms.push_time(fake_env((0., 0., .14), (0., 0., .03), command=.3, **kwargs)).item()
+    late = 2 * math.pi * .8
+    assert asked() == 1. and asked(speed=.3) == 0. and asked(beat=(math.sin(late), math.cos(late))) == 0.
+    assert terms._rear(fake_env((0., 0., .14), (0., 0., .03), command=.3)).tolist() == [[0., 1.]]  # The right foot pushes to the left.
 
 
 def test_task_is_consistent():
     cfg = load_env_cfg(TASK)
     assert list(cfg.scene.entities) == ["robot", "board"]
     assert cfg.sim.mujoco.cone == "elliptic"
-    # The mirror image of riding left is riding right, so the ranges must be symmetric.
-    ranges = cfg.commands["twist"].ranges
-    assert ranges.lin_vel_x == (0., 0.) and ranges.lin_vel_y == (-.5, .5)
+    assert cfg.sim.nconmax <= 48  # More does not fit in 12 GB with 4096 robots.
     assert load_rl_cfg(TASK).algorithm.symmetry_cfg
     for term in cfg.curriculum.values():
         assert term.params.get("command_name", "twist") in cfg.commands
         assert term.params.get("reward_name", "upright") in cfg.rewards
     assert "board_state" not in cfg.observations["actor"].terms
+    limits = cfg.actions["joint_pos"].clip
+    assert len(limits) == 14 and all(low < high for low, high in limits.values())
+    assert load_env_cfg(TASK, play=True).events["reset_on_board"].params["pushing"] == 0.
     walking = load_env_cfg("Mjlab-Velocity-Flat-Wonderduck")
     assert "board" not in walking.scene.entities and "track_linear_velocity" in walking.rewards
+
+
+@pytest.fixture(scope="module")
+def practice():
+    from mjlab_microduck.wonderduck.skateboard.train import SkateboardTask
+    return SkateboardTask(64, seed=3)
+
+
+def test_training_and_robot_get_the_same_commands(practice):
+    plan = practice.plan
+    for wait in (0., .5, 1.7):
+        plan.since_go[:] = wait
+        plan._refresh()
+        for robot in range(0, 64, 7):
+            speed, turn = plan.wanted[robot].tolist()
+            assert plan.inputs[robot].tolist() == pytest.approx(session.command(speed, turn, wait), abs=1e-4)
+
+
+def test_every_start_is_on_the_board_and_some_are_in_a_push(practice):
+    practice.restart(np.arange(64))
+    params = dict(load_env_cfg(TASK).terminations["fell"].params, asset_cfg=practice.feet)
+    assert not terms.fell(practice, **params).any()
+    pushing = practice.plan.since_go > 0.
+    assert 8 < pushing.sum() < 40 and (practice.plan.wanted[pushing, 0] > 0.).all()
+    # The duck stands sideways: its left is where the board rolls to.
+    ahead = terms._forward(practice.board.data.root_link_quat_w)
+    facing = terms._forward(practice.robot.data.root_link_quat_w)
+    left = torch.stack((-facing[:, 1], facing[:, 0]), -1)
+    assert ((left * ahead[:, :2]).sum(-1) > .8).all()
+
+
+def test_it_brakes_before_it_goes_the_other_way(practice):
+    plan, ids = practice.plan, torch.arange(64)
+    for _ in range(30):
+        before = plan.wanted[:, 0].clone()
+        plan._draw(ids)
+        assert (before * plan.wanted[:, 0] >= 0.).all()
+
+
+def test_standing_on_the_board_is_safe_but_not_good():
+    from mjlab_microduck.wonderduck.skateboard import sessions
+    row = dict(test="ordinary", safe=True, rode=False, stopped=True, good=False, speed=0., asked=.3, turn=0.,
+               asked_turn=0., fell_during=None)
+    lazy, good = sessions.summary([row]), sessions.summary([dict(row, rode=True, good=True, speed=.3)])
+    assert sessions.score(lazy) == pytest.approx(1 / 3) and sessions.score(good) == 1.
 
 
 def test_rider_steers_by_leaning_towards_the_turn(simulation):

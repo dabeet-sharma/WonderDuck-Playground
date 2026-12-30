@@ -81,6 +81,10 @@ MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.skateboard.video ride.
 
 ## Train a policy that can push off
 
+Not trained yet. The goal: a person puts the duck on the board. It holds still, pushes
+off, rides at the speed and turn rate it is asked for (up to 0.4 m/s, to either side),
+brakes and holds still again. Then a person lifts it off.
+
 This needs an NVIDIA GPU. Run the short check first.
 
 ```bash
@@ -88,28 +92,27 @@ This needs an NVIDIA GPU. Run the short check first.
 uv run train Mjlab-Skateboard-Flat-Wonderduck \
   --env.scene.num-envs 8 --agent.max-iterations 2 --gpu-ids None
 
-# Full training
-uv run train Mjlab-Skateboard-Flat-Wonderduck --env.scene.num-envs 4096
+# Full training, then a test of its checkpoints in a second simulator
+bash experiments/skateboard/train_and_test.sh skateboard-result
 ```
 
-The 6,000 iterations it runs by default are a starting guess, not a measured
-requirement.
-
-- **Goal:** follow a requested speed of up to 0.5 m/s, to either side, and a
-  requested turn rate. The command has the same form as walking sideways.
-- **Starts:** about a third at rest, the others already rolling. Those at rest
-  can only follow the command by getting the board going.
-- **What the policy sees:** the same 61 values as the walking policy. It never
-  sees the board's speed. Only the critic, which helps during training, does.
+- **Starts:** always on the board: at rest, rolling, or in the middle of a push.
+  `scripts/prepare_skateboard_starts.py` collected the moments in `pushing.npz` from
+  hand-tuned pushes that got the board rolling but ended in a fall.
+- **First policy:** `start.npz`, which was practised on a CPU and can mostly stand on
+  the board. It cannot push off.
+- **What the policy sees:** the same 61 values as the walking policy, with a beat for
+  the pushes in place of the head commands. It never sees the board's speed. Only the
+  critic, which helps during training, does.
 - **Reward:** the requested speed and turn, staying over the board, feet on their
-  places, looking ahead, and small, smooth movements. Taking one foot off to push
-  costs a little, so it has to pay for itself in speed.
+  places, pushing with the rear foot while too slow, holding still when asked to, and
+  small, smooth movements.
 
-Watch `Episode_Reward/ride_speed`. If it stays level, the duck is probably
-standing still on the board.
+Watch `Metrics/twist/speed_share`, the share of the requested speed that the ducks
+reach. If it stays near 0, they only stand on the board, and the script ends early.
 
 ## Before trying it on the robot
 
 - Start with a person walking beside it, a soft floor and no slope.
 - The rider has not been connected to the robot's software yet.
-- It cannot step off, brake or get back on.
+- It cannot get on or off, so a person has to do that. The feedback rider cannot brake.
