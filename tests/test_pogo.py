@@ -9,6 +9,7 @@ import pytest
 
 from mjlab_microduck.wonderduck.pogo import evaluate
 from mjlab_microduck.wonderduck.pogo.stick import FRAME, HEIGHT, JOINT, ROD, STRAPS, STROKE, TIP, Stick
+from mjlab_microduck.wonderduck.pogo.still import HOLD, StillTask
 from mjlab_microduck.wonderduck.pogo.task import IDLE, SPRING_Q, STICK_Q, PogoTask, rotation, tilted
 
 pytestmark = pytest.mark.skipif(shutil.which("gcc") is None, reason="needs a C compiler")
@@ -80,3 +81,38 @@ def test_released_policy_keeps_bouncing():
     results = [evaluate.run(evaluate.POLICY, "bounce", seed, seconds=8.) for seed in range(4)]
     assert sum(result["bounced"] for result in results) >= 3
     assert np.median([result["hops"] for result in results]) > 16
+
+
+def test_it_waits_for_an_upright_moment_to_stop():
+    seen = np.zeros((1, 61), np.float32)
+    lean = lambda degrees: [np.sin(np.radians(degrees)), 0., -np.cos(np.radians(degrees))]
+    seen[0, 3:6] = lean(evaluate.UPRIGHT - 1)
+    assert evaluate.upright(seen)
+    seen[0, 3:6] = lean(evaluate.UPRIGHT + 1)
+    assert not evaluate.upright(seen)
+    assert evaluate.upright(seen, waited=1.)  # It gets less picky the longer it has waited.
+
+
+@pytest.mark.skipif(not Path(evaluate.POLICY).is_file(), reason="no trained policy yet")
+def test_stopping_is_practised_from_moments_of_the_bounce():
+    task = StillTask(16, seed=3, bounce_seconds=4.)
+    moments = task.moments
+    assert len(moments["qpos"]) > 100 and len(task.good) and len(task.bad)
+    # Moments in the air and on the ground, going up and coming down.
+    assert (moments["air"] > 0).any() and (moments["air"] == 0).any()
+    assert (moments["qvel"][:, 2] > .2).any() and (moments["qvel"][:, 2] < -.2).any()
+    assert (task.age == 0).all()
+    for _ in range(60):
+        task.observe()
+        reward, fell, done, _ = task.step(np.zeros((16, 14)))
+        assert np.isfinite(reward).all()
+        task.restart(np.flatnonzero(fell | done))
+    assert (task.age <= HOLD).all()
+
+
+@pytest.mark.skipif(not Path(evaluate.STILL).is_file(), reason="no trained policy yet")
+def test_released_policies_stand_bounce_and_stop():
+    rides = [evaluate.run(evaluate.POLICY, "bounce", seed, seconds=4., still=evaluate.STILL) for seed in range(4)]
+    assert sum(ride["bounced"] for ride in rides) >= 3
+    done = [ride for ride in rides if ride["bounced"]]
+    assert all(ride["hops"] > 8 and ride["stop_seconds"] < 4 and ride["turning_deg_s"] < 30 for ride in done)

@@ -13,7 +13,8 @@ It stands 21 cm high, 14 cm wide, and weighs about 150 g with its screws and str
 
 Nothing but the straps ties the duck to the stick, and that is on purpose. The duck stays up by swinging the stick under
 itself while it is in the air, so a clip to its body would make it fall. The handlebar is there for looks, and for a hand
-to catch the duck by.
+to catch the duck by. The duck cannot get on or off by itself: a person straps it on, holds it by the handlebar until it
+stands, and lifts it off after it has stopped.
 
 ## Parts to buy
 
