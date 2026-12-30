@@ -25,7 +25,7 @@ the last checkpoints on seeds 1000 to 1059, which are not part of the score.
 | Starting weights | None |
 | Hardware | 4-core cloud processor, no graphics card |
 | Training | about 60 minutes in three rounds, 900 updates, 22 million robot steps |
-| Score | 87 of 100 whole rides: standing, 20 seconds of bouncing, stopping and standing for 10 seconds; 74 when shoved, 90 with a weak battery, 46 on a slippery floor, 62 with a late motion sensor |
+| Score | 87 of 100 whole rides: standing, 20 seconds of bouncing, stopping and standing for 10 seconds; 74 when shoved, 90 with a weak battery, 46 on a slippery floor, 62 with a late motion sensor (62 of 140 when repeated on other robots) |
 | Trials | 100 per test, seeds 810000 to 810099, in simulation |
 | Real robot | Not tried yet |
 

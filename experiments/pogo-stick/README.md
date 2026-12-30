@@ -53,6 +53,9 @@ fell, never wandered off by 60 cm, kept bouncing while it should and was at rest
 | Stop command to the last hop | 0.5 s | 0.5 s | 0.6 s | 0.5 s | 0.4 s |
 | The slowest of those | 1.9 s | 2.2 s | 2.5 s | 1.1 s | 0.8 s |
 
+The late sensor score looks lucky: on 140 other robots (seeds 910000 to 910039 and 911000 to 911099) only 62 rides, 44%,
+were done, so expect about half. The other tests came out about the same on 40 new robots each: 37, 30, 38 and 16 done.
+
 On a normal floor about one stop in twelve still tips the duck over, nearly always within two seconds of the stop. So
 keep a hand ready when you tell it to stop. A shorter bounce does not make the stop safer: after 6 seconds of bouncing,
 90 of 100 rides were done and all 10 losses came at the stop (seeds 820000 to 820099). The shoves go on while the duck
