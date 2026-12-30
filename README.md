@@ -76,7 +76,8 @@ standing, picking up from the ground, and kicking with either foot.
 
 ## Use a skill
 
-Every trained skill is a single file, `policies/<skill>/policy.onnx`. You don't
+Every trained skill is a single file, `policies/<skill>/policy.onnx`; the
+headstand has a second one, `down.onnx`, for coming back down. You don't
 need to train anything, or own a graphics card, to use one.
 
 **Watch it in simulation.** After the [install](#getting-started) below, each
