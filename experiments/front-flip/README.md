@@ -29,6 +29,25 @@ motor delay, floor grip, weight and starting tilt. The test runs in the
 repository's replay simulator, not in the one used for training. All trials are
 in [`eval/front-flip.json`](eval/front-flip.json).
 
+## Start and finish
+
+The duck starts from its normal stand and ends in it. Same 100 robots:
+
+| | Ended standing | Limp reflex stayed quiet |
+| --- | ---: | ---: |
+| Normal | 100 of 100 | 100 |
+| Weak battery | 100 | 99 |
+| Slippery feet | 100 | 99 |
+| Skill ended 0.1 s early | 100 | 100 |
+| Skill ended 0.1 s late | 100 | 99 |
+| Checked again 10 s after the start | 100 | 100 |
+
+The limp reflex is the robot's own protection that lets the motors go slack when it
+seems to be falling. The robot switches it off while a skill runs and on again
+afterwards. In the three trials where it tripped, it did so within 0.4 s of the
+hand-over, while the duck was still settling; on a real robot the duck would then
+sag to the floor from a low squat.
+
 ## What kind of flip it is
 
 It is a headspring, as in gymnastics, not a flip that clears the floor completely.
@@ -89,6 +108,14 @@ uv run python -m mjlab_microduck.wonderduck.flip.train runs/polish \
 3. Some attempts start in the air, part-way round, to practise the landing.
 4. Hiwonder's standing policy is in charge before and after the flip in training
    too, so the flip learns to end in a way that it can hold.
+
+### Tried: a landing on the feet alone
+
+Training on for 35 more minutes with a cost on legs that brush the floor
+(`--clean 25 --knock 2`) gave 8 clean landings of 100 instead of 2 and a head knock
+about 5% softer. But it landed only 97 of 100 on slippery feet, and the limp reflex
+tripped after 4 of 100 normal flips. That is not better overall, so the released
+policy is still the one from December 27.
 
 The released policy took about 85 minutes in several rounds, and the rewards, the
 starts in the air and the hand-over were still being changed between them. The

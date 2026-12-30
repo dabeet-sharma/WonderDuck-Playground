@@ -26,7 +26,7 @@ current policy where there is one. All scores are measured in simulation.
 | Skill | Best trained policy | Its score | To beat | Test |
 | --- | --- | --- | --- | --- |
 | [Running](../experiments/running/README.md) | [December 27, 2026](running/README.md) | 1.09 m/s, 399/400 upright | The same; the stock walk does 0.31 m/s | 10 s straight, shoved, stopping and turning |
-| [Front flip](../experiments/front-flip/README.md) | [December 27, 2026](front-flip/README.md) | 100/100 landed | The same; then a landing on the feet alone, 2/100 now | One flip from standing, on random robots |
+| [Front flip](../experiments/front-flip/README.md) | [December 27, 2026](front-flip/README.md) | 100/100 landed | The same, with the limp reflex quiet after the flip (100/100 now); then a landing on the feet alone, 2/100 now | One flip from standing, on random robots |
 | [Cartwheel](../experiments/cartwheel/README.md) | [December 27, 2026](cartwheel/README.md) | 100/100 landed | The same; then 97/100 on a slippery floor | One cartwheel from standing, on random robots |
 | [Breakdance](../experiments/breakdance/README.md) | [December 27, 2026](breakdance/README.md) | 100/100 done, 3.0 windmills | The same; then 94/100 on a slippery floor | Windmills from standing and getting up, on random robots |
 | [Moonwalk](../experiments/moonwalk/README.md) | [December 27, 2026](moonwalk/README.md) | 62% of the way slid, 100/100 upright | The same; then 90/100 upright when shoved, and 50% slid on a slippery floor | 10 s backward on random robots |

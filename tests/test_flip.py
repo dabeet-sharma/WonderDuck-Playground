@@ -88,3 +88,10 @@ def test_released_policy_flips_and_lands():
     assert sum(result["landed"] for result in results) >= 3
     assert all(result["longest_airtime_s"] > .1 for result in results if result["landed"])
     assert math.isclose(np.median([result["turned_deg"] for result in results]), 360, abs_tol=12)
+
+
+@pytest.mark.skipif(not Path(evaluate.POLICY).is_file(), reason="no trained policy yet")
+def test_released_policy_ends_standing_when_the_timing_is_off():
+    for test in ("cut short", "runs long"):
+        result = evaluate.run(evaluate.POLICY, test, 2)
+        assert result["standing"] and result["limp_reflex_s"] is None

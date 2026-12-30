@@ -9,6 +9,10 @@ policy takes over for one second, and the standing policy takes it back. A
 trial counts as landed if the trunk went round exactly once and the duck stands
 still and upright at the end. It is a clean landing if nothing but its feet touched
 the floor from the touchdown on.
+
+Two more tests end the skill 0.1 s early and 0.1 s late, in case the robot's timing
+is off, and one looks whether the duck still stands after 10 s instead of 4. Each trial also reports whether the robot's limp reflex would trip once
+the standing policy is back; the robot switches that reflex off during a skill.
 """
 
 import argparse
@@ -23,6 +27,7 @@ import mujoco
 import numpy as np
 
 from ..infer_velocity import CONTROL_DT, PHYSICS_DT, VelocitySimulation, load_session, parse_args
+from ..running.evaluate import LimpFall
 from ..running.fastsim import lighten
 from ..running.task import world_down
 from .task import SKILL, STANDING, TOUCH, TURN, pitch_of
@@ -31,7 +36,8 @@ POLICY = Path(__file__).resolve().parents[4] / "policies/front-flip/policy.onnx"
 FIRST_SEED = 800000
 SUBSTEPS = round(CONTROL_DT / PHYSICS_DT)
 START = 1.  # When the flip begins, seconds.
-TESTS = ("flip", "weak battery", "slippery floor")
+TESTS = ("flip", "weak battery", "slippery floor", "cut short", "runs long", "long hold")
+TIMING = {"cut short": -5, "runs long": 5}  # Steps that the robot ends the skill early or late.
 
 
 @lru_cache(maxsize=2)
@@ -114,10 +120,13 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL
     model, data, root, trunk = simulation.model, simulation.data, simulation.root_qpos, simulation.trunk
     joints = model.jnt_dofadr[model.actuator_trnid[:, 0]]
     begin = round((start + rng.uniform(-.3, .3)) / CONTROL_DT)
+    skill += TIMING.get(test, 0)
+    seconds = 10. if test == "long hold" else seconds
     before, turned, furthest, flown = turning(world_down(data.qpos[None, root + 3:root + 7]), 0.)[1], 0., 0., 0.
-    stretch, longest, high, lowest_foot = 0., 0., 0., 0.
+    stretch, longest = 0., 0.
     rest_time, rest_peak, foot_peak, parts, late_parts = 0., 0., 0., set(), set()
     landed_at, power = None, []
+    reflex, limp = LimpFall(), None  # The robot switches this reflex off while a skill runs.
     for step in range(round(seconds / CONTROL_DT)):
         flipping = begin <= step < begin + skill
         simulation.session = simulation.flipping if flipping else simulation.standing
@@ -135,13 +144,16 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL
                 stretch += PHYSICS_DT
                 flown += max(turned - furthest, 0.)
                 longest = max(longest, stretch)
-                high = max(high, min(data.geom_xpos[foot, 2] for foot in simulation.feet))
             else:
                 stretch = 0.
             furthest = max(furthest, turned)
             if landed_at is None and turned > TURN - .8 and feet > 0:
                 landed_at = data.time
             (parts if landed_at is None else late_parts).update(touching)
+        if step < begin + skill:
+            reflex.ticks = 0
+        elif limp is None and reflex.trips(-data.xmat[trunk].reshape(3, 3)[2], simulation.adapter.body_gyro()):
+            limp = round((step + 1 - begin - skill) * CONTROL_DT, 2)
         if record is not None:
             record.append(data.qpos.copy())
     upright = data.xmat[trunk][8]
@@ -150,7 +162,7 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL
     round_once = TURN - .3 < turned < TURN + .3
     return dict(
         seed=seed, landed=bool(round_once and standing), clean=bool(round_once and standing and not late_parts),
-        standing=standing,
+        standing=standing, limp_reflex_s=limp,
         turned_deg=round(math.degrees(turned)), turned_in_air_deg=round(math.degrees(flown)),
         longest_airtime_s=round(longest, 3), floor_time_s=round(float(rest_time), 3), parts_on_floor=sorted(parts),
         parts_on_floor_after_landing=sorted(late_parts), body_force_n=round(float(rest_peak), 1),
@@ -163,6 +175,7 @@ def summarize(trials):
     summary = dict(trials=len(trials), landed=sum(t["landed"] for t in trials),
                    clean=sum(t["clean"] for t in trials),
                    standing=sum(t["standing"] for t in trials),
+                   reflex_never_tripped=sum(t.get("limp_reflex_s") is None for t in trials),
                    body_never_touched_the_floor=sum(not t["floor_time_s"] for t in trials))
     for name in ("turned_deg", "turned_in_air_deg", "longest_airtime_s", "floor_time_s", "body_force_n",
                  "foot_force_n", "seconds_to_land", "moved_m", "peak_watts"):
