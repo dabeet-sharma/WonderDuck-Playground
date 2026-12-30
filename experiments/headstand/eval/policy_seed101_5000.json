@@ -1,0 +1,26 @@
+{
+  "checkpoint": "model_5000.pt",
+  "sha256": "ef07cefef17ed7da41e58380aa67ba194889285851e61a9d66a38eea9d4dcbea",
+  "simulation": true,
+  "start": "standing",
+  "seed": 101,
+  "trials": 1024,
+  "horizon_s": 20.0,
+  "pushes": true,
+  "reached_headstand": 1022,
+  "median_seconds_to_reach": 0.8200000000000001,
+  "on_head_at": {
+    "2s": 1019,
+    "5s": 1020,
+    "10s": 1020,
+    "20s": 1020
+  },
+  "longest_hold_s": {
+    "mean": 19.230308532714844,
+    "median": 19.32025146484375
+  },
+  "head_force_n": {
+    "median": 22.83155059814453,
+    "max": 58.22505569458008
+  }
+}
