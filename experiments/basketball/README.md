@@ -4,8 +4,11 @@ The WonderDuck stands on top of a free-rolling size 7 basketball and keeps its
 balance through small pushes.
 
 **Status: trained, in simulation only.** The [policy](../../policies/basketball/README.md)
-was still on the ball after 60 seconds in 95.9% of 3,072 tries. It cannot be
-steered yet, and nothing here has run on a real robot.
+was still on the ball after 60 seconds in 95.9% of 3,072 tries. A second policy,
+[trained for steering](#steering), moves where it is told at about half the
+requested speed and falls a little more often. Neither can climb onto the ball or
+get off it: someone has to place the robot on top and catch it. Nothing here has
+run on a real robot.
 
 [Watch 20 seconds of it](media/basketball.mp4) (simulation, seed 404).
 
@@ -20,7 +23,8 @@ steered yet, and nothing here has run on a real robot.
 The trained policy's tries ran for 60 seconds: 98.8% were up after 20 seconds,
 98.0% after 30 and 95.9% after 60.
 
-**What it can't do yet: steer.** It was asked for speeds of up to 0.15 m/s
+**What this policy can't do: steer.** The [steering policy](#steering) below is
+the fix. This one was asked for speeds of up to 0.15 m/s
 forward, 0.10 m/s sideways and turns of up to 0.5 rad/s. Its average error was
 0.08 m/s in both directions, about what ignoring the request would give, and
 1.37 rad/s in turning, because it keeps spinning while it balances.
@@ -38,6 +42,43 @@ All trials had random speed commands and random pushes of up to 0.09 m/s every
 policy. The first row's trials ran for 3 seconds, by which time every robot had
 fallen, and the second row's for 10. Means count robots still up as the full
 test length. Per-seed results are in [`eval/`](eval).
+
+## Steering
+
+[Watch the steering policy follow six requests](media/basketball-steering.mp4)
+(simulation, seed 404).
+
+A second training stage continued from the policy above with rewards that pay
+for following the requested speed. Both policies then ran 3,072 tries of 60
+seconds on seeds 707, 808 and 909, with the same random requests and pushes.
+
+| | Balance policy | [Steering policy](../../policies/basketball-steer/README.md) |
+| --- | ---: | ---: |
+| Up after 10 s | 99.2% | 98.4% |
+| Up after 60 s | 94.3% | 91.8% |
+| Forward request followed | 8% | 46% |
+| Sideways request followed | 6% | 47% |
+| Turn request followed | 5% | 49% |
+| Average turning error | 1.37 rad/s | 0.36 rad/s |
+
+"Followed" is the share of the requested speed that the robot actually moved
+at, on average: 100% is doing exactly as asked and 0% is ignoring the request.
+So the steering policy goes the right way at about half the requested speed, and
+it has nearly stopped the constant turning. It pays for that with more falls:
+8.2% of tries ended within a minute, against 5.7%. Use the balance policy to
+stay up as long as possible, and the steering policy to move the ball around.
+
+The steering policy is round 2,500 of 4,000. It was chosen on seed 1000 as the
+best follower among the rounds that kept at least 93% up there; on the three new
+seeds it kept 91.8% up. The last round followed a little better (52% against 46%
+on seed 1000) and kept 92.0% up. All 16 results are in [`eval/steer/`](eval/steer).
+
+## Getting on and off
+
+Not solved. Every try starts with the robot already standing on the ball, and a
+try ends when it falls. A next version needs two more trained parts: stepping up
+from the floor onto a ball that is free to roll away, and a controlled step or
+hop down that ends standing on the floor.
 
 ## Train
 
@@ -73,10 +114,10 @@ export. Follow progress with
 
 Continue from a checkpoint with `--init-checkpoint PATH/model_XXXX.pt`.
 
-### Steering
+### Steering stage
 
-`Mjlab-Basketball-Steer-Flat-Wonderduck` is a second stage meant to fix the
-steering. It has not been trained yet. It continues from the first policy with
+`Mjlab-Basketball-Steer-Flat-Wonderduck` is the second stage that trained the
+[steering policy](#steering), in 3 hours 52 minutes on the same GPU. It continues from the first policy with
 the same robot, ball, sensors and commands, pays more for following the requested
 speed, and charges for turning errors. The first task paid 80% of the tracking
 reward for ignoring its fastest forward command; this one pays 11%.
@@ -85,7 +126,7 @@ reward for ignoring its fastest forward command; this one pays 11%.
 experiments/basketball/train_steer.sh PATH/model_4000.pt
 ```
 
-`share_of_command_followed` in the evaluation output shows whether it works:
+`share_of_command_followed` in the evaluation output shows how well it steers:
 1 is following the request fully, 0 is ignoring it.
 
 ## Evaluate
