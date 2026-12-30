@@ -57,7 +57,7 @@ seconds on seeds 707, 808 and 909, with the same random requests and pushes.
 | Up after 10 s | 99.2% | 98.4% |
 | Up after 60 s | 94.3% | 91.8% |
 | Forward request followed | 8% | 46% |
-| Sideways request followed | 6% | 47% |
+| Sideways request followed | 6% | 46% |
 | Turn request followed | 5% | 49% |
 | Average turning error | 1.37 rad/s | 0.36 rad/s |
 

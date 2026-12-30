@@ -3,11 +3,11 @@
 | | |
 | --- | --- |
 | Date | December 30, 2026 |
-| Trained from | commit 6c3f393; see the [write-up](../../experiments/basketball/README.md#steering-stage) for the command |
+| Trained from | the commit "adding a queue script for the steering training"; see the [write-up](../../experiments/basketball/README.md#steering-stage) for the command |
 | Starting weights | The [basketball policy](../basketball/README.md) of December 29, itself trained from [microduck-basketball](https://huggingface.co/HannesVonEssen/microduck-basketball) by Hannes von Essen (Apache-2.0) |
 | Hardware | RTX 3080 Ti, 12 GB |
 | Training | 4,000 updates in 3 hours 52 minutes with 4,096 robots; this is update 2,500 |
-| Score | Moves at 46% of a forward, 47% of a sideways and 49% of a turning request on average; 91.8% of robots (2,821 of 3,072) still on the ball after 60 seconds, with pushes |
+| Score | Moves at 46% of a forward, 46% of a sideways and 49% of a turning request on average; 91.8% of robots (2,821 of 3,072) still on the ball after 60 seconds, with pushes |
 | Trials | 1,024 for each of the seeds 707, 808 and 909, in simulation |
 | Real robot | Not tried yet |
 
