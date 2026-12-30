@@ -158,6 +158,10 @@ class RobotPool:
         self.library.pool_geom_friction(self.pool, _pointer(ids, ctypes.c_int), len(ids),
                                         _pointer(geoms, ctypes.c_int), len(geoms), _pointer(friction))
 
+    def set_loose(self, body):
+        """Leave the floor's force on a loose object, such as a ball, out of ``extra``."""
+        self.library.pool_loose(self.pool, self.model.body(body).id)
+
     def set_spring(self, ids, joint, stiffness, damping, friction):
         """Give the spring joint of robots ``ids`` other properties, one value for each robot."""
         ids = np.ascontiguousarray(ids, np.int32)

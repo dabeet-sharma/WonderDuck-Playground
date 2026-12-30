@@ -37,6 +37,7 @@ typedef struct {
   Servo servo;
   double *body_mass, *body_inertia, *body_ipos;  // Nominal values.
   int qadr[NJ], vadr[NJ], foot_geom[2], foot_site[2], trunk;
+  int loose;  // Root body of a loose object whose floor contact is not the robot's, or 0.
 } Pool;
 
 // A full copy of the model takes 12 MB, nearly all of it meshes that no robot
@@ -231,6 +232,7 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
           if (k == p->substeps - 1) x[6] += 1;
           continue;
         }
+        if (p->loose && m->body_rootid[b1 + b2] == p->loose) continue;
         double f[6];
         mj_contactForce(m, d, c, f);
         int foot = 0;
@@ -266,6 +268,8 @@ void pool_free(Pool* p) {
   free(p->env); free(p->body_mass); free(p->body_inertia); free(p->body_ipos); free(p);
 }
 
+// A loose object in the scene, such as a ball: the floor's force on it is left out of ``extra``.
+void pool_loose(Pool* p, int body) { p->loose = p->base->body_rootid[body]; }
 // Grip of chosen parts, such as wheels: one value for each robot in ids.
 void pool_geom_friction(Pool* p, const int* ids, int count, const int* geoms, int ngeom, const double* friction) {
   for (int k = 0; k < count; k++) {
