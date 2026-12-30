@@ -1,0 +1,21 @@
+{
+  "seed": 910000,
+  "step down": {
+    "trials": 600,
+    "standing_at_the_end": 596,
+    "median_knock_n": 44.4,
+    "knock_9_in_10_below_n": 62.0,
+    "hardest_knock_n": 130.3,
+    "median_foot_landing_n": 38.6,
+    "hardest_foot_landing_n": 57.2
+  },
+  "switch": {
+    "trials": 600,
+    "standing_at_the_end": 447,
+    "median_knock_n": 99.3,
+    "knock_9_in_10_below_n": 130.2,
+    "hardest_knock_n": 187.3,
+    "median_foot_landing_n": 24.3,
+    "hardest_foot_landing_n": 134.7
+  }
+}

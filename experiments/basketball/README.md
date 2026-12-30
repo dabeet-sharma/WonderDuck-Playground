@@ -6,8 +6,9 @@ balance through small pushes.
 **Status: trained, in simulation only.** The [policy](../../policies/basketball/README.md)
 was still on the ball after 60 seconds in 95.9% of 3,072 tries. A second policy,
 [trained for steering](#steering), moves where it is told at about half the
-requested speed and falls a little more often. Neither can climb onto the ball or
-get off it: someone has to place the robot on top and catch it. Nothing here has
+requested speed and falls a little more often. A third, [for getting off](#getting-on-and-off),
+dives off the ball and ends standing in 596 of 600 tries. Nothing can climb onto
+the ball yet: someone has to place the robot on top. Nothing here has
 run on a real robot.
 
 [Watch 20 seconds of it](media/basketball.mp4) (simulation, seed 404).
@@ -75,10 +76,41 @@ on seed 1000) and kept 92.0% up. All 16 results are in [`eval/steer/`](eval/stee
 
 ## Getting on and off
 
-Not solved. Every try starts with the robot already standing on the ball, and a
-try ends when it falls. A next version needs two more trained parts: stepping up
-from the floor onto a ball that is free to roll away, and a controlled step or
-hop down that ends standing on the floor.
+**Getting on is not solved.** The duck can lift one foot 4.6 cm above the other,
+and the top of the ball is 24 cm up, so it cannot step on from the floor. Someone
+has to place it.
+
+**Getting off works, roughly.** [`down.onnx`](../../policies/basketball/down.onnx)
+runs for 1.5 seconds straight after either ball policy, then Hiwonder's standing
+policy takes over. The duck leans forward over the ball, slides down it onto the
+floor and gets back up. It is a dive more than a step: the body still meets the
+floor.
+
+[Video](media/basketball-step-down.mp4): one trial from the check below.
+
+| 600 random robots, seed 910000 | Standing at the end | Body knock, middle trial | 9 in 10 below | Hardest |
+| --- | --- | --- | --- | --- |
+| Step-down, then standing policy | 596 | 44 N | 62 N | 130 N |
+| Standing policy straight away | 447 | 99 N | 130 N | 187 N |
+
+Each trial starts at one of 600 moments recorded from the two ball policies, with
+random servo delay, battery voltage, joint friction, grip, weight and sensor
+errors. The numbers are in [`eval/step_down.json`](eval/step_down.json).
+
+```bash
+uv run python experiments/basketball/step_down_check.py
+uv run python -m mjlab_microduck.wonderduck.ball_dismount.search stepdown.json --minutes 10
+uv run python -m mjlab_microduck.wonderduck.ball_dismount.train runs/down --example stepdown.json \
+  --minutes 5 --std 0.08 --entropy 0 --rate 1e-4
+```
+
+It was made on a 4-core processor without a GPU. A search first tries leg, neck
+and head motions and keeps the gentlest ([`search.py`](../../src/mjlab_microduck/wonderduck/ball_dismount/search.py)),
+then a small network learns to copy that motion from what the robot senses.
+Longer training and a longer search did not make it gentler. A knock of 44 N is
+about three times the headstand's come-down, so first tries on a robot need a soft
+mat. A cleaner way down, feet first, probably needs the ball policy itself to
+learn it.
 
 ## Train
 
@@ -166,8 +198,10 @@ The last checkpoint is not always the best one, so compare a few.
 
 ## Before trying it on the robot
 
-- The policy starts on top of the ball. It does not climb on, and it cannot
-  recover from the floor, so someone has to place it and catch it.
+- The policy starts on top of the ball. It does not climb on, so someone has to
+  place it. To get off, run `down.onnx` for 1.5 seconds and then the standing
+  policy, over a soft mat. Whether the robot's own program can chain policies like
+  this is untested.
 - The exported ONNX file has memory: inputs `obs`, `h_in`, `c_in` and outputs
   `actions`, `h_out`, `c_out`. The robot's software has to feed the memory back
   at every step, 50 times a second, and zero it at each start. This has not been

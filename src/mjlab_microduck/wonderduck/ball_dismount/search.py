@@ -59,11 +59,14 @@ def main():
     parser.add_argument("--motions", type=int, default=128, help="motions per round")
     parser.add_argument("--each", type=int, default=8, help="recorded moments each motion is tried from")
     parser.add_argument("--seed", type=int, default=11)
+    parser.add_argument("--start", type=Path, help="a motion from an earlier search, to refine")
     args = parser.parse_args()
     rng = np.random.default_rng(args.seed)
     task = DismountTask(args.motions * args.each, seed=args.seed)
     low, high = task.pool.limits[JOINTS].T
     middle, width = np.tile(task.pool.home[JOINTS], (KNOTS, 1)), np.tile((high - low) * .25, (KNOTS, 1))
+    if args.start:
+        middle, width = np.array(json.loads(args.start.read_text())["targets"]), width * .3
     best, winner, began, rounds = np.inf, None, time.time(), 0
     while time.time() - began < args.minutes * 60:
         states = rng.integers(len(task.states), size=args.each)
