@@ -5,7 +5,8 @@
 Every environment gets random velocity commands and sideways pushes, and only
 its first fall counts. On a machine without a display, set MUJOCO_GL=egl to
 record video. Pass `none` as the checkpoint to hold the home pose with
-no policy, which gives the baseline any policy has to beat.
+no policy, which gives the baseline any policy has to beat. An exported
+`policy.onnx` works in place of a checkpoint, but runs one robot at a time.
 """
 
 import argparse
@@ -15,6 +16,7 @@ import json
 from pathlib import Path
 import subprocess
 
+import numpy as np
 import torch
 from mjlab.envs import ManagerBasedRlEnv
 from mjlab.rl import RslRlVecEnvWrapper
@@ -34,6 +36,31 @@ def load_policy(env, agent, path, *, any_robot):
     runner.alg.actor.load_state_dict(checkpoint["actor_state_dict"], strict=True)
     runner.alg.actor.eval()
     return runner.alg.actor
+
+
+class OnnxPolicy:
+    """Runs an exported policy, which takes one robot and its LSTM memory at a time."""
+
+    def __init__(self, path, count):
+        import onnxruntime
+
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = 1
+        self.session = onnxruntime.InferenceSession(str(path), options)
+        self.memory = np.zeros((2, count, 1, 1, 256), dtype=np.float32)
+
+    def __call__(self, observations):
+        device = observations["actor"].device
+        actor = observations["actor"].cpu().numpy().astype(np.float32)
+        actions = np.zeros((len(actor), 14), dtype=np.float32)
+        for index, row in enumerate(actor):
+            hidden, cell = self.memory[:, index]
+            actions[index], self.memory[0, index], self.memory[1, index] = self.session.run(
+                None, {"obs": row[None], "h_in": hidden, "c_in": cell})
+        return torch.from_numpy(actions).to(device)
+
+    def reset(self, done):
+        self.memory[:, done.bool().cpu().numpy()] = 0.0
 
 
 class VideoWriter:
@@ -84,7 +111,9 @@ def main():
     env = ManagerBasedRlEnv(cfg=cfg, device=args.device, render_mode="rgb_array" if args.video else None)
     wrapped = RslRlVecEnvWrapper(env, clip_actions=agent.clip_actions)
     policy = None
-    if args.checkpoint != "none":
+    if args.checkpoint.endswith(".onnx"):
+        policy = OnnxPolicy(args.checkpoint, args.num_envs)
+    elif args.checkpoint != "none":
         policy = load_policy(wrapped, agent, args.checkpoint, any_robot=args.any_robot)
     # Building a network consumes random numbers, so reseed to give every
     # checkpoint the same starts, commands and pushes.
@@ -95,6 +124,7 @@ def main():
     fell_at = torch.full((args.num_envs,), steps, device=env.device)
     alive = torch.ones(args.num_envs, dtype=torch.bool, device=env.device)
     sums, samples = torch.zeros(5, device=env.device), 0
+    asked, done_as_asked = torch.zeros(3, device=env.device), torch.zeros(3, device=env.device)
     writer = None
     for step in range(steps):
         command = env.command_manager.get_command("twist").clone()
@@ -107,8 +137,10 @@ def main():
         fell_at[fell] = step
         alive &= ~fell
         robot = env.scene["robot"].data
-        error = (command - torch.cat(
-            (robot.root_link_lin_vel_b[:, :2], robot.root_link_ang_vel_b[:, 2:]), -1)).abs()
+        actual = torch.cat((robot.root_link_lin_vel_b[:, :2], robot.root_link_ang_vel_b[:, 2:]), -1)
+        error = (command - actual).abs()
+        asked += command[alive].square().sum(0)
+        done_as_asked += (command * actual)[alive].sum(0)
         offset = terms._root_from_ball(env)[:, :2].norm(dim=-1)
         values = torch.cat((error, terms.trunk_tilt(env)[:, None], offset[:, None]), -1)
         sums += values[alive].sum(0)
@@ -133,6 +165,10 @@ def main():
         "mean_while_up": dict(zip(
             ("forward_error_m_s", "sideways_error_m_s", "turn_error_rad_s", "tilt_rad", "offset_m"),
             (sums / max(samples, 1)).tolist())),
+        # 1 means the robot moved as fast as it was asked to on average, 0 that
+        # its motion had nothing to do with the request.
+        "share_of_command_followed": dict(zip(
+            ("forward", "sideways", "turn"), (done_as_asked / asked.clamp(min=1e-9)).tolist())),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n")

@@ -149,6 +149,17 @@ def ball_speed_l2(env) -> torch.Tensor:
     return _finite(env.scene["ball"].data.root_link_lin_vel_w[:, :2]).square().sum(-1).clamp(max=10.0)
 
 
+def turn_error_l2(env, command_name: str, limit: float) -> torch.Tensor:
+    """Squared error of the turning speed.
+
+    The exponential tracking reward is flat far from its target, so on its own
+    it cannot tell a policy that wobbles at 1.5 rad/s which way to improve.
+    """
+    command = env.command_manager.get_command(command_name)
+    actual = _finite(env.scene["robot"].data.root_link_ang_vel_b[:, 2])
+    return (command[:, 2] - actual).square().clamp(max=limit**2)
+
+
 # --- termination ------------------------------------------------------------
 
 

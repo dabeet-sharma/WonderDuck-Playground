@@ -23,11 +23,16 @@ from .wonderduck_velocity_env_cfg import VelocityPpoCfg
 
 EPISODE_S = 10.0
 ASSIST_LEVELS = (1.0, 0.5, 0.25, 0.1, 0.03, 0.0)
+# A policy that already balances only needs a short settling-in. With a pinned
+# ball it could not follow any speed command.
+STEER_ASSIST_LEVELS = (0.03, 0.0)
 COMMAND_RANGES = dict(lin_vel_x=(-0.15, 0.15), lin_vel_y=(-0.10, 0.10), ang_vel_z=(-0.5, 0.5))
 PUSH_SPEED = 0.09
 # Root height above the ball's top when both soles touch it in the home pose. The
 # feet straddle the top, so this is 6 mm lower than standing on a flat floor.
 ROOT_HEIGHT = WONDERDUCK_HOME_BASE_HEIGHT - 0.006
+STEER_LINEAR_STD = 0.1
+STEER_TURN_STD = 0.4
 SOLE_GAP = 0.002  # Foot site to ball surface with the sole tangent to the ball.
 
 _WALKING_ONLY_REWARDS = (
@@ -35,8 +40,10 @@ _WALKING_ONLY_REWARDS = (
     "head_pose_tracking", "head_pose_bias", "body_pose_tracking")
 
 
-def make_basketball_config(*, play=False, blind=True):
+def make_basketball_config(*, play=False, blind=True, steer=False):
+    """Build the task. `steer` is the follow-up that trains command following."""
     cfg = deepcopy(make_microduck_velocity_env_cfg(play=play))
+    assist_levels = STEER_ASSIST_LEVELS if steer else ASSIST_LEVELS
 
     # Robot, servos and ball.
     actuator, = cfg.scene.entities["robot"].articulation.actuators
@@ -60,7 +67,7 @@ def make_basketball_config(*, play=False, blind=True):
     cfg.actions["joint_pos"].clip = {
         f"^{name}$": tuple(float(limit) for limit in spec.joint(name).range)
         for name in robot.init_state.joint_pos}
-    cfg.actions["ball_assist"] = terms.BallAssistCfg(levels=(0.0,) if play else ASSIST_LEVELS)
+    cfg.actions["ball_assist"] = terms.BallAssistCfg(levels=(0.0,) if play else assist_levels)
 
     # The support surface is the ball, so foot contact is measured against it.
     for sensor in cfg.scene.sensors:
@@ -103,6 +110,18 @@ def make_basketball_config(*, play=False, blind=True):
     cfg.rewards["height"] = RewardTermCfg(
         func=terms.standing_height, weight=1.0, params={"root_height": ROOT_HEIGHT, "std": 0.03})
     cfg.rewards["ball_speed"] = RewardTermCfg(func=terms.ball_speed_l2, weight=-0.05)
+    if steer:
+        # The first policy balanced but ignored commands: at these small speeds
+        # the wide walking kernels pay 80% for standing still, and its yaw wobble
+        # of about 1.4 rad/s sat on the flat part of the turning kernel.
+        cfg.rewards["track_linear_velocity"].weight = 2.0
+        cfg.rewards["track_linear_velocity"].params["std"] = STEER_LINEAR_STD
+        cfg.rewards["track_angular_velocity"].weight = 1.0
+        cfg.rewards["track_angular_velocity"].params["std"] = STEER_TURN_STD
+        cfg.rewards["turn_error"] = RewardTermCfg(
+            func=terms.turn_error_l2, weight=-0.2, params={"command_name": "twist", "limit": 2.0})
+        # Falls after 10 s were the first policy's main failure.
+        cfg.episode_length_s = 2 * EPISODE_S
 
     # Falling, resets, pushes and randomization.
     del cfg.terminations["fell_over"]
@@ -129,12 +148,15 @@ def make_basketball_config(*, play=False, blind=True):
             del cfg.curriculum[name]
     if not play:
         cfg.curriculum["ball_assist"] = CurriculumTermCfg(func=terms.assist_curriculum, params={
-            "levels": ASSIST_LEVELS, "promote_s": 6.0, "demote_s": 1.5})
+            "levels": assist_levels, "promote_s": 6.0, "demote_s": 1.5})
     # The walking ramp to -1.0 would tax the constant small corrections that
     # balancing needs. The playground's released policy trained at -0.2.
     cfg.curriculum["action_rate_weight"].params["weight_stages"] = [
         {"step": 0, "weight": -0.05}, {"step": 1500 * 24, "weight": -0.1},
         {"step": 3000 * 24, "weight": -0.2}]
+    if steer:  # Starts from a policy that already moves smoothly.
+        cfg.rewards["action_rate_l2"].weight = -0.2
+        cfg.curriculum["action_rate_weight"].params["weight_stages"] = [{"step": 0, "weight": -0.2}]
     cfg.scene.num_envs = cfg.scene.terrain.num_envs = 1 if play else 4096
     cfg.seed = 42
 
@@ -147,12 +169,12 @@ def make_basketball_config(*, play=False, blind=True):
         agent.actor.rnn_hidden_dim = 256
         agent.actor.rnn_num_layers = 1
     agent.seed = 42
-    agent.max_iterations = 8000
+    agent.max_iterations = 4000 if steer else 8000
     agent.save_interval = 250
     agent.resume = False
     agent.load_run = agent.load_checkpoint = ""
     agent.logger = "tensorboard"
     agent.upload_model = False
     agent.experiment_name = "wonderduck_basketball"
-    agent.run_name = "basketball" if blind else "basketball_ball_state"
+    agent.run_name = ("basketball" if blind else "basketball_ball_state") + ("_steer" if steer else "")
     return cfg, agent
