@@ -171,3 +171,24 @@ def test_many_ducks_at_once_skate_like_one():
         got = many.step(np.stack([gyro] * 2), np.stack([gravity] * 2), np.stack([joints] * 2),
                         np.full(2, push), np.full(2, turn))
         np.testing.assert_allclose(got, np.stack([expected] * 2), atol=1e-9)
+
+
+def test_the_trained_policy_skates_in_place_of_the_written_gait():
+    from pathlib import Path
+
+    import onnx
+
+    from mjlab_microduck.wonderduck.skating.policy import LearnedSkater, make_skater
+    from mjlab_microduck.wonderduck.skating.tune import drive
+
+    policy = Path(__file__).parents[1] / "policies/skating/policy.onnx"
+    labels = {entry.key: entry.value for entry in onnx.load(str(policy)).metadata_props}
+    assert labels["joint_names"].split(",") == list(JOINTS)
+    assert labels["absolute_position_target_bounds"] == "public_hard_limits"
+    rink = Rink(1)
+    assert isinstance(make_skater(str(policy), rink.home), LearnedSkater)
+    assert isinstance(make_skater(GaitCfg(), rink.home), Skater)
+    rows, fell = drive(rink, str(policy), np.random.default_rng(4), [(.6, 0., 0.), (4., 1., 0.), (3., 0., 0.)])
+    assert not fell
+    assert rows[round(4.6 / CONTROL_DT) - 1, 3] > .6     # Skating forward at full push...
+    assert abs(rows[-1, 3]) < .15                        # ...and stopped again when asked.

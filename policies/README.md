@@ -38,7 +38,7 @@ current policy where there is one. All scores are measured in simulation.
 | [Headstand](../experiments/headstand/README.md) | [December 30, 2026](headstand/README.md) | 100/100 got onto the head from standing and held it for 20 s | The same; then coming back down onto the feet, which it can't do yet | From standing, on random robots, also with a weak battery, a slippery floor and a shove |
 | [Skateboarding](../experiments/skateboard/README.md) | None yet | – | 89/100 upright for 10 s, by a written program, but only once the board rolls | Carving down a 1 degree slope; a trained policy also has to push off by itself |
 | [Swing](../experiments/swing/README.md) | None yet | – | 48.1 degrees each way and 100/100 clean runs, by the pumping controller | 60 s from a standstill |
-| [Roller skating](../experiments/skating/README.md) | None yet | – | 148/160 ducks finish a two-lap race of four, by a written program | `evaluate race` on seeds 5000–5039; the test can't run a trained policy yet |
+| [Roller skating](../experiments/skating/README.md) | [December 30, 2026](skating/README.md) | 160/160 ducks finish a two-lap race of four, 0.97 m/s alone | The same; then fewer than 2.1 bumps per race | `evaluate race --policy` on seeds 5000–5039, four random ducks per race |
 
 The [dock](../hardware/wonderdock/README.md),
 [riding a bicycle](../experiments/bicycle/README.md),
