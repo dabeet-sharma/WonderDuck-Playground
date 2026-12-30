@@ -1,0 +1,24 @@
+Training finished all 6000 iterations.
+
+Phase 1: seeds 0-19, used to pick the policy
+Reached the top / trials, 6 steps, by step height
+ model  tread     0mm    20mm    30mm    40mm    45mm    50mm
+  3000   90mm   20/20   20/20   20/20   20/20   18/20   18/20
+  3000  120mm   20/20   20/20   20/20   20/20   20/20   18/20
+  4000   90mm   20/20   20/20   20/20   17/20   18/20   14/20
+  4000  120mm   20/20   20/20   20/20   20/20   20/20   16/20
+  5000   90mm   20/20   20/20   20/20   19/20   19/20   17/20
+  5000  120mm   20/20   20/20   20/20   20/20   20/20   17/20
+  5500   90mm   20/20   20/20   19/20   15/20   16/20   15/20
+  5500  120mm   20/20   20/20   20/20   19/20   15/20   17/20
+  5999   90mm   20/20   20/20   20/20   18/20   16/20   14/20
+  5999  120mm   20/20   20/20   20/20   20/20   18/20   13/20
+
+Phase 2: seeds 20-59, not used for picking
+Reached the top / trials, 6 steps, by step height
+ model  tread     0mm    20mm    30mm    40mm    45mm    50mm
+  3000   90mm   40/40   40/40   40/40   39/40   39/40   35/40
+  3000  120mm   40/40   40/40   40/40   39/40   38/40   38/40
+
+Phase 1 score (successes at 20, 30, 40 mm on both treads, of 120): model_3000 120, model_4000 117, model_5000 119, model_5500 113, model_5999 118
+Picked: model_3000

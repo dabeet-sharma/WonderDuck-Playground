@@ -116,3 +116,23 @@ def test_walking_policy_initializes_the_actor_exactly(env):
     with torch.no_grad():
         actual = actor(TensorDict({"actor": inputs}, batch_size=[1]))
     np.testing.assert_allclose(actual.numpy(), expected, atol=1e-4)
+
+
+def test_evaluation_accepts_harder_steps_than_training():
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("stairs_evaluate", root / "experiments/stairs/evaluate.py")
+    evaluate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(evaluate)
+    policy = root / "src/mjlab_microduck/wonderduck/teachers/walking.onnx"
+    hard_steps = []
+
+    def record(sim, step):
+        if not hard_steps:
+            hard_steps.append(sim.model.geom("stair_1").solref[0])
+
+    trial = evaluate.simulate(policy, Staircase(.02, .12, 3), 0, seconds=.2, contact_time=.01, on_step=record)
+    assert trial["outcome"] == "timeout"
+    assert hard_steps == [pytest.approx(.01)]

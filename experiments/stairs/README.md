@@ -2,8 +2,71 @@
 
 Teach the WonderDuck to walk up a straight flight of stairs.
 
-**Status: ready to train, not trained yet.** Everything below is simulation.
-There is no climbing policy so far, and nothing has run on a real robot.
+**Status: trained, in simulation only.** The policy in
+[`policies/stairs`](../../policies/stairs/README.md) climbs flights of steps up
+to 40 mm high. Nothing has run on a real robot.
+
+[Watch it climb 30, 40 and 50 mm steps](media/stairs.mp4) (simulation, seeds 100, 100
+and 101; the stairs are drawn narrower than in the tests). On seed 100 it falls
+on the 50 mm steps, as it did in 7 of the 80 tries at that height.
+
+## Results
+
+Flights climbed out of 40, by the trained policy. Six steps per flight, seeds 20
+to 59, which were not used to choose the checkpoint. Every miss was a fall. Raw
+trials are in `eval/phase2_3000_120.json` and `eval/phase2_3000_90.json`.
+
+| Step height | 120 mm treads | 90 mm treads |
+|---|---|---|
+| 0 mm (flat) | 40 | 40 |
+| 20 mm | 40 | 40 |
+| 30 mm | 40 | 40 |
+| 40 mm | 39 | 39 |
+| 45 mm | 38 | 39 |
+| 50 mm | 38 | 35 |
+
+Training went up to 40 mm, so 45 and 50 mm are taller than anything the policy
+practised on. Before training, the published walking policy climbed 0 of 20
+flights of 8 mm steps (see the baseline below).
+
+### Choosing the checkpoint
+
+Five checkpoints were compared on seeds 0 to 19 at 20, 30 and 40 mm on both
+tread depths, 120 trials each: update 3,000 climbed 120, update 4,000 117,
+update 5,000 119, update 5,500 113 and the last one 118. Update 3,000 was kept.
+The later ones fell more often on the tallest steps, so longer training did not
+help here. The table is in [`eval/checkpoints.txt`](eval/checkpoints.txt).
+
+### Checks on the result
+
+These were run afterwards on a different computer, on seeds 100 to 139, which
+had not been used before.
+
+| Check | Result | Raw trials |
+|---|---|---|
+| Twelve steps instead of six, 120 mm treads | 20 mm: 40/40, 30 mm: 40/40, 40 mm: 40/40 | `eval/cloud_12steps_120.json` |
+| Twelve steps, 90 mm treads | 20 mm: 40/40, 30 mm: 40/40, 40 mm: 39/40 | `eval/cloud_12steps_90.json` |
+| Harder steps, `--contact-time 0.02` | 20, 30 and 40 mm: 40/40 each | `eval/cloud_contact_0.02.json` |
+| Hardest steps, `--contact-time 0.01` | 20, 30 and 40 mm: 40/40 each | `eval/cloud_contact_0.01.json` |
+| The 40 mm, 120 mm tread test repeated (seeds 20 to 59) | 38/40, against 39/40 on the training computer | `eval/cloud_repeat_40_120.json` |
+
+The harder steps matter because training uses soft contacts, in which a foot
+sinks about a centimetre into the floor. A real step does not give way like
+that, and the policy climbs just as well when it doesn't. The repeated test
+shows that the same seed can end differently on another computer, so read
+the counts as about one flight either way.
+
+What the checks also showed, and what is still open:
+
+- **The climb works the servos hard.** On 40 mm steps the leg joints peak at
+  about 18 rad/s and 0.9 to 1.0 N·m, against about 6 rad/s and 0.4 N·m for the
+  published walk on flat ground. The torque limit in the model is 1.08 N·m. A
+  real servo may heat up or fall short.
+- **The model lets a little of the robot pass through the steps.** Only the
+  parts used in training collide. The ankle housings, which are not among them,
+  overlapped a step edge by up to 5 mm in the checked climbs.
+- **Not tested:** stopping partway up, starting at an angle of more than about
+  15 degrees, steps that are not all the same, and pushes.
 
 ## How high a step is realistic
 
@@ -37,7 +100,8 @@ Hiwonder's `walking.onnx`, 20 trials per height (seeds 0 to 19), six steps with
 
 ## Train
 
-Needs an NVIDIA GPU. So far these commands have only been run on Linux, on a CPU.
+Needs an NVIDIA GPU. The full run took about 5.3 hours on an RTX 3080 Ti (12 GB)
+with 4,096 robots, at about 31,000 robot steps a second.
 
 ```bash
 uv sync --locked
@@ -45,13 +109,15 @@ uv sync --locked
 # Short check first
 uv run train Mjlab-Stairs-Wonderduck --env.scene.num-envs 64 --agent.max-iterations 5
 
-# Full run; lower num-envs if the GPU runs out of memory
-uv run train Mjlab-Stairs-Wonderduck --env.scene.num-envs 4096
+# Full run; the contact limits keep 4,096 robots within 12 GB
+uv run train Mjlab-Stairs-Wonderduck --env.scene.num-envs 4096 \
+  --env.sim.nconmax 48 --env.sim.njmax 300
 ```
 
 Training starts from the published walking policy. Set
 `WONDERDUCK_STAIRS_FROM_SCRATCH=1` to start from random weights instead. The
-6,000-iteration default is a starting guess, not a measured requirement.
+best checkpoint of the first run came after 3,000 of the 6,000 updates, so
+compare several checkpoints instead of taking the last one.
 
 Watch `Curriculum/stair_levels/*/mean_step_mm`, the average step height the
 robots currently train on. It should fall briefly, then climb. A penalty that
@@ -65,9 +131,19 @@ Each saved checkpoint also writes an ONNX policy into its run folder.
 uv run python experiments/stairs/evaluate.py path/to/policy.onnx --heights 10 20 30 40
 uv run python experiments/stairs/evaluate.py path/to/policy.onnx --heights 20 --tread 90
 uv run python experiments/stairs/reach.py
+
+# Score on seeds that were not used to choose the checkpoint
+uv run python experiments/stairs/evaluate.py path/to/policy.onnx --heights 30 40 --first-seed 20 --trials 40
+
+# Film it (needs ffmpeg)
+MUJOCO_GL=egl uv run python experiments/stairs/video.py stairs.mp4 --heights 30 40 50
+
+# Harder steps than in training
+uv run python experiments/stairs/evaluate.py path/to/policy.onnx --heights 30 40 --contact-time 0.01
 ```
 
-Lower `--workers` if memory is short; each worker loads its own simulator.
+Lower `--workers` if memory is short; each worker loads its own simulator and
+uses about 3 GB. Do not run it beside training on the same computer.
 
 ## How the task works
 

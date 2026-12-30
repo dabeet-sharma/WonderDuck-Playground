@@ -24,10 +24,15 @@ HALF_WIDTH = 1.
 START_X = -.6
 LANDING = .8
 MAX_TILT_DEG = 55.
+TRAINING_CONTACT_TIME = .04
 
 
-def simulate(policy, stairs, seed, *, seconds=None, profile="ground", on_step=None):
-    """Run one trial and return its outcome."""
+def simulate(policy, stairs, seed, *, seconds=None, profile="ground", on_step=None, contact_time=TRAINING_CONTACT_TIME):
+    """Run one trial and return its outcome.
+
+    ``contact_time`` is the time constant of the stair contacts. Training uses
+    0.04 s, which lets a foot sink several millimetres; smaller is harder.
+    """
     rng = np.random.default_rng(seed)
     np.random.seed(seed)  # The inference adapter draws its motor delay here.
     friction, speed = rng.uniform(.6, 1.5), rng.uniform(.12, .22)
@@ -41,9 +46,10 @@ def simulate(policy, stairs, seed, *, seconds=None, profile="ground", on_step=No
         for index, geom in enumerate(add_columns(
                 spec.worldbody, stairs, START_X, stairs.top_x + LANDING, HALF_WIDTH)):
             geom.name = f"stair_{index}"
-            # Same contact softness as the training terrain.
-            geom.solref = [.04, 1.]
-            geom.solimp = [.85, .95, .001, .5, 2.]
+            geom.solref = [contact_time, 1.]
+            if contact_time >= TRAINING_CONTACT_TIME:
+                # Same contact softness as the training terrain.
+                geom.solimp = [.85, .95, .001, .5, 2.]
 
     args = parse_args(["velocity", str(policy), "--collision-profile", profile], replay=True)
     args.customize_scene = customize
@@ -90,8 +96,8 @@ def simulate(policy, stairs, seed, *, seconds=None, profile="ground", on_step=No
 
 
 def _job(job):
-    policy, height, depth, steps, seed = job
-    return simulate(policy, Staircase(height, depth, steps), seed)
+    policy, height, depth, steps, seed, contact_time = job
+    return simulate(policy, Staircase(height, depth, steps), seed, contact_time=contact_time)
 
 
 def main():
@@ -101,19 +107,25 @@ def main():
     parser.add_argument("--tread", type=float, default=120., help="Tread depth in mm")
     parser.add_argument("--steps", type=int, default=6)
     parser.add_argument("--trials", type=int, default=20)
+    parser.add_argument("--first-seed", type=int, default=0,
+                        help="Seed of the first trial; score a policy on seeds that were not used to pick it")
+    parser.add_argument("--contact-time", type=float, default=TRAINING_CONTACT_TIME,
+                        help="Stair contact time constant in s; 0.04 as in training, 0.01 for hard steps")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--json", type=Path, help="Also write every trial to this file")
     args = parser.parse_args()
     report = []
     with ProcessPoolExecutor(args.workers) as pool:
         for height in args.heights:
-            jobs = [(args.policy, height / 1000., args.tread / 1000., args.steps, seed) for seed in range(args.trials)]
+            jobs = [(args.policy, height / 1000., args.tread / 1000., args.steps, seed, args.contact_time)
+                    for seed in range(args.first_seed, args.first_seed + args.trials)]
             trials = list(pool.map(_job, jobs))
             count = lambda name: sum(trial["outcome"] == name for trial in trials)
             print(f"{height:5.1f} mm: {count('success'):3d}/{len(trials)} reached the top, {count('fell')} fell, "
                   f"{count('timeout')} timed out, {count('off_course')} left the stairs, "
                   f"mean treads {np.mean([trial['treads'] for trial in trials]):.1f}/{args.steps}", flush=True)
-            report.append(dict(step_height_mm=height, tread_depth_mm=args.tread, steps=args.steps, trials=trials))
+            report.append(dict(step_height_mm=height, tread_depth_mm=args.tread, steps=args.steps,
+                               contact_time_s=args.contact_time, first_seed=args.first_seed, trials=trials))
     if args.json:
         args.json.write_text(json.dumps(dict(policy=args.policy.name, results=report), indent=1) + "\n")
 
