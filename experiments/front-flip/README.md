@@ -42,9 +42,13 @@ The duck starts from its normal stand and ends in it. Same 100 robots:
 | Skill ended 0.1 s late | 100 | 99 |
 | Checked again 10 s after the start | 100 | 100 |
 
+On 240 other robots (seeds 910000 to 910039 and 911000 to 911199) two rows came out a little lower. With the skill
+ended 0.1 s late, 236 of 240 ended standing and the reflex stayed quiet in 226. On slippery feet all 240 ended standing,
+with the reflex quiet in 231. All 240 normal flips landed, with the reflex quiet every time.
+
 The limp reflex is the robot's own protection that lets the motors go slack when it
 seems to be falling. The robot switches it off while a skill runs and on again
-afterwards. In the three trials where it tripped, it did so within 0.4 s of the
+afterwards. In the three trials above where it tripped, it did so within 0.4 s of the
 hand-over, while the duck was still settling; on a real robot the duck would then
 sag to the floor from a low squat.
 
