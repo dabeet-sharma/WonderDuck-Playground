@@ -3,11 +3,46 @@
 The goal is for the WonderDuck to tip forward from standing, stop on the flat
 top of its head with both legs up, and stay balanced there.
 
-**Status:** the training task is ready, but the full policy has not been
-trained yet. A balance check in simulation shows the pose can be held. Nothing
-here has run on a real robot.
+**Status:** trained, in simulation only. Nothing here has run on a real robot.
 
-## Can it balance on its head?
+![The WonderDuck tipping onto its head and staying there](../../media/skills/headstand.gif)
+
+[Video](media/headstand.mp4): one trial from the check below, with a shove
+after a few seconds.
+
+## Results
+
+The [trained policy](../../policies/headstand/README.md) starts from standing.
+It throws itself forward, is on its head in about 0.8 seconds, and stays there
+until it is switched off.
+
+| Test, 100 random robots each, 20 s | Got onto the head | Held to the end | Hardest knock, median |
+| --- | ---: | ---: | ---: |
+| Headstand | 100 | 100 | 35 N |
+| Weak battery (6.6 V) | 100 | 100 | 39 N |
+| Slippery floor (grip 0.4) | 100 | 100 | 41 N |
+| Shoved once (0.1 m/s) | 100 | 100 | 35 N |
+
+These come from [`replay_check.py`](replay_check.py), on seeds 800000 to 800099.
+It runs on a different simulator from the one used for training, and follows
+what the robot does: Hiwonder's standing policy holds the duck, then the
+headstand policy takes over. "Held" means it was on its head alone at every
+check from 2 seconds on. The hardest knock in any trial was 50 N. All trials are
+in [`eval/replay_check.json`](eval/replay_check.json).
+
+In the training simulator, with small pushes, 1,020 of 1,024 robots were on
+their head after 20 seconds ([`eval/policy_seed101_5000.json`](eval/policy_seed101_5000.json)).
+
+**The last checkpoint was not the best.** Training ran for 10,000 updates. In
+the training simulator the final policy looked best, with 1,023 of 1,024. In the
+second simulator it tipped right over onto its back in about one trial in
+seven, and update 7,500 in one in fourteen. Update 5,000 never did, so that is
+the one released. The comparison used seeds 1000 to 1099, which are not part of
+the score.
+
+Not covered: coming back down, a real floor, and the real robot's head shell.
+
+## Before training: can it balance on its head?
 
 Yes in simulation, if it keeps correcting itself.
 [`balance_check.py`](balance_check.py) starts the robot already upside down and
@@ -61,7 +96,7 @@ The robot's fall protection is paused while the skill runs, so the first real
 attempts need a soft surface and a hand ready to catch it. This task does not
 teach the robot to come back down.
 
-## Can it get there from standing?
+## Before training: can it get there from standing?
 
 Yes in simulation. [`find_tip_over.py`](find_tip_over.py) searches for a motion
 that takes the robot from standing onto its head. The one it found gets to 174
@@ -73,8 +108,9 @@ and training uses moments along it as practice starts.
 
 ## Train
 
-This needs an NVIDIA GPU. On Windows, train inside WSL2. Run the short check
-first.
+This needs an NVIDIA GPU. The full run took 8 hours on an RTX 3080 Ti, with
+4,096 robots at about 32,000 to 38,000 steps per second, using 9 GB of its
+memory. On Windows, train inside WSL2. Run the short check first.
 
 ```bash
 # Short check on a CPU
@@ -101,9 +137,16 @@ uv run python experiments/headstand/evaluate.py PATH/model_9999.pt \
 
 It reports how many robots reached the headstand, how many are still on their
 head after 2, 5, 10 and 20 seconds, and how hard the head hit the floor. The
-last checkpoint is not always the best one, so compare a few.
+last checkpoint is not always the best one, so compare a few, and compare
+them in the second simulator too:
 
-## Export and repeat the balance check
+```bash
+uv run python experiments/headstand/replay_check.py --policy headstand.onnx \
+  --tests headstand --seed 1000
+MUJOCO_GL=egl uv run python experiments/headstand/replay_check.py --video headstand.mp4
+```
+
+## Export, and repeat the balance check
 
 ```bash
 uv run scripts/export.py Mjlab-Headstand-Flat-Wonderduck \

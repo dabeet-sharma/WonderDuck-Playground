@@ -283,7 +283,14 @@ def run_export(task_id: str, cfg: ExportConfig) -> ExportResult:
 
     # Provenance travels WITH the file: before 2026-10 `run_path` was `checkpoint_file`, i.e. "None"
     # for every wandb export, and deployed policies had to be traced by weight matching.
-    metadata = get_base_metadata(runner.env.unwrapped, run_path=str(cfg.wandb_run_path or cfg.checkpoint_file))
+    run_path = str(cfg.wandb_run_path or cfg.checkpoint_file)
+    metadata = get_base_metadata(runner.env.unwrapped, run_path=run_path)
+    from mjlab_microduck.wonderduck.runner import WonderduckOnPolicyRunner
+    if isinstance(runner, WonderduckOnPolicyRunner):
+        # The same metadata as the exports made during training, which includes
+        # the joint limits the policy was trained with.
+        from mjlab_microduck.wonderduck.policy_metadata import get_policy_metadata
+        metadata = get_policy_metadata(runner.env.unwrapped, run_path)
     metadata.update(_provenance_metadata(task_id, resume_path))
     attach_metadata_to_onnx(onnx_path, metadata)
 

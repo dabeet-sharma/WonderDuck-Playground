@@ -135,3 +135,15 @@ def test_tip_over_motion_goes_from_standing_onto_the_head():
     assert abs(pitch[0]) < 0.2 and abs(pitch[-1] - GOAL_PITCH) < 0.2
     # It goes straight over the head, not over a shoulder.
     assert terms.gravity_from_quaternion(frames[:, 1:5])[:, 1].abs().max() < 0.1
+
+
+def test_released_policy_fits_the_robots_headstand_slot():
+    import onnx
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "policies/headstand/policy.onnx"
+    metadata = {item.key: item.value for item in onnx.load(str(path)).metadata_props}
+    assert metadata["command_encoding"] == "headstand_phase"
+    assert metadata["absolute_position_target_bounds"] == "public_hard_limits"
+    assert metadata["joint_names"].split(",") == list(GOAL_POSE) or set(
+        metadata["joint_names"].split(",")) == set(GOAL_POSE)
