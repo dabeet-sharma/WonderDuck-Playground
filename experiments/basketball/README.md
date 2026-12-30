@@ -12,6 +12,14 @@ run on a real robot.
 
 [Watch 20 seconds of it](media/basketball.mp4) (simulation, seed 404).
 
+**Don't try these on a real duck yet.** Both policies balance in the simulator
+they were trained in (mjlab, on MuJoCo Warp). In this project's second
+simulator, the plain MuJoCo one that other skills are cross-checked with, both
+fall off the ball after about a second: 0 of 256 robots were still up after 2
+seconds. Robot, ball, contacts, sensors and motor settings were compared and the
+cause isn't known yet. A policy that only works in one simulator will probably
+not work on the robot either.
+
 ## Results
 
 | Controller | Trials | Up after 1 s | Up after 2 s | Up after 5 s | Up after 10 s | Mean time up |

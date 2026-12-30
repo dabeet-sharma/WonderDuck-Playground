@@ -15,6 +15,10 @@ It balances but cannot be steered: it spins and mostly ignores speed commands.
 The [steering policy](../basketball-steer/README.md) follows them and falls a
 little more often. Someone has to place the robot on the ball.
 
+**Not ready for a real duck:** in this project's second simulator the policy
+falls off the ball after about a second, and the cause isn't known yet. See the
+[write-up](../../experiments/basketball/README.md).
+
 The network has memory. Feed the outputs `h_out` and `c_out` back in as `h_in`
 and `c_in` at every step, 50 times a second, and start with zeros. Chosen from six
 checkpoints on seeds 1000, 101, 202 and 303, which are not part of the score.

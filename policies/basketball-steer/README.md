@@ -16,6 +16,10 @@ up to 0.15 m/s forward, 0.10 m/s sideways and 0.5 rad/s of turning. On the same
 test the balance policy stays up more often (94.3%) but ignores requests.
 Someone has to place the robot on the ball and catch it.
 
+**Not ready for a real duck:** in this project's second simulator the policy
+falls off the ball after about a second, and the cause isn't known yet. See the
+[write-up](../../experiments/basketball/README.md).
+
 The network has memory. Feed the outputs `h_out` and `c_out` back in as `h_in`
 and `c_in` at every step, 50 times a second, and start with zeros. Inputs,
 outputs and joint order are the same as the balance policy's. Chosen from nine
