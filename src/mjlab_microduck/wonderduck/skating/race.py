@@ -6,7 +6,8 @@ import math
 
 import numpy as np
 
-from .gait import GaitCfg, Skater
+from .gait import GaitCfg
+from .policy import make_skater
 from .racer import Racer, RacerCfg, Rival
 from .rink import CONTROL_DT, Conditions, Rink
 from .track import Oval
@@ -58,7 +59,10 @@ class PositionFeed:
 
 
 def race(rink, seed, cfg=None, gaits=None, racers=None, *, places=None, conditions=None, on_step=None):
-    """Run one race. ``places[i]`` is the grid place of duck ``i``."""
+    """Run one race. ``places[i]`` is the grid place of duck ``i``.
+
+    ``gaits`` holds a ``GaitCfg`` or the path of a trained policy for each duck.
+    """
     cfg = cfg or RaceCfg()
     rng = np.random.default_rng(seed)
     count, track = rink.ducks, cfg.track
@@ -68,7 +72,8 @@ def race(rink, seed, cfg=None, gaits=None, racers=None, *, places=None, conditio
     conditions = conditions or [Conditions.random(rng) for _ in range(count)]
     starts = [grid(cfg, place) for place in places]
     rink.reset(starts, conditions, rng)
-    skaters, brains = [Skater(gait) for gait in gaits], []
+    home = rink.home.reshape(count, 14)
+    skaters, brains = [make_skater(gait, home[i]) for i, gait in enumerate(gaits)], []
     for skater, racer_cfg, start in zip(skaters, racer_cfgs, starts):
         skater.reset(rng.uniform(0, 2 * math.pi))
         brains.append(Racer(track, racer_cfg))
@@ -82,7 +87,6 @@ def race(rink, seed, cfg=None, gaits=None, racers=None, *, places=None, conditio
     out_time = np.full(count, np.nan)
     order = list(np.argsort(-progress))
     passes, contacts, last_touch = [], 0, {}
-    home = rink.home.reshape(count, 14)
     time = 0.
     for tick in range(int(cfg.seconds / CONTROL_DT)):
         time = tick * CONTROL_DT

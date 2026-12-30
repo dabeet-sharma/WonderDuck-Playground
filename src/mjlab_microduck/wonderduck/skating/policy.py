@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .gait import JOINTS
+from .gait import JOINTS, Skater
 
 TOP_SPEED, TOP_TURN = .9, 1.2   # What full push and full turn ask for, in m/s and rad/s.
 COMMAND_FILTER = .2             # The robot smooths its commands the same way.
@@ -38,3 +38,8 @@ class LearnedSkater:
                                       self.command, np.zeros(10)]).astype(np.float32)
         self.action = self.session.run(None, {self.input: observation[None]})[0][0].astype(float)
         return self.home + self.action
+
+
+def make_skater(gait, home):
+    """The written gait for a ``GaitCfg``, or a trained policy for the path of an ONNX file."""
+    return LearnedSkater(gait, home) if isinstance(gait, (str, Path)) else Skater(gait)

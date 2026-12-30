@@ -17,7 +17,8 @@ import time
 
 import numpy as np
 
-from .gait import GaitCfg, Skater
+from .gait import GaitCfg
+from .policy import make_skater
 from .race import RaceCfg, race
 from .racer import RacerCfg
 from .rink import CONTROL_DT, Conditions, Rink
@@ -52,7 +53,7 @@ def _start(skates=SkateCfg(), ducks=1):
 
 def drive(rink, cfg, rng, plan, on_step=None):
     """Follow ``plan``, a list of (seconds, push, turn). Returns one row per control step."""
-    skater = Skater(cfg)
+    skater = make_skater(cfg, rink.home)
     skater.reset(rng.uniform(0, 2 * math.pi))
     rink.reset([(0., 0., 0.)], [Conditions.random(rng)], rng)
     rows = []

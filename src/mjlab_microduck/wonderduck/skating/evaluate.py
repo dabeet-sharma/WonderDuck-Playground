@@ -3,6 +3,8 @@
     uv run python -m mjlab_microduck.wonderduck.skating.evaluate skate --attempts 100
     uv run python -m mjlab_microduck.wonderduck.skating.evaluate race --races 40
     uv run python -m mjlab_microduck.wonderduck.skating.evaluate pass --races 40
+
+Add ``--policy policies/skating/policy.onnx`` to test the trained policy.
 """
 
 import argparse
@@ -21,24 +23,23 @@ from .racer import RacerCfg
 from .rink import CONTROL_DT, Rink
 from .tune import drive
 
-_rink = None
+_rink, _gait = None, GaitCfg()
 STRAIGHT = [(.6, 0., 0.), (6., 1., 0.), (2., 0., 0.)]
 TURNING = [(.6, 0., 0.), (3., 1., 0.), (3., 1., 1.), (3., 1., -1.), (1., 1., 0.)]
 
 
-def _start(ducks):
-    global _rink
-    _rink = Rink(ducks)
+def _start(ducks, policy=None):
+    global _rink, _gait
+    _rink, _gait = Rink(ducks), policy or GaitCfg()
 
 
 def _skate(seed):
-    cfg = GaitCfg()
-    rows, fell = drive(_rink, cfg, np.random.default_rng(seed), STRAIGHT)
+    rows, fell = drive(_rink, _gait, np.random.default_rng(seed), STRAIGHT)
     pushing = rows[round(3.6 / CONTROL_DT):round(6.6 / CONTROL_DT)]
     result = dict(seed=seed, straight_fell=fell, metres=round(float(rows[-1, 0]), 2),
                   speed=round(float(np.linalg.norm(np.diff(pushing[:, :2], axis=0), axis=1).mean()
                                     / CONTROL_DT), 3) if len(pushing) > 100 else None)
-    rows, fell = drive(_rink, cfg, np.random.default_rng(seed + 500_000), TURNING)
+    rows, fell = drive(_rink, _gait, np.random.default_rng(seed + 500_000), TURNING)
     result["turning_fell"] = fell
     if not fell:
         steps = [round(t / CONTROL_DT) for t in (4.6, 6.6, 7.6, 9.6)]
@@ -50,7 +51,7 @@ def _skate(seed):
 
 def _race(job):
     seed, aware = job
-    return race(_rink, seed, racers=[replace(RacerCfg(), aware=on) for on in aware],
+    return race(_rink, seed, gaits=[_gait] * len(aware), racers=[replace(RacerCfg(), aware=on) for on in aware],
                 places=draw_places(seed, len(aware)))
 
 
@@ -59,7 +60,7 @@ def _pass(job):
     seed, aware = job
     slow = replace(RacerCfg(), effort=.55)
     racers = [slow, slow, slow, replace(RacerCfg(), aware=aware)]
-    return race(_rink, seed, racers=racers, places=[0, 1, 2, 3])
+    return race(_rink, seed, gaits=[_gait] * 4, racers=racers, places=[0, 1, 2, 3])
 
 
 def rate(successes, total):
@@ -104,12 +105,13 @@ def main():
     parser.add_argument("--first-seed", type=int, default=0)
     parser.add_argument("--unaware", action="store_true",
                         help="race: all ducks ignore each other. pass: the quick duck does")
+    parser.add_argument("--policy", help="a trained policy (ONNX) instead of the written gait")
     parser.add_argument("--workers", type=int, default=os.cpu_count())
     parser.add_argument("--json", type=Path, help="Write the summary and every attempt here")
     args = parser.parse_args()
     ducks = 1 if args.test == "skate" else 4
     seeds = range(args.first_seed, args.first_seed + (args.attempts if ducks == 1 else args.races))
-    with ProcessPoolExecutor(args.workers, initializer=_start, initargs=(ducks,)) as pool:
+    with ProcessPoolExecutor(args.workers, initializer=_start, initargs=(ducks, args.policy)) as pool:
         if args.test == "skate":
             results = list(pool.map(_skate, seeds))
             summary = summarize_skating(results)

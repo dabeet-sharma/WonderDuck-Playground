@@ -194,6 +194,7 @@ def main():
     parser.add_argument("--laps", type=int, default=2)
     parser.add_argument("--ducks", type=int, default=4, choices=(1, 2, 3, 4))
     parser.add_argument("--size", type=int, nargs=2, default=(1280, 720), metavar=("W", "H"))
+    parser.add_argument("--policy", help="a trained policy (ONNX) instead of the written gait")
     parser.add_argument("--stills", type=float, nargs="*", help="Only write PNGs at these times")
     args = parser.parse_args()
     width, height = args.size
@@ -203,7 +204,8 @@ def main():
         if round(info["time"] * 50) % 2 == 0:
             frames.append((poses_of(rink), info))
 
-    result = race(Rink(args.ducks), args.seed, cfg, places=draw_places(args.seed, args.ducks), on_step=record)
+    result = race(Rink(args.ducks), args.seed, cfg, [args.policy] * args.ducks if args.policy else None,
+                  places=draw_places(args.seed, args.ducks), on_step=record)
     print(result)
     stage = Stage(cfg.track, width, height)
     camera, focus, spin, reach = stage.camera, None, None, None
