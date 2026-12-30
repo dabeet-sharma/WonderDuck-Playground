@@ -1,6 +1,7 @@
 """Start stair climbing from Hiwonder's published walking policy."""
 
 import os
+from pathlib import Path
 
 import torch
 
@@ -39,9 +40,19 @@ def load_walking_actor(actor, joint_contract, path=TEACHERS / "walking.onnx"):
 
 
 class StairRunner(WonderduckOnPolicyRunner):
+    start_policy = TEACHERS / "walking.onnx"
+    start_name = "the published walking policy"
+
     def __init__(self, env, train_cfg, log_dir=None, device="cpu", **kwargs):
         super().__init__(env, train_cfg, log_dir, device, **kwargs)
         if os.environ.get(FROM_SCRATCH_ENV, "") in ("", "0"):
             # A checkpoint loaded later replaces all of this.
-            load_walking_actor(self.alg.actor, self._joint_contract())
-            print("[stairs] actor initialized from the published walking policy")
+            load_walking_actor(self.alg.actor, self._joint_contract(), self.start_policy)
+            print(f"[stairs] actor initialized from {self.start_name}")
+
+
+class StairUpDownRunner(StairRunner):
+    """Learn to walk down as well, starting from the policy that climbs."""
+
+    start_policy = Path(__file__).resolve().parents[3] / "policies/stairs/policy.onnx"
+    start_name = "the trained climbing policy"

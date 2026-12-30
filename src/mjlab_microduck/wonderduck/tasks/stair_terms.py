@@ -1,12 +1,18 @@
 """Rewards, resets and curriculum of the stair-climbing task."""
 
+from dataclasses import dataclass
+import math
+
 import torch
 from mjlab.managers.manager_base import ManagerTermBase
 from mjlab.utils.lab_api.math import quat_apply_inverse, quat_from_euler_xyz, quat_mul, yaw_quat
 
+from mjlab_microduck.tasks.mdp import VelocityCommandCommandOnly, VelocityCommandCommandOnlyCfg
+
 from .stair_terrain import FIRST_RISER_X, NUM_STEPS, PATCH_SIZE, SPAWN_X
 
 SOLE_CONTACT_TOLERANCE = .012  # site height above a tread that still counts as standing on it
+FINISH_MARGIN = .3  # distance past the last riser at which the flight counts as finished
 
 
 class StairMap:
@@ -19,6 +25,23 @@ class StairMap:
         self._depths = torch.tensor([cfg.tread_depth for cfg in columns], device=env.device)
         self._terrain = env.scene.terrain
         self._env = env
+        # True where the robot walks down the flight. Fixed per environment,
+        # so the curriculum keeps a separate step height for each direction.
+        self.descending = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
+
+    def set_descend_fraction(self, fraction):
+        ids = torch.arange(self._env.num_envs, device=self._env.device)
+        self.descending = (ids * 7919) % 1000 < round(1000 * fraction)
+
+    def progress(self, index):
+        """Treads passed in the direction of travel. index is [B] or [B, F]."""
+        down = self.descending.view(-1, *([1] * (index.ndim - 1)))
+        return torch.where(down, NUM_STEPS - index, index)
+
+    def finished(self, local_x):
+        """Past the far end of the flight, where the robot is told to stand. local_x is [B]."""
+        top = FIRST_RISER_X + (NUM_STEPS - 1) * self.tread_depth
+        return torch.where(self.descending, local_x < FIRST_RISER_X - FINISH_MARGIN, local_x > top + FINISH_MARGIN)
 
     @property
     def step_height(self):
@@ -56,11 +79,13 @@ def _feet(env, asset_cfg):
 
 # --- resets ---------------------------------------------------------------
 
-def reset_on_stairs(env, env_ids, asset_cfg, approach_prob, base_height):
+def reset_on_stairs(env, env_ids, asset_cfg, approach_prob, base_height, descend_fraction=0.):
     """Start on the approach, or standing on a random tread partway up.
 
     Partway starts give every step of the flight on-policy data; from the
     bottom alone, the upper treads are only visited once the lower are solved.
+    Descending robots start on the landing instead of the approach, and face
+    down the flight.
     """
     stairs, robot = stair_map(env), env.scene[asset_cfg.name]
     count, device = len(env_ids), env.device
@@ -68,20 +93,55 @@ def reset_on_stairs(env, env_ids, asset_cfg, approach_prob, base_height):
     def uniform(low, high):
         return torch.empty(count, device=device).uniform_(low, high)
 
+    if descend_fraction and not stairs.descending.any():
+        stairs.set_descend_fraction(descend_fraction)
+    down = stairs.descending[env_ids]
     approach = uniform(0., 1.) < approach_prob
     tread = torch.randint(1, NUM_STEPS - 1, (count,), device=device).float()
     depth, height = stairs.tread_depth[env_ids], stairs.step_height[env_ids]
-    x = torch.where(approach, uniform(-.25, .40),
+    landing = FIRST_RISER_X + (NUM_STEPS - 1) * depth + uniform(.12, .55)
+    x = torch.where(approach, torch.where(down, landing, uniform(-.25, .40)),
                     FIRST_RISER_X + (tread - .5) * depth + uniform(-.008, .008))
-    z = torch.where(approach, 0., tread * height) + base_height + uniform(0., .005)
+    level = torch.where(approach, torch.where(down, float(NUM_STEPS), 0.), tread)
+    z = level * height + base_height + uniform(0., .005)
     y = uniform(-.3, .3)
-    yaw = torch.where(approach, uniform(-.4, .4), uniform(-.12, .12))
+    yaw = torch.where(approach, uniform(-.4, .4), uniform(-.12, .12)) + math.pi * down
     state = robot.data.default_root_state[env_ids].clone()
     state[:, :3] = torch.stack((x, y, z), dim=1) + env.scene.env_origins[env_ids]
     zero = torch.zeros_like(yaw)
     state[:, 3:7] = quat_mul(state[:, 3:7], quat_from_euler_xyz(zero, zero, yaw))
     state[:, 7:] = 0.
     robot.write_root_state_to_sim(state, env_ids=env_ids)
+
+
+# --- commands ---------------------------------------------------------------
+
+class StairVelocityCommand(VelocityCommandCommandOnly):
+    """Point descending robots down the flight and stop robots that are through.
+
+    The stop teaches the policy to end a flight standing still, which is how
+    an operator would leave it at the top or the bottom.
+    """
+
+    def _update_command(self):
+        stairs = stair_map(self._env)
+        turn = math.pi * stairs.descending
+        self.heading_target += turn
+        super()._update_command()
+        self.heading_target -= turn
+        if self.cfg.stand_when_finished:
+            root = stairs.local(self.robot.data.root_link_pos_w)
+            done = stairs.finished(root[:, 0])
+            self.vel_command_b[done] = 0.
+            self.vel_command_w[done] = 0.
+
+
+@dataclass(kw_only=True)
+class StairVelocityCommandCfg(VelocityCommandCommandOnlyCfg):
+    stand_when_finished: bool = True
+
+    def build(self, env):
+        return StairVelocityCommand(self, env)
 
 
 # --- rewards --------------------------------------------------------------
@@ -110,7 +170,7 @@ class TreadGain(ManagerTermBase):
 
     @property
     def reached(self):
-        """Highest tread that both feet have stood on."""
+        """Treads that both feet have passed, counted in the direction of travel."""
         return self._best.amin(1)
 
     def reset(self, env_ids=None):
@@ -118,6 +178,7 @@ class TreadGain(ManagerTermBase):
 
     def __call__(self, env, sensor_name, asset_cfg):
         _, index, above = _feet(env, asset_cfg)
+        index = stair_map(env).progress(index)
         self._best = torch.where(self._fresh[:, None], index, self._best)
         self.start = torch.where(self._fresh, index.amin(1), self.start)
         self._fresh[:] = False
@@ -152,7 +213,8 @@ class SwingClearance(ManagerTermBase):
         sensor = env.scene[sensor_name]
         landed = sensor.compute_first_contact(dt=env.step_dt)
         contact = sensor.data.found > 0
-        target = stair_map(env).step_height[:, None] + margin
+        stairs = stair_map(env)
+        target = torch.where(stairs.descending, 0., stairs.step_height)[:, None] + margin
         peak = self._peak - self._ground
         moving = env.command_manager.get_command(command_name).norm(dim=1) > .02
         cost = ((1. - peak / target).clamp(0., 1.).square() * landed).sum(1) * moving
@@ -177,16 +239,18 @@ def body_contact(env, sensor_name):
 
 # --- privileged observations, terminations, curriculum ----------------------
 
-def stair_context(env, asset_cfg):
+def stair_context(env, asset_cfg, with_direction=False):
     """Critic only: step size and where each foot is on the staircase."""
     stairs = stair_map(env)
     feet, index, above = _feet(env, asset_cfg)
     depth = stairs.tread_depth[:, None]
     to_riser = (FIRST_RISER_X + index * depth - feet[..., 0]).clamp(-.2, .3) / .1
     root = stairs.local(env.scene[asset_cfg.name].data.root_link_pos_w)
-    return torch.nan_to_num(torch.cat((
-        stairs.step_height[:, None] / .02, depth / .1, to_riser, above.clamp(-.1, .1) / .02,
-        index / NUM_STEPS, root[:, 1:2]), dim=1), nan=0., posinf=0., neginf=0.)
+    terms = [stairs.step_height[:, None] / .02, depth / .1, to_riser, above.clamp(-.1, .1) / .02,
+             index / NUM_STEPS, root[:, 1:2]]
+    if with_direction:
+        terms += [1. - 2. * stairs.descending[:, None].float(), stairs.finished(root[:, 0])[:, None].float()]
+    return torch.nan_to_num(torch.cat(terms, dim=1), nan=0., posinf=0., neginf=0.)
 
 
 def left_the_stairs(env, asset_cfg, half_width=.85, end_margin=.35):
@@ -214,7 +278,18 @@ def stair_levels(env, env_ids, min_gain_fraction):
         if members.any() and name != "flat":
             heights = stair_map(env).step_height[members] * 1000.
             log[f"{name}/mean_step_mm"] = heights.mean()
+    down_all = stair_map(env).descending
     if graded.any():
         env.wonderduck_stair_success = success.float().sum() / graded.sum()
     log["success"] = getattr(env, "wonderduck_stair_success", levels.new_zeros(()))
+    if down_all.any():
+        stairs_only = terrain.terrain_types != names.index("flat") if "flat" in names else torch.ones_like(down_all)
+        heights = stair_map(env).step_height * 1000.
+        down = down_all[env_ids]
+        for label, members, graded_now in (("down", down_all, graded & down), ("up", ~down_all, graded & ~down)):
+            if (members & stairs_only).any():
+                log[f"{label}/mean_step_mm"] = heights[members & stairs_only].mean()
+            if graded_now.any():
+                setattr(env, f"wonderduck_stair_success_{label}", (success & graded_now).float().sum() / graded_now.sum())
+            log[f"{label}/success"] = getattr(env, f"wonderduck_stair_success_{label}", levels.new_zeros(()))
     return log
