@@ -25,16 +25,20 @@ from .wonderduck_velocity_env_cfg import make_velocity_config
 
 EPISODE_LENGTH_S = 20.
 # The walker's own objectives, in their basic form. They keep the gait while the
-# ball terms reshape it. Steering is worth half as much as in walking, so that
-# leaving the suggested path for a better touch is affordable.
+# ball terms reshape it. In the first training run they had almost their walking
+# weights, which a duck that stands still collects as well: it stopped scoring
+# within 250 rounds. So they are small here, and the ball pays the most.
 WALKING_REWARDS = ("track_linear_velocity", "track_angular_velocity", "upright", "pose",
                    "body_ang_vel", "angular_momentum", "dof_pos_limits", "action_rate_l2",
                    "foot_slip", "self_collisions", "head_pose_tracking")
-STEERING_WEIGHT = 1.
+STEERING_WEIGHT = .5
+STEERING_STD = {"track_linear_velocity": .2, "track_angular_velocity": .4}
+POSTURE_WEIGHTS = {"upright": .5, "pose": .1, "head_pose_tracking": .5}
 ACTION_RATE_WEIGHT = -.3
-PROGRESS_WEIGHT = 6.   # Per metre the ball gets closer to the goal.
-GOAL_BONUS = 10.
-WIDE_PENALTY = 5.
+PROGRESS_WEIGHT = 30.  # Per metre the ball gets closer to the goal.
+GOAL_BONUS = 30.
+WIDE_PENALTY = 15.
+ACTION_LIMIT = 6.        # Of the network's raw output, in radians from home at scale 1.
 
 
 def rolling_ball_spec():
@@ -149,8 +153,11 @@ def make_soccer_config(*, play=False):
                     "body_pose": SoccerViewCfg(attribute="ball_inputs")}
 
     cfg.rewards = {name: deepcopy(walking[name]) for name in WALKING_REWARDS}
-    cfg.rewards["track_linear_velocity"].weight = STEERING_WEIGHT
-    cfg.rewards["track_angular_velocity"].weight = STEERING_WEIGHT
+    for name, std in STEERING_STD.items():
+        cfg.rewards[name].weight = STEERING_WEIGHT
+        cfg.rewards[name].params["std"] = std
+    for name, weight in POSTURE_WEIGHTS.items():
+        cfg.rewards[name].weight = weight
     cfg.rewards["action_rate_l2"].weight = ACTION_RATE_WEIGHT
     cfg.rewards["ball_progress"] = RewardTermCfg(func=BallProgress, weight=PROGRESS_WEIGHT)
     cfg.rewards["goal"] = RewardTermCfg(func=goal_event, weight=GOAL_BONUS)
@@ -158,11 +165,11 @@ def make_soccer_config(*, play=False):
 
     cfg.metrics = {}  # The walker's metrics read its own command generator.
 
-    # A goal ends the episode as a time-out: the learner then values it as if play
-    # went on. As a plain ending it would cost the walking rewards still to come,
-    # and standing next to the ball forever would pay better than scoring.
+    # The ball crossing the line ends the episode as a time-out: the learner then
+    # values it as if play went on. As a plain ending it would cost the walking
+    # rewards still to come, and never touching the ball would pay better.
     cfg.terminations["goal"] = TerminationTermCfg(func=scored, time_out=True)
-    cfg.terminations["shot_wide"] = TerminationTermCfg(func=shot_wide, time_out=False)
+    cfg.terminations["shot_wide"] = TerminationTermCfg(func=shot_wide, time_out=True)
 
     from mjlab.envs.mdp import dr
     from mjlab.managers.scene_entity_config import SceneEntityCfg
@@ -187,7 +194,13 @@ def make_soccer_config(*, play=False):
                                       for field in fields(agent.algorithm)})
     agent.algorithm.class_name = "mjlab_microduck.wonderduck.tasks.soccer_learning:SoccerPpo"
     agent.algorithm.learning_rate = 1.e-4
+    agent.algorithm.desired_kl = .005
     agent.algorithm.entropy_coef = .002
+    agent.algorithm.gamma = .997  # Looks about 7 seconds ahead, against 2 in walking.
+    # The joint targets stop at the joint limits, so the body never feels an output
+    # beyond them. But the network sees its own last output, and without a limit
+    # that loop grew until the first training run crashed.
+    agent.clip_actions = ACTION_LIMIT
     agent.actor.distribution_cfg = dict(agent.actor.distribution_cfg, init_std=.15)
     agent.max_iterations = 3000
     agent.experiment_name = "wonderduck_soccer"
