@@ -108,6 +108,7 @@ def add_bicycle(spec, *, side_wheel_gap=None, masses=Masses(), friction=0.9, rol
     spin = 0.6 * masses.wheel * WHEEL_RADIUS**2 + masses.cranks * CRANK**2
     across = spin / 2 + masses.cranks * 0.03**2
     rear.mass, rear.inertia, rear.explicitinertial = mass, [across, spin, across], True
+    rear.ipos = [0.0, 0.0, 0.0]  # otherwise MuJoCo puts the mass at the trunk instead of the axle
     rear.add_joint(name="bike_rear_wheel", type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 1, 0],
                    damping=1e-5, frictionloss=bearing)
     _wheel(rear, "bike_rear_tire", WHEEL_RADIUS, contact)
@@ -121,6 +122,7 @@ def add_bicycle(spec, *, side_wheel_gap=None, masses=Masses(), friction=0.9, rol
         FORK_OFFSET * math.sin(HEAD_ANGLE), 0.0, FORK_OFFSET * math.cos(HEAD_ANGLE)])
     spin = 0.6 * masses.wheel * WHEEL_RADIUS**2
     front.mass, front.inertia, front.explicitinertial = masses.wheel, [spin / 2, spin, spin / 2], True
+    front.ipos = [0.0, 0.0, 0.0]
     front.add_joint(name="bike_front_wheel", type=mujoco.mjtJoint.mjJNT_HINGE, axis=[0, 1, 0],
                     damping=1e-5, frictionloss=bearing / 2)
     _wheel(front, "bike_front_tire", WHEEL_RADIUS, contact)
