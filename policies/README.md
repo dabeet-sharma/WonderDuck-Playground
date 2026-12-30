@@ -11,7 +11,8 @@ a second it takes 61 numbers (the motion sensor, the commands, the joints and
 its own last action) and returns 14 joint targets. These are the same inputs and
 outputs as Hiwonder's walking policy.
 The exceptions are on each policy's page: basketball also carries a memory from
-step to step, and long jump uses four of the command inputs for the gap.
+step to step, long jump uses four of the command inputs for the gap, and
+headstand uses three of them to follow how far it has got.
 
 The front page shows how to [watch one in simulation or put it on a
 robot](../README.md#use-a-skill). None has run on a real robot yet.
