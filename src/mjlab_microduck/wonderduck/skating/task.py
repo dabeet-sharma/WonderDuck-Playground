@@ -9,12 +9,11 @@ import numpy as np
 from ..running.fastsim import CONTROL_DT, RobotPool
 from ..running.task import small_rotation, world_down, yaw_of
 from .gait import JOINTS, Skaters
+from .policy import COMMAND_FILTER, TOP_SPEED, TOP_TURN
 from .rink import WHEEL_DRAG
 from .skates import SkateCfg, add_skates, wheel_names
 
 EPISODE = round(14 / CONTROL_DT)
-COMMAND_FILTER = .2          # The robot smooths its commands the same way.
-TOP_SPEED, TOP_TURN = .9, 1.2
 MAX_SIDEWAYS = .7            # Speed times turn rate that is asked for at most, m/s^2.
 # What the written gait reaches at full push and full turn, to translate commands for it.
 GAIT_SPEED, GAIT_TURN = .7, 1.4
@@ -54,6 +53,7 @@ class SkatingTask:
         self.count, self.push, self.tidiness, self.follow = count, push, tidiness, follow
         n = count
         self.teacher = Skaters(n, gait)
+        self.beat = None  # Finds the stroke's phase from the hips, see learn_the_beat.
         self.request, self.command = np.zeros((n, 3)), np.zeros((n, 3))
         self.action, self.before, self.taught = (np.zeros((n, 14)) for _ in range(3))
         self.joint_velocity = np.zeros((n, 14))
@@ -106,6 +106,42 @@ class SkatingTask:
         self._new_commands(ids)
         self.command[ids] = self.request[ids] * (speed > .1)[:, None]
 
+    def learn_the_beat(self, seconds=8.):
+        """Let the written gait skate, and fit how its phase shows in the hips.
+
+        A policy that skates by itself drifts away from the gait's own clock. With this,
+        the gait can say what to do next in the stroke that the policy is making.
+        """
+        self.restart(np.arange(self.count))
+        shapes, phases = [], []
+        for step in range(round(seconds / CONTROL_DT)):
+            self.observe()
+            if step * CONTROL_DT > 2.:
+                pushing = self.teacher.push > .5
+                shapes.append(self._hips()[pushing])
+                phases.append(self.teacher.phase[pushing])
+            _, fell, ended, _ = self.step(self.taught + self.rng.normal(0, .05, (self.count, 14)))
+            self.restart(np.flatnonzero(fell | ended))
+        phase, shape = np.concatenate(phases), np.concatenate(shapes)
+        self.beat = np.linalg.lstsq(shape, np.stack([np.cos(phase), np.sin(phase)], 1), rcond=None)[0]
+        found = shape @ self.beat
+        error = np.angle(np.exp(1j * (np.arctan2(found[:, 1], found[:, 0]) - phase)))
+        self.restart(np.arange(self.count))
+        return float(np.sqrt(np.mean(error**2)))
+
+    def _hips(self):
+        """Spread and toe-out of the legs, and how fast they change."""
+        q, v = self.pool.qpos[:, self.servo_q], self.pool.qvel[:, self.servo_v]
+        return np.stack([q[:, 1] - q[:, 10], q[:, 9] - q[:, 0], (v[:, 1] - v[:, 10]) / 20,
+                         (v[:, 9] - v[:, 0]) / 20, np.ones(self.count)], 1)
+
+    def follow_the_beat(self, ids):
+        """Set the written gait to the phase of the stroke that robots ``ids`` are making."""
+        found = self._hips()[ids] @ self.beat
+        clear = np.clip(np.linalg.norm(found, axis=1), 0, 1)  # Hardly moving legs say little.
+        off = np.angle(np.exp(1j * (np.arctan2(found[:, 1], found[:, 0]) - self.teacher.phase[ids])))
+        self.teacher.phase[ids] += .3 * clear * off * (self.teacher.push[ids] > .1)
+
     def _new_commands(self, ids):
         rng, n = self.rng, len(ids)
         speed = np.where(rng.uniform(size=n) < .12, 0., rng.uniform(.2, TOP_SPEED, n))
@@ -121,8 +157,9 @@ class SkatingTask:
         gyro, down = pool.qvel[:, 3:6], world_down(pool.qpos[:, 3:7])
         joints = pool.qpos[:, self.servo_q]
         velocity = pool.qvel[:, self.servo_v]
-        self.taught = self.teacher.step(gyro, down, joints, self.command[:, 0] / GAIT_SPEED,
-                                        self.command[:, 2] / GAIT_TURN) - self.home
+        taught = self.teacher.step(gyro, down, joints, self.command[:, 0] / GAIT_SPEED,
+                                   self.command[:, 2] / GAIT_TURN)
+        self.taught = np.clip(taught, *pool.limits.T) - self.home
         seen_gyro = np.where(self.late[:, None], self.gyro, gyro)
         seen_down = np.where(self.late[:, None], self.down, down)
         self.gyro, self.down = gyro.copy(), down

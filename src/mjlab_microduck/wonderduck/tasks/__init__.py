@@ -5,7 +5,7 @@ from mjlab_microduck.tasks.microduck_ground_pick_env_cfg import MicroduckGroundP
 from copy import deepcopy
 import sys
 
-from ..runner import WonderduckOnPolicyRunner
+from ..runner import PatientOnPolicyRunner, WonderduckOnPolicyRunner
 from ..kick_runner import LeftKickRunner, RightKickRunner
 from ..velocity_runner import VelocityRunner
 from ..velstand_runner import VelStandRunner
@@ -186,7 +186,7 @@ register_mjlab_task(
     env_cfg=_skating_env,
     play_env_cfg=_skating_play_env,
     rl_cfg=_skating_agent,
-    runner_cls=WonderduckOnPolicyRunner,
+    runner_cls=PatientOnPolicyRunner,
 )
 
 # Skateboard

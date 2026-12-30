@@ -89,3 +89,44 @@ class WonderduckOnPolicyRunner(MjlabOnPolicyRunner):
                 self.current_learning_iteration = saved["iter"] + 1
             self.env.reset()
         return infos
+
+
+class PatientOnPolicyRunner(WonderduckOnPolicyRunner):
+    """For a policy that starts out able: hold it still until the new critic can judge it.
+
+    An untrained critic gives random advice, which ruins a good policy within a few rounds.
+    """
+
+    critic_only = 40
+
+    def learn(self, num_learning_iterations, init_at_random_ep_len=False):
+        algorithm, update = self.alg, self.alg.update
+        ordinary = algorithm.schedule, algorithm.learning_rate
+        state = {"round": 0, "held": False}
+
+        def hold(on):
+            state["held"] = on
+            for parameter in algorithm.actor.parameters():
+                parameter.requires_grad_(not on)
+            algorithm.schedule, algorithm.learning_rate = ("fixed", 1e-3) if on else ordinary
+            for group in algorithm.optimizer.param_groups:
+                group["lr"] = algorithm.learning_rate
+
+        def patient_update():
+            # Loading a checkpoint happens after learn() is called, so look at the count here.
+            if state["round"] == 0:
+                nonlocal ordinary
+                ordinary = algorithm.schedule, algorithm.learning_rate
+                state["round"] = self.current_learning_iteration + 1
+                if state["round"] <= self.critic_only:
+                    hold(True)
+            elif state["held"] and state["round"] > self.critic_only:
+                hold(False)
+            state["round"] += 1
+            return update()
+
+        algorithm.update = patient_update
+        try:
+            super().learn(num_learning_iterations, init_at_random_ep_len)
+        finally:
+            algorithm.update = update

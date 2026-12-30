@@ -157,6 +157,7 @@ class Skaters:
     def __init__(self, count, cfg=None, dt=.02):
         self.cfg, self.dt = cfg or GaitCfg(), dt
         self.phase, self.push, self.turn = np.zeros(count), np.zeros(count), np.zeros(count)
+        self.rest_phase = None
 
     def reset(self, ids, phase):
         self.phase[ids], self.push[ids], self.turn[ids] = phase, 0., 0.
@@ -166,6 +167,8 @@ class Skaters:
         self.push += np.clip(np.clip(push, 0., 1.) - self.push, -2. * self.dt, 1. * self.dt)
         self.turn += .15 * (np.clip(turn, -1., 1.) - self.turn)
         self.phase = (self.phase + 2 * math.pi * c.frequency * self.dt) % (2 * math.pi)
+        if self.rest_phase is not None:  # Every push-off from a glide begins the same way.
+            self.phase = np.where(self.push > 0, self.phase, self.rest_phase)
         s, a = self.phase, self.push
         steer = self.turn + c.yaw_d * (self.turn * c.turn_rate - gyro[:, 2])
         pitch = np.arctan2(gravity[:, 0], -gravity[:, 2])

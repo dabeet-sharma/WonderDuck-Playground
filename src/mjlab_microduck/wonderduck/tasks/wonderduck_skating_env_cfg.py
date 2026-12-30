@@ -2,7 +2,9 @@
 
 The commands mean the same as in walking, so the race program in
 ``wonderduck.skating`` can steer the trained policy as it steers the scripted
-gait. The policy starts from scratch: walking on wheels does not transfer.
+gait. Start it from a policy that already skates, see scripts/prepare_skating_start.py:
+from scratch it would have to discover the stroke by chance. The rewards are those of
+``skating/task.py``, with which that first policy practised.
 """
 
 from copy import deepcopy
@@ -11,31 +13,34 @@ import math
 
 import torch
 from mjlab.envs.mdp import dr
-from mjlab.managers import CurriculumTermCfg, EventTermCfg, ObservationTermCfg, RewardTermCfg
+from mjlab.managers import EventTermCfg, ObservationTermCfg, RewardTermCfg
 from mjlab.managers.scene_entity_config import SceneEntityCfg
 from mjlab.sensor import ContactMatch
 from mjlab.tasks.velocity import mdp
 from mjlab.tasks.velocity.mdp import UniformVelocityCommandCfg
 
-from mjlab_microduck.tasks.mdp import randomize_bam_friction, reward_weight
+from mjlab_microduck.tasks.mdp import randomize_bam_friction
 from mjlab_microduck.tasks.microduck_velocity_env_cfg import MicroduckRlCfg, make_microduck_velocity_env_cfg
 from mjlab_microduck.tasks.symmetry import SYMMETRY_CFG
 from mjlab_microduck.wonderduck.actuator.fitted_bam import configure_calibration
 from mjlab_microduck.wonderduck.robot.resources import require_current_calibration
 from mjlab_microduck.wonderduck.robot.wonderduck_constants import (
     WONDERDUCK_HOME_BASE_HEIGHT, WONDERDUCK_WALK_ROBOT_CFG, get_wonderduck_contact_spec)
+from mjlab_microduck.wonderduck.skating.gait import JOINTS
+from mjlab_microduck.wonderduck.skating.policy import TOP_SPEED, TOP_TURN
 from mjlab_microduck.wonderduck.skating.rink import WHEEL_DRAG
 from mjlab_microduck.wonderduck.skating.skates import SkateCfg, add_skates
 from .geometry import HEAD_BODY_NAMES
 from .wonderduck_velocity_env_cfg import VelocityPpoCfg
 
-FORWARD_SPEED = (0., .8)      # m/s. 0 asks it to roll to a stop.
-TURN_RATE = (-1.2, 1.2)       # rad/s. The race program asks for at most this.
-STEPS_PER_ITERATION = 24
+FORWARD_SPEED = (0., TOP_SPEED)      # m/s. 0 asks it to roll to a stop.
+TURN_RATE = (-TOP_TURN, TOP_TURN)    # rad/s. The race program asks for at most this.
+FLAT_OUT = .25                       # Share of commands at top speed, as in a race.
 WHEELS = r"^passive_.*_wheel$"
 SERVOS = r"^(?!passive_).*"
-LEGS = r"^(?!passive_|.*neck.*|.*head.*).*"
-WALKING_ONLY = ("air_time", "foot_clearance", "foot_swing_height", "foot_slip",
+FALL_COST = 6.
+WALKING_ONLY = ("track_linear_velocity", "track_angular_velocity", "pose", "body_ang_vel", "angular_momentum",
+                "air_time", "foot_clearance", "foot_swing_height", "foot_slip",
                 "head_pose_tracking", "head_pose_bias", "body_pose_tracking")
 
 
@@ -56,16 +61,41 @@ class SkatingCommandCfg(UniformVelocityCommandCfg):
 class SkatingCommand(mdp.UniformVelocityCommand):
     def _resample_command(self, env_ids):
         super()._resample_command(env_ids)
+        flat_out = torch.rand(len(env_ids), device=self.device) < FLAT_OUT
+        self.vel_command_b[env_ids[flat_out], 0] = FORWARD_SPEED[1]
         command = self.vel_command_b[env_ids]
         limit = self.cfg.max_sideways / command[:, 0].clamp(min=.05)
         self.vel_command_b[env_ids, 2] = command[:, 2].clamp(-limit, limit)
 
 
-def forward_progress(env, command_name):
-    """Share of the commanded speed that is reached: a slope to climb from standstill."""
-    wanted = env.command_manager.get_command(command_name)[:, 0]
-    speed = env.scene["robot"].data.root_link_lin_vel_b[:, 0]
-    return (speed / wanted.clamp(min=.1)).clamp(-1., 1.) * (wanted > .1)
+class Skating:
+    """Pay for the commanded speed and turn rate, averaged over about one stroke.
+
+    A stroke takes a third of a second and the speed swings with it, so judging every
+    moment by itself would pay for holding still.
+    """
+
+    def __init__(self, cfg, env):
+        self.forward = torch.zeros(env.num_envs, device=env.device)
+        self.turning = torch.zeros(env.num_envs, device=env.device)
+        self.robot = env.scene["robot"]
+
+    def reset(self, env_ids=None):
+        env_ids = slice(None) if env_ids is None else env_ids
+        self.forward[env_ids] = self.turning[env_ids] = 0.
+
+    def __call__(self, env, command_name, smoothing=.4):
+        command = env.command_manager.get_command(command_name)
+        wanted, turn = command[:, 0], command[:, 2]
+        velocity = self.robot.data.root_link_lin_vel_b
+        share = env.step_dt / smoothing
+        self.forward += share * (velocity[:, 0] - self.forward)
+        self.turning += share * (self.robot.data.root_link_ang_vel_b[:, 2] - self.turning)
+        off, off_course = (self.forward - wanted).abs(), (self.turning - turn).abs()
+        progress = (self.forward / wanted.clamp(min=.3)).clamp(-1., 1.) * (wanted > 0)
+        return (2. * torch.exp(-(off / (.12 + .2 * wanted)).square()) + 2. * progress - 1.5 * off.clamp(max=1.5)
+                + 1.5 * torch.exp(-(off_course / .35).square()) - 1.5 * off_course.clamp(max=1.5)
+                - velocity[:, 1].abs().clamp(max=1.))
 
 
 def head_away_from_home(env, asset_cfg):
@@ -127,27 +157,27 @@ def make_skating_config(*, play=False):
         func=mdp.joint_vel_rel, scale=.02,
         params={"asset_cfg": SceneEntityCfg("robot", joint_names=(WHEELS,))})
 
-    # Rewards. Legs need room for wide strokes; everything else is about staying up.
+    # Rewards: the ones of skating/task.py.
     rewards = cfg.rewards
     for name in WALKING_ONLY:
         rewards.pop(name, None)
-    rewards["track_linear_velocity"].weight = 2.
-    rewards["track_linear_velocity"].params["std"] = .25
-    rewards["track_angular_velocity"].weight = 1.5
-    rewards["forward_progress"] = RewardTermCfg(
-        func=forward_progress, weight=1.5, params={"command_name": "twist"})
-    loose = {r".*hip_yaw.*": .5, r".*hip_roll.*": .5, r".*hip_pitch.*": .6, r".*knee.*": .6,
-             r".*ankle.*": .5}
-    rewards["pose"].params["std_walking"] = rewards["pose"].params["std_running"] = loose
-    rewards["pose"].params["asset_cfg"] = SceneEntityCfg("robot", joint_names=(LEGS,))
-    rewards["pose"].weight = .5
-    rewards["upright"].weight = 1.
-    rewards["action_rate_l2"].weight = -.05
+    rewards["skating"] = RewardTermCfg(func=Skating, weight=1., params={"command_name": "twist"})
+    rewards["alive"] = RewardTermCfg(func=mdp.is_alive, weight=1.)
+    rewards["fallen"] = RewardTermCfg(func=mdp.is_terminated, weight=-FALL_COST / cfg.sim.mujoco.timestep / cfg.decimation)
+    rewards["upright"].weight = .75
+    rewards["action_rate_l2"].weight = -.03
     if "dof_pos_limits" in rewards:
         rewards["dof_pos_limits"].params["asset_cfg"] = SceneEntityCfg("robot", joint_names=(SERVOS,))
     rewards["head_still"] = RewardTermCfg(
         func=head_away_from_home, weight=-.3, params={"asset_cfg": SceneEntityCfg(
             "robot", joint_names=(r"^(neck|head)_.*",))})
+
+    # The robot's own program stops every joint target at the joint's limits.
+    model = get_skating_spec().compile()
+    cfg.actions["joint_pos"].clip = {
+        f"^{name}$": tuple(float(limit) for limit in model.joint(name).range) for name in JOINTS}
+    # GPU memory grows with these limits.
+    cfg.sim.nconmax, cfg.sim.njmax = 48, 300
 
     # Randomization.
     events = cfg.events
@@ -173,18 +203,14 @@ def make_skating_config(*, play=False):
     cfg.metrics = {}
     cfg.curriculum = {name: term for name, term in cfg.curriculum.items()
                       if name in ("com_range", "head_com_range")}
-    cfg.curriculum["action_rate_weight"] = CurriculumTermCfg(func=reward_weight, params=dict(
-        reward_name="action_rate_l2", weight_stages=[
-            dict(step=iteration * STEPS_PER_ITERATION, weight=weight)
-            for iteration, weight in ((0, -.05), (1000, -.15), (2500, -.3))]))
-
     cfg.scene.num_envs = cfg.scene.terrain.num_envs = 1 if play else 4096
     cfg.seed = 42
 
     agent = deepcopy(MicroduckRlCfg)
     agent.algorithm = VelocityPpoCfg(**{
         item.name: getattr(agent.algorithm, item.name) for item in fields(agent.algorithm)})
-    agent.algorithm.entropy_coef = .01
+    agent.algorithm.entropy_coef = .001  # It starts from a policy that skates: keep the noise small.
+    agent.algorithm.learning_rate = 2e-4
     agent.algorithm.symmetry_cfg = deepcopy(SYMMETRY_CFG)
     agent.seed = 42
     agent.max_iterations = 6000

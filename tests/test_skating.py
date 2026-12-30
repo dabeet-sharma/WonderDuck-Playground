@@ -151,5 +151,23 @@ def test_training_task_uses_skates_and_keeps_the_policy_interface():
         pattern, = cfg.observations["actor"].terms[name].params["asset_cfg"].joint_names
         assert "passive_" in pattern
     assert "wheel_speeds" not in cfg.observations["actor"].terms
-    assert "air_time" not in cfg.rewards and cfg.rewards["forward_progress"].weight > 0
+    assert "air_time" not in cfg.rewards and cfg.rewards["skating"].weight > 0
+    assert cfg.rewards["fallen"].weight < 0 and "pose" not in cfg.rewards
+    for name in JOINTS:  # The real robot stops every target at the joint's limits.
+        assert cfg.actions["joint_pos"].clip[f"^{name}$"] == pytest.approx(tuple(model.joint(name).range))
     assert agent.experiment_name == "wonderduck_skating"
+
+
+def test_many_ducks_at_once_skate_like_one():
+    from mjlab_microduck.wonderduck.skating.gait import Skaters
+
+    one, many = Skater(GaitCfg()), Skaters(2, GaitCfg())
+    rng = np.random.default_rng(3)
+    for step in range(100):
+        gyro, gravity = rng.normal(0, .3, 3), np.array([.05, -.03, -1.])
+        joints = rng.normal(0, .2, 14)
+        push, turn = float(step > 10), .4
+        expected = one.step(gyro, gravity, joints, push, turn)
+        got = many.step(np.stack([gyro] * 2), np.stack([gravity] * 2), np.stack([joints] * 2),
+                        np.full(2, push), np.full(2, turn))
+        np.testing.assert_allclose(got, np.stack([expected] * 2), atol=1e-9)
