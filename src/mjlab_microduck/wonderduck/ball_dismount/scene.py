@@ -21,12 +21,13 @@ def add_ball(spec):
     geom = body.add_geom(name="ball_sphere", type=mujoco.mjtGeom.mjGEOM_SPHERE, size=[BALL_RADIUS, 0., 0.],
                          density=0., rgba=[.84, .40, .15, 1.], group=2)
     # An inflated ball is a shell: 2/3 m r^2.
-    body.mass, body.explicitinertial = BALL_MASS, True
+    # Without ipos the weight lands off-centre: the ball then acts like a weighted toy and no policy can stay on it.
+    body.mass, body.ipos, body.explicitinertial = BALL_MASS, [0., 0., 0.], True
     body.inertia = [2. / 3. * BALL_MASS * BALL_RADIUS**2] * 3
     geom.friction = list(BALL_FRICTION)
     geom.priority = 2  # As in training: the ball's grip decides its contacts.
     geom.condim = 4
-    geom.contype = geom.conaffinity = 3
+    geom.contype = geom.conaffinity = 1
     for key in spec.keys:
         key.qpos = [*key.qpos, 0., 0., BALL_RADIUS, 1., 0., 0., 0.]
 
