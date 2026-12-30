@@ -1,6 +1,7 @@
 """Check a trained headstand in a second simulator, one random robot at a time.
 
     uv run python experiments/headstand/replay_check.py --out result.json
+    uv run python experiments/headstand/replay_check.py --tests "come down" topple --out down.json
     MUJOCO_GL=egl uv run python experiments/headstand/replay_check.py --video headstand.mp4
 
 Training and `evaluate.py` run on the GPU simulator. This uses the repository's
@@ -10,6 +11,11 @@ the same three numbers the robot's own program would feed it. Each trial has
 its own battery voltage, motor delay, floor grip, weight and starting tilt.
 A trial counts as held if the duck is on its head alone, close to upside down,
 at every check from 2 seconds after the start to the end.
+
+The "come down" test holds the headstand for 4 to 7 seconds, hands over to the
+come-down policy for a second and a half, and then to the standing policy. It
+counts as stood up if the duck stands still on its feet 4 seconds after the
+hand-over. "topple" is the same without the come-down policy, for comparison.
 """
 
 import argparse
@@ -26,7 +32,7 @@ import torch
 
 from mjlab_microduck.wonderduck.flip.evaluate import SUBSTEPS, floor_forces, load, randomize
 from mjlab_microduck.wonderduck.headstand_pose import HEAD_GEOMS
-from mjlab_microduck.wonderduck.infer_velocity import CONTROL_DT
+from mjlab_microduck.wonderduck.infer_velocity import CONTROL_DT, load_session
 from mjlab_microduck.wonderduck.robot.resources import VISUAL_SCENE_XML
 from mjlab_microduck.wonderduck.running.video import coarsen
 from mjlab_microduck.wonderduck.tasks.headstand_terms import (
@@ -35,7 +41,10 @@ from mjlab_microduck.wonderduck.tasks.headstand_terms import (
 
 POLICY = Path(__file__).resolve().parents[2] / "policies/headstand/policy.onnx"
 FIRST_SEED = 800000
+DOWN = POLICY.with_name("down.onnx")
 TESTS = ("headstand", "weak battery", "slippery floor", "shoved")
+DOWN_TESTS = ("come down", "topple", "come down, weak battery", "come down, slippery floor")
+DOWN_STEPS = round(1.5 / CONTROL_DT)
 START = 1.0  # Seconds of standing before the headstand begins.
 
 
@@ -94,7 +103,60 @@ def run(policy, test, seed, *, seconds=20.0, record=None):
         hardest_knock_n=round(float(force), 1), moved_m=round(float(np.hypot(*data.qpos[root:root + 2])), 3))
 
 
+def come_down(policy, test, seed, *, down=None, record=None):
+    """Hold the headstand, come down and stand up. Returns what happened."""
+    rng = np.random.default_rng(seed)
+    sim = load(policy)
+    if not hasattr(sim, "down"):
+        sim.down = load_session(down or DOWN)
+    kind = test.split(", ")[-1]
+    grip = 0.4 if kind == "slippery floor" else rng.uniform(0.4, 1.3)
+    randomize(sim, kind if kind in ("weak battery", "slippery floor") else "flip", rng, body_grip=grip)
+    data, root, trunk = sim.data, sim.root_qpos, sim.trunk
+    settled = np.array([RUNTIME_SETTLED_TARGETS[name] for name in sim.adapter.joint_names], np.float32)
+    phase, twist = HeadstandPhase.create(1, "cpu"), np.zeros(3, np.float32)
+    sim.task_twist = lambda: twist
+    begin = round((START + rng.uniform(-0.3, 0.3)) / CONTROL_DT)
+    off = begin + round(rng.uniform(4.0, 7.0) / CONTROL_DT)
+    skill = DOWN_STEPS if test.startswith("come down") else 0
+    was_up, knock, feet_at, body_time = False, 0.0, None, 0.0
+    for step in range(off + round(4.0 / CONTROL_DT)):
+        if step == begin:
+            sim.last_action[:] = settled - sim.adapter.policy_reference
+        holding = begin <= step < off
+        sim.session = (sim.flipping if holding else sim.down if off <= step < off + skill else sim.standing)
+        sim.clip_targets = True
+        twist[:] = 0
+        if holding:
+            gravity = -data.xmat[trunk].reshape(3, 3)[2]
+            phase.update(torch.tensor(gravity[None], dtype=torch.float32))
+            twist[:] = phase.command()[0].numpy()
+            was_up = gravity[2] >= COMPLETION_ALIGNMENT
+        sim.control_step()
+        for _ in range(SUBSTEPS):
+            sim.physics_step()
+            if step >= off:
+                feet, rest, _ = floor_forces(sim)
+                knock = max(knock, rest)
+                body_time += 0.005 * (rest > 0)
+                if feet_at is None and feet > 0 and rest == 0 and data.xmat[trunk][8] > 0.95:
+                    feet_at = round((step - off) * CONTROL_DT, 2)
+        if record is not None:
+            record.append(data.qpos.copy())
+    standing = bool(data.xmat[trunk][8] > 0.95 and np.linalg.norm(data.qvel[:6]) < 0.5 and data.qpos[root + 2] > 0.09)
+    return dict(seed=seed, was_on_head=bool(was_up), stood_up=standing, seconds_to_feet=feet_at,
+                hardest_knock_n=round(float(knock), 1), seconds_on_the_floor=round(body_time, 2))
+
+
 def summarize(trials):
+    if "stood_up" in trials[0]:
+        tried = [t for t in trials if t["was_on_head"]]
+        times = [t["seconds_to_feet"] for t in tried if t["seconds_to_feet"] is not None]
+        knocks = [t["hardest_knock_n"] for t in tried]
+        return dict(trials=len(tried), stood_up=sum(t["stood_up"] for t in tried),
+                    median_seconds_to_feet=round(float(np.median(times)), 2) if times else None,
+                    median_knock_n=round(float(np.median(knocks)), 1), hardest_knock_n=max(knocks),
+                    knocks_over_30_n=sum(k > 30 for k in knocks))
     reach = [t["seconds_to_reach"] for t in trials if t["reached"]]
     return dict(trials=len(trials), reached=len(reach), held=sum(t["held"] for t in trials),
                 on_head_at_end=sum(t["on_head_at_end"] for t in trials),
@@ -103,9 +165,12 @@ def summarize(trials):
                 hardest_knock_n=max(t["hardest_knock_n"] for t in trials))
 
 
-def film(policy, seed, path, seconds, size=(960, 640)):
+def film(policy, seed, path, seconds, size=(960, 640), down=None):
     motion = []
-    print(run(policy, "shoved", seed, seconds=seconds, record=motion))
+    if down:
+        print(come_down(policy, "come down", seed, down=down, record=motion))
+    else:
+        print(run(policy, "shoved", seed, seconds=seconds, record=motion))
     width, height = size
     spec = mujoco.MjSpec.from_file(str(VISUAL_SCENE_XML))
     spec.visual.global_.offwidth, spec.visual.global_.offheight = width, height
@@ -134,27 +199,31 @@ def film(policy, seed, path, seconds, size=(960, 640)):
 
 
 def _job(job):
-    return run(*job)
+    policy, test, seed, down = job
+    return come_down(policy, test, seed, down=down) if test in DOWN_TESTS else run(policy, test, seed)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--policy", type=Path, default=POLICY)
-    parser.add_argument("--tests", nargs="+", choices=TESTS, default=TESTS)
+    parser.add_argument("--tests", nargs="+", choices=TESTS + DOWN_TESTS, default=TESTS)
     parser.add_argument("--trials", type=int, default=100)
     parser.add_argument("--seed", type=int, default=FIRST_SEED)
     parser.add_argument("--seconds", type=float, default=20.0)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--video", type=Path, help="film one shoved trial instead of testing")
+    parser.add_argument("--down", type=Path, default=DOWN, help="the come-down policy")
+    parser.add_argument("--video", type=Path, help="film one trial instead of testing: shoved, or coming down "
+                        "if a come-down test is named")
     args = parser.parse_args()
     if args.video:
-        return film(args.policy, args.seed, args.video, min(args.seconds, 12.0))
+        down = args.down if set(args.tests) & set(DOWN_TESTS) else None
+        return film(args.policy, args.seed, args.video, min(args.seconds, 12.0), down=down)
     report = {}
     load(args.policy)  # Load once and fork, so that the workers share the model.
     with ProcessPoolExecutor(args.workers, mp_context=get_context("fork")) as pool:
         for test in args.tests:
-            trials = list(pool.map(_job, [(args.policy, test, args.seed + i) for i in range(args.trials)]))
+            trials = list(pool.map(_job, [(args.policy, test, args.seed + i, args.down) for i in range(args.trials)]))
             report[test] = dict(summary=summarize(trials), trials=trials)
             print(f"{test:15s}", summarize(trials), flush=True)
     if args.out:

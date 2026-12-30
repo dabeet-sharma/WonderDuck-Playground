@@ -1,4 +1,9 @@
-# Headstand policy
+# Headstand policies
+
+`policy.onnx` gets the duck onto its head and holds it. `down.onnx` brings it back
+down.
+
+## Getting up and holding
 
 | | |
 | --- | --- |
@@ -12,11 +17,30 @@
 | Real robot | Not tried yet |
 
 It fits the headstand slot that is already in Hiwonder's robot program, and
-holds the headstand until it is switched away. It does not come back down by
-itself. The robot's fall protection is paused while it runs, and the head takes
+holds the headstand until it is switched away. To come down, switch to
+`down.onnx`. The robot's fall protection is paused while it runs, and the head takes
 a knock of about 35 to 50 N, so first tries need a soft mat and a hand ready to
 catch it.
 
 Chosen from three checkpoints on seeds 1000 to 1099 in the second simulator,
 which are not part of the score. Later checkpoints scored a little higher in the
 training simulator but sometimes tipped over onto their back in the second one.
+
+## Coming down
+
+| | |
+| --- | --- |
+| Date | December 30, 2026 |
+| Trained from | the commit that adds this file; see the [write-up](../../experiments/headstand/README.md#coming-back-down) for the commands |
+| Starting weights | None, learned from scratch |
+| Hardware | 4-core cloud processor, no graphics card |
+| Training | 55 minutes, 897 updates, 22 million robot steps |
+| Score | 100 of 100 came down and ended standing, with a hardest knock of 16 N in the middle trial and 23 N at worst; the same with a weak battery and on a slippery floor |
+| Trials | 100 per test, seeds 800000 to 800099, in simulation |
+| Real robot | Not tried yet |
+
+Run it for 1.5 seconds with all commands at zero, straight after the headstand
+policy, then switch to Hiwonder's standing policy. It lowers the duck onto its
+back and tucks the legs in; the standing policy gets it up. Without it, the
+duck topples with a knock of about 39 N, and up to 72 N. Whether the robot's own
+program can chain the three policies like this is untested.

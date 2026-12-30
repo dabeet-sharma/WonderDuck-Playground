@@ -1,14 +1,14 @@
 # Headstand
 
-The goal is for the WonderDuck to tip forward from standing, stop on the flat
-top of its head with both legs up, and stay balanced there.
+The WonderDuck tips forward from standing, stops on the flat top of its head
+with both legs up, stays balanced there, and comes back down onto its feet when
+told to.
 
 **Status:** trained, in simulation only. Nothing here has run on a real robot.
 
-![The WonderDuck tipping onto its head and staying there](../../media/skills/headstand.gif)
+![The WonderDuck tipping onto its head, holding it, and coming back down onto its feet](../../media/skills/headstand.gif)
 
-[Video](media/headstand.mp4): one trial from the check below, with a shove
-after a few seconds.
+[Video](media/headstand.mp4): one trial from the come-down check below.
 
 ## Results
 
@@ -40,7 +40,42 @@ seven, and update 7,500 in one in fourteen. Update 5,000 never did, so that is
 the one released. The comparison used seeds 1000 to 1099, which are not part of
 the score.
 
-Not covered: coming back down, a real floor, and the real robot's head shell.
+## Coming back down
+
+A second, small policy takes the duck off its head. It lowers the duck onto its
+back, tucks the legs in, and after a second and a half hands over to Hiwonder's
+standing policy, which gets it onto its feet.
+
+| Test, 100 random robots each | Stood up | On its feet after | Hardest knock, median | Hardest knock, worst |
+| --- | ---: | ---: | ---: | ---: |
+| Come down | 100 | 2.0 s | 16 N | 23 N |
+| Come down, weak battery (6.6 V) | 100 | 2.0 s | 15 N | 20 N |
+| Come down, slippery floor (grip 0.4) | 100 | 2.0 s | 18 N | 23 N |
+| For comparison: just switching to the standing policy | 100 | 1.0 s | 39 N | 72 N |
+
+Without it the duck still ends up standing, but it topples first. With it, no
+trial had a knock over 30 N, against 85 of 100 without. For scale, the head
+carries about 8 N in a quiet headstand. These are from `replay_check.py` too, on
+seeds 800000 to 800099, after 4 to 7 seconds on the head; all trials are in
+[`eval/come_down.json`](eval/come_down.json).
+
+It was trained on a processor in 55 minutes, with the three policies taking
+turns as they do on the robot:
+
+```bash
+uv run python experiments/headstand/record_hold_states.py   # moments of the headstand to start from
+uv run python -m mjlab_microduck.wonderduck.headstand_down.train runs/down --minutes 55
+uv run python experiments/headstand/replay_check.py --down runs/down/model_XXXXX.onnx \
+  --tests "come down" topple --seed 1000
+```
+
+The come-down is paid for how soon the duck stands again and charged for the
+hardest knock on the way. The last of four checkpoints did best on seeds 1000 to
+1099, which are not part of the score.
+
+Not covered: a real floor, the real robot's head shell, and whether the robot's
+own program can switch between the three policies like this. The duck comes
+down onto its back, not straight onto its feet.
 
 ## Before training: can it balance on its head?
 
