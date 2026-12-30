@@ -1,0 +1,37 @@
+{
+  "checkpoint": "model_0.pt",
+  "sha256": "46b4094a1545d8c74872c4a817893dbb842fc2e5a40fa1ef7db2d5395055ec8b",
+  "simulation": true,
+  "seed": 1000,
+  "trials": 1024,
+  "horizon_s": 60.0,
+  "actor_sees_ball": false,
+  "command_scale": 1.0,
+  "pushes": true,
+  "survived": {
+    "1s": 1024,
+    "2s": 1024,
+    "5s": 1023,
+    "10s": 1019,
+    "20s": 1009,
+    "30s": 999,
+    "60s": 985
+  },
+  "first_fall_s": {
+    "mean": 58.74732208251953,
+    "median": 60.0,
+    "note": "trials still up count as the full horizon"
+  },
+  "mean_while_up": {
+    "forward_error_m_s": 0.0772918313741684,
+    "sideways_error_m_s": 0.08588019758462906,
+    "turn_error_rad_s": 1.2697975635528564,
+    "tilt_rad": 0.0505807138979435,
+    "offset_m": 0.009073770605027676
+  },
+  "share_of_command_followed": {
+    "forward": 0.07721260190010071,
+    "sideways": 0.07541833072900772,
+    "turn": 0.08764777332544327
+  }
+}
