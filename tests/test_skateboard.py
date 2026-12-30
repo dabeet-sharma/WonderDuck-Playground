@@ -25,6 +25,8 @@ def simulation():
 def test_board_has_its_stated_mass_and_size():
     model = terms.skateboard_spec().compile()
     assert model.body_subtreemass[1] == pytest.approx(board.MASS)
+    # Every part's mass sits in its middle, not somewhere beside it.
+    assert np.abs(model.body_ipos).max() == 0.
     lowest = min(model.geom(f"{end}_{side}_wheel").size[0]
                  for end in ("front", "rear") for side in ("left", "right"))
     assert lowest == pytest.approx(board.WHEEL_RADIUS)

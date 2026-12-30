@@ -35,6 +35,7 @@ def _weigh(body, mass, x, y, z):
     The robot's file turns off inertia from shapes, so it has to be explicit.
     """
     body.mass, body.explicitinertial = mass, True
+    body.ipos = [0., 0., 0.]  # Otherwise MuJoCo puts the mass off by the body's own position.
     body.inertia = [mass * (y * y + z * z) / 12, mass * (x * x + z * z) / 12, mass * (x * x + y * y) / 12]
 
 

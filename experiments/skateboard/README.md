@@ -18,23 +18,27 @@ here has run on a real robot. The board has a
 
 | Ride | Stayed up all 10 s | Median distance |
 | --- | ---: | ---: |
-| Pushed off at 0.6 m/s, home pose held stiff | 0 | 0.66 m |
-| Pushed off at 0.6 m/s, straight on | 82 | 1.29 m |
-| Pushed off at 0.6 m/s, carving | 70 | 1.28 m |
-| 1 degree slope, home pose held stiff | 1 | 1.01 m |
-| 1 degree slope, straight on | 92 | 5.49 m |
-| 1 degree slope, carving | 89 | 5.38 m |
+| Pushed off at 0.6 m/s, home pose held stiff | 0 | 0.61 m |
+| Pushed off at 0.6 m/s, straight on | 66 | 1.23 m |
+| Pushed off at 0.6 m/s, carving | 38 | 1.10 m |
+| 1 degree slope, home pose held stiff | 0 | 0.79 m |
+| 1 degree slope, straight on | 71 | 4.10 m |
+| 1 degree slope, carving | 63 | 4.08 m |
 
 Every trial gets a different robot (mass, friction, supply voltage, command
 delay), board (truck stiffness, rolling resistance), sensor error and starting
 pose. All slope rides also start at 0.6 m/s.
+
+These numbers replace better ones published until December 30, 2026. The simulated
+board had its weight in the wrong places then: the deck's 30 mm too high and each
+wheel's 24 mm outside its axle.
 
 - On a level floor the board rolls to a stop after a metre or so. The trial goes
   on, and the duck has to keep standing on the parked board. The rider does not
   know that it has stopped and keeps leaning to steer, which is why carving does
   worse there.
 - Steering is loose. The requested heading swings 23 degrees to each side every
-  6 seconds, and the board typically misses it by 27 degrees on the slope,
+  6 seconds, and the board typically misses it by 23 degrees on the slope,
   because it reacts late and drifts to one side. It turns the way it is told but
   does not follow a line. The numbers are in [`eval/rider.json`](eval/rider.json).
 
