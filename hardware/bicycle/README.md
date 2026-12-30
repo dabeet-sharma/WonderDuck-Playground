@@ -77,7 +77,8 @@ are drawn 9.9 mm wide for 10 mm bearings, so print one crank first and sand it u
 7. Line the helmet with foam. Put it on the duck with its ears level with the head joint and fasten the cord under the
    chin.
 8. Sit the duck on the saddle, robot off. Guide the pegs into the ears, strap the body, then strap each foot with its toes
-   forward and its middle over the pedal's bolt.
+   forward and its middle over the pedal's bolt. To get it on and off later, see
+   [the experiment](../../experiments/bicycle/README.md#getting-on-and-off).
 9. Turn the rear wheel slowly by hand for a full turn, and steer fully both ways. If anything touches or pulls, stop there.
 
 ## What was checked, and how
@@ -91,7 +92,7 @@ Everything here comes from calculation or simulation.
 
   | Load | Part | Safety factor |
   |---|---|---|
-  | 25 N on one pedal (simulated riding peaks at 17 N, a jammed wheel at 41 N) | crank | 2.7 |
+  | 25 N on one pedal (simulated riding peaks at 22 N while starting, a jammed wheel at 27 N) | crank | 2.7 |
   | Head servo at full force against a stuck wheel | handlebars | 2.7 |
   | 30 N up and 15 N sideways on one side wheel | side-wheel bar | 2.1 |
   | Riding into a wall, 40 N | fork | 1.6 |

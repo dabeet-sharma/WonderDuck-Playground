@@ -26,8 +26,8 @@ PARTS = Path(__file__).resolve().parents[4] / "hardware/bicycle/print"
 FPS = 25
 SIZE = (1280, 720)
 YELLOW, BLUE, BLACK, GREY = (0.91, 0.66, 0, 1), (0.12, 0.31, 0.55, 1), (0.1, 0.1, 0.11, 1), (0.79, 0.8, 0.82, 1)
-SHOVES = {12.0: 0.2, 14.5: -0.2}  # time: sideways speed
-STOP, SECONDS = 17.0, 19.0
+SHOVES = {14.5: 0.2, 17.0: -0.2}  # time: sideways speed
+START, STOP, SECONDS = 1.6, 19.0, 22.0
 
 
 def about_y(angle):
@@ -136,15 +136,15 @@ class Display:
 
 
 def perform(seconds=SECONDS):
-    """Start from a standstill, turn left and right, take two shoves, and stop."""
+    """Wait with level pedals, ride off, turn left and right, take two shoves, stop, and stand still."""
     simulation = BicycleSimulation(side_wheel_gap=RIDE)
     simulation.reset(randomize=False, speed=0.0, phase=0.6)
     frames, look, model, data = [], np.zeros(2), simulation.model, simulation.data
     names = [model.joint(i).name for i in range(model.njnt)]
     for step in range(round(seconds / CONTROL_DT)):
         time = step * CONTROL_DT
-        turn = 0.5 if 3.5 <= time < 7 else -0.5 if 7 <= time < 11 else 0.0
-        simulation.command[:] = 0.5 if 0.8 <= time < STOP else 0.0, 0.0, turn
+        turn = 0.8 if 4 <= time < 8.5 else -0.8 if 8.5 <= time < 13 else 0.0
+        simulation.command[:] = 0.5 if START <= time < STOP else 0.0, 0.0, turn
         shove = next((np.sign(v) for t, v in SHOVES.items() if t <= time < t + 0.5), 0)
         for start, speed in SHOVES.items():
             if step == round((start + 0.25) / CONTROL_DT):
@@ -155,8 +155,9 @@ def perform(seconds=SECONDS):
             raise RuntimeError(f"The bicycle fell over after {time:.1f} s")
         if step % round(1 / CONTROL_DT / FPS) == 0:
             look += 0.10 * (data.xpos[simulation.trunk][:2] - look)
-            caption = ("Starting from a standstill" if time < 3.5 else "Steering with its head" if time < 11 else
-                       "Shoved from the side" if time < STOP else "Stopping")
+            caption = ("Waiting with level pedals" if time < START else "Riding off" if time < 4 else
+                       "Steering with its head" if time < 13.5 else "Shoved from the side" if time < STOP else
+                       "Stopping, and standing still")
             frames.append({"joints": {n: data.joint(n).qpos.copy() for n in names}, "look": look.copy(),
                            "view": (0.74, 125.0 + 4.0 * time, -10.0), "shove": shove, "caption": caption})
     return frames

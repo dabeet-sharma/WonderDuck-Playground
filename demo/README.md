@@ -58,11 +58,12 @@ The other skills, also on 2026-12-27. Distance between the duck here and in the 
 | | after 1 s | after 5 s |
 |---|---|---|
 | Swing | 0.2 cm | 1.3 cm |
-| Bicycle | 0.1 cm | 3.7 cm |
+| Bicycle | 0.1 cm | 0.2 cm |
 | Skateboard | 0.4 cm | 3.1 cm |
 | Roller skates | 0.0 cm | 2.2 cm |
 
-They drift further apart later, the bicycle most (1.5 m after 20 s of riding and turning), but no duck fell in either version.
+They drift further apart later, but no duck fell in either version. The bicycle was compared again on 2026-12-30, after its
+program changed, and stayed within 0.6 cm for 20 s.
 In the browser code alone, the front flip and the cartwheel landed 40 of 40 times and running stayed up in 59 of 60 runs.
 The other skaters use exact positions instead of their cameras.
 
