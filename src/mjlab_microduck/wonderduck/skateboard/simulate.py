@@ -75,10 +75,11 @@ class SkateSimulation:
         self.trucks = [j for j in range(model.njnt) if model.joint(j).name.endswith("_steer")]
         self.lag = 4
 
-    def reset(self, *, rng=None, pose=None, speed=0., slope=0.):
+    def reset(self, *, rng=None, pose=None, speed=0., slope=0., beside=None):
         """Stand on the deck, already rolling at ``speed``, on a floor that falls by ``slope`` radians.
 
-        ``rng`` varies the robot, the board and how the duck was put on it.
+        ``rng`` varies the robot, the board and how the duck was put on it. With ``beside``
+        the duck stands on the floor instead, that many metres behind the middle of the board.
         """
         model, data = self.model, self.data
         model.opt.gravity[:] = 9.81 * math.sin(slope), 0., -9.81 * math.cos(slope)
@@ -116,6 +117,10 @@ class SkateSimulation:
         data.qpos[1] -= middle[1] - offset[1]
         data.qpos[0] -= middle[0] - offset[0]
         data.qpos[2] -= min(s[:, 2].min() for s in soles) - DECK_TOP - .0005
+        if beside is not None:
+            data.qpos[1] = beside + (rng.uniform(-.01, .01) if rng is not None else 0.)
+            data.qpos[0] = rng.uniform(-.01, .01) if rng is not None else 0.
+            data.qpos[2] -= DECK_TOP
         data.qvel[0] = data.qvel[self.board_v] = speed
         data.qvel[self.wheels] = speed / WHEEL_RADIUS
         mujoco.mj_forward(model, data)

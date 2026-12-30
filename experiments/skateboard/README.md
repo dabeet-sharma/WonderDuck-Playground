@@ -4,8 +4,9 @@ The WonderDuck rides a small skateboard. It stands sideways with its left foot
 in front, balances, and steers by leaning, as a person does.
 
 **Status:** once the board is rolling, balancing and steering work in
-simulation. The duck cannot get itself going yet: pushing off the floor needs a
-trained policy, and the training task for that is ready but not trained. Nothing
+simulation. The duck cannot yet get on, push off, brake or step off by itself. The
+training for that is ready, and a short practice shows that getting on and off can
+be learned, but only while a simulated hand steadies the duck. Nothing
 here has run on a real robot. The board has a
 [printable design](../../hardware/skateboard/README.md) but has not been built.
 
@@ -75,37 +76,58 @@ uv run python -m mjlab_microduck.wonderduck.skateboard.evaluate \
 MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.skateboard.video ride.mp4
 ```
 
-## Train a policy that can push off
+## Train a whole session
 
-This needs an NVIDIA GPU. Run the short check first.
+One policy learns everything: stand beside the board, get on, push off, ride,
+brake, step off and stand still on the floor.
 
 ```bash
 # Short check on a CPU
 uv run train Mjlab-Skateboard-Flat-Wonderduck \
   --env.scene.num-envs 8 --agent.max-iterations 2 --gpu-ids None
 
-# Full training
-uv run train Mjlab-Skateboard-Flat-Wonderduck --env.scene.num-envs 4096
+# Full training on an NVIDIA GPU, then the tests that pick a checkpoint
+bash experiments/skateboard/train_and_test.sh skateboard-results
 ```
 
-The 6,000 iterations it runs by default are a starting guess, not a measured
-requirement.
+- **The clock:** the robot cannot measure where the board is. It starts 85 mm
+  behind the middle of the board, give or take 10 mm, and then goes by the
+  seconds since "get on" and "get off". [`session.py`](../../src/mjlab_microduck/wonderduck/skateboard/session.py)
+  turns these, the speed (0.15 to 0.4 m/s, to either side) and the turn rate
+  into the policy's inputs.
+- **What the policy sees:** the same 61 values as the walking policy, with the
+  clock in the unused head and body commands. It never sees the board.
+- **Starting point:** `start.npz`, the stair policy after about an hour of
+  practice on a processor with `skateboard/train.py`. The deck is lower than the
+  stairs that policy climbs.
+- **Helping hand:** at first a simulated hand keeps the duck upright and the board
+  still and level while the duck gets on or off. It fades out once most sessions
+  go well, and there is none during the ride.
+- **Starts:** beside the board, halfway onto it (`getting_on.npz`), riding, and
+  just before stepping off.
 
-- **Goal:** follow a requested speed of up to 0.5 m/s, to either side, and a
-  requested turn rate. The command has the same form as walking sideways.
-- **Starts:** about a third at rest, the others already rolling. Those at rest
-  can only follow the command by getting the board going.
-- **What the policy sees:** the same 61 values as the walking policy. It never
-  sees the board's speed. Only the critic, which helps during training, does.
-- **Reward:** the requested speed and turn, staying over the board, feet on their
-  places, looking ahead, and small, smooth movements. Taking one foot off to push
-  costs a little, so it has to pay for itself in speed.
+Watch `Metrics/twist/help`, which has to reach 0, and `got_on` and `whole`, the
+shares of sessions that get on and that end well. If `Episode_Reward/push` stays
+flat, the duck is standing still on the board.
 
-Watch `Episode_Reward/ride_speed`. If it stays level, the duck is probably
-standing still on the board.
+### Tests
+
+[`sessions.py`](../../src/mjlab_microduck/wonderduck/skateboard/sessions.py) runs
+whole sessions in a second simulator, without the hand: ordinary ones, with a weak
+battery, on a slippery floor, with shoves, and at top speed. Only a session without
+a fall that ends standing still on the floor counts as safe.
+
+The starting point is not usable by itself:
+
+| 60 or 120 ordinary sessions | Safe |
+| --- | ---: |
+| Without the helping hand, seeds 600000 to 600059 | 0 of 60 |
+| With the hand at full strength, seeds 605000 to 605119 | 37 of 120 |
+
+It hardly pushes yet: the board stays almost still during the ride.
 
 ## Before trying it on the robot
 
 - Start with a person walking beside it, a soft floor and no slope.
 - The rider has not been connected to the robot's software yet.
-- It cannot step off, brake or get back on.
+- It cannot get on, brake or step off yet. A person has to do that.

@@ -191,6 +191,7 @@ register_mjlab_task(
 
 # Skateboard
 from .wonderduck_skateboard_env_cfg import make_skateboard_config
+from ..skateboard_runner import SkateboardRunner
 
 _skateboard_env, _skateboard_agent = make_skateboard_config()
 _skateboard_play_env, _ = make_skateboard_config(play=True)
@@ -199,7 +200,7 @@ register_mjlab_task(
     env_cfg=_skateboard_env,
     play_env_cfg=_skateboard_play_env,
     rl_cfg=_skateboard_agent,
-    runner_cls=WonderduckOnPolicyRunner,
+    runner_cls=SkateboardRunner,
 )
 
 # Swing

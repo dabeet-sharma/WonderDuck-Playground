@@ -1,10 +1,14 @@
-"""Ride a skateboard at a requested speed and turn rate, standing sideways."""
+"""A whole skateboard session: get on, push off, ride, brake, step off and stand.
+
+Start it from the stair policy, see ``skateboard_runner.py``: it already climbs a step
+as high as the deck.
+"""
 
 from copy import deepcopy
 from dataclasses import fields, replace
 
 from mjlab.entity import EntityCfg
-from mjlab.envs.mdp import dr
+from mjlab.envs.mdp import dr, is_terminated
 from mjlab.managers import EventTermCfg, ObservationTermCfg, RewardTermCfg, SceneEntityCfg, TerminationTermCfg
 from mjlab.sensor import ContactMatch
 
@@ -15,12 +19,13 @@ from mjlab_microduck.wonderduck.actuator.fitted_bam import configure_calibration
 from mjlab_microduck.wonderduck.robot.resources import require_current_calibration
 from mjlab_microduck.wonderduck.robot.wonderduck_constants import (
     WONDERDUCK_HOME_BASE_HEIGHT, make_wonderduck_contact_robot_cfg)
+from mjlab_microduck.wonderduck.skateboard import session
 from . import skateboard_terms as terms
 from .geometry import HEAD_BODY_NAMES
 from .wonderduck_velocity_env_cfg import VelocityPpoCfg
 
-EPISODE_S = 12.
-COMMAND_RANGES = dict(lin_vel_x=(0., 0.), lin_vel_y=(-.5, .5), ang_vel_z=(-.4, .4))
+RIDE_S = (4., 8.)
+STEPS_PER_ITERATION = 24
 STANCE = .0425         # Half the distance between the feet in the home pose.
 FOOT_FORWARD = -.0018  # Middle of the soles, ahead of the trunk's origin.
 LOOK_ANGLE = 1.2
@@ -41,28 +46,30 @@ def make_skateboard_config(*, play=False):
     robot.articulation = replace(robot.articulation, actuators=(actuator,))
     cfg.scene.entities = {"robot": robot, "board": EntityCfg(spec_fn=terms.skateboard_spec)}
     configure_calibration(cfg, parameters, "official")
-    cfg.sim.nconmax = max(cfg.sim.nconmax or 0, 200)
+    # GPU memory grows with these limits: 200 contacts for each robot do not fit in 12 GB.
+    cfg.sim.nconmax, cfg.sim.njmax = 48, 300
+    # The robot's own program stops every joint target at the joint's limits.
+    spec = robot.spec_fn()
+    cfg.actions["joint_pos"].clip = {
+        f"^{name}$": tuple(float(limit) for limit in spec.joint(name).range) for name in robot.init_state.joint_pos}
     # With the default friction model, a parked board slowly creeps on its wheels.
     cfg.sim.mujoco.cone, cfg.sim.mujoco.impratio = "elliptic", 10.
-    cfg.episode_length_s = EPISODE_S
+    cfg.episode_length_s = session.length(RIDE_S[1]) + 1.
     cfg.viewer.distance = 1.2
     for sensor in cfg.scene.sensors:
         if sensor.name == "feet_ground_contact":
             sensor.secondary = ContactMatch(mode="body", pattern="skateboard", entity="board")
 
     # Commands and observations.
-    twist = cfg.commands["twist"]
-    for name, bounds in COMMAND_RANGES.items():
-        setattr(twist.ranges, name, bounds)
-    twist.rel_forward_envs = 0.
-    twist.init_velocity_prob = 0.
-    del cfg.commands["head_pose"], cfg.commands["body_pose"]
+    feet = SceneEntityCfg("robot", site_names=("left_foot", "right_foot"), preserve_order=True)
+    cfg.commands = {"twist": terms.SessionCommandCfg(
+        feet=deepcopy(feet), ride_s=RIDE_S, help=0. if play else 1.)}
     for group in ("actor", "critic"):
         observations = cfg.observations[group].terms
-        for name, size in (("head_command", 4), ("body_command", 6)):
-            observations[name] = deepcopy(observations[name])
-            observations[name].func, observations[name].params = terms.zero_pad, {"size": size}
-    cfg.observations["critic"].terms["board_state"] = ObservationTermCfg(func=terms.board_state)
+        for name, first, size in (("head_command", 0, 4), ("body_command", 4, 6)):
+            observations[name] = ObservationTermCfg(func=terms.session_inputs, params={"first": first, "size": size})
+    cfg.observations["critic"].terms["board_state"] = ObservationTermCfg(
+        func=terms.board_state, params={"asset_cfg": feet})
     for name, amplitude in (("base_ang_vel", .06), ("projected_gravity", .03), ("joint_pos", .01)):
         term = cfg.observations["actor"].terms[name]
         term.noise = replace(term.noise, n_min=-amplitude, n_max=amplitude)
@@ -70,12 +77,17 @@ def make_skateboard_config(*, play=False):
     # Rewards.
     for name in _WALKING_ONLY_REWARDS:
         del cfg.rewards[name]
-    feet = SceneEntityCfg("robot", site_names=("left_foot", "right_foot"), preserve_order=True)
     for name, func, weight, params in (
-            ("ride_speed", terms.track_ride_speed, 3., {"std": .15}),
+            ("ride_speed", terms.track_ride_speed, 3., {"std": .12}),
             ("ride_turn", terms.track_ride_turn, 1., {"std": .3}),
-            ("over_board", terms.over_board, 1., {"std": .05}),
-            ("feet_on_deck", terms.feet_on_deck, 1., {"asset_cfg": feet, "stance": STANCE, "std": .03}),
+            ("over_board", terms.over_board, 1., {"asset_cfg": feet, "std": .04}),
+            ("feet_on_deck", terms.feet_on_deck, 2., {"asset_cfg": feet, "stance": STANCE, "std": .03}),
+            ("push", terms.push_with_rear_foot, 4., {"asset_cfg": feet, "speed": .3}),
+            ("feet_on_floor", terms.feet_on_floor, 4., {"asset_cfg": feet}),
+            ("dawdling", terms.dawdling, -4., {"asset_cfg": feet, "patience": .5}),
+            ("board_pushed_away", terms.board_pushed_away, -4., {}),
+            ("restless", terms.restless, -2., {}),
+            ("fell", is_terminated, -100., {}),
             ("look_ahead", terms.look_ahead, .3, {
                 "asset_cfg": SceneEntityCfg("robot", joint_names=("head_yaw",)),
                 "angle": LOOK_ANGLE, "std": .5})):
@@ -88,13 +100,16 @@ def make_skateboard_config(*, play=False):
 
     # Falling, resets and randomization.
     del cfg.terminations["fell_over"]
-    cfg.terminations["fell"] = TerminationTermCfg(func=terms.fell_off, params={
-        "max_tilt_deg": 55., "max_offset": .11, "min_height": .06})
+    cfg.terminations["fell"] = TerminationTermCfg(func=terms.fell, params={
+        "asset_cfg": feet, "max_tilt_deg": 55., "min_height": .06, "max_along": session.MAX_ALONG, "max_across": session.MAX_ACROSS})
+    cfg.terminations["session_over"] = TerminationTermCfg(func=terms.session_over, time_out=True)
     del cfg.events["reset_base"], cfg.events["reset_robot_joints"]
     cfg.events = {
-        "reset_on_board": EventTermCfg(func=terms.reset_on_board, mode="reset", params={
-            "root_height": WONDERDUCK_HOME_BASE_HEIGHT, "foot_forward": FOOT_FORWARD, "max_speed": .5,
-            "xy_noise": .005, "yaw_noise": .05, "tilt_noise_deg": 2., "joint_noise": .04}),
+        "reset_session": EventTermCfg(func=terms.reset_session, mode="reset", params={
+            "getting_on": 0. if play else .35, "riding": 0. if play else .2, "leaving": 0. if play else .1,
+            "root_height": WONDERDUCK_HOME_BASE_HEIGHT, "foot_forward": FOOT_FORWARD, "xy_noise": .005,
+            "beside_noise": .01, "yaw_noise": .05, "tilt_noise_deg": 2., "joint_noise": .04}),
+        "helping_hand": EventTermCfg(func=terms.lend_a_hand, mode="step"),
         "bearing_friction": EventTermCfg(func=dr.joint_friction, mode="reset", params={
             "asset_cfg": SceneEntityCfg("board", joint_names=(".*_wheel",)),
             "operation": "scale", "ranges": (.4, 2.)}),
@@ -110,10 +125,11 @@ def make_skateboard_config(*, play=False):
     # Drop the schedules of removed terms.
     for name, term in list(cfg.curriculum.items()):
         if (term.params.get("command_name", "twist") not in cfg.commands
-                or term.params.get("reward_name", "pose") not in cfg.rewards):
+                or term.params.get("reward_name", "pose") not in cfg.rewards
+                or name == "standing_envs"):
             del cfg.curriculum[name]
     cfg.curriculum["action_rate_weight"].params["weight_stages"] = [
-        {"step": 0, "weight": -.05}, {"step": 1500 * 24, "weight": -.1}, {"step": 3000 * 24, "weight": -.2}]
+        {"step": 0, "weight": -.05}, {"step": 1500 * STEPS_PER_ITERATION, "weight": -.1}, {"step": 3000 * STEPS_PER_ITERATION, "weight": -.2}]
     cfg.scene.num_envs = cfg.scene.terrain.num_envs = 1 if play else 4096
     cfg.seed = 42
 
