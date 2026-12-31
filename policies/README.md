@@ -65,3 +65,4 @@ them.
 ## Earlier bests
 
 - Moonwalk, December 27, 2026: 62% of the way slid, 100/100 upright, 90/100 when shoved.
+- Long jump, December 28, 2026: 95/100 cleared a 14 cm gap, 60/100 on a slippery floor.
