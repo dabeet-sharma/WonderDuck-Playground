@@ -3,17 +3,64 @@
 The duck finds the goal and a ball, walks around behind the ball and dribbles it
 into the goal.
 
-**Status:** the planner works in simulation, and the learned version is not trained yet. Neither has run on a
-real robot.
+**Status:** both versions work in simulation. The learned version scores more often
+and about twice as fast. Neither has run on a real robot.
 
 There are two versions:
 
 | Version | What it is | Status |
 | --- | --- | --- |
 | Planner | Steering rules on top of Hiwonder's released walking policy. No training needed. | Working in simulation. [Program for the robot](#on-the-robot) written and tested against a stand-in |
-| Learned | The same walking policy, trained further with the ball's position as input. | Training task ready and checked; **not trained yet** |
+| Learned | The same walking policy, trained further with the ball's position as input. | [Trained](../../policies/soccer/README.md): 359 goals in 400 attempts, against 307 for the planner |
 
-[Video of one scoring attempt](media/goal.mp4) (planner, finding the goal itself, seed 5000).
+Videos of one scoring attempt, finding the goal itself, from the same start (seed 5000):
+[learned](media/trained-goal.mp4) and [planner](media/goal.mp4).
+
+## Results: learned
+
+Both versions played the same 400 starts, told where the goal is and with the
+camera limits described below. None of these starts was used to pick the policy.
+
+| Same 400 starts (seeds 30000 to 30399) | Goals | Rate (95% interval) | Wide | Fell | Out of time | Median time to goal |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| **Learned** | **359/400** | **90% (86–92%)** | 40 | 1 | 0 | 8.2 s |
+| Planner | 307/400 | 77% (72–81%) | 84 | 8 | 1 | 15.4 s |
+
+On 83 starts only the learned version scored, and on 31 only the planner did.
+
+The result was then checked on another computer with starts that nothing had
+used before:
+
+| 200 new starts each | Learned | Planner |
+| --- | ---: | ---: |
+| Told where the goal is (seeds 50000 to 50199) | 180 goals, 8.7 s | 150 goals, 15.1 s |
+| Finds the goal itself (seeds 51000 to 51199) | 182 goals, 10.8 s | 168 goals, 19.7 s |
+
+The lead is smaller when the duck has to find the goal first, and with 200 starts
+that gap of 14 goals is only just more than chance. The same attempt does not
+play out identically on two computers: of 60 repeated attempts, 53 ended the
+same way.
+
+The policy is from round 750 of 3,000. More training made the duck faster but
+not more accurate, and it fell more often:
+
+| Round | Goals in 100 | Wide | Fell | Out of time | Median time to goal |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 (the walking policy) | 75 | 21 | 1 | 3 | 16.1 s |
+| 250 | 81 | 18 | 0 | 1 | 10.1 s |
+| 500 | 87 | 13 | 0 | 0 | 8.3 s |
+| 750 | 84 | 15 | 1 | 0 | 8.5 s |
+| 1000 | 84 | 16 | 0 | 0 | 7.8 s |
+| 1500 | 77 | 20 | 1 | 2 | 7.4 s |
+| 2000 | 80 | 16 | 4 | 0 | 7.1 s |
+| 2500 | 78 | 19 | 3 | 0 | 6.5 s |
+| 2999 | 85 | 11 | 4 | 0 | 6.4 s |
+
+With 100 attempts, differences of a few goals are chance, so the script picks
+the round whose neighbours also did well. The critic's error grew during the
+whole run, from about 15 at round 200 to 561 at the end, and the cause is not
+found yet. Training longer in the same way is unlikely to help before that is.
+Every attempt is listed in [`eval/trained/`](eval/trained/).
 
 ## Results: planner
 
@@ -69,13 +116,17 @@ uv sync --frozen
 # 1. Short check. Always run this first.
 uv run train Mjlab-Soccer-Flat-Wonderduck --env.scene.num-envs 64 --agent.max-iterations 5
 
-# 2. Full run.
-uv run train Mjlab-Soccer-Flat-Wonderduck --env.scene.num-envs 4096
+# 2. Full run, then scoring of every checkpoint against the planner.
+bash experiments/soccer/train_and_score.sh results
 ```
 
-If the GPU runs out of memory, use 2048 environments. Memory use and speed on a
-GPU have not been measured. The full run is set to 3,000 iterations, which is a
-first guess. Progress is written to `logs/rsl_rl/wonderduck_soccer/`:
+On an RTX 3080 Ti, 4,096 robots use 7.5 of 12 GB and train at about 27,000 steps a
+second, so the 3,000 rounds take 2 hours 40 minutes. The script falls back to
+2,048 robots if the GPU runs out of memory. While training, it scores the
+checkpoints of rounds 500, 1000 and 1500 on the CPU and stops the run if fewer
+than half of the attempts score. Afterwards it scores every checkpoint on 100 starts, picks one,
+and compares it with the planner on 400 other starts. Each scoring worker needs
+about 2 GB of memory. Progress is written to `logs/rsl_rl/wonderduck_soccer/`:
 
 ```bash
 uv run --with tensorboard tensorboard --logdir logs/rsl_rl/wonderduck_soccer
@@ -89,13 +140,20 @@ What to look for:
 - Every penalty (`action_rate_l2`, `body_ang_vel`, `shot_wide`) must be zero or
   negative.
 
-A policy is exported next to each checkpoint. Score it on the same attempts as the
-planner, which was told where the goal is; it has to beat 152 out of 200:
+A policy is exported next to each checkpoint. To score one yourself, or the
+trained policy in this repository:
 
 ```bash
 uv run python -m mjlab_microduck.wonderduck.soccer.evaluate \
-  --soccer logs/rsl_rl/wonderduck_soccer/<run>/<run>.onnx --attempts 200 --first-seed 5000
+  --soccer policies/soccer/policy.onnx --attempts 200 --first-seed 50000
 ```
+
+The first training run failed, and two things fixed it. The network's output is
+now limited: the joint targets already stopped at the joint limits, but the
+network also sees its own last output, and that loop grew until the run crashed.
+And the walking rewards are small next to the ball rewards: with their usual
+weights, standing still paid nearly as well as playing, and the duck stopped
+scoring within 250 rounds.
 
 ## How the learned version works
 
@@ -115,7 +173,7 @@ uv run python -m mjlab_microduck.wonderduck.soccer.evaluate \
   | 60 | sideways distance between the duck and the shooting line |
 
 - **Rewards.** The ball getting closer to the goal, goals, and a penalty for wide
-  shots, on top of the basic walking rewards.
+  shots pay the most. The basic walking rewards are kept small.
 - **Differences from the CPU test.** Training has no goal posts or net, and starts
   40% of attempts close behind the ball for extra practice at the touch.
 
