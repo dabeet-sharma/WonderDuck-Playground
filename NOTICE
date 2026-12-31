@@ -106,7 +106,7 @@ The limbo policy (policies/limbo/policy.onnx) was trained further from the
 weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
 were changed.
 
-The stair climbing policy (policies/stairs/policy.onnx) was trained further from the
+The stair climbing policies (policies/stairs/policy.onnx and updown.onnx) were trained further from the
 weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
 were changed.
 
