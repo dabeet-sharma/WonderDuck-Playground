@@ -44,6 +44,9 @@ None of these seeds was used while writing or adjusting the driver. Every run is
   carefully. It got past in all 30 races without touching. In one (seed 2628) it then drifted 60 cm off the outside
   lane, which ends a run, so that one counts as not finished and not parked. The other duck keeps to its lane and does
   not defend. Passing takes long: 36 s on the outside lane on average, because the duck checks carefully before it moves back.
+- **Repeated on other karts** (seeds 910000–910019, 911000–911014 and 912000–912005): the duck got past and parked in 20 of
+  20 races, but touched the other kart in one, for 0.02 s. It parked after 6 of 6 runs of three laps. Set down carelessly, 14 of 15
+  set off; the other one stayed put.
 - **An equally fast duck:** it never touched it. It got past once in ten races, and in eight it spent a long time
   beside or behind it on the outside lane without getting by.
 
