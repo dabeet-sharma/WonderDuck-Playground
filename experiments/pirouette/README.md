@@ -34,6 +34,22 @@ delay, floor grip, weight and starting tilt, and a gyro that is up to 2% off. Th
 runs in the repository's replay simulator, not in the one used for training. All trials
 are in [`eval/pirouette.json`](eval/pirouette.json).
 
+## Starting and ending safely
+
+The duck starts from a settled stand and Hiwonder's standing policy takes it back, so it
+should never be left in a pose it can't hold. Three more tests check that, each on the same
+100 robots:
+
+| | Ended standing | Limp reflex stayed quiet |
+| --- | ---: | ---: |
+| Skill ended 0.1 s early | 100 of 100 | 100 |
+| Skill ended 0.1 s late | 100 of 100 | 100 |
+| Still standing after 10 s instead of 4 | 100 of 100 | 100 |
+
+The limp reflex is the robot's own protection that lets the motors go slack when it seems
+to be falling. The robot switches it off while a skill runs and on again afterwards. It
+stayed quiet in all 600 trials on this page.
+
 ## How it knows where to stop
 
 A duck can't feel which way it faces, and its network has no memory. So a small program
@@ -83,6 +99,12 @@ Two things went wrong on the way. Copying a full spin found by a search, as for 
 [cartwheel](../cartwheel/README.md), turned well but nearly always fell over. And when all
 turning on one foot was paid, the duck pushed off three times; now only the first
 unbroken spin counts.
+
+Training on for 35 more minutes with extra weak batteries (down to 6.4 V) and slippery
+floors (friction down to 0.33) for a third of the robots did not help. On 40 other robots
+it did a full pirouette 14 times instead of 32, 11 instead of 25 with a weak battery, and
+still none on slippery feet, where the push-off has too little grip to carry it round in
+one go. That change is not kept in the code. The released policy is still the one from December 28.
 
 The released policy took about 95 minutes, in stages, while the rewards were still being
 changed. The commands above run the final version, but have not been run from start to

@@ -10,6 +10,11 @@ A pirouette counts if the duck
 - turns at least 300 degrees in one go with nothing but its left foot on the floor,
 - faces within 15 degrees of where it faced at the start, after one turn, and
 - stands still and upright at the end, without its body having touched the floor.
+
+Two more tests end the skill 0.1 s early and 0.1 s late, in case the robot's timing is
+off, and one looks whether the duck still stands after 10 s instead of 4. Each trial also
+reports whether the robot's limp reflex would trip once the standing policy is back; the
+robot switches that reflex off during a skill.
 """
 
 import argparse
@@ -25,11 +30,13 @@ import numpy as np
 from ..flip.evaluate import FIRST_SEED, START, SUBSTEPS, load, randomize
 from ..flip.task import TOUCH, TURN
 from ..infer_velocity import CONTROL_DT, PHYSICS_DT
+from ..running.evaluate import LimpFall
 from ..running.task import world_down
 from .task import SKILL, Compass, commands, gripping_feet, turn_since
 
 POLICY = Path(__file__).resolve().parents[4] / "policies/pirouette/policy.onnx"
-TESTS = ("pirouette", "weak battery", "slippery floor")
+TESTS = ("pirouette", "weak battery", "slippery floor", "cut short", "runs long", "long hold")
+TIMING = {"cut short": -5, "runs long": 5}  # Steps that the robot ends the skill early or late.
 
 
 def floor_forces(simulation):
@@ -54,12 +61,15 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None):
     model, data, root, trunk = simulation.model, simulation.data, simulation.root_qpos, simulation.trunk
     joints = model.jnt_dofadr[model.actuator_trnid[:, 0]]
     begin = round((start + rng.uniform(-.3, .3)) / CONTROL_DT)
+    skill = SKILL + TIMING.get(test, 0)
+    seconds = 10. if test == "long hold" else seconds
+    reflex, limp = LimpFall(), None  # The robot switches this reflex off while a skill runs.
     gyro_scale, gyro_offset = rng.uniform(.98, 1.02, 3), rng.uniform(-.02, .02, 3)
     heading, turned, stretch, longest, one_foot_time, hop_time = 0., 0., 0., 0., 0., 0.
     body_peak, foot_peak, lean, wander, stopped_at, place, power, compass = 0., 0., 0., 0., None, np.zeros(2), [], None
     for step in range(round(seconds / CONTROL_DT)):
         since = step - begin
-        dancing = 0 <= since < SKILL
+        dancing = 0 <= since < skill
         simulation.session = simulation.flipping if dancing else simulation.standing
         order = np.zeros(3)
         if dancing:
@@ -97,6 +107,10 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None):
             longest = max(longest, stretch)
             if stopped_at is None and turned > TURN - math.radians(15):
                 stopped_at = data.time
+        if since < skill:
+            reflex.ticks = 0
+        elif limp is None and reflex.trips(-data.xmat[trunk].reshape(3, 3)[2], simulation.adapter.body_gyro()):
+            limp = round((since + 1 - skill) * CONTROL_DT, 2)
         if record is not None:
             record.append(data.qpos.copy())
     moving = float(np.linalg.norm(data.qvel[:6]))
@@ -104,6 +118,7 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None):
     off = math.degrees(turned - TURN)
     return dict(
         seed=seed, done=bool(standing and abs(off) < 15 and math.degrees(longest) >= 300), standing=standing,
+        limp_reflex_s=limp,
         degrees_off=round(off, 1), one_foot_deg=round(math.degrees(longest)), one_foot_s=round(one_foot_time, 2),
         both_feet_up_s=round(hop_time, 3),
         seconds_to_turn=None if stopped_at is None else round(stopped_at - begin * CONTROL_DT, 2),
@@ -113,6 +128,7 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None):
 
 def summarize(trials):
     summary = dict(trials=len(trials), done=sum(t["done"] for t in trials), standing=sum(t["standing"] for t in trials),
+                   reflex_never_tripped=sum(t["limp_reflex_s"] is None for t in trials),
                    degrees_off=round(float(np.median([abs(t["degrees_off"]) for t in trials])), 1),
                    degrees_off_9_in_10=round(float(np.percentile([abs(t["degrees_off"]) for t in trials], 90)), 1))
     for name in ("one_foot_deg", "one_foot_s", "both_feet_up_s", "seconds_to_turn", "lean_deg", "wandered_m",

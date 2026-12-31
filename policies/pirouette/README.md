@@ -13,5 +13,6 @@
 
 It runs for 1.4 seconds from a settled stand. It needs a small program that counts the
 turn, see the [write-up](../../experiments/pirouette/README.md#how-it-knows-where-to-stop).
-Then Hiwonder's standing policy takes over. Chosen from four checkpoints on seeds 1000 to
-1039, which are not part of the score.
+Then Hiwonder's standing policy takes over. It also ended standing in 300 of 300 trials
+with the skill cut short, running long and held for 10 seconds. Chosen from four
+checkpoints on seeds 1000 to 1039, which are not part of the score.
