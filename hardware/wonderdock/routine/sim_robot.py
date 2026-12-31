@@ -13,7 +13,8 @@ import numpy as np
 from dock_physics import Duck
 from localize import CAMERA_AXES, TAG_ID, TAG_POSITION, TAG_SIZE, Camera, TagFinder, rotate, wrap
 
-STICKER = .06
+STICKER = 1.25 * TAG_SIZE      # the printed square with its white border
+PLATE = .112                   # side of the sign's square head
 
 
 @dataclass
@@ -44,8 +45,8 @@ class TagPicture:
         self.sticker[48:432, 48:432] = np.where(marker > 0, 225, 30)
         h = STICKER / 2
         self.corners = np.array([[0, -h, h], [0, h, h], [0, h, -h], [0, -h, -h]]) + TAG_POSITION
-        a = np.linspace(0, 2 * math.pi, 32, endpoint=False)
-        self.disc = np.stack([0 * a, .047 * np.cos(a), .047 * np.sin(a)], 1) + TAG_POSITION
+        p = PLATE / 2
+        self.disc = np.array([[0, -p, p], [0, p, p], [0, p, -p], [0, -p, -p]]) + TAG_POSITION
         room = rng.integers(60, 170, (12, 16)).astype(np.uint8)
         self.room = cv2.resize(room, (camera.width, camera.height), interpolation=cv2.INTER_CUBIC)
 

@@ -15,61 +15,63 @@ part "Dock body" {
   let tip = h + capture + 4 mm
 
   // Wide foot. Its back edge stands against a wall, so a push can't tip the dock.
-  sketch foot_plan on xy { outline = rect(104 mm, 120 mm, center: [0, 68 mm], corner: 16 mm) }
+  sketch foot_plan on xy { outline = rect(104 mm, 130 mm, center: [0, 73 mm], corner: 16 mm) }
   foot = extrude(foot_plan, 4 mm)
 
   // The mouth is one block that leans outward at the top, with the throat cut out of it below.
-  sketch mouth_plan on xy { outline = polygon([[tip, 8 mm], [tip, 11 mm], [cheek, 26 mm], [cheek, 75 mm], [-cheek, 75 mm], [-cheek, 26 mm], [-tip, 11 mm], [-tip, 8 mm]]) }
+  sketch mouth_plan on xy { outline = polygon([[tip, 8 mm], [tip, 11 mm], [cheek, 26 mm], [cheek, 85 mm], [-cheek, 85 mm], [-cheek, 26 mm], [-tip, 11 mm], [-tip, 8 mm]]) }
   mouth = extrude(mouth_plan, 62 mm)
-  sketch lean_low on xy(62 mm) { outline = polygon([[tip, 8 mm], [tip, 11 mm], [cheek, 26 mm], [cheek, 75 mm], [-cheek, 75 mm], [-cheek, 26 mm], [-tip, 11 mm], [-tip, 8 mm]]) }
-  sketch lean_high on xy(mouth_top) { outline = polygon([[tip + 21 mm, 8 mm], [tip + 21 mm, 11 mm], [cheek + 16 mm, 26 mm], [cheek + 16 mm, 75 mm], [-cheek - 16 mm, 75 mm], [-cheek - 16 mm, 26 mm], [-tip - 21 mm, 11 mm], [-tip - 21 mm, 8 mm]]) }
+  sketch lean_low on xy(62 mm) { outline = polygon([[tip, 8 mm], [tip, 11 mm], [cheek, 26 mm], [cheek, 85 mm], [-cheek, 85 mm], [-cheek, 26 mm], [-tip, 11 mm], [-tip, 8 mm]]) }
+  sketch lean_high on xy(mouth_top) { outline = polygon([[tip + 21 mm, 8 mm], [tip + 21 mm, 11 mm], [cheek + 16 mm, 26 mm], [cheek + 16 mm, 85 mm], [-cheek - 16 mm, 85 mm], [-cheek - 16 mm, 26 mm], [-tip - 21 mm, 11 mm], [-tip - 21 mm, 8 mm]]) }
   lean = loft([lean_low, lean_high])
 
-  // Pads that carry the upper ends of the contact springs.
-  sketch pad_plan on xz(-29 mm) {
+  // Pads that carry the upper ends of the contact springs. They sit near the front,
+  // so the springs press on the middle of the tail strips even when the duck sits deep.
+  sketch pad_plan on xz(-21 mm) {
     pad_right = polygon([[23 mm, 56 mm], [50 mm, 80 mm], [50 mm, mouth_top], [37 mm, mouth_top], [23 mm, 74 mm]])
     pad_left = polygon([[-23 mm, 56 mm], [-50 mm, 80 mm], [-50 mm, mouth_top], [-37 mm, mouth_top], [-23 mm, 74 mm]])
   }
   pads = extrude(pad_plan, 14 mm, down: true)
 
   // Straight throat with flares. It holds the tail sideways once the duck is down.
-  sketch throat_plan on xy(70 mm) { room = polygon([[h, 70 mm], [h, 24 mm], [h + capture + 1 mm, 23 mm - capture], [-h - capture - 1 mm, 23 mm - capture], [-h, 24 mm], [-h, 70 mm]]) }
+  // It runs 20 mm past the docked tail, so a duck that sits down too deep still fits.
+  sketch throat_plan on xy(70 mm) { room = polygon([[h, 80 mm], [h, 24 mm], [h + capture + 1 mm, 23 mm - capture], [-h - capture - 1 mm, 23 mm - capture], [-h, 24 mm], [-h, 80 mm]]) }
   throat_room = cut(throat_plan, depth: 66 mm)
   // Sloped top edges, so the tail can come in from above while the duck sits down.
-  sketch slope_low on xy(70 mm) { room = polygon([[h, 70 mm], [h, 24 mm], [h + capture + 1 mm, 23 mm - capture], [-h - capture - 1 mm, 23 mm - capture], [-h, 24 mm], [-h, 70 mm]]) }
-  sketch slope_high on xy(mouth_top) { room = polygon([[h + lead_in, 70 mm], [h + lead_in, 24 mm], [h + lead_in + capture + 1 mm, 23 mm - capture], [-h - lead_in - capture - 1 mm, 23 mm - capture], [-h - lead_in, 24 mm], [-h - lead_in, 70 mm]]) }
+  sketch slope_low on xy(70 mm) { room = polygon([[h, 80 mm], [h, 24 mm], [h + capture + 1 mm, 23 mm - capture], [-h - capture - 1 mm, 23 mm - capture], [-h, 24 mm], [-h, 80 mm]]) }
+  sketch slope_high on xy(mouth_top) { room = polygon([[h + lead_in, 80 mm], [h + lead_in, 24 mm], [h + lead_in + capture + 1 mm, 23 mm - capture], [-h - lead_in - capture - 1 mm, 23 mm - capture], [-h - lead_in, 24 mm], [-h - lead_in, 80 mm]]) }
   slopes = cut(loft: [slope_low, slope_high])
 
   // Dry bay behind the mouth for the socket, the fuse and the wiring.
-  sketch bay_plan on xy { outline = rect(72 mm, 47 mm, center: [0, 96.5 mm], corner: 5 mm) }
+  sketch bay_plan on xy { outline = rect(72 mm, 47 mm, center: [0, 106.5 mm], corner: 5 mm) }
   bay = extrude(bay_plan, 44 mm)
   sketch bay_room on bay.top {
-    room = rect(67.2 mm, 42.6 mm, center: [0, 96.3 mm], corner: 2 mm)
-    post_a = rect(8 mm, 8 mm, center: [-30 mm, 79 mm])
-    post_b = rect(8 mm, 8 mm, center: [30 mm, 113.6 mm])
+    room = rect(67.2 mm, 42.6 mm, center: [0, 106.3 mm], corner: 2 mm)
+    post_a = rect(8 mm, 8 mm, center: [-30 mm, 89 mm])
+    post_b = rect(8 mm, 8 mm, center: [30 mm, 123.6 mm])
     outline = room - post_a - post_b
   }
   bay_pocket = cut(bay_room, depth: 40 mm)
-  lid_screws = hole(bay.top, at: [[-30 mm, 79 mm], [30 mm, 113.6 mm]], d: 2.5 mm, depth: 12 mm)
+  lid_screws = hole(bay.top, at: [[-30 mm, 89 mm], [30 mm, 123.6 mm]], d: 2.5 mm, depth: 12 mm)
 
   // Sleeve that holds the sign upright.
-  sketch sleeve_plan on xy { outline = rect(62 mm, 10.4 mm, center: [0, 122.8 mm], corner: 2 mm) }
+  sketch sleeve_plan on xy { outline = rect(62 mm, 10.4 mm, center: [0, 132.8 mm], corner: 2 mm) }
   sleeve = extrude(sleeve_plan, 40 mm)
-  sketch sleeve_room on sleeve.top { room = rect(50.4 mm, 5.4 mm, center: [0, 122.9 mm]) }
+  sketch sleeve_room on sleeve.top { room = rect(50.4 mm, 5.4 mm, center: [0, 132.9 mm]) }
   sleeve_slot = cut(sleeve_room, depth: 34 mm)
 
   // Channels under the two contact springs, so that they can flatten out of the tail's way.
-  sketch channel_plan on xz(-31 mm) {
+  sketch channel_plan on xz(-23 mm) {
     channel_right = polygon([[38.5 mm, 89.3 mm], [14 mm, 69.2 mm], [14 mm, 53 mm], [21.5 mm, 53 mm], [21.5 mm, 64 mm], [38.5 mm, 85.5 mm]])
     channel_left = polygon([[-38.5 mm, 89.3 mm], [-14 mm, 69.2 mm], [-14 mm, 53 mm], [-21.5 mm, 53 mm], [-21.5 mm, 64 mm], [-38.5 mm, 85.5 mm]])
   }
   channels = cut(channel_plan, depth: 10 mm)
   // Each spring is screwed to its pad, together with a ring terminal.
-  frame pad_top = place(origin: [0, 36 mm, mouth_top], z: [0, 0, 1])
+  frame pad_top = place(origin: [0, 28 mm, mouth_top], z: [0, 0, 1])
   terminal_screws = hole(pad_top, at: [[-44 mm, 0], [44 mm, 0]], d: 2.5 mm, depth: 8 mm)
 
   // Charger socket on the side.
-  charger_socket = hole(bay.right, at: [98 mm, 24 mm], d: jack_hole, depth: 3 mm)
+  charger_socket = hole(bay.right, at: [108 mm, 24 mm], d: jack_hole, depth: 3 mm)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(foot.bottom, at: [0, 0])
