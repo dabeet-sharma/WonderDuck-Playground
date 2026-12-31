@@ -108,7 +108,7 @@ class RobotPool:
         self.count = count
         self.qpos = np.tile(self.home_qpos, (count, 1))
         self.qvel = np.zeros((count, model.nv))
-        self.extra = np.zeros((count, 12))
+        self.extra = np.zeros((count, 15))
         self.head_body = model.body("head_roll").id
         integer = ctypes.c_int
         library.pool_new.restype = ctypes.c_void_p
@@ -143,6 +143,17 @@ class RobotPool:
         gaps = np.ascontiguousarray(gaps, np.float64)
         assert gaps.shape == (self.count, 2)
         self.library.pool_gaps(self.pool, _pointer(gaps))
+
+    def set_box(self, ids, geom, sizes):
+        """Give the box ``geom`` of robots ``ids`` other half sizes, one row for each robot."""
+        ids, sizes = np.ascontiguousarray(ids, np.int32), np.ascontiguousarray(sizes, np.float64)
+        assert sizes.shape == (len(ids), 3)
+        self.library.pool_box(self.pool, _pointer(ids, ctypes.c_int), len(ids), self.model.geom(geom).id,
+                              _pointer(sizes))
+
+    def watch_below(self, geom):
+        """Report how hard anything presses on ``geom``, such as the floor under a beam, in ``extra[:, 12]``."""
+        self.library.pool_below(self.pool, self.model.geom(geom).id)
 
     def set_body_friction(self, ids, friction):
         """Set the floor grip of the head, trunk and legs of robots ``ids``; it is 1 otherwise."""

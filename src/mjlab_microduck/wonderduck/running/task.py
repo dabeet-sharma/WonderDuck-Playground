@@ -35,7 +35,7 @@ def small_rotation(rng, count, degrees):
 class RunningTask:
     def __init__(self, count, *, top_speed=1.6, seed=0, push=0.15, tidiness=1.):
         self.rng = np.random.default_rng(seed)
-        self.pool = RobotPool(count)
+        self.pool = self.make_pool(count)
         self.count, self.top_speed, self.push = count, top_speed, push
         self.tidiness = tidiness  # How much a calm, economical gait counts.
         n = count
@@ -52,6 +52,10 @@ class RunningTask:
         self.restart(np.arange(n))
         # Spread the episodes out, so that robots do not all restart together.
         self.age[:] = self.rng.integers(0, EPISODE, n)
+
+    def make_pool(self, count):
+        """The robots and their scene. Another task can put more in it."""
+        return RobotPool(count)
 
     def restart(self, ids):
         rng, n = self.rng, len(ids)

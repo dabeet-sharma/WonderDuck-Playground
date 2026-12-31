@@ -28,6 +28,7 @@ typedef struct {
   int head, lag;
   double vin, friction_scale;
   double gap[2];  // No contact should fall between these two places along x.
+  int below;      // A floor that should not be touched, such as the one under a beam; -1 for none.
 } Env;
 
 typedef struct {
@@ -97,6 +98,7 @@ Pool* pool_new(const char* path, int n, int substeps, const double* servo, const
     p->env[i].d = mj_makeData(base);
     p->env[i].vin = 7.7;
     p->env[i].friction_scale = 1;
+    p->env[i].below = -1;
   }
   p->body_mass = malloc(base->nbody * sizeof(double));
   p->body_inertia = malloc(3 * base->nbody * sizeof(double));
@@ -196,6 +198,22 @@ static double servo_update(const Pool* p, Env* e, const double* target) {
   return power;
 }
 
+// Give one box of robots ``ids`` other half sizes, such as a narrower beam.
+void pool_box(Pool* p, const int* ids, int count, int geom, const double* sizes) {
+  for (int k = 0; k < count; k++) {
+    mjModel* m = p->env[ids[k]].m;
+    const double* s = sizes + 3 * k;
+    memcpy(m->geom_size + 3 * geom, s, 3 * sizeof(double));
+    memcpy(m->geom_aabb + 6 * geom + 3, s, 3 * sizeof(double));
+    m->geom_rbound[geom] = sqrt(s[0] * s[0] + s[1] * s[1] + s[2] * s[2]);
+  }
+}
+
+// Report touches of this part of the world in extra[12]; -1 for none.
+void pool_below(Pool* p, int geom) {
+  for (int i = 0; i < p->n; i++) p->env[i].below = geom;
+}
+
 // near and far edge of each robot's gap in the floor. The floor stays solid; pool_step reports touches.
 void pool_gaps(Pool* p, const double* gaps) {
   for (int i = 0; i < p->n; i++) memcpy(p->env[i].gap, gaps + 2 * i, sizeof(p->env[i].gap));
@@ -203,15 +221,16 @@ void pool_gaps(Pool* p, const double* gaps) {
 
 // extra (per robot): foot force L R (peak), foot height L R, foot speed L R, touching parts, motor power,
 // force of the floor on anything but the feet (peak), how far inside the gap the floor was touched (peak),
-// first and last place along x where the floor was touched (1e9 and -1e9 if nowhere)
+// first and last place along x where the floor was touched (1e9 and -1e9 if nowhere),
+// force on the part given to pool_below (peak), how far to the left each foot is, L R
 void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, double* extra) {
 #pragma omp parallel for schedule(dynamic, 8)
   for (int i = 0; i < p->n; i++) {
     Env* e = p->env + i;
     mjModel* m = e->m;
     mjData* d = e->d;
-    double* x = extra + 12 * i;
-    mju_zero(x, 12);
+    double* x = extra + 15 * i;
+    mju_zero(x, 15);
     x[10] = 1e9;
     x[11] = -1e9;
     // Pushes and edits come in through the shared arrays.
@@ -239,6 +258,7 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
         for (int s = 0; s < 2; s++)
           if (con->geom1 == p->foot_geom[s] || con->geom2 == p->foot_geom[s]) force[s] += f[0], foot = 1;
         if (!foot) other += f[0];
+        if (con->geom1 == e->below || con->geom2 == e->below) x[12] = fmax(x[12], f[0]);
         if (f[0] > 0) {
           x[9] = fmax(x[9], fmin(con->pos[0] - e->gap[0], e->gap[1] - con->pos[0]));
           x[10] = fmin(x[10], con->pos[0]);
@@ -253,6 +273,7 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
       mj_objectVelocity(m, d, mjOBJ_SITE, p->foot_site[s], v, 0);
       x[2 + s] = d->site_xpos[3 * p->foot_site[s] + 2];
       x[4 + s] = sqrt(v[3] * v[3] + v[4] * v[4]);
+      x[13 + s] = d->site_xpos[3 * p->foot_site[s] + 1];
     }
     memcpy(qpos + m->nq * i, d->qpos, m->nq * sizeof(double));
     memcpy(qvel + m->nv * i, d->qvel, m->nv * sizeof(double));

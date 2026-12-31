@@ -1,0 +1,2953 @@
+{
+ "policy": "Hiwonder walking.onnx",
+ "speed": 0.15,
+ "beam_height": 0.04,
+ "beam_length": 1.6,
+ "first_seed": 960000,
+ "simulation": true,
+ "results": {
+  "walk, 160 mm": {
+   "summary": {
+    "trials": 100,
+    "done": 13,
+    "stayed_on": 93,
+    "reflex_never_tripped": 100,
+    "distance": 1.408,
+    "speed": 0.139,
+    "off_middle_mm": 48.7,
+    "moved_after_stop_mm": 40.9,
+    "motor_watts": 0.74
+   },
+   "trials": [
+    {
+     "seed": 960000,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 55.5,
+     "motor_watts": 0.86,
+     "speed": 0.137,
+     "moved_after_stop_mm": 51.0,
+     "done": false
+    },
+    {
+     "seed": 960001,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.406,
+     "off_middle_mm": 52.9,
+     "motor_watts": 0.79,
+     "speed": 0.141,
+     "moved_after_stop_mm": 47.3,
+     "done": false
+    },
+    {
+     "seed": 960002,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.414,
+     "off_middle_mm": 37.2,
+     "motor_watts": 0.73,
+     "speed": 0.141,
+     "moved_after_stop_mm": 47.6,
+     "done": false
+    },
+    {
+     "seed": 960003,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 52.5,
+     "motor_watts": 0.71,
+     "speed": 0.137,
+     "moved_after_stop_mm": 27.4,
+     "done": false
+    },
+    {
+     "seed": 960004,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 48.6,
+     "motor_watts": 0.73,
+     "speed": 0.139,
+     "moved_after_stop_mm": 46.6,
+     "done": false
+    },
+    {
+     "seed": 960005,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.411,
+     "off_middle_mm": 54.8,
+     "motor_watts": 0.67,
+     "speed": 0.14,
+     "moved_after_stop_mm": 34.6,
+     "done": false
+    },
+    {
+     "seed": 960006,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.406,
+     "off_middle_mm": 50.9,
+     "motor_watts": 0.78,
+     "speed": 0.132,
+     "moved_after_stop_mm": 50.6,
+     "done": false
+    },
+    {
+     "seed": 960007,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 42.2,
+     "motor_watts": 0.72,
+     "speed": 0.137,
+     "moved_after_stop_mm": 25.3,
+     "done": false
+    },
+    {
+     "seed": 960008,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.413,
+     "off_middle_mm": 49.2,
+     "motor_watts": 0.78,
+     "speed": 0.132,
+     "moved_after_stop_mm": 29.5,
+     "done": false
+    },
+    {
+     "seed": 960009,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.121,
+     "off_middle_mm": 99.8,
+     "motor_watts": 0.64,
+     "done": false
+    },
+    {
+     "seed": 960010,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.403,
+     "off_middle_mm": 46.0,
+     "motor_watts": 0.75,
+     "speed": 0.136,
+     "moved_after_stop_mm": 41.6,
+     "done": false
+    },
+    {
+     "seed": 960011,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.409,
+     "off_middle_mm": 49.7,
+     "motor_watts": 0.72,
+     "speed": 0.136,
+     "moved_after_stop_mm": 35.7,
+     "done": false
+    },
+    {
+     "seed": 960012,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.405,
+     "off_middle_mm": 56.3,
+     "motor_watts": 0.74,
+     "speed": 0.136,
+     "moved_after_stop_mm": 27.5,
+     "done": false
+    },
+    {
+     "seed": 960013,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.402,
+     "off_middle_mm": 55.1,
+     "motor_watts": 0.79,
+     "speed": 0.135,
+     "moved_after_stop_mm": 45.6,
+     "done": false
+    },
+    {
+     "seed": 960014,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.422,
+     "off_middle_mm": 51.7,
+     "motor_watts": 0.65,
+     "speed": 0.143,
+     "moved_after_stop_mm": 1.6,
+     "done": true
+    },
+    {
+     "seed": 960015,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.418,
+     "off_middle_mm": 54.4,
+     "motor_watts": 0.82,
+     "speed": 0.144,
+     "moved_after_stop_mm": 26.1,
+     "done": false
+    },
+    {
+     "seed": 960016,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.422,
+     "off_middle_mm": 50.4,
+     "motor_watts": 0.76,
+     "speed": 0.142,
+     "moved_after_stop_mm": 35.2,
+     "done": false
+    },
+    {
+     "seed": 960017,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.407,
+     "off_middle_mm": 46.6,
+     "motor_watts": 0.64,
+     "speed": 0.139,
+     "moved_after_stop_mm": 27.3,
+     "done": false
+    },
+    {
+     "seed": 960018,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.4,
+     "off_middle_mm": 40.9,
+     "motor_watts": 0.77,
+     "speed": 0.141,
+     "moved_after_stop_mm": 45.7,
+     "done": false
+    },
+    {
+     "seed": 960019,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.415,
+     "off_middle_mm": 48.0,
+     "motor_watts": 0.78,
+     "speed": 0.142,
+     "moved_after_stop_mm": 32.8,
+     "done": false
+    },
+    {
+     "seed": 960020,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.41,
+     "off_middle_mm": 41.7,
+     "motor_watts": 0.6,
+     "speed": 0.139,
+     "moved_after_stop_mm": 0.8,
+     "done": true
+    },
+    {
+     "seed": 960021,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 46.1,
+     "motor_watts": 0.62,
+     "speed": 0.144,
+     "moved_after_stop_mm": 1.0,
+     "done": true
+    },
+    {
+     "seed": 960022,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 51.6,
+     "motor_watts": 0.74,
+     "speed": 0.141,
+     "moved_after_stop_mm": 41.9,
+     "done": false
+    },
+    {
+     "seed": 960023,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.417,
+     "off_middle_mm": 54.6,
+     "motor_watts": 0.77,
+     "speed": 0.139,
+     "moved_after_stop_mm": 31.6,
+     "done": false
+    },
+    {
+     "seed": 960024,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 47.7,
+     "motor_watts": 0.61,
+     "speed": 0.141,
+     "moved_after_stop_mm": 3.5,
+     "done": true
+    },
+    {
+     "seed": 960025,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.41,
+     "off_middle_mm": 46.7,
+     "motor_watts": 0.71,
+     "speed": 0.138,
+     "moved_after_stop_mm": 45.7,
+     "done": false
+    },
+    {
+     "seed": 960026,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 45.2,
+     "motor_watts": 0.73,
+     "speed": 0.138,
+     "moved_after_stop_mm": 43.9,
+     "done": false
+    },
+    {
+     "seed": 960027,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.412,
+     "off_middle_mm": 50.5,
+     "motor_watts": 0.73,
+     "speed": 0.144,
+     "moved_after_stop_mm": 31.8,
+     "done": false
+    },
+    {
+     "seed": 960028,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 47.0,
+     "motor_watts": 0.77,
+     "speed": 0.136,
+     "moved_after_stop_mm": 40.5,
+     "done": false
+    },
+    {
+     "seed": 960029,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.403,
+     "off_middle_mm": 50.9,
+     "motor_watts": 0.63,
+     "speed": 0.139,
+     "moved_after_stop_mm": 3.5,
+     "done": true
+    },
+    {
+     "seed": 960030,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.416,
+     "off_middle_mm": 44.4,
+     "motor_watts": 0.61,
+     "speed": 0.141,
+     "moved_after_stop_mm": 0.4,
+     "done": true
+    },
+    {
+     "seed": 960031,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.054,
+     "off_middle_mm": 78.4,
+     "motor_watts": 0.44,
+     "done": false
+    },
+    {
+     "seed": 960032,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.409,
+     "off_middle_mm": 52.4,
+     "motor_watts": 0.64,
+     "speed": 0.14,
+     "moved_after_stop_mm": 16.5,
+     "done": true
+    },
+    {
+     "seed": 960033,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.41,
+     "off_middle_mm": 45.6,
+     "motor_watts": 0.76,
+     "speed": 0.133,
+     "moved_after_stop_mm": 51.1,
+     "done": false
+    },
+    {
+     "seed": 960034,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 46.4,
+     "motor_watts": 0.79,
+     "speed": 0.137,
+     "moved_after_stop_mm": 33.9,
+     "done": false
+    },
+    {
+     "seed": 960035,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 56.5,
+     "motor_watts": 0.82,
+     "speed": 0.141,
+     "moved_after_stop_mm": 41.2,
+     "done": false
+    },
+    {
+     "seed": 960036,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.406,
+     "off_middle_mm": 50.4,
+     "motor_watts": 0.81,
+     "speed": 0.137,
+     "moved_after_stop_mm": 47.4,
+     "done": false
+    },
+    {
+     "seed": 960037,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.403,
+     "off_middle_mm": 45.9,
+     "motor_watts": 0.6,
+     "speed": 0.136,
+     "moved_after_stop_mm": 2.0,
+     "done": true
+    },
+    {
+     "seed": 960038,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.412,
+     "off_middle_mm": 46.3,
+     "motor_watts": 0.6,
+     "speed": 0.136,
+     "moved_after_stop_mm": 1.1,
+     "done": true
+    },
+    {
+     "seed": 960039,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.402,
+     "off_middle_mm": 46.8,
+     "motor_watts": 0.63,
+     "speed": 0.135,
+     "moved_after_stop_mm": 51.4,
+     "done": false
+    },
+    {
+     "seed": 960040,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 52.1,
+     "motor_watts": 0.72,
+     "speed": 0.135,
+     "moved_after_stop_mm": 31.1,
+     "done": false
+    },
+    {
+     "seed": 960041,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.421,
+     "off_middle_mm": 56.5,
+     "motor_watts": 0.8,
+     "speed": 0.137,
+     "moved_after_stop_mm": 44.4,
+     "done": false
+    },
+    {
+     "seed": 960042,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.413,
+     "off_middle_mm": 38.3,
+     "motor_watts": 0.72,
+     "speed": 0.142,
+     "moved_after_stop_mm": 36.8,
+     "done": false
+    },
+    {
+     "seed": 960043,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.415,
+     "off_middle_mm": 39.6,
+     "motor_watts": 0.62,
+     "speed": 0.141,
+     "moved_after_stop_mm": 2.2,
+     "done": true
+    },
+    {
+     "seed": 960044,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.415,
+     "off_middle_mm": 45.6,
+     "motor_watts": 0.68,
+     "speed": 0.143,
+     "moved_after_stop_mm": 1.8,
+     "done": true
+    },
+    {
+     "seed": 960045,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 46.0,
+     "motor_watts": 0.69,
+     "speed": 0.14,
+     "moved_after_stop_mm": 48.1,
+     "done": false
+    },
+    {
+     "seed": 960046,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.412,
+     "off_middle_mm": 48.7,
+     "motor_watts": 0.7,
+     "speed": 0.135,
+     "moved_after_stop_mm": 47.9,
+     "done": false
+    },
+    {
+     "seed": 960047,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 42.8,
+     "motor_watts": 0.66,
+     "speed": 0.141,
+     "moved_after_stop_mm": 26.6,
+     "done": false
+    },
+    {
+     "seed": 960048,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.402,
+     "off_middle_mm": 59.7,
+     "motor_watts": 0.77,
+     "speed": 0.13,
+     "moved_after_stop_mm": 50.9,
+     "done": false
+    },
+    {
+     "seed": 960049,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 48.7,
+     "motor_watts": 0.72,
+     "speed": 0.146,
+     "moved_after_stop_mm": 47.3,
+     "done": false
+    },
+    {
+     "seed": 960050,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 53.6,
+     "motor_watts": 0.76,
+     "speed": 0.141,
+     "moved_after_stop_mm": 41.2,
+     "done": false
+    },
+    {
+     "seed": 960051,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.422,
+     "off_middle_mm": 54.7,
+     "motor_watts": 0.77,
+     "speed": 0.143,
+     "moved_after_stop_mm": 29.5,
+     "done": false
+    },
+    {
+     "seed": 960052,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.412,
+     "off_middle_mm": 48.1,
+     "motor_watts": 0.78,
+     "speed": 0.132,
+     "moved_after_stop_mm": 45.8,
+     "done": false
+    },
+    {
+     "seed": 960053,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 48.8,
+     "motor_watts": 0.77,
+     "speed": 0.138,
+     "moved_after_stop_mm": 30.3,
+     "done": false
+    },
+    {
+     "seed": 960054,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 48.3,
+     "motor_watts": 0.67,
+     "speed": 0.141,
+     "moved_after_stop_mm": 37.0,
+     "done": false
+    },
+    {
+     "seed": 960055,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.401,
+     "off_middle_mm": 45.0,
+     "motor_watts": 0.71,
+     "speed": 0.137,
+     "moved_after_stop_mm": 37.7,
+     "done": false
+    },
+    {
+     "seed": 960056,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.138,
+     "off_middle_mm": 87.9,
+     "motor_watts": 0.65,
+     "done": false
+    },
+    {
+     "seed": 960057,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.411,
+     "off_middle_mm": 52.9,
+     "motor_watts": 0.81,
+     "speed": 0.143,
+     "moved_after_stop_mm": 46.0,
+     "done": false
+    },
+    {
+     "seed": 960058,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.409,
+     "off_middle_mm": 44.1,
+     "motor_watts": 0.76,
+     "speed": 0.139,
+     "moved_after_stop_mm": 29.0,
+     "done": false
+    },
+    {
+     "seed": 960059,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.421,
+     "off_middle_mm": 48.4,
+     "motor_watts": 0.79,
+     "speed": 0.14,
+     "moved_after_stop_mm": 36.8,
+     "done": false
+    },
+    {
+     "seed": 960060,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.409,
+     "off_middle_mm": 49.5,
+     "motor_watts": 0.73,
+     "speed": 0.139,
+     "moved_after_stop_mm": 32.4,
+     "done": false
+    },
+    {
+     "seed": 960061,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.412,
+     "off_middle_mm": 51.8,
+     "motor_watts": 0.83,
+     "speed": 0.144,
+     "moved_after_stop_mm": 51.0,
+     "done": false
+    },
+    {
+     "seed": 960062,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.411,
+     "off_middle_mm": 52.2,
+     "motor_watts": 0.76,
+     "speed": 0.139,
+     "moved_after_stop_mm": 41.9,
+     "done": false
+    },
+    {
+     "seed": 960063,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.405,
+     "off_middle_mm": 46.0,
+     "motor_watts": 0.71,
+     "speed": 0.138,
+     "moved_after_stop_mm": 45.7,
+     "done": false
+    },
+    {
+     "seed": 960064,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 52.6,
+     "motor_watts": 0.78,
+     "speed": 0.136,
+     "moved_after_stop_mm": 26.8,
+     "done": false
+    },
+    {
+     "seed": 960065,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 51.5,
+     "motor_watts": 0.71,
+     "speed": 0.135,
+     "moved_after_stop_mm": 45.5,
+     "done": false
+    },
+    {
+     "seed": 960066,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.416,
+     "off_middle_mm": 49.6,
+     "motor_watts": 0.86,
+     "speed": 0.143,
+     "moved_after_stop_mm": 44.1,
+     "done": false
+    },
+    {
+     "seed": 960067,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.405,
+     "off_middle_mm": 43.9,
+     "motor_watts": 0.72,
+     "speed": 0.137,
+     "moved_after_stop_mm": 42.5,
+     "done": false
+    },
+    {
+     "seed": 960068,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.401,
+     "off_middle_mm": 56.3,
+     "motor_watts": 0.76,
+     "speed": 0.133,
+     "moved_after_stop_mm": 48.8,
+     "done": false
+    },
+    {
+     "seed": 960069,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.399,
+     "off_middle_mm": 47.0,
+     "motor_watts": 0.78,
+     "speed": 0.139,
+     "moved_after_stop_mm": 48.6,
+     "done": false
+    },
+    {
+     "seed": 960070,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.409,
+     "off_middle_mm": 44.7,
+     "motor_watts": 0.76,
+     "speed": 0.141,
+     "moved_after_stop_mm": 43.0,
+     "done": false
+    },
+    {
+     "seed": 960071,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 53.1,
+     "motor_watts": 0.79,
+     "speed": 0.143,
+     "moved_after_stop_mm": 40.9,
+     "done": false
+    },
+    {
+     "seed": 960072,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.41,
+     "off_middle_mm": 48.8,
+     "motor_watts": 0.73,
+     "speed": 0.134,
+     "moved_after_stop_mm": 48.8,
+     "done": false
+    },
+    {
+     "seed": 960073,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.412,
+     "off_middle_mm": 46.8,
+     "motor_watts": 0.79,
+     "speed": 0.141,
+     "moved_after_stop_mm": 49.8,
+     "done": false
+    },
+    {
+     "seed": 960074,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.4,
+     "off_middle_mm": 47.4,
+     "motor_watts": 0.78,
+     "speed": 0.143,
+     "moved_after_stop_mm": 26.4,
+     "done": false
+    },
+    {
+     "seed": 960075,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.407,
+     "off_middle_mm": 39.3,
+     "motor_watts": 0.64,
+     "speed": 0.136,
+     "moved_after_stop_mm": 52.5,
+     "done": false
+    },
+    {
+     "seed": 960076,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.083,
+     "off_middle_mm": 76.0,
+     "motor_watts": 0.53,
+     "done": false
+    },
+    {
+     "seed": 960077,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.413,
+     "off_middle_mm": 54.1,
+     "motor_watts": 0.8,
+     "speed": 0.144,
+     "moved_after_stop_mm": 35.8,
+     "done": false
+    },
+    {
+     "seed": 960078,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.423,
+     "off_middle_mm": 48.7,
+     "motor_watts": 0.76,
+     "speed": 0.142,
+     "moved_after_stop_mm": 35.0,
+     "done": false
+    },
+    {
+     "seed": 960079,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.406,
+     "off_middle_mm": 44.4,
+     "motor_watts": 0.75,
+     "speed": 0.139,
+     "moved_after_stop_mm": 43.9,
+     "done": false
+    },
+    {
+     "seed": 960080,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.404,
+     "off_middle_mm": 54.9,
+     "motor_watts": 0.78,
+     "speed": 0.142,
+     "moved_after_stop_mm": 42.9,
+     "done": false
+    },
+    {
+     "seed": 960081,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.42,
+     "off_middle_mm": 49.9,
+     "motor_watts": 0.79,
+     "speed": 0.14,
+     "moved_after_stop_mm": 48.1,
+     "done": false
+    },
+    {
+     "seed": 960082,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.41,
+     "off_middle_mm": 45.3,
+     "motor_watts": 0.72,
+     "speed": 0.136,
+     "moved_after_stop_mm": 29.1,
+     "done": false
+    },
+    {
+     "seed": 960083,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.407,
+     "off_middle_mm": 45.8,
+     "motor_watts": 0.62,
+     "speed": 0.135,
+     "moved_after_stop_mm": 47.2,
+     "done": false
+    },
+    {
+     "seed": 960084,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.415,
+     "off_middle_mm": 50.4,
+     "motor_watts": 0.79,
+     "speed": 0.144,
+     "moved_after_stop_mm": 42.0,
+     "done": false
+    },
+    {
+     "seed": 960085,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 48.4,
+     "motor_watts": 0.77,
+     "speed": 0.135,
+     "moved_after_stop_mm": 47.1,
+     "done": false
+    },
+    {
+     "seed": 960086,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.036,
+     "off_middle_mm": 85.8,
+     "motor_watts": 0.38,
+     "done": false
+    },
+    {
+     "seed": 960087,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.4,
+     "off_middle_mm": 52.6,
+     "motor_watts": 0.71,
+     "speed": 0.138,
+     "moved_after_stop_mm": 47.9,
+     "done": false
+    },
+    {
+     "seed": 960088,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.406,
+     "off_middle_mm": 51.0,
+     "motor_watts": 0.67,
+     "speed": 0.14,
+     "moved_after_stop_mm": 9.0,
+     "done": true
+    },
+    {
+     "seed": 960089,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.414,
+     "off_middle_mm": 46.5,
+     "motor_watts": 0.76,
+     "speed": 0.141,
+     "moved_after_stop_mm": 43.8,
+     "done": false
+    },
+    {
+     "seed": 960090,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.415,
+     "off_middle_mm": 45.7,
+     "motor_watts": 0.75,
+     "speed": 0.14,
+     "moved_after_stop_mm": 39.7,
+     "done": false
+    },
+    {
+     "seed": 960091,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.416,
+     "off_middle_mm": 50.9,
+     "motor_watts": 0.74,
+     "speed": 0.141,
+     "moved_after_stop_mm": 27.7,
+     "done": false
+    },
+    {
+     "seed": 960092,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.419,
+     "off_middle_mm": 46.7,
+     "motor_watts": 0.79,
+     "speed": 0.14,
+     "moved_after_stop_mm": 35.6,
+     "done": false
+    },
+    {
+     "seed": 960093,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 46.1,
+     "motor_watts": 0.74,
+     "speed": 0.138,
+     "moved_after_stop_mm": 48.5,
+     "done": false
+    },
+    {
+     "seed": 960094,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.41,
+     "off_middle_mm": 47.3,
+     "motor_watts": 0.77,
+     "speed": 0.138,
+     "moved_after_stop_mm": 27.6,
+     "done": false
+    },
+    {
+     "seed": 960095,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.105,
+     "off_middle_mm": 95.6,
+     "motor_watts": 0.61,
+     "done": false
+    },
+    {
+     "seed": 960096,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.411,
+     "off_middle_mm": 45.4,
+     "motor_watts": 0.71,
+     "speed": 0.141,
+     "moved_after_stop_mm": 42.6,
+     "done": false
+    },
+    {
+     "seed": 960097,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.122,
+     "off_middle_mm": 90.8,
+     "motor_watts": 0.58,
+     "done": false
+    },
+    {
+     "seed": 960098,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.406,
+     "off_middle_mm": 47.2,
+     "motor_watts": 0.77,
+     "speed": 0.134,
+     "moved_after_stop_mm": 52.9,
+     "done": false
+    },
+    {
+     "seed": 960099,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.4,
+     "off_middle_mm": 48.4,
+     "motor_watts": 0.61,
+     "speed": 0.136,
+     "moved_after_stop_mm": 2.0,
+     "done": true
+    }
+   ]
+  },
+  "walk, 140 mm": {
+   "summary": {
+    "trials": 100,
+    "done": 0,
+    "stayed_on": 7,
+    "reflex_never_tripped": 100,
+    "distance": 0.035,
+    "speed": 0.141,
+    "off_middle_mm": 65.3,
+    "moved_after_stop_mm": 41.2,
+    "motor_watts": 0.4
+   },
+   "trials": [
+    {
+     "seed": 960000,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.014,
+     "off_middle_mm": 59.3,
+     "motor_watts": 0.3,
+     "done": false
+    },
+    {
+     "seed": 960001,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 56.6,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960002,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.411,
+     "off_middle_mm": 37.0,
+     "motor_watts": 0.74,
+     "speed": 0.142,
+     "moved_after_stop_mm": 33.3,
+     "done": false
+    },
+    {
+     "seed": 960003,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 73.1,
+     "motor_watts": 0.32,
+     "done": false
+    },
+    {
+     "seed": 960004,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.035,
+     "off_middle_mm": 79.4,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960005,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.014,
+     "off_middle_mm": 61.5,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960006,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.023,
+     "off_middle_mm": 67.4,
+     "motor_watts": 0.36,
+     "done": false
+    },
+    {
+     "seed": 960007,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.402,
+     "off_middle_mm": 43.2,
+     "motor_watts": 0.69,
+     "speed": 0.137,
+     "moved_after_stop_mm": 40.4,
+     "done": false
+    },
+    {
+     "seed": 960008,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.051,
+     "off_middle_mm": 81.0,
+     "motor_watts": 0.4,
+     "done": false
+    },
+    {
+     "seed": 960009,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 62.4,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960010,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.08,
+     "off_middle_mm": 72.4,
+     "motor_watts": 0.46,
+     "done": false
+    },
+    {
+     "seed": 960011,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.026,
+     "off_middle_mm": 79.4,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960012,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 81.9,
+     "motor_watts": 0.36,
+     "done": false
+    },
+    {
+     "seed": 960013,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 60.4,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960014,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 64.2,
+     "motor_watts": 0.33,
+     "done": false
+    },
+    {
+     "seed": 960015,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 60.2,
+     "motor_watts": 0.3,
+     "done": false
+    },
+    {
+     "seed": 960016,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 64.9,
+     "motor_watts": 0.33,
+     "done": false
+    },
+    {
+     "seed": 960017,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.048,
+     "off_middle_mm": 55.0,
+     "motor_watts": 0.42,
+     "done": false
+    },
+    {
+     "seed": 960018,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.406,
+     "off_middle_mm": 42.7,
+     "motor_watts": 0.77,
+     "speed": 0.141,
+     "moved_after_stop_mm": 31.9,
+     "done": false
+    },
+    {
+     "seed": 960019,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.052,
+     "off_middle_mm": 57.2,
+     "motor_watts": 0.46,
+     "done": false
+    },
+    {
+     "seed": 960020,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.4,
+     "off_middle_mm": 41.8,
+     "motor_watts": 0.63,
+     "speed": 0.141,
+     "moved_after_stop_mm": 41.2,
+     "done": false
+    },
+    {
+     "seed": 960021,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.059,
+     "off_middle_mm": 61.5,
+     "motor_watts": 0.47,
+     "done": false
+    },
+    {
+     "seed": 960022,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 61.0,
+     "motor_watts": 0.29,
+     "done": false
+    },
+    {
+     "seed": 960023,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 66.5,
+     "motor_watts": 0.33,
+     "done": false
+    },
+    {
+     "seed": 960024,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.067,
+     "off_middle_mm": 70.4,
+     "motor_watts": 0.43,
+     "done": false
+    },
+    {
+     "seed": 960025,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.07,
+     "off_middle_mm": 70.3,
+     "motor_watts": 0.48,
+     "done": false
+    },
+    {
+     "seed": 960026,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.072,
+     "off_middle_mm": 64.0,
+     "motor_watts": 0.44,
+     "done": false
+    },
+    {
+     "seed": 960027,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 78.6,
+     "motor_watts": 0.41,
+     "done": false
+    },
+    {
+     "seed": 960028,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.049,
+     "off_middle_mm": 81.0,
+     "motor_watts": 0.4,
+     "done": false
+    },
+    {
+     "seed": 960029,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 74.7,
+     "motor_watts": 0.38,
+     "done": false
+    },
+    {
+     "seed": 960030,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.078,
+     "off_middle_mm": 75.6,
+     "motor_watts": 0.5,
+     "done": false
+    },
+    {
+     "seed": 960031,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.025,
+     "off_middle_mm": 64.7,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960032,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 74.7,
+     "motor_watts": 0.35,
+     "done": false
+    },
+    {
+     "seed": 960033,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.076,
+     "off_middle_mm": 64.8,
+     "motor_watts": 0.44,
+     "done": false
+    },
+    {
+     "seed": 960034,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.071,
+     "off_middle_mm": 59.7,
+     "motor_watts": 0.42,
+     "done": false
+    },
+    {
+     "seed": 960035,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 84.2,
+     "motor_watts": 0.42,
+     "done": false
+    },
+    {
+     "seed": 960036,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 59.7,
+     "motor_watts": 0.35,
+     "done": false
+    },
+    {
+     "seed": 960037,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.043,
+     "off_middle_mm": 57.1,
+     "motor_watts": 0.41,
+     "done": false
+    },
+    {
+     "seed": 960038,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.079,
+     "off_middle_mm": 82.1,
+     "motor_watts": 0.51,
+     "done": false
+    },
+    {
+     "seed": 960039,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.063,
+     "off_middle_mm": 59.9,
+     "motor_watts": 0.36,
+     "done": false
+    },
+    {
+     "seed": 960040,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 79.6,
+     "motor_watts": 0.34,
+     "done": false
+    },
+    {
+     "seed": 960041,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.012,
+     "off_middle_mm": 60.6,
+     "motor_watts": 0.32,
+     "done": false
+    },
+    {
+     "seed": 960042,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.408,
+     "off_middle_mm": 38.4,
+     "motor_watts": 0.68,
+     "speed": 0.142,
+     "moved_after_stop_mm": 44.7,
+     "done": false
+    },
+    {
+     "seed": 960043,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.412,
+     "off_middle_mm": 41.2,
+     "motor_watts": 0.73,
+     "speed": 0.142,
+     "moved_after_stop_mm": 49.5,
+     "done": false
+    },
+    {
+     "seed": 960044,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.062,
+     "off_middle_mm": 67.7,
+     "motor_watts": 0.49,
+     "done": false
+    },
+    {
+     "seed": 960045,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.061,
+     "off_middle_mm": 60.8,
+     "motor_watts": 0.46,
+     "done": false
+    },
+    {
+     "seed": 960046,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.029,
+     "off_middle_mm": 79.3,
+     "motor_watts": 0.41,
+     "done": false
+    },
+    {
+     "seed": 960047,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.097,
+     "off_middle_mm": 73.5,
+     "motor_watts": 0.57,
+     "done": false
+    },
+    {
+     "seed": 960048,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 62.7,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960049,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.031,
+     "off_middle_mm": 81.0,
+     "motor_watts": 0.49,
+     "done": false
+    },
+    {
+     "seed": 960050,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 59.3,
+     "motor_watts": 0.26,
+     "done": false
+    },
+    {
+     "seed": 960051,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 58.8,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960052,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.038,
+     "off_middle_mm": 79.5,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960053,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.045,
+     "off_middle_mm": 60.3,
+     "motor_watts": 0.42,
+     "done": false
+    },
+    {
+     "seed": 960054,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.041,
+     "off_middle_mm": 67.1,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960055,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.089,
+     "off_middle_mm": 81.4,
+     "motor_watts": 0.54,
+     "done": false
+    },
+    {
+     "seed": 960056,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 62.5,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960057,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 81.9,
+     "motor_watts": 0.43,
+     "done": false
+    },
+    {
+     "seed": 960058,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.081,
+     "off_middle_mm": 78.4,
+     "motor_watts": 0.54,
+     "done": false
+    },
+    {
+     "seed": 960059,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.06,
+     "off_middle_mm": 75.5,
+     "motor_watts": 0.42,
+     "done": false
+    },
+    {
+     "seed": 960060,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.035,
+     "off_middle_mm": 73.5,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960061,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 58.8,
+     "motor_watts": 0.3,
+     "done": false
+    },
+    {
+     "seed": 960062,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 71.5,
+     "motor_watts": 0.35,
+     "done": false
+    },
+    {
+     "seed": 960063,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.057,
+     "off_middle_mm": 60.2,
+     "motor_watts": 0.44,
+     "done": false
+    },
+    {
+     "seed": 960064,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 81.0,
+     "motor_watts": 0.43,
+     "done": false
+    },
+    {
+     "seed": 960065,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 75.5,
+     "motor_watts": 0.38,
+     "done": false
+    },
+    {
+     "seed": 960066,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 79.6,
+     "motor_watts": 0.45,
+     "done": false
+    },
+    {
+     "seed": 960067,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.087,
+     "off_middle_mm": 77.0,
+     "motor_watts": 0.48,
+     "done": false
+    },
+    {
+     "seed": 960068,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 60.8,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960069,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.071,
+     "off_middle_mm": 68.1,
+     "motor_watts": 0.49,
+     "done": false
+    },
+    {
+     "seed": 960070,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.089,
+     "off_middle_mm": 71.5,
+     "motor_watts": 0.5,
+     "done": false
+    },
+    {
+     "seed": 960071,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 59.5,
+     "motor_watts": 0.3,
+     "done": false
+    },
+    {
+     "seed": 960072,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.032,
+     "off_middle_mm": 85.8,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960073,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.063,
+     "off_middle_mm": 62.5,
+     "motor_watts": 0.4,
+     "done": false
+    },
+    {
+     "seed": 960074,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.038,
+     "off_middle_mm": 70.9,
+     "motor_watts": 0.46,
+     "done": false
+    },
+    {
+     "seed": 960075,
+     "stayed_on": true,
+     "limp_reflex_s": null,
+     "distance": 1.399,
+     "off_middle_mm": 39.3,
+     "motor_watts": 0.71,
+     "speed": 0.136,
+     "moved_after_stop_mm": 49.5,
+     "done": false
+    },
+    {
+     "seed": 960076,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 61.1,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960077,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 58.9,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960078,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.035,
+     "off_middle_mm": 70.4,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960079,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.086,
+     "off_middle_mm": 78.4,
+     "motor_watts": 0.58,
+     "done": false
+    },
+    {
+     "seed": 960080,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 58.6,
+     "motor_watts": 0.31,
+     "done": false
+    },
+    {
+     "seed": 960081,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.031,
+     "off_middle_mm": 81.4,
+     "motor_watts": 0.43,
+     "done": false
+    },
+    {
+     "seed": 960082,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.073,
+     "off_middle_mm": 65.7,
+     "motor_watts": 0.42,
+     "done": false
+    },
+    {
+     "seed": 960083,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.064,
+     "off_middle_mm": 65.3,
+     "motor_watts": 0.41,
+     "done": false
+    },
+    {
+     "seed": 960084,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 73.3,
+     "motor_watts": 0.42,
+     "done": false
+    },
+    {
+     "seed": 960085,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.064,
+     "off_middle_mm": 65.3,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960086,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 64.7,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960087,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 73.2,
+     "motor_watts": 0.34,
+     "done": false
+    },
+    {
+     "seed": 960088,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 65.8,
+     "motor_watts": 0.36,
+     "done": false
+    },
+    {
+     "seed": 960089,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.065,
+     "off_middle_mm": 60.8,
+     "motor_watts": 0.39,
+     "done": false
+    },
+    {
+     "seed": 960090,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.069,
+     "off_middle_mm": 60.0,
+     "motor_watts": 0.41,
+     "done": false
+    },
+    {
+     "seed": 960091,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.051,
+     "off_middle_mm": 65.6,
+     "motor_watts": 0.41,
+     "done": false
+    },
+    {
+     "seed": 960092,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.071,
+     "off_middle_mm": 60.6,
+     "motor_watts": 0.38,
+     "done": false
+    },
+    {
+     "seed": 960093,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.054,
+     "off_middle_mm": 60.7,
+     "motor_watts": 0.45,
+     "done": false
+    },
+    {
+     "seed": 960094,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.044,
+     "off_middle_mm": 75.0,
+     "motor_watts": 0.4,
+     "done": false
+    },
+    {
+     "seed": 960095,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 61.6,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960096,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.067,
+     "off_middle_mm": 67.0,
+     "motor_watts": 0.43,
+     "done": false
+    },
+    {
+     "seed": 960097,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 61.7,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960098,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.065,
+     "off_middle_mm": 61.8,
+     "motor_watts": 0.43,
+     "done": false
+    },
+    {
+     "seed": 960099,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 81.6,
+     "motor_watts": 0.4,
+     "done": false
+    }
+   ]
+  },
+  "walk, 120 mm": {
+   "summary": {
+    "trials": 100,
+    "done": 0,
+    "stayed_on": 0,
+    "reflex_never_tripped": 100,
+    "distance": 0.019,
+    "off_middle_mm": 54.3,
+    "motor_watts": 0.24
+   },
+   "trials": [
+    {
+     "seed": 960000,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 57.2,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960001,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.023,
+     "off_middle_mm": 56.3,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960002,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.028,
+     "off_middle_mm": 68.3,
+     "motor_watts": 0.56,
+     "done": false
+    },
+    {
+     "seed": 960003,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 57.7,
+     "motor_watts": 0.21,
+     "done": false
+    },
+    {
+     "seed": 960004,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 55.6,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960005,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 55.1,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960006,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 54.2,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960007,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.014,
+     "off_middle_mm": 52.7,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960008,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 53.8,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960009,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 57.1,
+     "motor_watts": 0.26,
+     "done": false
+    },
+    {
+     "seed": 960010,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 52.2,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960011,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 53.3,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960012,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 53.7,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960013,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 56.5,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960014,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 53.5,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960015,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 54.0,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960016,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 56.1,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960017,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 53.4,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960018,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.023,
+     "off_middle_mm": 53.1,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960019,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 53.4,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960020,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 51.5,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960021,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 50.3,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960022,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 56.4,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960023,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 53.5,
+     "motor_watts": 0.26,
+     "done": false
+    },
+    {
+     "seed": 960024,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 51.5,
+     "motor_watts": 0.21,
+     "done": false
+    },
+    {
+     "seed": 960025,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 53.4,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960026,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 52.1,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960027,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 55.9,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960028,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.028,
+     "off_middle_mm": 55.6,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960029,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 52.3,
+     "motor_watts": 0.2,
+     "done": false
+    },
+    {
+     "seed": 960030,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 50.1,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960031,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.026,
+     "off_middle_mm": 58.2,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960032,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 56.4,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960033,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.027,
+     "off_middle_mm": 56.8,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960034,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.029,
+     "off_middle_mm": 55.5,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960035,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.014,
+     "off_middle_mm": 54.2,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960036,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 54.5,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960037,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 53.6,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960038,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 54.1,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960039,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.023,
+     "off_middle_mm": 54.3,
+     "motor_watts": 0.21,
+     "done": false
+    },
+    {
+     "seed": 960040,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 54.6,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960041,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.014,
+     "off_middle_mm": 57.5,
+     "motor_watts": 0.29,
+     "done": false
+    },
+    {
+     "seed": 960042,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.023,
+     "off_middle_mm": 58.4,
+     "motor_watts": 0.43,
+     "done": false
+    },
+    {
+     "seed": 960043,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 51.0,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960044,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.014,
+     "off_middle_mm": 49.9,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960045,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 54.0,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960046,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.023,
+     "off_middle_mm": 55.2,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960047,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.025,
+     "off_middle_mm": 53.3,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960048,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 58.9,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960049,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 52.7,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960050,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 54.9,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960051,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 58.1,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960052,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 56.5,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960053,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.014,
+     "off_middle_mm": 52.7,
+     "motor_watts": 0.26,
+     "done": false
+    },
+    {
+     "seed": 960054,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 52.9,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960055,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 53.0,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960056,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 58.2,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960057,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 55.3,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960058,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 53.3,
+     "motor_watts": 0.26,
+     "done": false
+    },
+    {
+     "seed": 960059,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 54.4,
+     "motor_watts": 0.26,
+     "done": false
+    },
+    {
+     "seed": 960060,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 54.3,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960061,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 55.8,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960062,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 57.0,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960063,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 52.7,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960064,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 54.9,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960065,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 54.7,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960066,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.014,
+     "off_middle_mm": 51.8,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960067,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.027,
+     "off_middle_mm": 53.7,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960068,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 57.4,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960069,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.023,
+     "off_middle_mm": 54.8,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960070,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.028,
+     "off_middle_mm": 53.2,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960071,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 54.0,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960072,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 54.3,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960073,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.025,
+     "off_middle_mm": 56.4,
+     "motor_watts": 0.27,
+     "done": false
+    },
+    {
+     "seed": 960074,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 52.3,
+     "motor_watts": 0.26,
+     "done": false
+    },
+    {
+     "seed": 960075,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 61.7,
+     "motor_watts": 0.45,
+     "done": false
+    },
+    {
+     "seed": 960076,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 58.1,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960077,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 56.3,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960078,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 51.9,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960079,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 52.3,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960080,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 55.1,
+     "motor_watts": 0.28,
+     "done": false
+    },
+    {
+     "seed": 960081,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 52.3,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960082,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 52.1,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960083,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 53.5,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960084,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 57.3,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960085,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 53.8,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960086,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 57.5,
+     "motor_watts": 0.19,
+     "done": false
+    },
+    {
+     "seed": 960087,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 56.4,
+     "motor_watts": 0.21,
+     "done": false
+    },
+    {
+     "seed": 960088,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.018,
+     "off_middle_mm": 55.0,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960089,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.022,
+     "off_middle_mm": 55.2,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960090,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 54.9,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960091,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.02,
+     "off_middle_mm": 52.4,
+     "motor_watts": 0.23,
+     "done": false
+    },
+    {
+     "seed": 960092,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.026,
+     "off_middle_mm": 53.6,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960093,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 50.1,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960094,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.021,
+     "off_middle_mm": 57.5,
+     "motor_watts": 0.26,
+     "done": false
+    },
+    {
+     "seed": 960095,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.017,
+     "off_middle_mm": 55.2,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960096,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.019,
+     "off_middle_mm": 52.9,
+     "motor_watts": 0.25,
+     "done": false
+    },
+    {
+     "seed": 960097,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.016,
+     "off_middle_mm": 60.5,
+     "motor_watts": 0.22,
+     "done": false
+    },
+    {
+     "seed": 960098,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.024,
+     "off_middle_mm": 53.0,
+     "motor_watts": 0.24,
+     "done": false
+    },
+    {
+     "seed": 960099,
+     "stayed_on": false,
+     "limp_reflex_s": null,
+     "distance": 0.015,
+     "off_middle_mm": 52.4,
+     "motor_watts": 0.2,
+     "done": false
+    }
+   ]
+  }
+ }
+}
