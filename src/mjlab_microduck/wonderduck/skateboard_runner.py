@@ -18,6 +18,7 @@ from .stair_runner import INITIAL_STD, NORMALIZER_SAMPLES, load_walking_actor
 STAIR_POLICY = Path(__file__).resolve().parents[3] / "policies/stairs/policy.onnx"
 PRACTISED = STAIR_POLICY.parents[2] / "experiments/skateboard/start.npz"
 FROM_SCRATCH_ENV = "WONDERDUCK_SKATEBOARD_FROM_SCRATCH"
+START_ENV = "WONDERDUCK_SKATEBOARD_START"  # A checkpoint (.pt) whose actor to begin with instead.
 FIRST_NEW_INPUT = 49  # Forward speed, input 48, still means the same.
 
 
@@ -56,7 +57,15 @@ class SkateboardRunner(PatientOnPolicyRunner):
         # A checkpoint loaded later replaces all of this.
         if os.environ.get(FROM_SCRATCH_ENV, "") not in ("", "0"):
             return
-        if PRACTISED.exists():
+        start = os.environ.get(START_ENV, "")
+        if start:
+            # Only the actor: the critic judged by other rewards, and the noise had grown.
+            saved = torch.load(start, map_location=device, weights_only=False)
+            self.alg.actor.load_state_dict(saved["actor_state_dict"])
+            with torch.no_grad():
+                self.alg.actor.distribution.std_param.fill_(INITIAL_STD)
+            print(f"[skateboard] actor initialized from {Path(start).name}")
+        elif PRACTISED.exists():
             load_practised_actor(self.alg.actor)
             print("[skateboard] actor initialized from the practised policy")
         else:

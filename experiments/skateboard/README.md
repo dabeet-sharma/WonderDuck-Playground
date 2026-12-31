@@ -101,6 +101,10 @@ bash experiments/skateboard/train_and_test.sh skateboard-result
   hand-tuned pushes that got the board rolling but ended in a fall.
 - **First policy:** `start.npz`, which was practised on a CPU and can mostly stand on
   the board. It cannot push off.
+- **No props:** a first run of 1,340 rounds learned to push off to one side, but held
+  still with its head and one foot on the floor. Now a low head ends the try, and a foot
+  on the floor costs reward unless it pushes or brakes. To go on from a checkpoint's
+  skills with new rules, set `WONDERDUCK_SKATEBOARD_START` to its `.pt` file.
 - **What the policy sees:** the same 61 values as the walking policy, with a beat for
   the pushes in place of the head commands. It never sees the board's speed. Only the
   critic, which helps during training, does.

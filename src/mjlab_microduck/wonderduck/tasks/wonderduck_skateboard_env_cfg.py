@@ -77,11 +77,12 @@ def make_skateboard_config(*, play=False):
         del cfg.rewards[name]
     for name, func, weight, params in (
             ("ride_speed", terms.track_ride_speed, 3., {"std": .12}),
-            ("ride_turn", terms.track_ride_turn, 1., {"std": .3}),
+            ("ride_turn", terms.track_ride_turn, 1.5, {"std": .15}),
             ("over_board", terms.over_board, 1., {"std": .04}),
             ("feet_on_deck", terms.feet_on_deck, 2., {"asset_cfg": feet, "stance": STANCE, "std": .03}),
             ("push", terms.push_with_rear_foot, 4., {"asset_cfg": feet, "speed": .3}),
             ("restless", terms.restless, -2., {}),
+            ("resting_foot", terms.resting_foot, -3., {"asset_cfg": feet, "height": .012}),
             ("fell", is_terminated, -100., {}),
             ("look_ahead", terms.look_ahead, .3, {
                 "asset_cfg": SceneEntityCfg("robot", joint_names=("head_yaw",)),
@@ -96,7 +97,8 @@ def make_skateboard_config(*, play=False):
     # Falling, resets and randomization.
     del cfg.terminations["fell_over"]
     cfg.terminations["fell"] = TerminationTermCfg(func=terms.fell, params={
-        "asset_cfg": feet, "max_tilt_deg": 55., "min_height": .06})
+        "asset_cfg": feet, "head_cfg": SceneEntityCfg("robot", body_names=("head_roll",)),
+        "max_tilt_deg": 55., "min_height": .085, "min_head_height": .15})
     del cfg.events["reset_base"], cfg.events["reset_robot_joints"]
     cfg.events = {
         "reset_on_board": EventTermCfg(func=terms.reset_on_board, mode="reset", params={
@@ -130,6 +132,7 @@ def make_skateboard_config(*, play=False):
     agent.algorithm = VelocityPpoCfg(**{
         field.name: getattr(agent.algorithm, field.name) for field in fields(agent.algorithm)})
     agent.algorithm.symmetry_cfg = deepcopy(SYMMETRY_CFG)
+    agent.algorithm.entropy_coef = .003  # With .01 the noise grew until crouching low paid best.
     agent.seed = 42
     agent.max_iterations = 6000
     agent.save_interval = 250

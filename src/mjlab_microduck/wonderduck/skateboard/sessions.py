@@ -5,7 +5,8 @@
 This is not the simulator it was trained in. The duck stands on the board. It holds still,
 pushes off, rides at the speed and turn rate it is asked for, brakes and holds still again.
 A ride is safe only if it never falls or comes off. It is good if the duck also reaches at
-least half the speed and stops in the end. ``score`` decides between checkpoints.
+least half the speed, stops in the end, and stands with both feet on the board before
+and after the ride. ``score`` decides between checkpoints.
 """
 
 import argparse
@@ -25,7 +26,7 @@ FIRST_SEED = 600000
 TESTS = ("ordinary", "weak battery", "slippery floor", "shoves", "top speed")
 FEET = ("left_foot_collision", "right_foot_collision")
 STILL_S, BRAKE_S, AFTER_S = 1., 3., 1.5
-PARTS = ("safe", "rode", "stopped", "good")
+PARTS = ("safe", "rode", "stopped", "stood", "good")
 
 
 @lru_cache(maxsize=1)
@@ -62,7 +63,7 @@ def run(job, on_step=None):
         for name in ("ground", *FEET):
             model.geom(name).friction[0] = .4
     action, velocity = np.zeros(14), np.zeros(14)
-    speeds, turns, last = [], [], []
+    speeds, turns, last, feet_down = [], [], [], []
     next_shove = rng.uniform(1., 2.)
     end = STILL_S + ride_s
     total = end + BRAKE_S + AFTER_S
@@ -96,10 +97,13 @@ def run(job, on_step=None):
         if now == "ride" and clock > STILL_S + 3.:
             speeds.append(sim.board_speed())
             turns.append(turned / CONTROL_DT)
+        if now in ("before", "after"):
+            feet_down.append(bool(touching))
         if now == "after":
             last.append(abs(sim.board_speed()))
     reached = float(np.mean(speeds)) if speeds else 0.
     got = dict(safe=fell_during is None, rode=reached / speed >= .5, stopped=bool(last) and np.mean(last) < .05)
+    got["stood"] = got["safe"] and np.mean(feet_down) < .1
     got["good"] = all(got.values())
     return dict(got, test=test, seed=seed, fell_during=fell_during, asked=speed, asked_turn=turn,
                 speed=reached, turn=float(np.mean(turns)) if turns else 0.)

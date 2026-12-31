@@ -26,7 +26,7 @@ from ..tasks import skateboard_terms as terms
 from ..tasks.wonderduck_skateboard_env_cfg import EPISODE_S, make_skateboard_config
 from .board import add_skateboard
 
-TASK_REWARDS = ("ride_speed", "ride_turn", "over_board", "feet_on_deck", "push", "restless", "look_ahead")
+TASK_REWARDS = ("ride_speed", "ride_turn", "over_board", "feet_on_deck", "push", "restless", "resting_foot", "look_ahead")
 FALL_COST = 2.
 
 
@@ -100,7 +100,8 @@ class SkateboardTask:
 
         cfg, _ = make_skateboard_config()
         self.feet = SimpleNamespace(site_ids=[0, 1], joint_ids=None, resolve=lambda scene: None)
-        self.legs = [self._chain(side) for side in ("left", "right")]
+        self.legs = [self._chain(f"{side}_foot") for side in ("left", "right")]
+        self.neck = self._chain(None, "head_roll")
         self.plan = terms.RideCommand(terms.RideCommandCfg(), self)
         self.command_manager = SimpleNamespace(get_term=lambda name: self.plan,
                                                get_command=lambda name: self.plan.command)
@@ -112,7 +113,7 @@ class SkateboardTask:
                 params["asset_cfg"] = (SimpleNamespace(joint_ids=[pool.joint_names.index("head_yaw")])
                                        if name == "look_ahead" else self.feet)
             self.rewards[name] = term.func, term.weight, params
-        self.fell = dict(cfg.terminations["fell"].params, asset_cfg=self.feet)
+        self.fell = dict(cfg.terminations["fell"].params, asset_cfg=self.feet, head_cfg=SimpleNamespace(body_ids=[0]))
         self.start = dict(cfg.events["reset_on_board"].params, **starts)
         width = (count, 14)
         self.action, self.before, self.joint_velocity = np.zeros(width), np.zeros(width), np.zeros(width)
@@ -120,10 +121,11 @@ class SkateboardTask:
         self.next_push, self.age = np.zeros(count, int), np.zeros(count, int)
         self.restart(np.arange(count))
 
-    def _chain(self, side):
-        """The joints from the trunk to a sole, to find where the soles are."""
-        model, site = self.pool.model, self.pool.model.site(f"{side}_foot")
-        chain, body = [], int(site.bodyid[0])
+    def _chain(self, site, body=None):
+        """The joints from the trunk to a sole or a body, to find where it is."""
+        model, chain = self.pool.model, []
+        tip = model.site(site).pos if site else np.zeros(3)
+        body = int(model.site(site).bodyid[0]) if site else model.body(body).id
         while model.body(body).name != "trunk_base":
             joint = int(model.body_jntadr[body])
             chain.insert(0, (torch.tensor(model.body_pos[body]).float(),
@@ -131,11 +133,11 @@ class SkateboardTask:
                              int(model.jnt_qposadr[joint]) if joint >= 0 else None,
                              torch.tensor(model.jnt_axis[joint]).float(), torch.tensor(model.jnt_pos[joint]).float()))
             body = int(model.body_parentid[body])
-        return chain, torch.tensor(site.pos).float()
+        return chain, torch.tensor(tip).float()
 
-    def _soles(self):
+    def _places(self, chains):
         found = []
-        for chain, tip in self.legs:
+        for chain, tip in chains:
             place, turn = self.qpos[:, :3], rotation(self.qpos[:, 3:7])
             for position, tilt, joint, axis, pivot in chain:
                 place, turn = place + turn @ position, turn @ tilt
@@ -150,8 +152,9 @@ class SkateboardTask:
         self.qpos, self.qvel = torch.from_numpy(self.pool.qpos).float(), torch.from_numpy(self.pool.qvel).float()
         self.robot.refresh()
         self.board.refresh()
-        soles = self._soles()
+        soles = self._places(self.legs)
         data = self.robot.data
+        data.body_link_pos_w = self._places([self.neck])
         data.site_lin_vel_w = (soles - data.site_pos_w) / CONTROL_DT if moved else torch.zeros_like(soles)
         data.site_pos_w = soles
 

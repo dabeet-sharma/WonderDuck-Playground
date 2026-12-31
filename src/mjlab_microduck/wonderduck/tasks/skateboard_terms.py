@@ -258,6 +258,14 @@ def push_with_rear_foot(env, asset_cfg, speed: float) -> torch.Tensor:
     return push_time(env) * (stroke * _rear(env)).sum(-1)
 
 
+def resting_foot(env, asset_cfg, height: float) -> torch.Tensor:
+    """How many feet are down on the floor without need. Only the rear one may be, to push or to brake."""
+    soles = env.scene["robot"].data.site_pos_w[:, asset_cfg.site_ids, 2] - env.scene.env_origins[:, 2:3]
+    braking = (_plan(env).wanted[:, 0] == 0.) & (ride_speed(env).abs() > .05)
+    needed = torch.maximum(push_time(env)[:, None] * _rear(env), braking.float()[:, None])
+    return ((_finite(soles) < height) * (1. - needed)).sum(-1)
+
+
 def off_the_board(env, asset_cfg) -> torch.Tensor:
     """1 with both soles flat on the floor and clear of the deck."""
     feet = feet_in_board_frame(env, asset_cfg)
@@ -282,13 +290,17 @@ def look_ahead(env, asset_cfg, angle: float, std: float) -> torch.Tensor:
 # --- termination ------------------------------------------------------------
 
 
-def fell(env, asset_cfg, max_tilt_deg: float, min_height: float) -> torch.Tensor:
-    """Tipped over, sat down, flipped the board, or came off it."""
+def fell(env, asset_cfg, head_cfg, max_tilt_deg: float, min_height: float, min_head_height: float) -> torch.Tensor:
+    """Tipped over, sat down, put its head down, flipped the board, or came off it.
+
+    Without the rule for the head, the policy learns to prop itself up with it.
+    """
     robot = env.scene["robot"].data
     height = _finite(robot.root_link_pos_w[:, 2] - env.scene.env_origins[:, 2])
+    head = robot.body_link_pos_w[:, head_cfg.body_ids, 2].amin(-1) - env.scene.env_origins[:, 2]
     offset = trunk_offset(env).abs()
     return ((-_finite(robot.projected_gravity_b)[:, 2] < math.cos(math.radians(max_tilt_deg)))
-            | (height < min_height) | (offset[:, 0] > session.MAX_ALONG) | (offset[:, 1] > session.MAX_ACROSS)
+            | (height < min_height) | (_finite(head) < min_head_height) | (offset[:, 0] > session.MAX_ALONG) | (offset[:, 1] > session.MAX_ACROSS)
             | (board_up(env)[:, 2] < math.cos(math.radians(session.FLIPPED)))
             | (off_the_board(env, asset_cfg) > .5))
 

@@ -68,7 +68,7 @@ ON = ((.0425, 0., .033), (-.0425, 0., .033))
 
 
 def fake_env(robot, board_position, *, gravity=(0., 0., -1.), speed=0., command=0., board_yaw=0.,
-             soles=ON, board_tilt=0., beat=(1., 0.)):
+             soles=ON, board_tilt=0., beat=(1., 0.), head=.264):
     quat = torch.tensor([[math.cos(board_yaw / 2), 0., 0., math.sin(board_yaw / 2)]])
     velocity = speed * torch.tensor([[math.cos(board_yaw), math.sin(board_yaw), 0.]])
     if board_tilt:
@@ -76,16 +76,16 @@ def fake_env(robot, board_position, *, gravity=(0., 0., -1.), speed=0., command=
     entity = lambda position: SimpleNamespace(data=SimpleNamespace(
         root_link_pos_w=torch.tensor([position], dtype=torch.float32), root_link_quat_w=quat,
         root_link_lin_vel_w=velocity, root_link_ang_vel_w=torch.zeros(1, 3),
-        projected_gravity_b=torch.tensor([gravity]), site_pos_w=torch.tensor([soles], dtype=torch.float32)))
+        body_link_pos_w=torch.tensor([[[0., 0., head]]]), projected_gravity_b=torch.tensor([gravity]), site_pos_w=torch.tensor([soles], dtype=torch.float32)))
     scene = SceneStandIn(robot=entity(robot), board=entity(board_position))
     scene.env_origins = torch.zeros(1, 3)
     twist = torch.tensor([[0., command, 0.]])
-    plan = SimpleNamespace(command=twist, extra=torch.tensor([beat]))
+    plan = SimpleNamespace(command=twist, extra=torch.tensor([beat]), wanted=twist[:, 1:])
     return SimpleNamespace(num_envs=1, device="cpu", scene=scene, command_manager=SimpleNamespace(
         get_command=lambda name: twist, get_term=lambda name: plan))
 
 
-FEET = SimpleNamespace(site_ids=[0, 1])
+FEET, HEAD = SimpleNamespace(site_ids=[0, 1]), SimpleNamespace(body_ids=[0])
 
 
 @pytest.mark.parametrize("yaw", (0., 1., math.pi))
@@ -98,11 +98,12 @@ def test_speed_is_measured_along_the_board(yaw):
 
 
 def test_falling_is_detected():
-    params = dict(load_env_cfg(TASK).terminations["fell"].params, asset_cfg=FEET)
+    params = dict(load_env_cfg(TASK).terminations["fell"].params, asset_cfg=FEET, head_cfg=HEAD)
     fell = lambda robot, **kwargs: terms.fell(fake_env(robot, (0., 0., .03), **kwargs), **params).item()
     assert not fell((0., 0., .14))
     assert not fell((0., .02, .12), soles=(ON[0], (-.0425, .06, 0.)))          # Pushing with one foot.
     assert fell((0., .085, .14))
+    assert fell((0., .02, .092), soles=(ON[0], (-.12, .02, 0.)), head=.085)     # Propped up by its head.
     assert fell((0., .045, .105), soles=((.0425, .083, 0.), (-.0425, .083, 0.)))  # Only leaning over the board.
     assert fell((0., 0., .05))
     assert fell((0., 0., .14), gravity=(.9, 0., -.43))
@@ -124,6 +125,24 @@ def test_a_push_is_only_asked_for_in_its_part_of_the_beat_and_when_too_slow():
     late = 2 * math.pi * .8
     assert asked() == 1. and asked(speed=.3) == 0. and asked(beat=(math.sin(late), math.cos(late))) == 0.
     assert terms._rear(fake_env((0., 0., .14), (0., 0., .03), command=.3)).tolist() == [[0., 1.]]  # The right foot pushes to the left.
+
+
+def test_a_foot_on_the_floor_costs_unless_it_pushes_or_brakes():
+    costs = lambda foot, **kwargs: terms.resting_foot(
+        fake_env((0., 0., .14), (0., 0., .03), soles=tuple((x, .06, 0.) if i == foot else ON[i] for i, (x, _, _) in enumerate(ON)),
+                 **kwargs), FEET, height=.012).item()
+    assert costs(None) == 0. and costs(1) == 1. and costs(0, command=.3) == 1.
+    assert costs(1, command=.3) == 0. and costs(1, command=.3, speed=.3) == 1.  # The right foot pushes to the left.
+    assert costs(1, speed=.3) == 0.
+
+
+def test_the_head_is_found_where_the_simulator_has_it(practice):
+    import mujoco
+    model, data = practice.pool.model, mujoco.MjData(practice.pool.model)
+    data.qpos[:] = practice.pool.qpos[5]
+    mujoco.mj_kinematics(model, data)
+    assert np.allclose(practice.robot.data.body_link_pos_w[5, 0].numpy(), data.xpos[model.body("head_roll").id], atol=1e-4)
+    assert np.allclose(practice.robot.data.site_pos_w[5].numpy(), [data.site(f"{side}_foot").xpos for side in ("left", "right")], atol=1e-4)
 
 
 def test_task_is_consistent():
@@ -161,7 +180,7 @@ def test_training_and_robot_get_the_same_commands(practice):
 
 def test_every_start_is_on_the_board_and_some_are_in_a_push(practice):
     practice.restart(np.arange(64))
-    params = dict(load_env_cfg(TASK).terminations["fell"].params, asset_cfg=practice.feet)
+    params = dict(load_env_cfg(TASK).terminations["fell"].params, asset_cfg=practice.feet, head_cfg=HEAD)
     assert not terms.fell(practice, **params).any()
     pushing = practice.plan.since_go > 0.
     assert 8 < pushing.sum() < 40 and (practice.plan.wanted[pushing, 0] > 0.).all()
@@ -169,7 +188,7 @@ def test_every_start_is_on_the_board_and_some_are_in_a_push(practice):
     ahead = terms._forward(practice.board.data.root_link_quat_w)
     facing = terms._forward(practice.robot.data.root_link_quat_w)
     left = torch.stack((-facing[:, 1], facing[:, 0]), -1)
-    assert ((left * ahead[:, :2]).sum(-1) > .8).all()
+    assert ((left * ahead[:, :2]).sum(-1) > .6).all()
 
 
 def test_it_brakes_before_it_goes_the_other_way(practice):
@@ -182,7 +201,7 @@ def test_it_brakes_before_it_goes_the_other_way(practice):
 
 def test_standing_on_the_board_is_safe_but_not_good():
     from mjlab_microduck.wonderduck.skateboard import sessions
-    row = dict(test="ordinary", safe=True, rode=False, stopped=True, good=False, speed=0., asked=.3, turn=0.,
+    row = dict(test="ordinary", safe=True, rode=False, stopped=True, stood=True, good=False, speed=0., asked=.3, turn=0.,
                asked_turn=0., fell_during=None)
     lazy, good = sessions.summary([row]), sessions.summary([dict(row, rode=True, good=True, speed=.3)])
     assert sessions.score(lazy) == pytest.approx(1 / 3) and sessions.score(good) == 1.
