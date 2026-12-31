@@ -184,6 +184,10 @@ Checks afterwards on seeds 100 to 139, 120 mm treads, which nothing had used:
 | Twelve steps instead of six | 30 mm: 40/40, 40 mm: 34/40 | 30 mm: 40/40, 40 mm: 37/40 | `cloud_*_12steps.json` |
 | Hardest steps, `--contact-time 0.01` | 30 mm: 40/40, 40 mm: 39/40 | 30 mm: 40/40, 40 mm: 37/40 | `cloud_*_contact_0.01.json` |
 
+A repeat of the first table on 80 other flights each (seeds 910000 to 910039, both tread
+depths) finished 80 of 80 down and 79 of 80 up at 30 mm, and 77 of 80 in either direction
+at 40 mm.
+
 What to keep in mind:
 
 - **30 mm is the safe height in both directions.** At 40 mm a long flight still
