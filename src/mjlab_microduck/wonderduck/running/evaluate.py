@@ -7,6 +7,11 @@ Each trial has its own battery voltage, motor delay, floor grip, weight and
 starting tilt. A steering command holds the course, as an operator or the
 robot's own software would. A trial counts as a fall if the trunk tips past 60
 degrees or drops to the floor.
+
+The "from standing" test is the whole skill as the robot would do it: Hiwonder's
+standing policy holds the duck for 2 s, the running policy sprints for 4 s,
+slows to a jog for 1 s and stands for 1 s, and the standing policy has it again
+for 4 s. The "stop" test asks for a halt straight from the sprint instead.
 """
 
 import argparse
@@ -20,13 +25,16 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from ..infer_velocity import CONTROL_DT, PHYSICS_DT, VelocitySimulation, parse_args
+from ..infer_velocity import CONTROL_DT, PHYSICS_DT, VelocitySimulation, load_session, parse_args
 from .fastsim import WALKING, lighten
 
 POLICY = Path(__file__).resolve().parents[4] / "policies/running/policy.onnx"
 FIRST_SEED = 700000
 SUBSTEPS = round(CONTROL_DT / PHYSICS_DT)
-TESTS = ("straight", "shoved", "stop", "turn")
+STANDING = WALKING.with_name("standing.onnx")
+TESTS = ("straight", "shoved", "stop", "turn", "from standing")
+STAND, HALT, REST = 2., 2., 4.  # "from standing": seconds standing first, stopping, and standing at the end.
+JOG = .5, 1.  # The stop begins with this speed, m/s, for this long, s. A halt straight from a sprint can trip the duck.
 
 
 @lru_cache(maxsize=4)
@@ -35,6 +43,7 @@ def load(policy):
     args.customize_scene = lighten
     simulation = VelocitySimulation(args)
     simulation.clip_targets = True  # The robot's software holds targets inside the joints' travel.
+    simulation.running, simulation.standing = simulation.session, load_session(STANDING)
     model = simulation.model
     simulation.nominal = model.body_mass.copy(), model.body_inertia.copy(), model.body_ipos.copy()
     simulation.feet = [model.geom(f"{side}_foot_collision").id for side in ("left", "right")]
@@ -57,9 +66,14 @@ class LimpFall:
         return self.ticks >= 3
 
 
-def run(policy, test, seed, *, speed=1.6, seconds=10., steer=True, record=None):
+def run(policy, test, seed, *, speed=1.6, seconds=None, steer=True, record=None):
     """Run one robot and return what happened."""
     rng = np.random.default_rng(seed)
+    whole = test == "from standing"
+    seconds = seconds or (STAND + 4. + HALT + REST if whole else 10.)
+    # The policy runs from ``go``, is told to stop at ``halt`` and hands back at ``rest``.
+    go, halt, rest = (STAND, seconds - HALT - REST, seconds - REST) if whole else (
+        0., seconds - 3 if test == "stop" else seconds, seconds)
     simulation = load(policy)
     model, data, root = simulation.model, simulation.data, simulation.root_qpos
     trunk = simulation.trunk
@@ -97,8 +111,10 @@ def run(policy, test, seed, *, speed=1.6, seconds=10., steer=True, record=None):
         elif steer:
             aim = -math.atan(position[1] / .8)
             side = float(np.clip(2. * (aim - heading), -1., 1.))
-        if test == "stop" and step * CONTROL_DT >= seconds - 3:
-            ahead = side = 0.
+        now = step * CONTROL_DT
+        if not go <= now < halt:
+            ahead, side = JOG[0] if whole and halt <= now < halt + JOG[1] else 0., 0.
+        simulation.session = simulation.running if go <= now < rest else simulation.standing
         if test == "shoved" and step in shoves:
             data.qvel[simulation.root_dof:simulation.root_dof + 2] += .25 * np.array(
                 [math.cos(shoves[step]), math.sin(shoves[step])])
@@ -124,17 +140,20 @@ def run(policy, test, seed, *, speed=1.6, seconds=10., steer=True, record=None):
                   motor_watts=round(float(np.mean(power)), 2))
     past = np.flatnonzero(path[:, 0] >= 2.)
     result["two_metres_s"] = round((int(past[0]) + 1) * CONTROL_DT, 2) if len(past) else None
-    if time > 2.5:
-        last = -1 if test != "stop" else round((seconds - 3) / CONTROL_DT) - 1
-        first = round(1.5 / CONTROL_DT)
-        section = path[first:last] if last != -1 else path[first:]
+    if time > go + 2.5:
+        section = path[round((go + 1.5) / CONTROL_DT):round(halt / CONTROL_DT) - (halt < seconds)]
         length = np.linalg.norm(np.diff(section[::15, :2], axis=0), axis=1).sum()
         result["speed"] = round(float(length / (len(section[::15]) - 1) / .3), 3)
         result["turn_rate"] = round(float((section[-1, 3] - section[0, 3]) / (len(section) * CONTROL_DT)), 3)
         if test == "turn":
             result["turn_wanted"] = turn
-    if test == "stop" and not fell:
+    if halt < seconds and not fell:
         result["drift_after_stop"] = round(float(np.linalg.norm(path[-1, :2] - path[-50, :2])), 3)
+    if whole and not fell:
+        result["moved_before"] = round(float(np.linalg.norm(path[:round(go / CONTROL_DT), :2] - path[0, :2], axis=1).max()), 3)
+        result["stopping_distance"] = round(float(path[-1, 0] - path[round(halt / CONTROL_DT), 0]), 3)
+        result["tilt_at_end"] = round(math.degrees(math.acos(min(1., data.xmat[trunk][8]))), 1)
+        result["joint_speed_at_end"] = round(float(np.abs(data.qvel[joints]).max()), 3)
     return result
 
 
@@ -144,8 +163,12 @@ def summarize(trials):
                            if any(t.get(name) is not None for t in good) else None)
     summary = dict(trials=len(trials), stayed_up=len(good),
                    reflex_never_tripped=sum(t["limp_reflex_s"] is None for t in trials))
-    for name in ("speed", "two_metres_s", "airborne", "sideways", "motor_watts", "drift_after_stop"):
+    for name in ("speed", "two_metres_s", "airborne", "sideways", "motor_watts", "drift_after_stop", "moved_before",
+                 "stopping_distance"):
         summary[name] = median(name)
+    for name in ("tilt_at_end", "joint_speed_at_end", "drift_after_stop"):
+        if any(name in t for t in good):
+            summary[f"worst_{name}"] = max(t[name] for t in good if name in t)
     summary["slowest"] = min((t["speed"] for t in good if "speed" in t), default=None)
     turned = [t["turn_rate"] / t["turn_wanted"] for t in good if "turn_wanted" in t]
     summary["turn_achieved"] = round(float(np.median(turned)), 2) if turned else None
