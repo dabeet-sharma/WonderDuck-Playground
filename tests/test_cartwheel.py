@@ -63,7 +63,7 @@ def test_search_tells_a_cartwheel_from_standing():
 
 
 def test_training_can_practise_on_other_floors(monkeypatch):
-    monkeypatch.setattr(CartwheelTask, "grip", (.3, .31))
+    monkeypatch.setattr(CartwheelTask, "floor_grip", (.3, .31))
     robots = CartwheelTask(8, seed=1).random_robots(50)
     assert ((robots[:, 3] >= .3) & (robots[:, 3] <= .31)).all()
 

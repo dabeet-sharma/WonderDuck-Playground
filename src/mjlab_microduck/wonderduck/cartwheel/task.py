@@ -45,7 +45,7 @@ class CartwheelTask(FlipTask):
     """``midair`` is the share of attempts that start part-way through the found motion."""
 
     skill = SKILL
-    grip, volts = (.5, 1.4), (6.8, 8.2)  # The floor grips and battery voltages to practise on.
+    floor_grip, volts = (.5, 1.4), (6.8, 8.2)  # The floor grips and battery voltages to practise on.
     timing = 0  # The robot may end the skill this many steps early or late.
 
     def load_example(self):
@@ -67,7 +67,7 @@ class CartwheelTask(FlipTask):
         """One row per robot, see PARAMETERS in fastsim.py."""
         rng, u = self.rng, self.rng.uniform
         return np.column_stack([
-            rng.integers(3, 7, n), u(*self.volts, n), u(.9, 1.1, n), u(*self.grip, n), u(.95, 1.05, n),
+            rng.integers(3, 7, n), u(*self.volts, n), u(.9, 1.1, n), u(*self.floor_grip, n), u(.95, 1.05, n),
             u(-.006, .006, (n, 3)), u(-.005, .005, (n, 3))])
 
     def restart(self, ids):
