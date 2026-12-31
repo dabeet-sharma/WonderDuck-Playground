@@ -25,6 +25,7 @@ nohup.out
 !policies/headstand/down.onnx
 !policies/basketball/down.onnx
 !policies/pogo-stick/still.onnx
+!policies/cartwheel/policy-left.onnx
 beyondmimic_motions/
 artifacts/
 *.npz

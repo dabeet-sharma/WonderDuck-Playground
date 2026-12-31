@@ -78,7 +78,8 @@ standing, picking up from the ground, and kicking with either foot.
 
 Every trained skill is a single file, `policies/<skill>/policy.onnx`; the
 headstand and the basketball have a second one, `down.onnx`, for getting down, and the
-pogo stick has `still.onnx`, for standing still before and after the bounce. You don't
+pogo stick has `still.onnx`, for standing still before and after the bounce. The
+cartwheel has `policy-left.onnx`, for going to the left. You don't
 need to train anything, or own a graphics card, to use one.
 
 **Watch it in simulation.** After the [install](#getting-started) below, each
