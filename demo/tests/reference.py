@@ -9,12 +9,11 @@ import sys
 import tempfile
 
 import numpy as np
-import onnx
 
 from mjlab_microduck.wonderduck.picked_up.evaluate import DETECTOR
 from mjlab_microduck.wonderduck.picked_up.reaction import AngryDuck
 from mjlab_microduck.wonderduck.picked_up.simulate import PickUpSimulation
-from mjlab_microduck.wonderduck.picked_up.tantrum import build
+from mjlab_microduck.wonderduck.picked_up.tantrum import export
 
 # Walk, stop, get lifted and tilted for 2.5 s, get put down.
 WALK, STOP, LIFT, LOWER, RELEASE, END = 25, 200, 275, 400, 460, 550
@@ -22,9 +21,7 @@ WALK, STOP, LIFT, LOWER, RELEASE, END = 25, 200, 275, 400, 460, 550
 
 def main():
     with tempfile.TemporaryDirectory() as folder:
-        skill = Path(folder) / "tantrum.onnx"
-        onnx.save(build(), skill)
-        sim = PickUpSimulation(randomize=False, skill=str(skill))
+        sim = PickUpSimulation(randomize=False, skill=str(export(folder)))
     duck = AngryDuck(json.loads(DETECTOR.read_text()), seed=0)
     frames = []
     for step in range(END):

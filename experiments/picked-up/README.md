@@ -76,6 +76,11 @@ trials, the duck tipped over in 19 of 100 (18 of the 46 that were walking). The
 price is paid by pick-ups from a walk: the first kick comes about 0.3 s later,
 and they kick for 59% of the time in the air instead of 65%.
 
+A repeat on other robots (seeds from 910000) agreed: all 200 pick-ups were
+noticed and ended standing, none tipped over, and there were no false alarms.
+Mistaken tantrums tipped over 4 of 100. One duck in 100 also tipped over when
+the detector said "lifted" all the time, which did not happen above.
+
 Full results: [with the reaction](eval/with_reaction.json),
 [without it](eval/no_reaction.json) and [unusual cases](eval/safety.json).
 
