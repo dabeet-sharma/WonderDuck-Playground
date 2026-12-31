@@ -15,12 +15,11 @@ for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(name, "1")
 
 import numpy as np
-import onnx
 
 from .episodes import act, build, random_script, weight_share
-from .reaction import SKILL, SKILL_SECONDS, LiftDetector
-from .simulate import CHAIN_WINDOW
-from .tantrum import build as build_tantrum
+from .reaction import CAREFUL, MODES as POLICY_MODE, SKILL, SKILL_SECONDS, AngryDuck, LiftDetector
+from .simulate import CHAIN_WINDOW, CONTROL_DT
+from .tantrum import export
 
 MODES = ("stand", "walk", SKILL)
 # Window length in 20 ms steps, steps of full agreement needed to change the
@@ -38,19 +37,22 @@ def record(job):
     # model sees kicking legs both in the air and on the floor.
     kick = (script.lift if seed % 4 else 100) + int(rng.integers(15, 100)) if rng.random() < .6 else 10**9
     stop = script.release + int(rng.integers(-10, 20)) if seed % 4 else kick + 40
-    features, lifted, modes, shares, last = [], [], [], [], None
+    features, lifted, modes, shares, last, stood = [], [], [], [], None, 0
     for step in range(min(script.end, 700)):
         act(simulation, script, step, rng)
         if step == kick:
-            simulation.skill, simulation.skill_left = SKILL, SKILL_SECONDS
+            # The reaction's own rule for which of the two skills to ask for.
+            name = SKILL if stood * CONTROL_DT >= AngryDuck.STEADY else CAREFUL
+            simulation.skill, simulation.skill_left = name, SKILL_SECONDS
         if kick <= step < stop:
             simulation.skill_asked = CHAIN_WINDOW  # keep it repeating, as the reaction does
         if step == stop:
             simulation.skill = None
         simulation.step()
         state = simulation.telemetry()
-        if state["policy"] != last:
-            last = state["policy"]
+        stood = stood + 1 if state["policy"] == "stand" else 0
+        if POLICY_MODE[state["policy"]] != last:
+            last = POLICY_MODE[state["policy"]]
             window = DECISION[last][0]
             probe = LiftDetector({"modes": {}})
             probe.rows = deque(maxlen=window)
@@ -93,8 +95,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("detector.json"))
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
-        skill = str(Path(folder) / "tantrum.onnx")
-        onnx.save(build_tantrum(), skill)
+        skill = str(export(folder))
         with ProcessPoolExecutor(args.workers) as pool:
             parts = list(pool.map(record, [(seed, skill) for seed in range(args.episodes)], chunksize=4))
     x, y, mode, seed = (np.concatenate([part[i] for part in parts if len(part[2])]) for i in range(4))

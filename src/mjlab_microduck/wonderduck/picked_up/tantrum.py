@@ -1,4 +1,4 @@
-"""Write the kicking tantrum as an ONNX skill for the WonderDuck runtime.
+"""Write the kicking tantrum as two ONNX skills for the WonderDuck runtime.
 
 The motion is authored, not trained: a duck that is held needs no balance, so
 there is nothing for reinforcement learning to solve. The network keeps time
@@ -13,13 +13,21 @@ and, within a few hundredths of a second, the standing policy takes the legs. It
 keeps them for 0.4 s, and for as long as the knees carry weight. The first 0.4 s
 of kicking cannot feel the floor, because the legs are still swinging into place.
 
-The runtime stores the two timers as recurrent state, but sets them to zero each
-time it repeats the skill. A landing must survive that, so while the standing
-policy has the legs the head's yaw and roll are held at exactly zero. The next
-step sees this in the previous action and starts the wait again if its timer is
-gone.
+A tantrum can also be asked for by mistake, with the robot on the floor. That
+does not topple a robot that stands, but kicks trip one that walks. So there are
+two skills. ``tantrum`` kicks at once. ``tantrum_careful``, for a robot that was
+walking, opens with 0.2 s of the standing policy, which stops a walk on the floor
+and only flails in the air, then holds the home pose for 0.3 s and kicks only if
+the knees carry nothing at the end of it.
 
-    uv run python -m mjlab_microduck.wonderduck.picked_up.tantrum tantrum.onnx
+The runtime keeps recurrent state from the skill's last run when it starts it,
+and sets it to zero each time it repeats it, so the state alone cannot say what
+the skill was doing. The previous action can: kicks hold the hips' roll at a
+fixed spread, and everything else is sent with the head's yaw at exactly zero
+and its roll at a small fixed value that names the stage. The timers are
+trusted only next to the matching mark.
+
+    uv run python -m mjlab_microduck.wonderduck.picked_up.tantrum skills/
 """
 
 import argparse
@@ -45,13 +53,18 @@ SAG = -.020       # radians of average knee sag that mean a kicking foot is on t
 STANDING_SAG = -.045  # the same while the standing policy moves the legs
 HOLD = 20.        # control steps for which the standing policy keeps the legs after a landing
 CLEAR = 9.        # control steps without sag before kicking may resume
+ARRIVE = 10.      # control steps of the standing policy that open the careful skill
+PROBE = 14.       # control steps of holding the home pose after that, to feel for the floor
+PROBE_SAG = -.055 # radians of average knee sag at the end of them that mean the floor is there
+MARK = .01        # radians of head roll that mark what the legs were being used for
 SETTLE = 18.      # control steps after kicking starts in which leg motion hides the sag
 GROWTH = .14  # share of full size gained per control step
 
 
-def is_kick(action):
+def is_kick(action, spread=SPREAD):
     """Whether an action came from the kicking motion, not from the standing policy."""
-    return bool(abs(action[JOINTS.index("left_hip_pitch")] - action[JOINTS.index("right_hip_pitch")]) < 1e-4)
+    return bool(abs(action[JOINTS.index("left_hip_pitch")] - action[JOINTS.index("right_hip_pitch")]) < 1e-4
+                and abs(action[JOINTS.index("left_hip_roll")] + spread) < 1e-4)
 
 
 def weights(kick_hz=KICK_HZ, shake_hz=SHAKE_HZ, size=1., spread=SPREAD):
@@ -86,7 +99,7 @@ def weights(kick_hz=KICK_HZ, shake_hz=SHAKE_HZ, size=1., spread=SPREAD):
     return read, turn, write, pose
 
 
-def build(**options):
+def build(careful=False, **options):
     read, turn, write, pose = weights(**options)
     sag = np.zeros((61, 1), np.float32)
     for joint, side in (("left_knee", .5), ("right_knee", -.5)):
@@ -95,14 +108,23 @@ def build(**options):
     # Kicking moves both hips alike in motor angles; a balancing robot never does so exactly.
     twin = np.zeros((61, 1), np.float32)
     twin[34 + JOINTS.index("left_hip_pitch")], twin[34 + JOINTS.index("right_hip_pitch")] = 1., -1.
-    still_head, head_sum = np.ones((1, 14), np.float32), np.zeros((61, 1), np.float32)
-    for joint in ("head_yaw", "head_roll"):
-        still_head[0, JOINTS.index(joint)] = 0.
-        head_sum[34 + JOINTS.index(joint)] = 1.
+    still_head = np.ones((1, 14), np.float32)
+    still_head[0, [JOINTS.index("head_yaw"), JOINTS.index("head_roll")]] = 0.
+    # Columns: head yaw, head roll, and the left hip's roll plus the spread it has in a kick.
+    marks = np.zeros((61, 3), np.float32)
+    for column, joint in enumerate(("head_yaw", "head_roll", "left_hip_roll")):
+        marks[34 + JOINTS.index(joint), column] = 1.
+    offsets = np.array([[0., 0., pose[0, JOINTS.index("left_hip_roll")]]], np.float32)
+    mark = np.zeros((1, 14), np.float32)
+    mark[0, JOINTS.index("head_roll")] = MARK
     constants = {
         "twin": twin, "same": np.array(1e-4, np.float32), "settling": np.array(1. / SETTLE, np.float32),
         "sag": sag, "kick_limit": np.array(SAG, np.float32), "stand_limit": np.array(STANDING_SAG, np.float32),
-        "still_head": still_head, "head_sum": head_sum, "hold": np.array(HOLD, np.float32), "half": np.array(.5, np.float32),
+        "still_head": still_head, "marks": marks, "offsets": offsets, "mark": mark,
+        "arrive": np.array(ARRIVE - .5, np.float32), "probe": np.array(PROBE - .5, np.float32),
+        "probe_limit": np.array(PROBE_SAG, np.float32), "two": np.array(2, np.float32), "careful": np.array(careful),
+        "roll": np.array(MARK, np.float32),
+        "hold": np.array(HOLD, np.float32), "half": np.array(.5, np.float32),
         "clear": np.array(CLEAR, np.float32),
         "zero": np.array(0, np.float32), "flat": np.array([1, 1], np.int64), "deep": np.array([1, 1, 1], np.int64),
         "read": read, "turn": turn, "write": write, "pose": pose,
@@ -132,24 +154,61 @@ def build(**options):
         helper.make_node("MatMul", ["obs", "sag"], ["knees"]),
         helper.make_node("Reshape", ["h_in", "flat"], ["timer"]),
         helper.make_node("Reshape", ["c_in", "flat"], ["settle"]),
+        # What the previous action says this skill was doing.
+        helper.make_node("MatMul", ["obs", "marks"], ["marked"]),
+        helper.make_node("Sub", ["marked", "offsets"], ["signs"]),
+        helper.make_node("Split", ["signs"], ["yaw", "rolled", "spread"], axis=1, num_outputs=3),
+        helper.make_node("Abs", ["yaw"], ["yaw_size"]),
+        helper.make_node("Less", ["yaw_size", "tiny"], ["centred"]),
+        helper.make_node("Sub", ["rolled", "roll"], ["from_arriving"]),
+        helper.make_node("Abs", ["from_arriving"], ["arriving_gap"]),
+        helper.make_node("Less", ["arriving_gap", "tiny"], ["arriving_roll"]),
+        helper.make_node("And", ["centred", "arriving_roll"], ["arriving"]),
+        helper.make_node("Add", ["rolled", "roll"], ["from_waiting"]),
+        helper.make_node("Abs", ["from_waiting"], ["waiting_gap"]),
+        helper.make_node("Less", ["waiting_gap", "tiny"], ["waiting_roll"]),
+        helper.make_node("And", ["centred", "waiting_roll"], ["waiting"]),
         helper.make_node("MatMul", ["obs", "twin"], ["difference"]),
         helper.make_node("Abs", ["difference"], ["distance"]),
-        helper.make_node("Less", ["distance", "same"], ["kicked"]),
+        helper.make_node("Less", ["distance", "same"], ["twinned"]),
+        helper.make_node("Abs", ["spread"], ["spread_gap"]),
+        helper.make_node("Less", ["spread_gap", "same"], ["spreading"]),
+        helper.make_node("And", ["twinned", "spreading"], ["kicked"]),
+        helper.make_node("Not", ["kicked"], ["still"]),
+        # The opening: anything else before it means that the skill has only just started.
+        helper.make_node("Or", ["kicked", "waiting"], ["begun"]),
+        helper.make_node("Mul", ["roll", "two"], ["probe_roll"]),
+        helper.make_node("Sub", ["rolled", "probe_roll"], ["from_probing"]),
+        helper.make_node("Abs", ["from_probing"], ["probing_gap"]),
+        helper.make_node("Less", ["probing_gap", "tiny"], ["probing_mark"]),
+        helper.make_node("And", ["centred", "probing_mark"], ["probing"]),
+        helper.make_node("Or", ["begun", "arriving"], ["past_start"]),
+        helper.make_node("Or", ["past_start", "probing"], ["known_start"]),
+        helper.make_node("Not", ["known_start"], ["fresh"]),
+        helper.make_node("Less", ["timer", "arrive"], ["early_arrival"]),
+        helper.make_node("And", ["arriving", "early_arrival"], ["still_arriving"]),
+        # Then the legs hold still, and the knees say whether the floor is there.
+        helper.make_node("Not", ["still_arriving"], ["arrived_now"]),
+        helper.make_node("And", ["arriving", "arrived_now"], ["probe_starts"]),
+        helper.make_node("Less", ["timer", "probe"], ["early_probe"]),
+        helper.make_node("And", ["probing", "early_probe"], ["still_probing"]),
+        helper.make_node("Or", ["probe_starts", "still_probing"], ["holding"]),
+        helper.make_node("Not", ["still_probing"], ["probe_over"]),
+        helper.make_node("And", ["probing", "probe_over"], ["deciding"]),
+        helper.make_node("Less", ["knees", "probe_limit"], ["floor_felt"]),
+        helper.make_node("And", ["deciding", "floor_felt"], ["refused"]),
+        helper.make_node("And", ["fresh", "careful"], ["enters"]),
+        helper.make_node("Or", ["enters", "still_arriving"], ["opening"]),
+        helper.make_node("Or", ["opening", "holding"], ["not_yet"]),
+        helper.make_node("Or", ["not_yet", "refused"], ["closed"]),
+        helper.make_node("Not", ["closed"], ["opened"]),
+        # Landing reflex.
         helper.make_node("Greater", ["settle", "zero"], ["swinging"]),
         helper.make_node("And", ["kicked", "swinging"], ["blind"]),
         helper.make_node("Not", ["blind"], ["feeling"]),
         helper.make_node("Where", ["kicked", "kick_limit", "stand_limit"], ["limit"]),
         helper.make_node("Less", ["knees", "limit"], ["sagging"]),
         helper.make_node("And", ["sagging", "feeling"], ["pressed"]),
-        helper.make_node("Not", ["kicked"], ["still"]),
-        # A head at exactly zero says that this skill was standing after a landing.
-        helper.make_node("Abs", ["obs"], ["sizes"]),
-        helper.make_node("MatMul", ["sizes", "head_sum"], ["head"]),
-        helper.make_node("Less", ["head", "tiny"], ["centred"]),
-        helper.make_node("And", ["centred", "still"], ["waiting"]),
-        # A new tantrum always starts: the program that asked for it felt the lift, and a
-        # standing policy flails too much in the air for the knees to say anything.
-        helper.make_node("Or", ["kicked", "waiting"], ["begun"]),
         helper.make_node("And", ["pressed", "begun"], ["loaded"]),
         helper.make_node("Not", ["loaded"], ["free"]),
         helper.make_node("Greater", ["timer", "half"], ["known"]),
@@ -158,14 +217,24 @@ def build(**options):
         helper.make_node("Greater", ["less", "half"], ["early"]),
         helper.make_node("And", ["waiting", "early"], ["blocked"]),
         helper.make_node("Not", ["blocked"], ["ready"]),
-        helper.make_node("And", ["free", "ready"], ["kicking"]),
+        helper.make_node("And", ["free", "ready"], ["allowed"]),
+        helper.make_node("And", ["allowed", "opened"], ["kicking"]),
         helper.make_node("Mul", ["standing", "still_head"], ["stand"]),
-        helper.make_node("Where", ["kicking", "kicks", "stand"], ["actions"]),
+        helper.make_node("Add", ["stand", "mark"], ["stand_opening"]),
+        helper.make_node("Sub", ["stand", "mark"], ["stand_landed"]),
+        helper.make_node("Add", ["mark", "mark"], ["home"]),
+        helper.make_node("Where", ["opening", "stand_opening", "stand_landed"], ["stood"]),
+        helper.make_node("Where", ["holding", "home", "stood"], ["quiet"]),
+        helper.make_node("Where", ["kicking", "kicks", "quiet"], ["actions"]),
         # Weight on the knees keeps at least the shorter wait running.
         helper.make_node("Where", ["loaded", "clear", "one"], ["least"]),
         helper.make_node("Max", ["less", "least"], ["resting"]),
         helper.make_node("Where", ["waiting", "resting", "hold"], ["counted"]),
-        helper.make_node("Where", ["kicking", "zero", "counted"], ["next"]),
+        helper.make_node("Where", ["kicking", "zero", "counted"], ["after"]),
+        helper.make_node("Add", ["timer", "one"], ["count"]),
+        helper.make_node("Or", ["enters", "probe_starts"], ["first"]),
+        helper.make_node("Where", ["first", "one", "count"], ["stepped"]),
+        helper.make_node("Where", ["not_yet", "stepped", "after"], ["next"]),
         helper.make_node("Reshape", ["next", "deep"], ["h_out"]),
         helper.make_node("And", ["kicking", "still"], ["starting"]),
         helper.make_node("Sub", ["settle", "settling"], ["calmer"]),
@@ -198,16 +267,23 @@ def build(**options):
     return model
 
 
+def export(folder, **options):
+    """Write both skills under the names the reaction asks the robot for."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, careful in (("tantrum", False), ("tantrum_careful", True)):
+        onnx.save(build(careful=careful, **options), folder / f"{name}.onnx")
+    return folder
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("output", type=Path)
+    parser.add_argument("folder", type=Path, help="receives tantrum.onnx and tantrum_careful.onnx")
     parser.add_argument("--size", type=float, default=1., help="Scale of the whole motion")
     args = parser.parse_args()
     if not 0 < args.size <= 1.3:
         parser.error("--size must be above 0 and at most 1.3")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    onnx.save(build(size=args.size), args.output)
-    print(f"Wrote {args.output}")
+    print(f"Wrote two skills to {export(args.folder, size=args.size)}")
 
 
 if __name__ == "__main__":
