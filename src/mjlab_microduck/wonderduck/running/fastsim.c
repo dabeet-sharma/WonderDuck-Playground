@@ -325,3 +325,23 @@ void pool_geom_friction(Pool* p, const int* ids, int count, const int* geoms, in
     for (int g = 0; g < ngeom; g++) m->geom_friction[3 * geoms[g]] = friction[k];
   }
 }
+
+// Height of the highest point of each robot, metres. Only counts parts made of meshes, which is all of the duck.
+void pool_tops(Pool* p, double* tops) {
+#pragma omp parallel for schedule(dynamic, 8)
+  for (int i = 0; i < p->n; i++) {
+    const mjModel* m = p->env[i].m;
+    const mjData* d = p->env[i].d;
+    double top = -1e9;
+    for (int g = 0; g < m->ngeom; g++) {
+      if (!m->geom_bodyid[g] || m->geom_type[g] != mjGEOM_MESH) continue;
+      double z = d->geom_xpos[3 * g + 2];
+      if (z + m->geom_rbound[g] <= top) continue;
+      const double* r = d->geom_xmat + 9 * g + 6;
+      const float* v = m->mesh_vert + 3 * m->mesh_vertadr[m->geom_dataid[g]];
+      for (int k = 0; k < m->mesh_vertnum[m->geom_dataid[g]]; k++, v += 3)
+        top = fmax(top, z + r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+    }
+    tops[i] = top;
+  }
+}

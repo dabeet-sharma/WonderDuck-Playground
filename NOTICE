@@ -5,7 +5,7 @@ https://github.com/dabeet-sharma/WonderDuck-Playground
 The copyright line above covers the parts that are original to this repository:
 the WonderDock charging dock and its docking program, the bicycle and its rider,
 the go-kart and its driver, the soccer, headstand, stair climbing, picked-up,
-skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk, pirouette, pogo stick, long jump, jump rope and roller skating projects, the browser
+skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk, pirouette, pogo stick, long jump, jump rope, limbo and roller skating projects, the browser
 demo, and the write-ups. It does not cover the work of others named below, which stays under
 their copyright.
 
@@ -95,6 +95,10 @@ weights of microduck-basketball
 von Essen, used under the Apache License 2.0. The weights were changed.
 
 The moonwalk policy (policies/moonwalk/policy.onnx) was trained further from the
+weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
+were changed.
+
+The limbo policy (policies/limbo/policy.onnx) was trained further from the
 weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
 were changed.
 

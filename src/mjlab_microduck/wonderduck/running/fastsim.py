@@ -188,6 +188,12 @@ class RobotPool:
         self.library.pool_rope_read(self.pool, _pointer(out))
         return out[:, 0], out[:, 1]
 
+    def tops(self):
+        """Height of the highest point of every robot, as of the last ``step`` or ``reset``."""
+        tops = np.zeros(self.count)
+        self.library.pool_tops(self.pool, _pointer(tops))
+        return tops
+
     def step(self, targets):
         """Advance one 20 ms policy step towards joint ``targets``; edits to qpos and qvel count."""
         targets = np.ascontiguousarray(targets[:, self.to_actuator], np.float64)
