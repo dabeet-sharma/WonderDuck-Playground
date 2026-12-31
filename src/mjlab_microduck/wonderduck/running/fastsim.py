@@ -181,6 +181,30 @@ class RobotPool:
         self.library.pool_spring(self.pool, _pointer(ids, ctypes.c_int), len(ids),
                                  self.model.joint(joint).id, _pointer(values))
 
+    def set_rope(self, ids, geom, values, reach=.03):
+        """Turn a rope about a level axis across the path of robots ``ids``. It touches nothing.
+
+        ``geom`` names a capsule along y in the world. ``values`` has a row for each robot: on,
+        axis x, axis y, axis height, radius, angle (0 at the bottom, where it moves towards -x)
+        and speed in rad/s. ``read_rope`` tells how near it came, up to ``reach``.
+        """
+        ids, values = np.ascontiguousarray(ids, np.int32), np.ascontiguousarray(values, np.float64)
+        assert values.shape == (len(ids), 7)
+        self.library.pool_rope(self.pool, _pointer(ids, ctypes.c_int), len(ids), self.model.geom(geom).id,
+                               ctypes.c_double(reach), _pointer(values))
+
+    def read_rope(self):
+        """Smallest distance between rope and robot in the last step, and the rope's angle now."""
+        out = np.zeros((self.count, 2))
+        self.library.pool_rope_read(self.pool, _pointer(out))
+        return out[:, 0], out[:, 1]
+
+    def tops(self):
+        """Height of the highest point of every robot, as of the last ``step`` or ``reset``."""
+        tops = np.zeros(self.count)
+        self.library.pool_tops(self.pool, _pointer(tops))
+        return tops
+
     def step(self, targets):
         """Advance one 20 ms policy step towards joint ``targets``; edits to qpos and qvel count."""
         targets = np.ascontiguousarray(targets[:, self.to_actuator], np.float64)

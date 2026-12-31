@@ -11,12 +11,11 @@ from pathlib import Path
 import tempfile
 
 import numpy as np
-import onnx
 
 from .episodes import act, build, random_script, weight_share
-from .reaction import SKILL, AngryDuck
+from .reaction import SKILLS, AngryDuck
 from .simulate import CONTROL_DT
-from .tantrum import build as build_tantrum, is_kick
+from .tantrum import export, is_kick
 
 DETECTOR = Path(__file__).with_name("detector.json")
 
@@ -35,7 +34,7 @@ def episode(job):
         simulation.step()
         share = weight_share(simulation)
         # The skill also contains the standing policy, so look at what the legs were told.
-        kicking = simulation.skill == SKILL and is_kick(simulation.last_action)
+        kicking = simulation.skill in SKILLS and is_kick(simulation.last_action)
         before = duck.mood
         commands = duck.update(simulation.telemetry())
         if reacts:
@@ -120,8 +119,7 @@ def main():
     args = parser.parse_args()
     detector = json.loads(DETECTOR.read_text())
     with tempfile.TemporaryDirectory() as folder:
-        skill = str(Path(folder) / "tantrum.onnx")
-        onnx.save(build_tantrum(), skill)
+        skill = str(export(folder))
         jobs = [(args.seed + i, skill, i < args.pick_ups, detector, not args.no_reaction)
                 for i in range(args.pick_ups + args.floor)]
         with ProcessPoolExecutor(args.workers) as pool:

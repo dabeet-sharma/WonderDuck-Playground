@@ -79,3 +79,10 @@ def test_released_policy_runs_without_falling():
     result = run(POLICY, "straight", 5, seconds=4.)
     assert not result["fell"]
     assert result["speed"] > .6 and result["airborne"] > .05
+
+
+def test_whole_skill_starts_and_ends_standing_still():
+    result = run(POLICY, "from standing", 5)
+    assert not result["fell"] and result["limp_reflex_s"] is None
+    assert result["distance"] > 3. and result["moved_before"] < .02
+    assert result["drift_after_stop"] < .01 and result["tilt_at_end"] < 3. and result["joint_speed_at_end"] < .3

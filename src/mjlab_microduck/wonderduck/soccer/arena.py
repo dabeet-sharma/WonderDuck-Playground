@@ -77,6 +77,7 @@ class SoccerSimulation(infer_velocity.VelocitySimulation):
         args = infer_velocity.parse_args(argv, replay=True)
         args.customize_scene = add_pitch
         super().__init__(args)
+        self.clip_targets = True  # The robot's own program does this to every policy.
         self.learned = soccer is not None
         if self.learned:
             # A learned soccer policy replaces the walker and shares its physics.
