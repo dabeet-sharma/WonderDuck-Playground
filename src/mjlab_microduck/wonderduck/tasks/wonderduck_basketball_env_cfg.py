@@ -33,6 +33,7 @@ PUSH_SPEED = 0.09
 ROOT_HEIGHT = WONDERDUCK_HOME_BASE_HEIGHT - 0.006
 STEER_LINEAR_STD = 0.1
 STEER_TURN_STD = 0.4
+STEER_TIGHT_LINEAR_STD = 0.06
 SOLE_GAP = 0.002  # Foot site to ball surface with the sole tangent to the ball.
 
 _WALKING_ONLY_REWARDS = (
@@ -40,8 +41,11 @@ _WALKING_ONLY_REWARDS = (
     "head_pose_tracking", "head_pose_bias", "body_pose_tracking")
 
 
-def make_basketball_config(*, play=False, blind=True, steer=False):
-    """Build the task. `steer` is the follow-up that trains command following."""
+def make_basketball_config(*, play=False, blind=True, steer=False, tight=False):
+    """Build the task. `steer` is the follow-up that trains command following.
+
+    `tight` is a second steering try: the first one stopped at half the requested speed.
+    """
     cfg = deepcopy(make_microduck_velocity_env_cfg(play=play))
     assist_levels = STEER_ASSIST_LEVELS if steer else ASSIST_LEVELS
 
@@ -120,6 +124,13 @@ def make_basketball_config(*, play=False, blind=True, steer=False):
         cfg.rewards["track_angular_velocity"].params["std"] = STEER_TURN_STD
         cfg.rewards["turn_error"] = RewardTermCfg(
             func=terms.turn_error_l2, weight=-0.2, params={"command_name": "twist", "limit": 2.0})
+        if tight:
+            # Following half the request already earned two thirds of the tracking
+            # pay, so the rest was not worth a fall. A squared cost keeps pulling.
+            cfg.rewards["track_linear_velocity"].params["std"] = STEER_TIGHT_LINEAR_STD
+            cfg.rewards["speed_error"] = RewardTermCfg(
+                func=terms.speed_error_l2, weight=-40.0, params={"command_name": "twist", "limit": 0.3})
+            del cfg.rewards["ball_speed"]  # It charged the ball for going where it was sent.
         # Falls after 10 s were the first policy's main failure.
         cfg.episode_length_s = 2 * EPISODE_S
 
@@ -176,5 +187,5 @@ def make_basketball_config(*, play=False, blind=True, steer=False):
     agent.logger = "tensorboard"
     agent.upload_model = False
     agent.experiment_name = "wonderduck_basketball"
-    agent.run_name = ("basketball" if blind else "basketball_ball_state") + ("_steer" if steer else "")
+    agent.run_name = ("basketball" if blind else "basketball_ball_state") + ("_steer" if steer else "") + ("_tight" if tight else "")
     return cfg, agent

@@ -160,6 +160,13 @@ def turn_error_l2(env, command_name: str, limit: float) -> torch.Tensor:
     return (command[:, 2] - actual).square().clamp(max=limit**2)
 
 
+def speed_error_l2(env, command_name: str, limit: float) -> torch.Tensor:
+    """Squared error of the forward and sideways speed, for the same reason."""
+    command = env.command_manager.get_command(command_name)
+    actual = _finite(env.scene["robot"].data.root_link_lin_vel_b[:, :2])
+    return (command[:, :2] - actual).square().sum(-1).clamp(max=limit**2)
+
+
 # --- termination ------------------------------------------------------------
 
 

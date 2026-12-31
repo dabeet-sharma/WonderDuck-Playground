@@ -108,9 +108,11 @@ register_mjlab_task(
 
 # Basketball balance. The blind policy is the one meant for the robot. The ball-state variant needs
 # ball tracking and serves as an easier reference.
-for _suffix, _blind, _steer in (("", True, False), ("-BallState", False, False), ("-Steer", True, True)):
-    _basketball_env, _basketball_agent = make_basketball_config(blind=_blind, steer=_steer)
-    _basketball_play_env, _ = make_basketball_config(play=True, blind=_blind, steer=_steer)
+for _suffix, _blind, _steer in (("", True, False), ("-BallState", False, False), ("-Steer", True, True),
+                                ("-SteerTight", True, True)):
+    _tight = _suffix == "-SteerTight"
+    _basketball_env, _basketball_agent = make_basketball_config(blind=_blind, steer=_steer, tight=_tight)
+    _basketball_play_env, _ = make_basketball_config(play=True, blind=_blind, steer=_steer, tight=_tight)
     register_mjlab_task(
         task_id=f"Mjlab-Basketball{_suffix}-Flat-Wonderduck",
         env_cfg=_basketball_env,
