@@ -29,7 +29,7 @@ current policy where there is one. All scores are measured in simulation.
 | [Front flip](../experiments/front-flip/README.md) | [December 27, 2026](front-flip/README.md) | 100/100 landed | The same, with the limp reflex quiet after the flip (100/100 now); then a landing on the feet alone, 2/100 now | One flip from standing, on random robots |
 | [Cartwheel](../experiments/cartwheel/README.md) | [December 27, 2026](cartwheel/README.md) | 100/100 landed | The same; then 97/100 on a slippery floor | One cartwheel from standing, on random robots |
 | [Breakdance](../experiments/breakdance/README.md) | [December 27, 2026](breakdance/README.md) | 100/100 done, 3.0 windmills | The same; then 94/100 on a slippery floor | Windmills from standing and getting up, on random robots |
-| [Moonwalk](../experiments/moonwalk/README.md) | [December 27, 2026](moonwalk/README.md) | 62% of the way slid, 100/100 upright | The same; then 90/100 upright when shoved, and 50% slid on a slippery floor | 10 s backward on random robots |
+| [Moonwalk](../experiments/moonwalk/README.md) | [December 31, 2026](moonwalk/README.md) | 73% of the way slid, 100/100 upright | The same; then 98/100 upright when shoved | 10 s backward on random robots |
 | [Pirouette](../experiments/pirouette/README.md) | [December 28, 2026](pirouette/README.md) | 100/100 standing and facing the start, 77/100 with 300° or more on one foot | The same; then 0/100 with 300° on a slippery floor | One pirouette from standing, on random robots |
 | [Pogo stick](../experiments/pogo-stick/README.md) | [December 28, 2026](pogo-stick/README.md) | 96/100 kept bouncing; 87/100 whole rides with a stop | The same; then 62/100 on a slippery floor, and stops that tip less than 8 in 100 | 20 s in place, on random robots; a ride is standing, 20 s of bouncing, stopping and standing |
 | [Long jump](../experiments/long-jump/README.md) | [December 30, 2026](long-jump/README.md) | 95/100 cleared a 14 cm gap | The same; then 85/100 on a slippery floor, where the first version cleared 60/100 | A running start and a leap over a trench, on random robots |
@@ -64,4 +64,4 @@ them.
 
 ## Earlier bests
 
-None yet.
+- Moonwalk, December 27, 2026: 62% of the way slid, 100/100 upright, 90/100 when shoved.
