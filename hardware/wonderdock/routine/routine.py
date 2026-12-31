@@ -34,11 +34,11 @@ STEPS = Path(__file__).with_name("steps.json")
 @dataclass
 class Settings:
     # Where to sit down, in the dock frame. These come from the simulated sit; `wonderdock.py calibrate` corrects them.
-    sit_x: float = .0586
+    sit_x: float = .0606
     sit_y: float = -.007
     sit_heading: float = math.radians(-8.)
     # Good enough to sit down.
-    tolerance_x: float = .005
+    tolerance_x: float = .007
     tolerance_y: float = .007
     tolerance_heading: float = math.radians(2.5)
 
@@ -51,7 +51,10 @@ class Settings:
     start_volts_seconds: float = 2.
     charge_rise: float = .05          # volts; measure it on the robot
     connect_seconds: float = 8.
-    attempts: int = 4
+    attempts: int = 5
+    # A miss usually comes from a camera that is a little off, which repeats. So each retry aims somewhere else:
+    # deeper, less deep, left, right. In metres, added to sit_x and sit_y.
+    retry_aims: tuple = ((0., 0.), (-.016, 0.), (.014, 0.), (0., .014), (0., -.014))
     search_seconds: float = 40.
     full_volts: float = 8.3
     max_charge_seconds: float = 7200.
@@ -94,7 +97,7 @@ class Stepper:
 class Routine:
     def __init__(self, robot, settings=None):
         self.robot, self.settings = robot, settings or Settings()
-        self.where, self.stepper = Localizer(), Stepper()
+        self.where, self.stepper, self.aim = Localizer(), Stepper(), (0., 0.)
 
     # -- basics
     def tick(self):
@@ -227,10 +230,10 @@ class Routine:
     def line_up(self):
         """Back up to where sitting down drops the tail into the dock."""
         s = self.settings
-        target = (s.sit_x, s.sit_y, s.sit_heading)
+        target = (s.sit_x + self.aim[0], s.sit_y + self.aim[1], s.sit_heading)
         fine = (s.tolerance_x, s.tolerance_y, s.tolerance_heading)
         self.robot.look(0., 0.)
-        self.go(s.sit_x + .03, s.sit_y, s.sit_heading, speed=.1)
+        self.go(target[0] + .03, target[1], s.sit_heading, speed=.1)
         # The last centimetres: short bursts of walking whose results were measured beforehand, checked after each.
         for self.steps in range(s.steps + 1):
             before = self.standing_pose()
@@ -292,6 +295,7 @@ class Routine:
         s = self.settings
         self.find_dock()
         for attempt in range(1, s.attempts + 1):
+            self.aim = s.retry_aims[(attempt - 1) % len(s.retry_aims)]
             if attempt == 1 or not self.near_axis():
                 if attempt > 1:
                     self.turn_to(math.pi)
@@ -304,7 +308,7 @@ class Routine:
             # Seated idling draws less than walking, so compare with the voltage standing still just before.
             self.volts_before = self.median_volts(s.start_volts_seconds)
             if self.sit_in():
-                self.robot.log("charging", attempt=attempt, pose=self.pose)
+                self.robot.log("charging", attempt=attempt, pose=self.pose, aim=list(self.aim))
                 return attempt
             self.robot.log("no_charge", attempt=attempt, pose=self.pose)
             self.step_out()

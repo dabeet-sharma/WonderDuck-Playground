@@ -11,8 +11,10 @@ standing up. Nothing has to be trained.
 4. **Line up** by walking backward, then with short bursts of steps. What each burst does was measured in simulation
    (`steps.json`), and the routine corrects those numbers while it runs.
 5. **Sit down.** This moves the trunk about 69 mm back and 50 mm down, and turns it about 9 degrees left. The routine
-   aims for that, 10 mm deeper than needed.
-6. **Check** that the battery voltage has risen. If not: stand up, step out, try again, four times at most.
+   aims for that, 12 mm deeper than needed. The throat has room for a sit about 24 mm too deep or 16 mm too shallow.
+6. **Check** that the battery voltage has risen. If not: stand up, step out and try again, five times at most. A miss
+   usually comes from a camera that reads a little off, and that repeats. So each retry aims somewhere else: 16 mm
+   deeper, 14 mm less deep, then 14 mm to each side (`retry_aims`).
 7. **Rest** until the battery is full, then stand up and walk off.
 
 ## In simulation
@@ -25,7 +27,13 @@ It needs Hiwonder's `sitstand.onnx`, which is not in this repository. It is publ
 uv run --with opencv-python-headless python hardware/wonderdock/routine/evaluate.py sitstand.onnx --first-seed 2000
 ```
 
-Result: 98 of 100, in [`../sim/docking_results.json`](../sim/docking_results.json). Two gave up after four attempts.
+Result: 100 of 100, in [`../sim/docking_results.json`](../sim/docking_results.json), and 100 of 100 again from other
+starts (`--first-seed 3000`, [`../sim/docking_results_new_starts.json`](../sim/docking_results_new_starts.json)).
+193 of the 200 connected at the first try.
+
+An earlier shape reached 98 of 100 with 87 at the first try. Its misses came from the camera reading the depth 15 to
+30 mm off, the same on every retry. Since then the throat is 10 mm deeper, the springs sit 8 mm further forward and are
+0.25 mm thick instead of 0.2 mm, the tag is 80 mm instead of 48 mm, and each retry aims somewhere else.
 The starts are 0.4 to 1 m away, up to 45 degrees off the dock's axis, facing anywhere.
 
 The routine sees only what the robot would give it: a drawn camera picture with the real lens, tilt, joint angles,

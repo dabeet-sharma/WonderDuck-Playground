@@ -1,125 +1,10146 @@
-{"command": "evaluate.py sitstand.onnx --attempts 100 --first-seed 2000 --rest 20",
-"summary": {
- "runs": 100,
- "docked": 98,
- "docked_95": [
-  0.93,
-  0.994
- ],
- "outcomes": {
-  "docked": 98,
-  "no charging after the last attempt": 2
+{
+ "command": "evaluate.py sitstand.onnx --attempts 100 --first-seed 2000 --rest 20",
+ "summary": {
+  "runs": 100,
+  "docked": 100,
+  "docked_95": [
+   0.963,
+   1.0
+  ],
+  "outcomes": {
+   "docked": 100
+  },
+  "on_attempt": {
+   "1": 95,
+   "2": 4,
+   "3": 1
+  },
+  "docked_with_short_breaks": 0,
+  "longest_break_s": 0.0,
+  "walked_out": 100,
+  "median_seconds": 34.1
  },
- "on_attempt": {
-  "1": 87,
-  "2": 9,
-  "3": 1,
-  "4": 1
- },
- "docked_with_short_breaks": 20,
- "longest_break_s": 0.02,
- "walked_out": 98,
- "median_seconds": 36.349999999999994
-},
-"runs": [
-{"seed": 2000, "start": [0.723, 0.181, -2.972], "attempts": 1, "held": 0.996, "left": true, "outcome": "docked", "seconds": 22.2, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 6.68}, {"event": "look_back", "time": 12.38}, {"event": "lined_up", "time": 17.16}, {"event": "charging", "time": 22.24, "attempt": 1}]},
-{"seed": 2001, "start": [0.585, -0.294, -0.156], "attempts": 4, "held": 1.0, "left": true, "outcome": "docked", "seconds": 154.7, "least_force_n": 0.214, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 14.06}, {"event": "look_back", "time": 19.74}, {"event": "lined_up", "time": 46.94}, {"event": "no_charge", "time": 59.78, "attempt": 1}, {"event": "found", "time": 68.3}, {"event": "at_turn", "time": 71.84}, {"event": "look_back", "time": 77.58}, {"event": "lined_up", "time": 83.48}, {"event": "no_charge", "time": 96.94, "attempt": 2}, {"event": "look_back", "time": 104.84}, {"event": "lined_up", "time": 109.8}, {"event": "no_charge", "time": 124.96, "attempt": 3}, {"event": "found", "time": 133.04}, {"event": "at_turn", "time": 136.18}, {"event": "look_back", "time": 142.22}, {"event": "lined_up", "time": 150.18}, {"event": "charging", "time": 154.68, "attempt": 4}]},
-{"seed": 2002, "start": [0.699, 0.618, 0.993], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 48.7, "least_force_n": 0.267, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 20.3}, {"event": "look_back", "time": 26.02}, {"event": "lined_up", "time": 44.16}, {"event": "charging", "time": 48.66, "attempt": 1}]},
-{"seed": 2003, "start": [0.476, 0.325, 0.951], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 51.5, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 14.66}, {"event": "look_back", "time": 20.56}, {"event": "lined_up", "time": 46.98}, {"event": "charging", "time": 51.48, "attempt": 1}]},
-{"seed": 2004, "start": [0.742, -0.253, 2.616], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 31.6, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 7.44}, {"event": "look_back", "time": 13.18}, {"event": "lined_up", "time": 27.08}, {"event": "charging", "time": 31.58, "attempt": 1}]},
-{"seed": 2005, "start": [0.83, -0.021, 1.917], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 30.5, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 10.58}, {"event": "look_back", "time": 16.42}, {"event": "lined_up", "time": 25.96}, {"event": "charging", "time": 30.46, "attempt": 1}]},
-{"seed": 2006, "start": [0.919, 0.086, -1.24], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 35.3, "least_force_n": 0.271, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 16.66}, {"event": "look_back", "time": 22.68}, {"event": "lined_up", "time": 30.82}, {"event": "charging", "time": 35.32, "attempt": 1}]},
-{"seed": 2007, "start": [0.856, -0.024, -1.78], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 53.9, "least_force_n": 0.264, "longest_break_s": 0.0, "events": [{"event": "found", "time": 11.5}, {"event": "at_turn", "time": 18.76}, {"event": "look_back", "time": 24.48}, {"event": "lined_up", "time": 49.36}, {"event": "charging", "time": 53.86, "attempt": 1}]},
-{"seed": 2008, "start": [0.897, 0.27, 2.179], "attempts": 2, "held": 1.0, "left": true, "outcome": "docked", "seconds": 92.1, "least_force_n": 0.267, "longest_break_s": 0.0, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 11.68}, {"event": "look_back", "time": 17.22}, {"event": "lined_up", "time": 41.72}, {"event": "no_charge", "time": 56.72, "attempt": 1}, {"event": "found", "time": 65.72}, {"event": "at_turn", "time": 68.06}, {"event": "look_back", "time": 73.8}, {"event": "lined_up", "time": 87.64}, {"event": "charging", "time": 92.14, "attempt": 2}]},
-{"seed": 2009, "start": [0.52, 0.084, 3.052], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 22.4, "least_force_n": 0.269, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 5.22}, {"event": "look_back", "time": 11.52}, {"event": "lined_up", "time": 17.88}, {"event": "charging", "time": 22.38, "attempt": 1}]},
-{"seed": 2010, "start": [0.541, 0.072, -1.124], "attempts": 0, "held": 0.0, "left": false, "seconds": 133.1, "outcome": "no charging after the last attempt", "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 14.24}, {"event": "look_back", "time": 20.0}, {"event": "lined_up", "time": 31.3}, {"event": "no_charge", "time": 42.8, "attempt": 1}, {"event": "look_back", "time": 51.24}, {"event": "lined_up", "time": 58.4}, {"event": "no_charge", "time": 69.9, "attempt": 2}, {"event": "look_back_missed", "time": 80.38}, {"event": "lined_up", "time": 87.9}, {"event": "no_charge", "time": 99.4, "attempt": 3}, {"event": "look_back_missed", "time": 109.84}, {"event": "lined_up", "time": 117.92}, {"event": "no_charge", "time": 129.42, "attempt": 4}]},
-{"seed": 2011, "start": [0.785, -0.322, 1.148], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 27.8, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 10.66}, {"event": "look_back", "time": 16.54}, {"event": "lined_up", "time": 23.34}, {"event": "charging", "time": 27.84, "attempt": 1}]},
-{"seed": 2012, "start": [0.425, -0.337, -0.897], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 42.8, "least_force_n": 0.265, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 15.8}, {"event": "look_back", "time": 21.74}, {"event": "lined_up", "time": 38.32}, {"event": "charging", "time": 42.82, "attempt": 1}]},
-{"seed": 2013, "start": [0.524, -0.206, -1.907], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 45.1, "least_force_n": 0.251, "longest_break_s": 0.0, "events": [{"event": "found", "time": 11.5}, {"event": "at_turn", "time": 17.72}, {"event": "look_back", "time": 23.52}, {"event": "lined_up", "time": 40.52}, {"event": "charging", "time": 45.12, "attempt": 1}]},
-{"seed": 2014, "start": [0.898, 0.314, -1.473], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 40.0, "least_force_n": 0.205, "longest_break_s": 0.0, "events": [{"event": "found", "time": 11.5}, {"event": "at_turn", "time": 19.1}, {"event": "look_back", "time": 25.0}, {"event": "lined_up", "time": 35.5}, {"event": "charging", "time": 40.0, "attempt": 1}]},
-{"seed": 2015, "start": [0.637, -0.297, 1.705], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 34.7, "least_force_n": 0.208, "longest_break_s": 0.0, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 9.9}, {"event": "look_back", "time": 15.56}, {"event": "lined_up", "time": 30.22}, {"event": "charging", "time": 34.72, "attempt": 1}]},
-{"seed": 2016, "start": [0.949, -0.244, -1.535], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 47.2, "least_force_n": 0.278, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 19.58}, {"event": "look_back", "time": 25.76}, {"event": "lined_up", "time": 42.58}, {"event": "charging", "time": 47.16, "attempt": 1}]},
-{"seed": 2017, "start": [0.964, 0.053, 1.981], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 36.0, "least_force_n": 0.249, "longest_break_s": 0.0, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 11.0}, {"event": "look_back", "time": 16.68}, {"event": "lined_up", "time": 31.46}, {"event": "charging", "time": 35.96, "attempt": 1}]},
-{"seed": 2018, "start": [0.606, -0.334, 2.58], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 26.5, "least_force_n": 0.194, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 8.24}, {"event": "look_back", "time": 14.26}, {"event": "lined_up", "time": 21.66}, {"event": "charging", "time": 26.54, "attempt": 1}]},
-{"seed": 2019, "start": [0.485, -0.044, -1.003], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 34.6, "least_force_n": 0.22, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 14.48}, {"event": "look_back", "time": 20.36}, {"event": "lined_up", "time": 30.14}, {"event": "charging", "time": 34.64, "attempt": 1}]},
-{"seed": 2020, "start": [0.681, 0.015, 2.287], "attempts": 1, "held": 0.998, "left": true, "outcome": "docked", "seconds": 38.9, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 6.82}, {"event": "look_back", "time": 12.72}, {"event": "lined_up", "time": 33.96}, {"event": "charging", "time": 38.88, "attempt": 1}]},
-{"seed": 2021, "start": [0.657, 0.546, 0.581], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 44.0, "least_force_n": 0.216, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 20.52}, {"event": "look_back", "time": 26.18}, {"event": "lined_up", "time": 39.54}, {"event": "charging", "time": 44.04, "attempt": 1}]},
-{"seed": 2022, "start": [0.44, -0.327, 0.702], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 29.6, "least_force_n": 0.269, "longest_break_s": 0.0, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 12.68}, {"event": "look_back", "time": 18.64}, {"event": "lined_up", "time": 25.08}, {"event": "charging", "time": 29.58, "attempt": 1}]},
-{"seed": 2023, "start": [0.41, -0.193, -2.431], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 38.2, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 11.5}, {"event": "at_turn", "time": 17.12}, {"event": "look_back", "time": 23.04}, {"event": "lined_up", "time": 33.66}, {"event": "charging", "time": 38.16, "attempt": 1}]},
-{"seed": 2024, "start": [0.726, -0.349, -1.197], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 41.0, "least_force_n": 0.276, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 19.14}, {"event": "look_back", "time": 25.08}, {"event": "lined_up", "time": 36.52}, {"event": "charging", "time": 41.02, "attempt": 1}]},
-{"seed": 2025, "start": [0.98, -0.184, 2.056], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 35.6, "least_force_n": 0.278, "longest_break_s": 0.0, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 9.74}, {"event": "look_back", "time": 15.6}, {"event": "lined_up", "time": 31.06}, {"event": "charging", "time": 35.56, "attempt": 1}]},
-{"seed": 2026, "start": [0.495, 0.111, -0.206], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 36.3, "least_force_n": 0.256, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 13.26}, {"event": "look_back", "time": 19.1}, {"event": "lined_up", "time": 31.78}, {"event": "charging", "time": 36.28, "attempt": 1}]},
-{"seed": 2027, "start": [0.398, -0.072, -2.623], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 34.0, "least_force_n": 0.216, "longest_break_s": 0.0, "events": [{"event": "found", "time": 13.0}, {"event": "at_turn", "time": 16.58}, {"event": "look_back", "time": 22.76}, {"event": "lined_up", "time": 29.5}, {"event": "charging", "time": 34.0, "attempt": 1}]},
-{"seed": 2028, "start": [0.625, 0.092, 1.491], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 37.8, "least_force_n": 0.258, "longest_break_s": 0.0, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 11.18}, {"event": "look_back", "time": 17.0}, {"event": "lined_up", "time": 33.34}, {"event": "charging", "time": 37.84, "attempt": 1}]},
-{"seed": 2029, "start": [0.658, -0.583, -0.525], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 40.2, "least_force_n": 0.265, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 18.02}, {"event": "look_back", "time": 23.82}, {"event": "lined_up", "time": 35.68}, {"event": "charging", "time": 40.18, "attempt": 1}]},
-{"seed": 2030, "start": [0.565, 0.295, 2.115], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 38.1, "least_force_n": 0.261, "longest_break_s": 0.0, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 11.78}, {"event": "look_back", "time": 17.64}, {"event": "lined_up", "time": 33.56}, {"event": "charging", "time": 38.06, "attempt": 1}]},
-{"seed": 2031, "start": [0.631, 0.03, 2.69], "attempts": 2, "held": 1.0, "left": true, "outcome": "docked", "seconds": 54.6, "least_force_n": 0.265, "longest_break_s": 0.0, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 7.4}, {"event": "look_back", "time": 13.42}, {"event": "lined_up", "time": 18.16}, {"event": "no_charge", "time": 31.0, "attempt": 1}, {"event": "look_back_missed", "time": 41.12}, {"event": "lined_up", "time": 50.14}, {"event": "charging", "time": 54.64, "attempt": 2}]},
-{"seed": 2032, "start": [0.699, 0.125, -0.534], "attempts": 1, "held": 0.998, "left": true, "outcome": "docked", "seconds": 41.1, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 13.58}, {"event": "look_back", "time": 19.24}, {"event": "lined_up", "time": 36.58}, {"event": "charging", "time": 41.08, "attempt": 1}]},
-{"seed": 2033, "start": [0.434, 0.125, 0.835], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 26.6, "least_force_n": 0.274, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 11.78}, {"event": "look_back", "time": 17.58}, {"event": "lined_up", "time": 22.14}, {"event": "charging", "time": 26.64, "attempt": 1}]},
-{"seed": 2034, "start": [0.388, 0.19, 1.75], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 31.4, "least_force_n": 0.266, "longest_break_s": 0.0, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 11.5}, {"event": "look_back", "time": 17.12}, {"event": "lined_up", "time": 26.88}, {"event": "charging", "time": 31.38, "attempt": 1}]},
-{"seed": 2035, "start": [0.443, 0.237, 1.223], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 44.5, "least_force_n": 0.254, "longest_break_s": 0.0, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 12.48}, {"event": "look_back", "time": 18.14}, {"event": "lined_up", "time": 40.0}, {"event": "charging", "time": 44.5, "attempt": 1}]},
-{"seed": 2036, "start": [0.973, -0.149, 0.06], "attempts": 1, "held": 0.998, "left": true, "outcome": "docked", "seconds": 42.8, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 15.72}, {"event": "look_back", "time": 21.5}, {"event": "lined_up", "time": 37.58}, {"event": "charging", "time": 42.78, "attempt": 1}]},
-{"seed": 2037, "start": [0.899, -0.275, 2.623], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 27.5, "least_force_n": 0.265, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 9.64}, {"event": "look_back", "time": 15.8}, {"event": "lined_up", "time": 22.96}, {"event": "charging", "time": 27.46, "attempt": 1}]},
-{"seed": 2038, "start": [0.575, 0.549, -1.712], "attempts": 2, "held": 0.999, "left": true, "outcome": "docked", "seconds": 90.1, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 11.5}, {"event": "at_turn", "time": 23.94}, {"event": "look_back", "time": 29.76}, {"event": "lined_up", "time": 54.62}, {"event": "no_charge", "time": 66.12, "attempt": 1}, {"event": "look_back_missed", "time": 76.36}, {"event": "lined_up", "time": 85.62}, {"event": "charging", "time": 90.12, "attempt": 2}]},
-{"seed": 2039, "start": [0.614, 0.466, 2.111], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 32.0, "least_force_n": 0.275, "longest_break_s": 0.0, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 13.9}, {"event": "look_back", "time": 19.74}, {"event": "lined_up", "time": 27.52}, {"event": "charging", "time": 32.02, "attempt": 1}]},
-{"seed": 2040, "start": [0.786, 0.208, -2.864], "attempts": 2, "held": 1.0, "left": true, "outcome": "docked", "seconds": 62.5, "least_force_n": 0.273, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 6.96}, {"event": "look_back", "time": 15.06}, {"event": "lined_up", "time": 16.88}, {"event": "no_charge", "time": 28.38, "attempt": 1}, {"event": "look_back", "time": 36.9}, {"event": "lined_up", "time": 58.04}, {"event": "charging", "time": 62.54, "attempt": 2}]},
-{"seed": 2041, "start": [0.641, 0.386, -2.447], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 34.3, "least_force_n": 0.265, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 9.24}, {"event": "look_back", "time": 15.18}, {"event": "lined_up", "time": 29.8}, {"event": "charging", "time": 34.3, "attempt": 1}]},
-{"seed": 2042, "start": [0.682, -0.23, 1.839], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 47.7, "least_force_n": 0.265, "longest_break_s": 0.0, "events": [{"event": "found", "time": 17.5}, {"event": "at_turn", "time": 23.36}, {"event": "look_back", "time": 29.14}, {"event": "lined_up", "time": 43.16}, {"event": "charging", "time": 47.66, "attempt": 1}]},
-{"seed": 2043, "start": [0.892, -0.143, -1.168], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 38.0, "least_force_n": 0.263, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 17.0}, {"event": "look_back", "time": 22.68}, {"event": "lined_up", "time": 33.52}, {"event": "charging", "time": 38.02, "attempt": 1}]},
-{"seed": 2044, "start": [0.558, 0.376, -2.02], "attempts": 2, "held": 0.999, "left": true, "outcome": "docked", "seconds": 92.0, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 13.0}, {"event": "at_turn", "time": 21.72}, {"event": "look_back", "time": 27.38}, {"event": "lined_up", "time": 53.28}, {"event": "no_charge", "time": 65.62, "attempt": 1}, {"event": "look_back", "time": 73.84}, {"event": "lined_up", "time": 86.9}, {"event": "charging", "time": 91.96, "attempt": 2}]},
-{"seed": 2045, "start": [0.949, -0.024, 0.627], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 36.4, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 12.3}, {"event": "look_back", "time": 18.54}, {"event": "lined_up", "time": 31.86}, {"event": "charging", "time": 36.36, "attempt": 1}]},
-{"seed": 2046, "start": [0.488, -0.435, 0.05], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 29.8, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 13.92}, {"event": "look_back", "time": 20.24}, {"event": "lined_up", "time": 25.3}, {"event": "charging", "time": 29.8, "attempt": 1}]},
-{"seed": 2047, "start": [0.691, 0.036, 2.272], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 28.8, "least_force_n": 0.266, "longest_break_s": 0.0, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 7.48}, {"event": "look_back", "time": 13.06}, {"event": "lined_up", "time": 24.3}, {"event": "charging", "time": 28.8, "attempt": 1}]},
-{"seed": 2048, "start": [0.714, 0.492, 1.648], "attempts": 2, "held": 1.0, "left": true, "outcome": "docked", "seconds": 69.0, "least_force_n": 0.195, "longest_break_s": 0.0, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 15.52}, {"event": "look_back", "time": 21.68}, {"event": "lined_up", "time": 36.0}, {"event": "no_charge", "time": 49.58, "attempt": 1}, {"event": "look_back", "time": 57.46}, {"event": "lined_up", "time": 62.64}, {"event": "charging", "time": 68.98, "attempt": 2}]},
-{"seed": 2049, "start": [0.609, -0.059, -0.734], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 39.5, "least_force_n": 0.256, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 13.78}, {"event": "look_back", "time": 19.62}, {"event": "lined_up", "time": 34.98}, {"event": "charging", "time": 39.48, "attempt": 1}]},
-{"seed": 2050, "start": [0.706, 0.571, -2.823], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 46.8, "least_force_n": 0.251, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 12.86}, {"event": "look_back", "time": 18.6}, {"event": "lined_up", "time": 42.34}, {"event": "charging", "time": 46.84, "attempt": 1}]},
-{"seed": 2051, "start": [0.699, -0.242, -1.172], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 39.7, "least_force_n": 0.273, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 18.26}, {"event": "look_back", "time": 23.84}, {"event": "lined_up", "time": 35.24}, {"event": "charging", "time": 39.74, "attempt": 1}]},
-{"seed": 2052, "start": [0.596, 0.188, -0.233], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 31.0, "least_force_n": 0.274, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 14.36}, {"event": "look_back", "time": 20.14}, {"event": "lined_up", "time": 26.5}, {"event": "charging", "time": 31.0, "attempt": 1}]},
-{"seed": 2053, "start": [0.819, 0.261, 0.913], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 42.6, "least_force_n": 0.22, "longest_break_s": 0.0, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 12.6}, {"event": "look_back", "time": 18.28}, {"event": "lined_up", "time": 37.98}, {"event": "charging", "time": 42.56, "attempt": 1}]},
-{"seed": 2054, "start": [0.702, -0.021, -1.306], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 54.0, "least_force_n": 0.194, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 15.54}, {"event": "look_back", "time": 21.34}, {"event": "lined_up", "time": 47.52}, {"event": "charging", "time": 54.02, "attempt": 1}]},
-{"seed": 2055, "start": [0.605, 0.596, -2.931], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 31.5, "least_force_n": 0.265, "longest_break_s": 0.0, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 13.52}, {"event": "look_back", "time": 19.48}, {"event": "lined_up", "time": 27.04}, {"event": "charging", "time": 31.54, "attempt": 1}]},
-{"seed": 2056, "start": [0.907, -0.003, -3.053], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 37.3, "least_force_n": 0.267, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 7.52}, {"event": "look_back", "time": 13.84}, {"event": "lined_up", "time": 32.8}, {"event": "charging", "time": 37.3, "attempt": 1}]},
-{"seed": 2057, "start": [0.936, -0.264, -1.644], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 37.3, "least_force_n": 0.261, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 19.7}, {"event": "look_back", "time": 26.08}, {"event": "lined_up", "time": 32.76}, {"event": "charging", "time": 37.26, "attempt": 1}]},
-{"seed": 2058, "start": [0.71, -0.256, -0.246], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 32.6, "least_force_n": 0.256, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 15.2}, {"event": "look_back", "time": 21.32}, {"event": "lined_up", "time": 28.06}, {"event": "charging", "time": 32.56, "attempt": 1}]},
-{"seed": 2059, "start": [0.467, 0.322, -3.092], "attempts": 1, "held": 0.997, "left": true, "outcome": "docked", "seconds": 24.1, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 9.12}, {"event": "look_back", "time": 14.96}, {"event": "lined_up", "time": 19.58}, {"event": "charging", "time": 24.08, "attempt": 1}]},
-{"seed": 2060, "start": [0.886, 0.439, 0.048], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 35.5, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 18.54}, {"event": "look_back", "time": 24.22}, {"event": "lined_up", "time": 30.96}, {"event": "charging", "time": 35.46, "attempt": 1}]},
-{"seed": 2061, "start": [0.467, 0.154, 0.374], "attempts": 2, "held": 1.0, "left": true, "outcome": "docked", "seconds": 68.8, "least_force_n": 0.266, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 12.66}, {"event": "look_back", "time": 18.4}, {"event": "lined_up", "time": 23.32}, {"event": "no_charge", "time": 37.16, "attempt": 1}, {"event": "found", "time": 46.74}, {"event": "at_turn", "time": 52.32}, {"event": "look_back", "time": 58.1}, {"event": "lined_up", "time": 64.26}, {"event": "charging", "time": 68.76, "attempt": 2}]},
-{"seed": 2062, "start": [0.845, -0.388, 0.967], "attempts": 0, "held": 0.0, "left": false, "seconds": 131.3, "outcome": "no charging after the last attempt", "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 14.52}, {"event": "look_back", "time": 20.16}, {"event": "lined_up", "time": 38.3}, {"event": "no_charge", "time": 49.8, "attempt": 1}, {"event": "look_back", "time": 58.3}, {"event": "lined_up", "time": 63.72}, {"event": "no_charge", "time": 75.22, "attempt": 2}, {"event": "look_back", "time": 83.46}, {"event": "lined_up", "time": 92.68}, {"event": "no_charge", "time": 104.18, "attempt": 3}, {"event": "look_back", "time": 112.68}, {"event": "lined_up", "time": 116.08}, {"event": "no_charge", "time": 127.58, "attempt": 4}]},
-{"seed": 2063, "start": [0.457, -0.374, 1.728], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 25.8, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 9.7}, {"event": "look_back", "time": 15.24}, {"event": "lined_up", "time": 20.7}, {"event": "charging", "time": 25.8, "attempt": 1}]},
-{"seed": 2064, "start": [0.656, 0.442, -0.628], "attempts": 3, "held": 1.0, "left": true, "outcome": "docked", "seconds": 128.8, "least_force_n": 0.255, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 19.24}, {"event": "look_back", "time": 24.98}, {"event": "lined_up", "time": 26.72}, {"event": "no_charge", "time": 38.22, "attempt": 1}, {"event": "found", "time": 58.28}, {"event": "at_turn", "time": 64.3}, {"event": "look_back", "time": 70.5}, {"event": "lined_up", "time": 75.8}, {"event": "no_charge", "time": 88.9, "attempt": 2}, {"event": "look_back", "time": 97.06}, {"event": "lined_up", "time": 124.3}, {"event": "charging", "time": 128.8, "attempt": 3}]},
-{"seed": 2065, "start": [0.795, -0.301, -0.116], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 41.7, "least_force_n": 0.274, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 15.2}, {"event": "look_back", "time": 21.46}, {"event": "lined_up", "time": 37.16}, {"event": "charging", "time": 41.66, "attempt": 1}]},
-{"seed": 2066, "start": [0.318, 0.253, 1.713], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 34.0, "least_force_n": 0.24, "longest_break_s": 0.0, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 12.4}, {"event": "look_back", "time": 17.96}, {"event": "lined_up", "time": 29.32}, {"event": "charging", "time": 34.02, "attempt": 1}]},
-{"seed": 2067, "start": [0.883, 0.173, 2.066], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 28.0, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 11.36}, {"event": "look_back", "time": 17.12}, {"event": "lined_up", "time": 23.52}, {"event": "charging", "time": 28.02, "attempt": 1}]},
-{"seed": 2068, "start": [0.877, 0.007, -0.425], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 36.3, "least_force_n": 0.253, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 15.38}, {"event": "look_back", "time": 21.4}, {"event": "lined_up", "time": 31.78}, {"event": "charging", "time": 36.28, "attempt": 1}]},
-{"seed": 2069, "start": [0.516, 0.281, -0.018], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 47.7, "least_force_n": 0.202, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 16.28}, {"event": "look_back", "time": 22.14}, {"event": "lined_up", "time": 43.16}, {"event": "charging", "time": 47.66, "attempt": 1}]},
-{"seed": 2070, "start": [0.524, 0.172, 0.195], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 32.8, "least_force_n": 0.213, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 12.48}, {"event": "look_back", "time": 18.68}, {"event": "lined_up", "time": 28.3}, {"event": "charging", "time": 32.8, "attempt": 1}]},
-{"seed": 2071, "start": [0.945, 0.076, -0.724], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 37.2, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 16.14}, {"event": "look_back", "time": 21.92}, {"event": "lined_up", "time": 32.7}, {"event": "charging", "time": 37.2, "attempt": 1}]},
-{"seed": 2072, "start": [0.555, 0.142, 0.651], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 30.3, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 13.0}, {"event": "look_back", "time": 18.92}, {"event": "lined_up", "time": 25.78}, {"event": "charging", "time": 30.28, "attempt": 1}]},
-{"seed": 2073, "start": [0.845, 0.514, -0.481], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 46.6, "least_force_n": 0.266, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 21.56}, {"event": "look_back", "time": 27.5}, {"event": "lined_up", "time": 42.14}, {"event": "charging", "time": 46.64, "attempt": 1}]},
-{"seed": 2074, "start": [0.448, 0.226, -0.962], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 46.2, "least_force_n": 0.267, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 15.88}, {"event": "look_back", "time": 21.62}, {"event": "lined_up", "time": 41.66}, {"event": "charging", "time": 46.16, "attempt": 1}]},
-{"seed": 2075, "start": [0.725, -0.289, -0.896], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 35.6, "least_force_n": 0.27, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 17.96}, {"event": "look_back", "time": 23.94}, {"event": "lined_up", "time": 30.88}, {"event": "charging", "time": 35.58, "attempt": 1}]},
-{"seed": 2076, "start": [0.481, -0.002, 2.39], "attempts": 1, "held": 0.998, "left": true, "outcome": "docked", "seconds": 24.7, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 6.06}, {"event": "look_back", "time": 12.12}, {"event": "lined_up", "time": 20.12}, {"event": "charging", "time": 24.66, "attempt": 1}]},
-{"seed": 2077, "start": [0.977, 0.136, -1.678], "attempts": 2, "held": 1.0, "left": true, "outcome": "docked", "seconds": 66.9, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 11.5}, {"event": "at_turn", "time": 18.02}, {"event": "look_back", "time": 23.7}, {"event": "lined_up", "time": 33.48}, {"event": "no_charge", "time": 44.98, "attempt": 1}, {"event": "look_back", "time": 53.04}, {"event": "lined_up", "time": 62.42}, {"event": "charging", "time": 66.92, "attempt": 2}]},
-{"seed": 2078, "start": [0.695, 0.059, 3.041], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 25.1, "least_force_n": 0.201, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 5.14}, {"event": "look_back", "time": 11.26}, {"event": "lined_up", "time": 20.62}, {"event": "charging", "time": 25.12, "attempt": 1}]},
-{"seed": 2079, "start": [0.626, 0.346, 2.136], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 33.2, "least_force_n": 0.265, "longest_break_s": 0.0, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 13.12}, {"event": "look_back", "time": 18.8}, {"event": "lined_up", "time": 28.68}, {"event": "charging", "time": 33.18, "attempt": 1}]},
-{"seed": 2080, "start": [0.465, 0.013, 1.716], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 28.6, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 7.76}, {"event": "look_back", "time": 13.72}, {"event": "lined_up", "time": 23.56}, {"event": "charging", "time": 28.58, "attempt": 1}]},
-{"seed": 2081, "start": [0.561, -0.242, 0.196], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 42.6, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 13.7}, {"event": "look_back", "time": 19.66}, {"event": "lined_up", "time": 38.08}, {"event": "charging", "time": 42.58, "attempt": 1}]},
-{"seed": 2082, "start": [0.608, -0.292, -0.518], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 45.6, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 17.0}, {"event": "look_back", "time": 23.16}, {"event": "lined_up", "time": 41.14}, {"event": "charging", "time": 45.64, "attempt": 1}]},
-{"seed": 2083, "start": [0.97, -0.158, -0.226], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 35.2, "least_force_n": 0.267, "longest_break_s": 0.0, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 16.48}, {"event": "look_back", "time": 22.38}, {"event": "lined_up", "time": 30.72}, {"event": "charging", "time": 35.22, "attempt": 1}]},
-{"seed": 2084, "start": [0.89, 0.233, -1.953], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 36.1, "least_force_n": 0.275, "longest_break_s": 0.0, "events": [{"event": "found", "time": 11.5}, {"event": "at_turn", "time": 18.58}, {"event": "look_back", "time": 24.7}, {"event": "lined_up", "time": 31.56}, {"event": "charging", "time": 36.06, "attempt": 1}]},
-{"seed": 2085, "start": [0.688, -0.331, 2.403], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 27.9, "least_force_n": 0.274, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 7.78}, {"event": "look_back", "time": 13.74}, {"event": "lined_up", "time": 23.42}, {"event": "charging", "time": 27.92, "attempt": 1}]},
-{"seed": 2086, "start": [0.363, -0.266, 1.311], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 32.6, "least_force_n": 0.266, "longest_break_s": 0.0, "events": [{"event": "found", "time": 4.0}, {"event": "at_turn", "time": 9.42}, {"event": "look_back", "time": 15.2}, {"event": "lined_up", "time": 28.12}, {"event": "charging", "time": 32.62, "attempt": 1}]},
-{"seed": 2087, "start": [0.645, 0.084, -3.043], "attempts": 1, "held": 0.998, "left": true, "outcome": "docked", "seconds": 19.3, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 5.8}, {"event": "look_back", "time": 11.6}, {"event": "lined_up", "time": 14.78}, {"event": "charging", "time": 19.28, "attempt": 1}]},
-{"seed": 2088, "start": [0.529, 0.228, 3.022], "attempts": 2, "held": 0.999, "left": true, "outcome": "docked", "seconds": 64.5, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 2.5}, {"event": "at_turn", "time": 8.6}, {"event": "look_back", "time": 14.64}, {"event": "lined_up", "time": 27.62}, {"event": "no_charge", "time": 39.14, "attempt": 1}, {"event": "look_back_missed", "time": 49.72}, {"event": "lined_up", "time": 60.04}, {"event": "charging", "time": 64.54, "attempt": 2}]},
-{"seed": 2089, "start": [0.419, -0.193, -2.595], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 34.2, "least_force_n": 0.263, "longest_break_s": 0.0, "events": [{"event": "found", "time": 13.0}, {"event": "at_turn", "time": 18.94}, {"event": "look_back", "time": 24.86}, {"event": "lined_up", "time": 29.66}, {"event": "charging", "time": 34.16, "attempt": 1}]},
-{"seed": 2090, "start": [0.62, -0.325, 0.591], "attempts": 1, "held": 0.999, "left": true, "outcome": "docked", "seconds": 27.4, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 5.5}, {"event": "at_turn", "time": 11.86}, {"event": "look_back", "time": 17.68}, {"event": "lined_up", "time": 22.86}, {"event": "charging", "time": 27.36, "attempt": 1}]},
-{"seed": 2091, "start": [0.503, 0.032, -2.464], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 34.1, "least_force_n": 0.277, "longest_break_s": 0.0, "events": [{"event": "found", "time": 13.0}, {"event": "at_turn", "time": 15.84}, {"event": "look_back", "time": 21.68}, {"event": "lined_up", "time": 29.62}, {"event": "charging", "time": 34.14, "attempt": 1}]},
-{"seed": 2092, "start": [0.703, 0.463, -0.659], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 44.0, "least_force_n": 0.268, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 19.9}, {"event": "look_back", "time": 25.82}, {"event": "lined_up", "time": 39.54}, {"event": "charging", "time": 44.04, "attempt": 1}]},
-{"seed": 2093, "start": [0.736, -0.648, 2.603], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 30.1, "least_force_n": 0.261, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 12.02}, {"event": "look_back", "time": 17.8}, {"event": "lined_up", "time": 25.62}, {"event": "charging", "time": 30.12, "attempt": 1}]},
-{"seed": 2094, "start": [0.345, -0.251, -0.678], "attempts": 1, "held": 0.998, "left": true, "outcome": "docked", "seconds": 40.7, "least_force_n": 0.0, "longest_break_s": 0.02, "events": [{"event": "found", "time": 8.5}, {"event": "at_turn", "time": 15.3}, {"event": "look_back", "time": 21.3}, {"event": "lined_up", "time": 36.24}, {"event": "charging", "time": 40.74, "attempt": 1}]},
-{"seed": 2095, "start": [0.896, 0.279, 0.229], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 42.1, "least_force_n": 0.275, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 15.62}, {"event": "look_back", "time": 21.62}, {"event": "lined_up", "time": 37.6}, {"event": "charging", "time": 42.1, "attempt": 1}]},
-{"seed": 2096, "start": [0.377, 0.316, -0.721], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 34.8, "least_force_n": 0.204, "longest_break_s": 0.0, "events": [{"event": "found", "time": 10.0}, {"event": "at_turn", "time": 16.82}, {"event": "look_back", "time": 22.58}, {"event": "lined_up", "time": 30.3}, {"event": "charging", "time": 34.8, "attempt": 1}]},
-{"seed": 2097, "start": [0.451, 0.099, -1.685], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 39.6, "least_force_n": 0.22, "longest_break_s": 0.0, "events": [{"event": "found", "time": 11.5}, {"event": "at_turn", "time": 15.28}, {"event": "look_back", "time": 21.54}, {"event": "lined_up", "time": 35.06}, {"event": "charging", "time": 39.56, "attempt": 1}]},
-{"seed": 2098, "start": [0.501, 0.433, -2.928], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 29.8, "least_force_n": 0.26, "longest_break_s": 0.0, "events": [{"event": "found", "time": 1.0}, {"event": "at_turn", "time": 9.8}, {"event": "look_back", "time": 15.76}, {"event": "lined_up", "time": 25.28}, {"event": "charging", "time": 29.78, "attempt": 1}]},
-{"seed": 2099, "start": [0.672, 0.326, 0.432], "attempts": 1, "held": 1.0, "left": true, "outcome": "docked", "seconds": 33.6, "least_force_n": 0.269, "longest_break_s": 0.0, "events": [{"event": "found", "time": 7.0}, {"event": "at_turn", "time": 15.98}, {"event": "look_back", "time": 21.58}, {"event": "lined_up", "time": 29.06}, {"event": "charging", "time": 33.56, "attempt": 1}]}
-]}
+ "runs": [
+  {
+   "seed": 2000,
+   "start": [
+    0.723,
+    0.181,
+    -2.972
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 24.0,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.7213,
+      0.1801,
+      -2.9875
+     ],
+     "pose": [
+      0.7301,
+      0.186,
+      -2.983
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 6.24,
+     "true": [
+      0.1979,
+      -0.0079,
+      -3.1246
+     ],
+     "pose": [
+      0.2023,
+      -0.0065,
+      -3.1221
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 12.18,
+     "true": [
+      0.1876,
+      0.008,
+      -1.0875
+     ],
+     "pose": [
+      0.191,
+      0.0136,
+      -1.0757
+     ],
+     "moved": [
+      -0.0001,
+      0.0003,
+      0.0195
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 19.46,
+     "true": [
+      0.0523,
+      -0.0117,
+      -0.1612
+     ],
+     "pose": [
+      0.0632,
+      -0.0079,
+      -0.158
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 23.96,
+     "true": [
+      -0.0118,
+      -0.0031,
+      -0.0411
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0018,
+      -0.0015,
+      -0.0432
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2001,
+   "start": [
+    0.585,
+    -0.294,
+    -0.156
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 36.2,
+   "least_force_n": 0.515,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.673,
+      -0.3475,
+      2.5686
+     ],
+     "pose": [
+      0.7025,
+      -0.3568,
+      2.5675
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.22,
+     "true": [
+      0.1844,
+      0.008,
+      -3.1274
+     ],
+     "pose": [
+      0.1953,
+      0.0091,
+      -3.1337
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.92,
+     "true": [
+      0.1797,
+      0.0321,
+      -1.0688
+     ],
+     "pose": [
+      0.1911,
+      0.0231,
+      -1.107
+     ],
+     "moved": [
+      -0.0002,
+      -0.0096,
+      -0.0103
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 31.74,
+     "true": [
+      0.041,
+      0.0059,
+      -0.0899
+     ],
+     "pose": [
+      0.0558,
+      -0.0012,
+      -0.1258
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 36.24,
+     "true": [
+      -0.0118,
+      0.0033,
+      0.0425
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0049,
+      -0.0028,
+      0.0075
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2002,
+   "start": [
+    0.699,
+    0.618,
+    0.993
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 51.3,
+   "least_force_n": 0.521,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.7603,
+      0.6938,
+      -2.5306
+     ],
+     "pose": [
+      0.7514,
+      0.692,
+      -2.5465
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 20.4,
+     "true": [
+      0.2116,
+      -0.0017,
+      3.1349
+     ],
+     "pose": [
+      0.2084,
+      -0.003,
+      3.116
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 26.02,
+     "true": [
+      0.2113,
+      0.0157,
+      1.1171
+     ],
+     "pose": [
+      0.2083,
+      0.0138,
+      1.0964
+     ],
+     "moved": [
+      0.0013,
+      0.0037,
+      -0.0044
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 46.82,
+     "true": [
+      0.0496,
+      -0.0066,
+      -0.1626
+     ],
+     "pose": [
+      0.0552,
+      -0.0026,
+      -0.1668
+     ],
+     "steps": 12
+    },
+    {
+     "event": "charging",
+     "time": 51.32,
+     "true": [
+      -0.0117,
+      0.0022,
+      0.0289
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0074,
+      0.0061,
+      0.0283
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2003,
+   "start": [
+    0.476,
+    0.325,
+    0.951
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 29.3,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.5614,
+      0.3841,
+      -2.5815
+     ],
+     "pose": [
+      0.5636,
+      0.3836,
+      -2.5956
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.34,
+     "true": [
+      0.204,
+      0.007,
+      -3.1288
+     ],
+     "pose": [
+      0.2038,
+      0.008,
+      -3.1395
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.02,
+     "true": [
+      0.1994,
+      0.0327,
+      -1.0996
+     ],
+     "pose": [
+      0.1998,
+      0.0348,
+      -1.1079
+     ],
+     "moved": [
+      -0.0025,
+      -0.0009,
+      -0.0055
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 24.84,
+     "true": [
+      0.0638,
+      -0.0086,
+      -0.105
+     ],
+     "pose": [
+      0.0628,
+      -0.0088,
+      -0.1108
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 29.34,
+     "true": [
+      -0.0092,
+      -0.0034,
+      -0.0442
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0114,
+      -0.0014,
+      -0.0478
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2004,
+   "start": [
+    0.742,
+    -0.253,
+    2.616
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 28.4,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.7403,
+      -0.2529,
+      2.6011
+     ],
+     "pose": [
+      0.7615,
+      -0.2606,
+      2.607
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 7.88,
+     "true": [
+      0.1929,
+      -0.0049,
+      -3.1026
+     ],
+     "pose": [
+      0.2016,
+      -0.0049,
+      -3.1019
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 13.8,
+     "true": [
+      0.181,
+      0.0118,
+      -1.0917
+     ],
+     "pose": [
+      0.1895,
+      0.0142,
+      -1.0897
+     ],
+     "moved": [
+      -0.0012,
+      0.0024,
+      0.009
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 23.92,
+     "true": [
+      0.0552,
+      -0.0045,
+      -0.0966
+     ],
+     "pose": [
+      0.0638,
+      -0.0083,
+      -0.1023
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 28.42,
+     "true": [
+      -0.0117,
+      0.0006,
+      0.0085
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0019,
+      -0.003,
+      -0.0008
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2005,
+   "start": [
+    0.83,
+    -0.021,
+    1.917
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 31.0,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.8743,
+      0.0304,
+      -2.9984
+     ],
+     "pose": [
+      0.8551,
+      0.0565,
+      -2.9828
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 9.6,
+     "true": [
+      0.2083,
+      -0.0156,
+      -3.1222
+     ],
+     "pose": [
+      0.2036,
+      -0.0165,
+      -3.1314
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 15.74,
+     "true": [
+      0.2089,
+      0.0063,
+      -1.0885
+     ],
+     "pose": [
+      0.2051,
+      0.0073,
+      -1.0913
+     ],
+     "moved": [
+      0.0026,
+      -0.0035,
+      0.0122
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 26.48,
+     "true": [
+      0.0619,
+      -0.0039,
+      -0.128
+     ],
+     "pose": [
+      0.0614,
+      -0.0016,
+      -0.1221
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 30.98,
+     "true": [
+      -0.0106,
+      -0.0011,
+      -0.0149
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0142,
+      0.0032,
+      -0.0052
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2006,
+   "start": [
+    0.919,
+    0.086,
+    -1.24
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 37.7,
+   "least_force_n": 0.528,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      1.0015,
+      0.0413,
+      2.9303
+     ],
+     "pose": [
+      0.9469,
+      0.1357,
+      3.0072
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 17.08,
+     "true": [
+      0.2142,
+      0.002,
+      3.1266
+     ],
+     "pose": [
+      0.2069,
+      0.0015,
+      3.123
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 22.76,
+     "true": [
+      0.2166,
+      0.0191,
+      1.1341
+     ],
+     "pose": [
+      0.2088,
+      0.0073,
+      1.103
+     ],
+     "moved": [
+      0.004,
+      0.0007,
+      -0.0245
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 33.22,
+     "true": [
+      0.0711,
+      -0.0054,
+      -0.136
+     ],
+     "pose": [
+      0.0634,
+      -0.0123,
+      -0.1426
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 37.72,
+     "true": [
+      0.0104,
+      0.0087,
+      0.0887
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0046,
+      0.0002,
+      0.0895
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2007,
+   "start": [
+    0.856,
+    -0.024,
+    -1.78
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 36.6,
+   "least_force_n": 0.506,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 11.5,
+     "true": [
+      0.8874,
+      -0.082,
+      2.9221
+     ],
+     "pose": [
+      0.9121,
+      -0.1112,
+      2.8932
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 17.5,
+     "true": [
+      0.1909,
+      -0.004,
+      3.1391
+     ],
+     "pose": [
+      0.2003,
+      -0.0045,
+      3.1302
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 23.24,
+     "true": [
+      0.1983,
+      0.0153,
+      1.0894
+     ],
+     "pose": [
+      0.2086,
+      0.0255,
+      1.1103
+     ],
+     "moved": [
+      0.0048,
+      0.0058,
+      0.0167
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 32.08,
+     "true": [
+      0.0422,
+      -0.0097,
+      -0.1488
+     ],
+     "pose": [
+      0.0642,
+      -0.0009,
+      -0.128
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 36.58,
+     "true": [
+      -0.0117,
+      -0.0021,
+      -0.0291
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0128,
+      0.0049,
+      -0.0085
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2008,
+   "start": [
+    0.897,
+    0.27,
+    2.179
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 34.0,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.9131,
+      0.325,
+      -2.7353
+     ],
+     "pose": [
+      0.9336,
+      0.2756,
+      -2.7962
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.32,
+     "true": [
+      0.2057,
+      -0.001,
+      -3.0889
+     ],
+     "pose": [
+      0.2099,
+      -0.0003,
+      -3.1013
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 17.98,
+     "true": [
+      0.2012,
+      0.013,
+      -1.0936
+     ],
+     "pose": [
+      0.2067,
+      0.011,
+      -1.1168
+     ],
+     "moved": [
+      0.0009,
+      -0.0011,
+      -0.001
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.5,
+     "true": [
+      0.0683,
+      -0.0058,
+      -0.1421
+     ],
+     "pose": [
+      0.0645,
+      -0.0013,
+      -0.1643
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 34.0,
+     "true": [
+      0.0052,
+      0.001,
+      0.0107
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0024,
+      0.0081,
+      -0.0109
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2009,
+   "start": [
+    0.52,
+    0.084,
+    3.052
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 26.7,
+   "least_force_n": 0.42,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.5189,
+      0.083,
+      3.0386
+     ],
+     "pose": [
+      0.5159,
+      0.1071,
+      3.0524
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 5.28,
+     "true": [
+      0.1997,
+      0.0101,
+      3.1403
+     ],
+     "pose": [
+      0.2005,
+      0.0153,
+      3.1351
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 11.22,
+     "true": [
+      0.2051,
+      0.0355,
+      1.124
+     ],
+     "pose": [
+      0.2046,
+      0.0584,
+      1.1586
+     ],
+     "moved": [
+      0.0043,
+      0.0215,
+      0.0575
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 22.24,
+     "true": [
+      0.0639,
+      -0.0269,
+      -0.1828
+     ],
+     "pose": [
+      0.0627,
+      -0.0107,
+      -0.166
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 26.74,
+     "true": [
+      -0.0033,
+      -0.0117,
+      -0.1309
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0064,
+      0.0027,
+      -0.1213
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2010,
+   "start": [
+    0.541,
+    0.072,
+    -1.124
+   ],
+   "attempts": 2,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 59.6,
+   "least_force_n": 0.526,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.6085,
+      0.0212,
+      3.0745
+     ],
+     "pose": [
+      0.5726,
+      0.0468,
+      3.0584
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.54,
+     "true": [
+      0.2255,
+      -0.0232,
+      -3.108
+     ],
+     "pose": [
+      0.209,
+      -0.0194,
+      -3.141
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.5,
+     "true": [
+      0.2216,
+      -0.0046,
+      -1.067
+     ],
+     "pose": [
+      0.2065,
+      0.0043,
+      -1.0845
+     ],
+     "moved": [
+      0.0032,
+      0.003,
+      0.0283
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 25.82,
+     "true": [
+      0.0821,
+      -0.0204,
+      -0.1395
+     ],
+     "pose": [
+      0.0616,
+      -0.0043,
+      -0.1614
+     ],
+     "steps": 3
+    },
+    {
+     "event": "no_charge",
+     "time": 37.32,
+     "true": [
+      0.0195,
+      -0.009,
+      -0.0886
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0046,
+      0.0092,
+      -0.1176
+     ]
+    },
+    {
+     "event": "look_back_missed",
+     "time": 47.72,
+     "true": [
+      0.2785,
+      -0.0491,
+      -0.9978
+     ],
+     "pose": [
+      0.2552,
+      -0.0439,
+      -1.0602
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 55.1,
+     "true": [
+      0.0718,
+      -0.0168,
+      -0.0725
+     ],
+     "pose": [
+      0.047,
+      -0.01,
+      -0.1127
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 59.6,
+     "true": [
+      0.0014,
+      -0.0064,
+      -0.0721
+     ],
+     "attempt": 2,
+     "pose": [
+      -0.0254,
+      0.0031,
+      -0.1151
+     ],
+     "aim": [
+      -0.016,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2011,
+   "start": [
+    0.785,
+    -0.322,
+    1.148
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 48.0,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.8467,
+      -0.3086,
+      2.4915
+     ],
+     "pose": [
+      0.8485,
+      -0.3068,
+      2.4875
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.48,
+     "true": [
+      0.2032,
+      0.0092,
+      3.1357
+     ],
+     "pose": [
+      0.2042,
+      0.0076,
+      3.1279
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.04,
+     "true": [
+      0.2154,
+      0.0231,
+      1.1297
+     ],
+     "pose": [
+      0.2163,
+      0.0202,
+      1.1202
+     ],
+     "moved": [
+      -0.0015,
+      -0.004,
+      -0.0046
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 43.54,
+     "true": [
+      0.0584,
+      -0.0068,
+      -0.1222
+     ],
+     "pose": [
+      0.0614,
+      -0.0065,
+      -0.1217
+     ],
+     "steps": 15
+    },
+    {
+     "event": "charging",
+     "time": 48.04,
+     "true": [
+      -0.01,
+      -0.0002,
+      -0.003
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.011,
+      -0.0008,
+      -0.0007
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2012,
+   "start": [
+    0.425,
+    -0.337,
+    -0.897
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 42.8,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.4939,
+      -0.4019,
+      2.604
+     ],
+     "pose": [
+      0.4852,
+      -0.3958,
+      2.5973
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 16.62,
+     "true": [
+      0.2086,
+      0.0177,
+      -3.1175
+     ],
+     "pose": [
+      0.2045,
+      0.0153,
+      -3.126
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 22.66,
+     "true": [
+      0.1945,
+      0.0349,
+      -1.084
+     ],
+     "pose": [
+      0.1896,
+      0.0373,
+      -1.0809
+     ],
+     "moved": [
+      -0.0035,
+      0.0047,
+      0.021
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 38.26,
+     "true": [
+      0.0562,
+      -0.0109,
+      -0.1771
+     ],
+     "pose": [
+      0.0664,
+      -0.0107,
+      -0.1655
+     ],
+     "steps": 9
+    },
+    {
+     "event": "charging",
+     "time": 42.76,
+     "true": [
+      -0.0119,
+      -0.0028,
+      -0.037
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0,
+      -0.0041,
+      -0.0229
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2013,
+   "start": [
+    0.524,
+    -0.206,
+    -1.907
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.4,
+   "least_force_n": 0.525,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 11.5,
+     "true": [
+      0.5426,
+      -0.2645,
+      3.0074
+     ],
+     "pose": [
+      0.5319,
+      -0.2609,
+      3.0084
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 17.3,
+     "true": [
+      0.2126,
+      -0.0088,
+      -3.1392
+     ],
+     "pose": [
+      0.208,
+      -0.0077,
+      -3.1377
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 22.96,
+     "true": [
+      0.2281,
+      0.0163,
+      -1.1154
+     ],
+     "pose": [
+      0.2228,
+      0.0204,
+      -1.1053
+     ],
+     "moved": [
+      0.0052,
+      0.0021,
+      0.0281
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.92,
+     "true": [
+      0.0667,
+      -0.0101,
+      -0.1366
+     ],
+     "pose": [
+      0.0603,
+      -0.0077,
+      -0.1231
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 33.42,
+     "true": [
+      -0.0046,
+      -0.0049,
+      -0.0587
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0121,
+      -0.0027,
+      -0.0425
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2014,
+   "start": [
+    0.898,
+    0.314,
+    -1.473
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 35.5,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 11.5,
+     "true": [
+      0.9473,
+      0.2743,
+      -2.9032
+     ],
+     "pose": [
+      0.9825,
+      0.2562,
+      -2.9095
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 18.7,
+     "true": [
+      0.19,
+      -0.0085,
+      -3.104
+     ],
+     "pose": [
+      0.1998,
+      -0.0067,
+      -3.0877
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 24.48,
+     "true": [
+      0.1767,
+      0.0061,
+      -1.107
+     ],
+     "pose": [
+      0.1853,
+      0.0137,
+      -1.0797
+     ],
+     "moved": [
+      0.0002,
+      0.0011,
+      0.0199
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 31.0,
+     "true": [
+      0.0634,
+      -0.0131,
+      -0.1404
+     ],
+     "pose": [
+      0.0641,
+      -0.0073,
+      -0.1117
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 35.5,
+     "true": [
+      -0.0054,
+      -0.0046,
+      -0.0553
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0072,
+      -0.0004,
+      -0.0251
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2015,
+   "start": [
+    0.637,
+    -0.297,
+    1.705
+   ],
+   "attempts": 2,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 75.1,
+   "least_force_n": 0.521,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.6899,
+      -0.2524,
+      3.0524
+     ],
+     "pose": [
+      0.6934,
+      -0.2541,
+      3.0627
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 10.32,
+     "true": [
+      0.2023,
+      0.0156,
+      3.0815
+     ],
+     "pose": [
+      0.2043,
+      0.0182,
+      3.0955
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 16.12,
+     "true": [
+      0.2173,
+      0.0279,
+      1.0691
+     ],
+     "pose": [
+      0.2194,
+      0.0391,
+      1.1042
+     ],
+     "moved": [
+      0.0017,
+      0.003,
+      0.0025
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 43.64,
+     "true": [
+      0.0439,
+      -0.038,
+      -0.1606
+     ],
+     "pose": [
+      0.0442,
+      -0.0355,
+      -0.1152
+     ],
+     "steps": 15
+    },
+    {
+     "event": "no_charge",
+     "time": 55.72,
+     "true": [
+      0.0226,
+      -0.0671,
+      0.1425
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0323,
+      -0.0666,
+      0.1923
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 63.7,
+     "true": [
+      0.2584,
+      -0.0471,
+      0.9904
+     ],
+     "pose": [
+      0.2623,
+      -0.0388,
+      1.018
+     ],
+     "moved": [
+      -0.013,
+      -0.0049,
+      -0.04
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 70.62,
+     "true": [
+      0.0439,
+      -0.009,
+      -0.1722
+     ],
+     "pose": [
+      0.0443,
+      -0.0097,
+      -0.1424
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 75.12,
+     "true": [
+      -0.0119,
+      -0.0047,
+      -0.0634
+     ],
+     "attempt": 2,
+     "pose": [
+      -0.0176,
+      -0.0088,
+      -0.0319
+     ],
+     "aim": [
+      -0.016,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2016,
+   "start": [
+    0.949,
+    -0.244,
+    -1.535
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 34.3,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      1.0057,
+      -0.3156,
+      2.6194
+     ],
+     "pose": [
+      1.0224,
+      -0.2414,
+      2.6739
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 18.94,
+     "true": [
+      0.1998,
+      -0.0095,
+      3.1295
+     ],
+     "pose": [
+      0.2046,
+      -0.0102,
+      3.1208
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 24.96,
+     "true": [
+      0.2043,
+      0.0052,
+      1.1609
+     ],
+     "pose": [
+      0.2092,
+      0.0003,
+      1.1403
+     ],
+     "moved": [
+      0.0041,
+      -0.006,
+      -0.0019
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.82,
+     "true": [
+      0.0539,
+      -0.0048,
+      -0.1046
+     ],
+     "pose": [
+      0.0539,
+      -0.0073,
+      -0.1237
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 34.32,
+     "true": [
+      -0.0117,
+      0.0008,
+      0.0111
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0132,
+      -0.0015,
+      -0.0065
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2017,
+   "start": [
+    0.964,
+    0.053,
+    1.981
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 26.8,
+   "least_force_n": 0.318,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.9834,
+      0.1155,
+      -2.8975
+     ],
+     "pose": [
+      0.9662,
+      0.177,
+      -2.8342
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 11.22,
+     "true": [
+      0.2015,
+      0.0076,
+      3.097
+     ],
+     "pose": [
+      0.2035,
+      0.0056,
+      3.1038
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 16.96,
+     "true": [
+      0.203,
+      0.0271,
+      1.1248
+     ],
+     "pose": [
+      0.2051,
+      0.0143,
+      1.1053
+     ],
+     "moved": [
+      0.0022,
+      -0.0063,
+      -0.0188
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 21.82,
+     "true": [
+      0.0491,
+      0.003,
+      -0.1161
+     ],
+     "pose": [
+      0.0599,
+      -0.0131,
+      -0.1417
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 26.84,
+     "true": [
+      -0.012,
+      0.0059,
+      0.0742
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0022,
+      -0.0109,
+      0.0424
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2018,
+   "start": [
+    0.606,
+    -0.334,
+    2.58
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 28.4,
+   "least_force_n": 0.506,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.6043,
+      -0.3344,
+      2.5641
+     ],
+     "pose": [
+      0.6157,
+      -0.3382,
+      2.5833
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 8.0,
+     "true": [
+      0.1918,
+      0.0186,
+      3.1349
+     ],
+     "pose": [
+      0.1981,
+      0.0201,
+      -3.1279
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 13.6,
+     "true": [
+      0.1905,
+      0.0375,
+      -1.1085
+     ],
+     "pose": [
+      0.1961,
+      0.0372,
+      -1.0939
+     ],
+     "moved": [
+      -0.0016,
+      0.0011,
+      0.0018
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 23.92,
+     "true": [
+      0.0489,
+      -0.0035,
+      -0.1457
+     ],
+     "pose": [
+      0.0592,
+      -0.0074,
+      -0.1154
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 28.42,
+     "true": [
+      -0.0117,
+      -0.0018,
+      -0.0249
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0008,
+      -0.0057,
+      0.0123
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2019,
+   "start": [
+    0.485,
+    -0.044,
+    -1.003
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 32.7,
+   "least_force_n": 0.519,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.5572,
+      -0.1014,
+      3.0749
+     ],
+     "pose": [
+      0.5675,
+      -0.095,
+      3.0827
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.62,
+     "true": [
+      0.1909,
+      0.0003,
+      -3.1187
+     ],
+     "pose": [
+      0.1995,
+      0.0006,
+      -3.1189
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.3,
+     "true": [
+      0.1823,
+      0.0247,
+      -1.0994
+     ],
+     "pose": [
+      0.1898,
+      0.0267,
+      -1.098
+     ],
+     "moved": [
+      -0.0024,
+      0.0003,
+      0.0095
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.18,
+     "true": [
+      0.0535,
+      -0.0083,
+      -0.1265
+     ],
+     "pose": [
+      0.0618,
+      -0.0032,
+      -0.1175
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 32.68,
+     "true": [
+      -0.0118,
+      -0.0033,
+      -0.0445
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0027,
+      0.0025,
+      -0.0313
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2020,
+   "start": [
+    0.681,
+    0.015,
+    2.287
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 25.5,
+   "least_force_n": 0.471,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.6968,
+      0.0424,
+      2.9958
+     ],
+     "pose": [
+      0.7015,
+      0.0717,
+      3.0171
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 7.22,
+     "true": [
+      0.1973,
+      -0.0117,
+      -3.1267
+     ],
+     "pose": [
+      0.2007,
+      -0.013,
+      -3.141
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 13.22,
+     "true": [
+      0.1882,
+      0.0084,
+      -1.052
+     ],
+     "pose": [
+      0.1932,
+      -0.0148,
+      -1.1229
+     ],
+     "moved": [
+      0.0027,
+      -0.017,
+      -0.0308
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 21.0,
+     "true": [
+      0.0555,
+      0.0084,
+      -0.0311
+     ],
+     "pose": [
+      0.0618,
+      -0.0068,
+      -0.1129
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 25.5,
+     "true": [
+      -0.0121,
+      0.0061,
+      0.0775
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.003,
+      -0.0028,
+      -0.0105
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2021,
+   "start": [
+    0.657,
+    0.546,
+    0.581
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 40.1,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.7286,
+      0.6147,
+      -2.243
+     ],
+     "pose": [
+      0.7288,
+      0.6391,
+      -2.2244
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 20.04,
+     "true": [
+      0.1936,
+      0.0197,
+      -3.1329
+     ],
+     "pose": [
+      0.2004,
+      0.0187,
+      -3.1315
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 25.76,
+     "true": [
+      0.1825,
+      0.0358,
+      -1.082
+     ],
+     "pose": [
+      0.1898,
+      0.0313,
+      -1.0938
+     ],
+     "moved": [
+      0.0011,
+      -0.0016,
+      -0.0006
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 35.6,
+     "true": [
+      0.0522,
+      -0.0036,
+      -0.1454
+     ],
+     "pose": [
+      0.0651,
+      -0.0056,
+      -0.1599
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 40.1,
+     "true": [
+      -0.0119,
+      0.0039,
+      0.0524
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0005,
+      0.0012,
+      0.037
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2022,
+   "start": [
+    0.44,
+    -0.327,
+    0.702
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 29.3,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.5179,
+      -0.3194,
+      2.7393
+     ],
+     "pose": [
+      0.5249,
+      -0.3176,
+      2.7279
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.88,
+     "true": [
+      0.2005,
+      0.0026,
+      -3.0988
+     ],
+     "pose": [
+      0.205,
+      0.0029,
+      -3.1138
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.5,
+     "true": [
+      0.1965,
+      0.0152,
+      -1.0606
+     ],
+     "pose": [
+      0.2,
+      0.0198,
+      -1.0687
+     ],
+     "moved": [
+      -0.0008,
+      0.0011,
+      0.0363
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 24.76,
+     "true": [
+      0.0526,
+      -0.0168,
+      -0.1475
+     ],
+     "pose": [
+      0.0602,
+      -0.0102,
+      -0.166
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 29.26,
+     "true": [
+      -0.012,
+      -0.0037,
+      -0.0493
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0038,
+      0.0038,
+      -0.075
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2023,
+   "start": [
+    0.41,
+    -0.193,
+    -2.431
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 35.5,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 11.5,
+     "true": [
+      0.4025,
+      -0.2597,
+      2.3749
+     ],
+     "pose": [
+      0.393,
+      -0.2664,
+      2.3799
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 17.0,
+     "true": [
+      0.2131,
+      -0.0023,
+      -3.1259
+     ],
+     "pose": [
+      0.2084,
+      -0.0003,
+      -3.0989
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 23.14,
+     "true": [
+      0.202,
+      0.0129,
+      -1.1192
+     ],
+     "pose": [
+      0.1977,
+      0.0115,
+      -1.0997
+     ],
+     "moved": [
+      -0.0003,
+      -0.0007,
+      0.0046
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 31.04,
+     "true": [
+      0.0761,
+      -0.0064,
+      -0.1416
+     ],
+     "pose": [
+      0.0645,
+      -0.0115,
+      -0.1222
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 35.54,
+     "true": [
+      0.0069,
+      -0.0013,
+      -0.0136
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0075,
+      -0.0087,
+      0.006
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2024,
+   "start": [
+    0.726,
+    -0.349,
+    -1.197
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 37.2,
+   "least_force_n": 0.525,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.7988,
+      -0.3971,
+      3.0314
+     ],
+     "pose": [
+      0.8177,
+      -0.3738,
+      3.0838
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 19.24,
+     "true": [
+      0.2092,
+      -0.0051,
+      -3.1238
+     ],
+     "pose": [
+      0.2099,
+      -0.0049,
+      -3.0983
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 24.94,
+     "true": [
+      0.1968,
+      0.0129,
+      -1.1071
+     ],
+     "pose": [
+      0.194,
+      0.0321,
+      -1.0302
+     ],
+     "moved": [
+      -0.0014,
+      0.0104,
+      0.0414
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 32.74,
+     "true": [
+      0.0645,
+      -0.0142,
+      -0.1773
+     ],
+     "pose": [
+      0.0623,
+      -0.0042,
+      -0.0973
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 37.24,
+     "true": [
+      -0.0075,
+      -0.0046,
+      -0.0579
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0128,
+      0.0001,
+      0.0239
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2025,
+   "start": [
+    0.98,
+    -0.184,
+    2.056
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 29.1,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      1.001,
+      -0.1564,
+      2.7616
+     ],
+     "pose": [
+      0.9922,
+      -0.1119,
+      2.8135
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 9.52,
+     "true": [
+      0.2093,
+      0.0126,
+      3.0833
+     ],
+     "pose": [
+      0.2063,
+      0.0133,
+      3.1024
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 15.4,
+     "true": [
+      0.2217,
+      0.0236,
+      1.1062
+     ],
+     "pose": [
+      0.2183,
+      0.0166,
+      1.1077
+     ],
+     "moved": [
+      -0.0008,
+      -0.0044,
+      -0.0236
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 24.58,
+     "true": [
+      0.0692,
+      -0.0057,
+      -0.1151
+     ],
+     "pose": [
+      0.0621,
+      -0.0058,
+      -0.104
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 29.08,
+     "true": [
+      0.0002,
+      -0.001,
+      -0.0117
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0056,
+      -0.0028,
+      0.0042
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2026,
+   "start": [
+    0.495,
+    0.111,
+    -0.206
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 37.2,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.5875,
+      0.1143,
+      -2.9728
+     ],
+     "pose": [
+      0.594,
+      0.1228,
+      -2.9673
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.92,
+     "true": [
+      0.2043,
+      -0.0011,
+      -3.0763
+     ],
+     "pose": [
+      0.2097,
+      0.0008,
+      -3.0767
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.66,
+     "true": [
+      0.1883,
+      0.0095,
+      -1.0622
+     ],
+     "pose": [
+      0.1934,
+      0.0066,
+      -1.0784
+     ],
+     "moved": [
+      0.0022,
+      -0.0023,
+      0.0015
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 32.68,
+     "true": [
+      0.059,
+      -0.0117,
+      -0.1187
+     ],
+     "pose": [
+      0.0641,
+      -0.0101,
+      -0.156
+     ],
+     "steps": 7
+    },
+    {
+     "event": "charging",
+     "time": 37.18,
+     "true": [
+      -0.0115,
+      -0.0043,
+      -0.0559
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0043,
+      -0.0023,
+      -0.1005
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2027,
+   "start": [
+    0.398,
+    -0.072,
+    -2.623
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.0,
+   "least_force_n": 0.495,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 13.0,
+     "true": [
+      0.4176,
+      -0.103,
+      2.9453
+     ],
+     "pose": [
+      0.4264,
+      -0.1002,
+      2.9782
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 16.96,
+     "true": [
+      0.1963,
+      -0.0126,
+      3.1057
+     ],
+     "pose": [
+      0.2029,
+      -0.0097,
+      3.1372
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 22.98,
+     "true": [
+      0.2032,
+      0.0001,
+      1.0449
+     ],
+     "pose": [
+      0.21,
+      0.0109,
+      1.0985
+     ],
+     "moved": [
+      0.0021,
+      0.0133,
+      0.0189
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.46,
+     "true": [
+      0.0476,
+      -0.0038,
+      -0.1763
+     ],
+     "pose": [
+      0.0586,
+      -0.0009,
+      -0.1174
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 32.96,
+     "true": [
+      -0.012,
+      0.0056,
+      0.0718
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0029,
+      0.0039,
+      0.1355
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2028,
+   "start": [
+    0.625,
+    0.092,
+    1.491
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 28.2,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.685,
+      0.1605,
+      -2.7032
+     ],
+     "pose": [
+      0.6845,
+      0.156,
+      -2.7137
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 10.74,
+     "true": [
+      0.2077,
+      0.011,
+      3.0958
+     ],
+     "pose": [
+      0.2072,
+      0.0103,
+      3.0862
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 16.72,
+     "true": [
+      0.2087,
+      0.0284,
+      1.1023
+     ],
+     "pose": [
+      0.2087,
+      0.0224,
+      1.0819
+     ],
+     "moved": [
+      -0.0022,
+      -0.0048,
+      -0.0296
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 23.72,
+     "true": [
+      0.0589,
+      -0.0048,
+      -0.0896
+     ],
+     "pose": [
+      0.0543,
+      -0.0074,
+      -0.1055
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 28.22,
+     "true": [
+      -0.0116,
+      -0.0043,
+      -0.0571
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0179,
+      -0.0057,
+      -0.0702
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2029,
+   "start": [
+    0.658,
+    -0.583,
+    -0.525
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 50.7,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.71,
+      -0.6607,
+      2.2097
+     ],
+     "pose": [
+      0.7228,
+      -0.6735,
+      2.2167
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 18.24,
+     "true": [
+      0.2027,
+      0.0021,
+      3.1042
+     ],
+     "pose": [
+      0.2059,
+      0.0039,
+      3.1137
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 24.8,
+     "true": [
+      0.211,
+      0.0298,
+      1.093
+     ],
+     "pose": [
+      0.2146,
+      0.0325,
+      1.1034
+     ],
+     "moved": [
+      -0.0013,
+      0.0055,
+      0.0188
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 46.18,
+     "true": [
+      0.0581,
+      -0.0063,
+      -0.163
+     ],
+     "pose": [
+      0.0557,
+      -0.0064,
+      -0.1796
+     ],
+     "steps": 11
+    },
+    {
+     "event": "charging",
+     "time": 50.68,
+     "true": [
+      -0.0118,
+      -0.002,
+      -0.0272
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0151,
+      0.0009,
+      -0.0497
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2030,
+   "start": [
+    0.565,
+    0.295,
+    2.115
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 30.5,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.5871,
+      0.3575,
+      -2.8162
+     ],
+     "pose": [
+      0.5994,
+      0.3579,
+      -2.8079
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.06,
+     "true": [
+      0.1885,
+      0.0105,
+      -3.1371
+     ],
+     "pose": [
+      0.1935,
+      0.0128,
+      -3.1207
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.12,
+     "true": [
+      0.1946,
+      0.0373,
+      -1.1268
+     ],
+     "pose": [
+      0.1974,
+      0.0488,
+      -1.091
+     ],
+     "moved": [
+      -0.0021,
+      0.0035,
+      0.0324
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 26.02,
+     "true": [
+      0.0523,
+      -0.0066,
+      -0.1708
+     ],
+     "pose": [
+      0.0573,
+      -0.0042,
+      -0.1337
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 30.52,
+     "true": [
+      -0.0117,
+      -0.0003,
+      -0.0043
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0074,
+      -0.0002,
+      0.0338
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2031,
+   "start": [
+    0.631,
+    0.03,
+    2.69
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 23.7,
+   "least_force_n": 0.519,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.6354,
+      0.068,
+      -2.9214
+     ],
+     "pose": [
+      0.6415,
+      0.0733,
+      -2.9481
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 6.9,
+     "true": [
+      0.2008,
+      0.0018,
+      -3.1099
+     ],
+     "pose": [
+      0.2044,
+      -0.0012,
+      3.1352
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 12.58,
+     "true": [
+      0.2134,
+      0.0156,
+      1.1351
+     ],
+     "pose": [
+      0.2168,
+      0.0031,
+      1.0757
+     ],
+     "moved": [
+      0.0057,
+      -0.0065,
+      -0.0273
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 19.16,
+     "true": [
+      0.0592,
+      0.0001,
+      -0.0754
+     ],
+     "pose": [
+      0.0575,
+      -0.0055,
+      -0.1342
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 23.66,
+     "true": [
+      -0.0102,
+      0.0035,
+      0.0453
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0124,
+      0.0,
+      -0.0132
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2032,
+   "start": [
+    0.699,
+    0.125,
+    -0.534
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 44.4,
+   "least_force_n": 0.516,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.7821,
+      0.0669,
+      3.0848
+     ],
+     "pose": [
+      0.8339,
+      -0.006,
+      3.0144
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.4,
+     "true": [
+      0.1798,
+      0.0116,
+      3.0933
+     ],
+     "pose": [
+      0.2005,
+      0.0104,
+      3.0867
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.46,
+     "true": [
+      0.1937,
+      0.0317,
+      1.0955
+     ],
+     "pose": [
+      0.2153,
+      0.015,
+      1.061
+     ],
+     "moved": [
+      0.0016,
+      -0.0107,
+      -0.0283
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 39.74,
+     "true": [
+      0.0349,
+      -0.0011,
+      -0.0767
+     ],
+     "pose": [
+      0.059,
+      -0.0041,
+      -0.1341
+     ],
+     "steps": 11
+    },
+    {
+     "event": "charging",
+     "time": 44.38,
+     "true": [
+      -0.0117,
+      -0.0023,
+      -0.0301
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0114,
+      -0.0034,
+      -0.0927
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2033,
+   "start": [
+    0.434,
+    0.125,
+    0.835
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 30.9,
+   "least_force_n": 0.525,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.5183,
+      0.1645,
+      -2.7314
+     ],
+     "pose": [
+      0.5135,
+      0.1618,
+      -2.7343
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.02,
+     "true": [
+      0.2102,
+      -0.0079,
+      -3.1411
+     ],
+     "pose": [
+      0.2063,
+      -0.0085,
+      3.1395
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.82,
+     "true": [
+      0.2128,
+      0.02,
+      1.0916
+     ],
+     "pose": [
+      0.2093,
+      0.0387,
+      1.1339
+     ],
+     "moved": [
+      0.005,
+      0.0195,
+      0.0648
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 26.38,
+     "true": [
+      0.0674,
+      -0.0139,
+      -0.1944
+     ],
+     "pose": [
+      0.0665,
+      -0.0066,
+      -0.1455
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 30.88,
+     "true": [
+      -0.0018,
+      -0.0056,
+      -0.0655
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.007,
+      0.0012,
+      -0.0127
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2034,
+   "start": [
+    0.388,
+    0.19,
+    1.75
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 48.6,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.4186,
+      0.2648,
+      -2.4492
+     ],
+     "pose": [
+      0.3988,
+      0.2602,
+      -2.4298
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 11.34,
+     "true": [
+      0.2145,
+      0.0196,
+      3.1325
+     ],
+     "pose": [
+      0.2052,
+      0.0196,
+      3.1394
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.36,
+     "true": [
+      0.2266,
+      0.0407,
+      1.1061
+     ],
+     "pose": [
+      0.2179,
+      0.0301,
+      1.0841
+     ],
+     "moved": [
+      0.005,
+      -0.0104,
+      -0.0001
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 44.1,
+     "true": [
+      0.0696,
+      -0.0004,
+      -0.1537
+     ],
+     "pose": [
+      0.0655,
+      -0.0028,
+      -0.1793
+     ],
+     "steps": 14
+    },
+    {
+     "event": "charging",
+     "time": 48.6,
+     "true": [
+      0.0055,
+      0.0039,
+      0.0422
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0036,
+      0.0055,
+      0.0161
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2035,
+   "start": [
+    0.443,
+    0.237,
+    1.223
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 30.5,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.498,
+      0.302,
+      -2.9941
+     ],
+     "pose": [
+      0.4816,
+      0.2934,
+      -2.9986
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.58,
+     "true": [
+      0.214,
+      0.0169,
+      -3.1173
+     ],
+     "pose": [
+      0.2049,
+      0.0184,
+      -3.1062
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.36,
+     "true": [
+      0.1961,
+      0.0272,
+      -1.0741
+     ],
+     "pose": [
+      0.1872,
+      0.0275,
+      -1.0654
+     ],
+     "moved": [
+      0.0022,
+      -0.0003,
+      0.0106
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 25.96,
+     "true": [
+      0.0675,
+      -0.0047,
+      -0.167
+     ],
+     "pose": [
+      0.0644,
+      -0.0005,
+      -0.1594
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 30.46,
+     "true": [
+      0.0007,
+      0.0041,
+      0.0469
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0001,
+      0.007,
+      0.0534
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2036,
+   "start": [
+    0.973,
+    -0.149,
+    0.06
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 32.0,
+   "least_force_n": 0.508,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      1.0615,
+      -0.1638,
+      2.8376
+     ],
+     "pose": [
+      1.0944,
+      -0.1549,
+      2.8433
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.72,
+     "true": [
+      0.1892,
+      0.0106,
+      -3.1361
+     ],
+     "pose": [
+      0.1995,
+      0.0114,
+      3.1388
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.6,
+     "true": [
+      0.2018,
+      0.0263,
+      1.1315
+     ],
+     "pose": [
+      0.212,
+      0.0078,
+      1.0783
+     ],
+     "moved": [
+      0.0046,
+      -0.0132,
+      -0.0348
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 27.46,
+     "true": [
+      0.0455,
+      -0.0001,
+      -0.1235
+     ],
+     "pose": [
+      0.0541,
+      -0.0066,
+      -0.1756
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 31.96,
+     "true": [
+      -0.012,
+      0.0054,
+      0.0704
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0026,
+      0.0011,
+      0.019
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2037,
+   "start": [
+    0.899,
+    -0.275,
+    2.623
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 39.2,
+   "least_force_n": 0.387,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.897,
+      -0.2748,
+      2.6098
+     ],
+     "pose": [
+      0.8897,
+      -0.2924,
+      2.569
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 9.26,
+     "true": [
+      0.2044,
+      -0.0169,
+      -3.1294
+     ],
+     "pose": [
+      0.2036,
+      -0.0184,
+      3.1302
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 15.32,
+     "true": [
+      0.2037,
+      0.0075,
+      1.1305
+     ],
+     "pose": [
+      0.2022,
+      0.013,
+      1.1266
+     ],
+     "moved": [
+      -0.0008,
+      0.0132,
+      0.0293
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 34.7,
+     "true": [
+      0.0536,
+      -0.0208,
+      -0.1561
+     ],
+     "pose": [
+      0.0625,
+      -0.0078,
+      -0.1596
+     ],
+     "steps": 11
+    },
+    {
+     "event": "charging",
+     "time": 39.2,
+     "true": [
+      -0.0122,
+      -0.0076,
+      -0.0913
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0,
+      0.0033,
+      -0.0948
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2038,
+   "start": [
+    0.575,
+    0.549,
+    -1.712
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 48.5,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 11.5,
+     "true": [
+      0.6186,
+      0.5141,
+      -2.9388
+     ],
+     "pose": [
+      0.6374,
+      0.5057,
+      -2.9465
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 23.1,
+     "true": [
+      0.201,
+      -0.0039,
+      3.1022
+     ],
+     "pose": [
+      0.2046,
+      -0.0051,
+      3.111
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 28.98,
+     "true": [
+      0.198,
+      0.02,
+      1.0996
+     ],
+     "pose": [
+      0.2015,
+      0.0161,
+      1.1063
+     ],
+     "moved": [
+      0.0022,
+      -0.001,
+      0.0034
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 43.98,
+     "true": [
+      0.0633,
+      -0.0058,
+      -0.1589
+     ],
+     "pose": [
+      0.0604,
+      -0.0069,
+      -0.1392
+     ],
+     "steps": 8
+    },
+    {
+     "event": "charging",
+     "time": 48.48,
+     "true": [
+      -0.008,
+      0.0049,
+      0.061
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0084,
+      0.0022,
+      0.0847
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2039,
+   "start": [
+    0.614,
+    0.466,
+    2.111
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 31.5,
+   "least_force_n": 0.519,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.6407,
+      0.5263,
+      -2.7859
+     ],
+     "pose": [
+      0.6301,
+      0.527,
+      -2.7702
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.66,
+     "true": [
+      0.2107,
+      -0.0026,
+      -3.11
+     ],
+     "pose": [
+      0.2068,
+      -0.0049,
+      -3.1015
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.58,
+     "true": [
+      0.1957,
+      0.0182,
+      -1.0947
+     ],
+     "pose": [
+      0.1945,
+      0.0089,
+      -1.1045
+     ],
+     "moved": [
+      -0.0004,
+      -0.008,
+      0.0027
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 26.98,
+     "true": [
+      0.0595,
+      -0.0058,
+      -0.1331
+     ],
+     "pose": [
+      0.0565,
+      -0.0133,
+      -0.1422
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 31.48,
+     "true": [
+      -0.0118,
+      -0.0024,
+      -0.0319
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0179,
+      -0.008,
+      -0.0401
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2040,
+   "start": [
+    0.786,
+    0.208,
+    -2.864
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 28.3,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.7847,
+      0.2066,
+      -2.877
+     ],
+     "pose": [
+      0.7701,
+      0.1979,
+      -2.8934
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 7.4,
+     "true": [
+      0.211,
+      0.0086,
+      -3.1395
+     ],
+     "pose": [
+      0.2054,
+      0.0069,
+      3.1282
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 15.48,
+     "true": [
+      0.2149,
+      0.0385,
+      1.1152
+     ],
+     "pose": [
+      0.2083,
+      0.0551,
+      1.1429
+     ],
+     "moved": [
+      -0.0016,
+      0.0231,
+      0.0676
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 23.82,
+     "true": [
+      0.0608,
+      -0.0136,
+      -0.17
+     ],
+     "pose": [
+      0.0545,
+      -0.0003,
+      -0.1295
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 28.32,
+     "true": [
+      -0.0056,
+      -0.0032,
+      -0.0385
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0135,
+      0.0074,
+      0.0089
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2041,
+   "start": [
+    0.641,
+    0.386,
+    -2.447
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 24.6,
+   "least_force_n": 0.522,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.6401,
+      0.3839,
+      -2.4606
+     ],
+     "pose": [
+      0.6577,
+      0.3911,
+      -2.4506
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 9.26,
+     "true": [
+      0.1921,
+      0.0189,
+      -3.1385
+     ],
+     "pose": [
+      0.2004,
+      0.0173,
+      -3.1274
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 15.2,
+     "true": [
+      0.186,
+      0.0415,
+      -1.0897
+     ],
+     "pose": [
+      0.1944,
+      0.039,
+      -1.0856
+     ],
+     "moved": [
+      0.0008,
+      -0.0035,
+      0.017
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 20.08,
+     "true": [
+      0.0601,
+      0.001,
+      -0.1196
+     ],
+     "pose": [
+      0.0664,
+      -0.0064,
+      -0.1243
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 24.58,
+     "true": [
+      -0.0121,
+      0.0052,
+      0.0684
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.008,
+      -0.0001,
+      0.0559
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2042,
+   "start": [
+    0.682,
+    -0.23,
+    1.839
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 27.0,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.7186,
+      -0.1856,
+      -3.0553
+     ],
+     "pose": [
+      0.7329,
+      -0.1867,
+      -3.0889
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 9.9,
+     "true": [
+      0.1967,
+      -0.0127,
+      -3.1036
+     ],
+     "pose": [
+      0.2046,
+      -0.0126,
+      -3.1349
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 16.18,
+     "true": [
+      0.1959,
+      0.0046,
+      -1.0583
+     ],
+     "pose": [
+      0.2044,
+      0.0115,
+      -1.0762
+     ],
+     "moved": [
+      0.0026,
+      0.0046,
+      0.0287
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 22.54,
+     "true": [
+      0.0585,
+      -0.0101,
+      -0.1212
+     ],
+     "pose": [
+      0.0565,
+      -0.0029,
+      -0.1393
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 27.04,
+     "true": [
+      -0.0081,
+      -0.0003,
+      -0.0034
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0111,
+      0.0091,
+      -0.0215
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2043,
+   "start": [
+    0.892,
+    -0.143,
+    -1.168
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 38.7,
+   "least_force_n": 0.519,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.9561,
+      -0.1837,
+      3.1382
+     ],
+     "pose": [
+      0.9538,
+      -0.0559,
+      -3.0194
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 17.04,
+     "true": [
+      0.2042,
+      -0.0114,
+      -3.0951
+     ],
+     "pose": [
+      0.2064,
+      -0.0125,
+      -3.086
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 23.18,
+     "true": [
+      0.1889,
+      0.0124,
+      -1.0774
+     ],
+     "pose": [
+      0.1908,
+      0.0064,
+      -1.0814
+     ],
+     "moved": [
+      0.0012,
+      -0.0081,
+      0.0017
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 32.32,
+     "true": [
+      0.0466,
+      0.0006,
+      -0.1224
+     ],
+     "pose": [
+      0.0545,
+      -0.0047,
+      -0.1419
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 38.74,
+     "true": [
+      -0.0119,
+      0.0048,
+      0.0645
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0011,
+      0.0024,
+      0.0344
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2044,
+   "start": [
+    0.558,
+    0.376,
+    -2.02
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 36.7,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 13.0,
+     "true": [
+      0.5751,
+      0.3576,
+      -2.6876
+     ],
+     "pose": [
+      0.574,
+      0.351,
+      -2.6828
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 21.4,
+     "true": [
+      0.2075,
+      0.003,
+      -3.1011
+     ],
+     "pose": [
+      0.207,
+      0.0023,
+      -3.0909
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 27.34,
+     "true": [
+      0.1969,
+      0.0199,
+      -1.0734
+     ],
+     "pose": [
+      0.1965,
+      0.0177,
+      -1.0656
+     ],
+     "moved": [
+      0.0016,
+      0.0019,
+      0.011
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 32.18,
+     "true": [
+      0.0562,
+      -0.009,
+      -0.1134
+     ],
+     "pose": [
+      0.0635,
+      -0.0125,
+      -0.1085
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 36.68,
+     "true": [
+      -0.0118,
+      -0.0015,
+      -0.0196
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0,
+      -0.0086,
+      -0.0173
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2045,
+   "start": [
+    0.949,
+    -0.024,
+    0.627
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 30.2,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      1.0303,
+      -0.018,
+      2.7065
+     ],
+     "pose": [
+      0.9973,
+      -0.0451,
+      2.6868
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.12,
+     "true": [
+      0.2065,
+      0.0149,
+      3.141
+     ],
+     "pose": [
+      0.2032,
+      0.0135,
+      -3.1317
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 17.9,
+     "true": [
+      0.1966,
+      0.0344,
+      -1.1275
+     ],
+     "pose": [
+      0.1907,
+      0.0437,
+      -1.0894
+     ],
+     "moved": [
+      -0.0007,
+      0.0055,
+      0.0227
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 25.74,
+     "true": [
+      0.0553,
+      -0.0101,
+      -0.157
+     ],
+     "pose": [
+      0.0594,
+      -0.0043,
+      -0.1214
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 30.24,
+     "true": [
+      -0.0118,
+      -0.0008,
+      -0.0109
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0067,
+      0.0025,
+      0.0233
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2046,
+   "start": [
+    0.488,
+    -0.435,
+    0.05
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 34.0,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.5518,
+      -0.4967,
+      2.1542
+     ],
+     "pose": [
+      0.5829,
+      -0.4824,
+      2.1841
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.74,
+     "true": [
+      0.1924,
+      -0.0094,
+      -3.1127
+     ],
+     "pose": [
+      0.2016,
+      -0.0074,
+      -3.1141
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.52,
+     "true": [
+      0.1954,
+      0.0185,
+      -1.1149
+     ],
+     "pose": [
+      0.2031,
+      0.0326,
+      -1.0916
+     ],
+     "moved": [
+      0.0024,
+      0.0047,
+      0.0333
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.46,
+     "true": [
+      0.049,
+      -0.0115,
+      -0.1515
+     ],
+     "pose": [
+      0.0596,
+      -0.0023,
+      -0.1126
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 33.96,
+     "true": [
+      -0.0119,
+      -0.0047,
+      -0.0626
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0032,
+      0.0041,
+      -0.0166
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2047,
+   "start": [
+    0.691,
+    0.036,
+    2.272
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 23.9,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.7072,
+      0.064,
+      2.9323
+     ],
+     "pose": [
+      0.7012,
+      0.0981,
+      2.9635
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 7.08,
+     "true": [
+      0.2051,
+      -0.0014,
+      -3.0911
+     ],
+     "pose": [
+      0.2069,
+      -0.0015,
+      -3.0968
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 12.9,
+     "true": [
+      0.1966,
+      0.0137,
+      -1.0944
+     ],
+     "pose": [
+      0.1978,
+      0.015,
+      -1.0971
+     ],
+     "moved": [
+      -0.0001,
+      0.0003,
+      0.0089
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 19.38,
+     "true": [
+      0.0595,
+      -0.0063,
+      -0.1578
+     ],
+     "pose": [
+      0.0614,
+      -0.0019,
+      -0.1585
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 23.88,
+     "true": [
+      -0.0085,
+      0.0002,
+      0.0031
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0039,
+      0.0033,
+      0.0036
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2048,
+   "start": [
+    0.714,
+    0.492,
+    1.648
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 41.1,
+   "least_force_n": 0.512,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.7658,
+      0.5668,
+      -2.5656
+     ],
+     "pose": [
+      0.805,
+      0.6025,
+      -2.5627
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.22,
+     "true": [
+      0.1815,
+      -0.0103,
+      -3.1166
+     ],
+     "pose": [
+      0.1982,
+      -0.0098,
+      -3.1243
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.14,
+     "true": [
+      0.1766,
+      0.0069,
+      -1.0821
+     ],
+     "pose": [
+      0.1925,
+      0.0098,
+      -1.0938
+     ],
+     "moved": [
+      -0.0019,
+      -0.0018,
+      0.0096
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 36.62,
+     "true": [
+      0.0447,
+      -0.0098,
+      -0.0761
+     ],
+     "pose": [
+      0.0576,
+      -0.0032,
+      -0.114
+     ],
+     "steps": 8
+    },
+    {
+     "event": "charging",
+     "time": 41.12,
+     "true": [
+      -0.0119,
+      -0.0046,
+      -0.0622
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0017,
+      0.0052,
+      -0.1076
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2049,
+   "start": [
+    0.609,
+    -0.059,
+    -0.734
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 32.0,
+   "least_force_n": 0.528,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.7022,
+      -0.0851,
+      2.7906
+     ],
+     "pose": [
+      0.7085,
+      -0.0894,
+      2.7902
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.22,
+     "true": [
+      0.1987,
+      0.0065,
+      -3.1235
+     ],
+     "pose": [
+      0.202,
+      0.0065,
+      -3.121
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.76,
+     "true": [
+      0.1846,
+      0.0112,
+      -1.0253
+     ],
+     "pose": [
+      0.1851,
+      0.0281,
+      -0.9848
+     ],
+     "moved": [
+      0.001,
+      0.0086,
+      0.0466
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 27.48,
+     "true": [
+      0.0618,
+      -0.0223,
+      -0.2118
+     ],
+     "pose": [
+      0.0658,
+      -0.0101,
+      -0.1806
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 31.98,
+     "true": [
+      -0.005,
+      -0.0068,
+      -0.0822
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0034,
+      0.0059,
+      -0.0566
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2050,
+   "start": [
+    0.706,
+    0.571,
+    -2.823
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 34.1,
+   "least_force_n": 0.512,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.7054,
+      0.5694,
+      -2.8372
+     ],
+     "pose": [
+      0.7208,
+      0.5803,
+      -2.8235
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.92,
+     "true": [
+      0.1933,
+      0.0195,
+      3.1115
+     ],
+     "pose": [
+      0.2009,
+      0.019,
+      3.1206
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.82,
+     "true": [
+      0.2067,
+      0.0349,
+      1.1004
+     ],
+     "pose": [
+      0.2135,
+      0.036,
+      1.1148
+     ],
+     "moved": [
+      -0.0021,
+      -0.0022,
+      -0.0002
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.64,
+     "true": [
+      0.0461,
+      -0.0081,
+      -0.1699
+     ],
+     "pose": [
+      0.054,
+      -0.0076,
+      -0.166
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 34.14,
+     "true": [
+      -0.0117,
+      0.0003,
+      0.0029
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0039,
+      0.0023,
+      0.0027
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2051,
+   "start": [
+    0.699,
+    -0.242,
+    -1.172
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 36.6,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.7462,
+      -0.3035,
+      2.9717
+     ],
+     "pose": [
+      0.7404,
+      -0.2375,
+      3.0408
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 17.88,
+     "true": [
+      0.2134,
+      -0.0042,
+      -3.1266
+     ],
+     "pose": [
+      0.2047,
+      -0.0046,
+      -3.1224
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 23.66,
+     "true": [
+      0.206,
+      0.0068,
+      -1.1192
+     ],
+     "pose": [
+      0.197,
+      0.0173,
+      -1.084
+     ],
+     "moved": [
+      -0.0005,
+      0.015,
+      0.0355
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 32.06,
+     "true": [
+      0.0635,
+      -0.0053,
+      -0.1813
+     ],
+     "pose": [
+      0.0538,
+      -0.0032,
+      -0.1494
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 36.56,
+     "true": [
+      -0.0032,
+      0.0026,
+      0.0312
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0165,
+      0.0052,
+      0.0616
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2052,
+   "start": [
+    0.596,
+    0.188,
+    -0.233
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 50.7,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.7054,
+      0.1948,
+      -3.0877
+     ],
+     "pose": [
+      0.7088,
+      0.1774,
+      -3.1078
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.3,
+     "true": [
+      0.2105,
+      0.0047,
+      3.1039
+     ],
+     "pose": [
+      0.2079,
+      0.0051,
+      3.1061
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.0,
+     "true": [
+      0.2191,
+      0.0246,
+      1.1446
+     ],
+     "pose": [
+      0.2188,
+      0.0205,
+      1.1331
+     ],
+     "moved": [
+      -0.0058,
+      -0.0046,
+      0.0005
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 46.22,
+     "true": [
+      0.0844,
+      -0.0054,
+      -0.0932
+     ],
+     "pose": [
+      0.059,
+      -0.0061,
+      -0.1296
+     ],
+     "steps": 15
+    },
+    {
+     "event": "charging",
+     "time": 50.72,
+     "true": [
+      0.0165,
+      0.0018,
+      0.0169
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0093,
+      0.0023,
+      -0.0239
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2053,
+   "start": [
+    0.819,
+    0.261,
+    0.913
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 35.5,
+   "least_force_n": 0.521,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.9014,
+      0.2699,
+      3.017
+     ],
+     "pose": [
+      0.9063,
+      0.2797,
+      3.0045
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.42,
+     "true": [
+      0.2037,
+      0.0063,
+      -3.1312
+     ],
+     "pose": [
+      0.204,
+      0.0054,
+      3.1314
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.22,
+     "true": [
+      0.2158,
+      0.0335,
+      1.1215
+     ],
+     "pose": [
+      0.2169,
+      0.0362,
+      1.1079
+     ],
+     "moved": [
+      0.0009,
+      0.0055,
+      0.0325
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 30.96,
+     "true": [
+      0.0679,
+      -0.0124,
+      -0.0944
+     ],
+     "pose": [
+      0.0634,
+      -0.0099,
+      -0.1218
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 35.46,
+     "true": [
+      -0.0045,
+      -0.0077,
+      -0.0922
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.009,
+      -0.004,
+      -0.1255
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2054,
+   "start": [
+    0.702,
+    -0.021,
+    -1.306
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 46.4,
+   "least_force_n": 0.503,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.7415,
+      -0.1022,
+      2.8729
+     ],
+     "pose": [
+      0.7712,
+      -0.1121,
+      2.8855
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.92,
+     "true": [
+      0.1848,
+      0.0147,
+      3.1333
+     ],
+     "pose": [
+      0.1966,
+      0.015,
+      -3.1362
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.74,
+     "true": [
+      0.1948,
+      0.04,
+      -1.109
+     ],
+     "pose": [
+      0.2072,
+      0.0396,
+      -1.1003
+     ],
+     "moved": [
+      0.0038,
+      -0.0004,
+      0.0104
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 41.88,
+     "true": [
+      0.0485,
+      -0.0004,
+      -0.1513
+     ],
+     "pose": [
+      0.0662,
+      -0.0025,
+      -0.1356
+     ],
+     "steps": 11
+    },
+    {
+     "event": "charging",
+     "time": 46.38,
+     "true": [
+      -0.0117,
+      0.0005,
+      0.0058
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0071,
+      -0.0017,
+      0.0232
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2055,
+   "start": [
+    0.605,
+    0.596,
+    -2.931
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 42.7,
+   "least_force_n": 0.505,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.581,
+      0.626,
+      -2.2619
+     ],
+     "pose": [
+      0.5721,
+      0.6276,
+      -2.2682
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.58,
+     "true": [
+      0.1998,
+      -0.0265,
+      3.1255
+     ],
+     "pose": [
+      0.1986,
+      -0.0262,
+      3.1125
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.44,
+     "true": [
+      0.2065,
+      -0.0162,
+      1.1517
+     ],
+     "pose": [
+      0.2053,
+      -0.0142,
+      1.1432
+     ],
+     "moved": [
+      0.0029,
+      0.0012,
+      0.0041
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 38.24,
+     "true": [
+      0.0492,
+      -0.0073,
+      -0.1062
+     ],
+     "pose": [
+      0.0537,
+      -0.0042,
+      -0.109
+     ],
+     "steps": 10
+    },
+    {
+     "event": "charging",
+     "time": 42.74,
+     "true": [
+      -0.0117,
+      -0.0014,
+      -0.0176
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0084,
+      0.0024,
+      -0.019
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2056,
+   "start": [
+    0.907,
+    -0.003,
+    -3.053
+   ],
+   "attempts": 3,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 85.6,
+   "least_force_n": 0.525,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.9058,
+      -0.004,
+      -3.0676
+     ],
+     "pose": [
+      0.9137,
+      -0.0059,
+      -3.0926
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 7.0,
+     "true": [
+      0.1997,
+      0.0065,
+      -3.1084
+     ],
+     "pose": [
+      0.2026,
+      0.0038,
+      -3.137
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 12.76,
+     "true": [
+      0.1849,
+      0.0163,
+      -1.0661
+     ],
+     "pose": [
+      0.189,
+      0.0049,
+      -1.1164
+     ],
+     "moved": [
+      -0.0011,
+      -0.0064,
+      0.0012
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 15.96,
+     "true": [
+      0.0486,
+      -0.01,
+      -0.067
+     ],
+     "pose": [
+      0.0557,
+      -0.0125,
+      -0.1183
+     ],
+     "steps": 1
+    },
+    {
+     "event": "no_charge",
+     "time": 29.2,
+     "true": [
+      0.0538,
+      -0.0103,
+      -0.1687
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0616,
+      -0.0158,
+      -0.2239
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 37.68,
+     "true": [
+      0.3195,
+      -0.0284,
+      1.1632
+     ],
+     "pose": [
+      0.3221,
+      -0.0257,
+      1.1469
+     ],
+     "moved": [
+      0.0155,
+      0.027,
+      0.0351
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 43.4,
+     "true": [
+      0.0315,
+      -0.0185,
+      -0.1028
+     ],
+     "pose": [
+      0.0479,
+      -0.0057,
+      -0.1222
+     ],
+     "steps": 2
+    },
+    {
+     "event": "no_charge",
+     "time": 57.46,
+     "true": [
+      0.0892,
+      -0.001,
+      0.7331
+     ],
+     "attempt": 2,
+     "pose": [
+      0.1066,
+      0.0091,
+      0.7096
+     ]
+    },
+    {
+     "event": "found",
+     "time": 67.12,
+     "true": [
+      0.2546,
+      0.1918,
+      -2.4102
+     ],
+     "pose": [
+      0.2584,
+      0.1976,
+      -2.425
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 72.28,
+     "true": [
+      0.198,
+      0.0092,
+      -3.095
+     ],
+     "pose": [
+      0.2013,
+      0.0058,
+      -3.1225
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 77.98,
+     "true": [
+      0.1839,
+      0.0204,
+      -1.0378
+     ],
+     "pose": [
+      0.1886,
+      0.0062,
+      -1.0958
+     ],
+     "moved": [
+      0.0024,
+      -0.017,
+      -0.0084
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 81.1,
+     "true": [
+      0.0603,
+      -0.0006,
+      -0.0907
+     ],
+     "pose": [
+      0.0685,
+      -0.0087,
+      -0.1495
+     ],
+     "steps": 1
+    },
+    {
+     "event": "charging",
+     "time": 85.6,
+     "true": [
+      -0.0104,
+      0.0046,
+      0.0595
+     ],
+     "attempt": 3,
+     "pose": [
+      0.0009,
+      0.0002,
+      -0.0007
+     ],
+     "aim": [
+      0.014,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2057,
+   "start": [
+    0.936,
+    -0.264,
+    -1.644
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 46.8,
+   "least_force_n": 0.53,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.9782,
+      -0.331,
+      2.5818
+     ],
+     "pose": [
+      0.9358,
+      -0.4552,
+      2.5169
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 18.78,
+     "true": [
+      0.2012,
+      0.0164,
+      3.1402
+     ],
+     "pose": [
+      0.2059,
+      0.0182,
+      -3.1045
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 24.62,
+     "true": [
+      0.1847,
+      0.0338,
+      -1.1367
+     ],
+     "pose": [
+      0.1893,
+      0.0334,
+      -1.1028
+     ],
+     "moved": [
+      0.0006,
+      -0.0031,
+      0.0108
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 42.3,
+     "true": [
+      0.0658,
+      0.0009,
+      -0.1555
+     ],
+     "pose": [
+      0.064,
+      -0.0076,
+      -0.1339
+     ],
+     "steps": 10
+    },
+    {
+     "event": "charging",
+     "time": 46.8,
+     "true": [
+      0.0016,
+      0.0081,
+      0.0909
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0014,
+      -0.0024,
+      0.1095
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2058,
+   "start": [
+    0.71,
+    -0.256,
+    -0.246
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 39.0,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.8109,
+      -0.2741,
+      2.5984
+     ],
+     "pose": [
+      0.8752,
+      -0.2801,
+      2.6351
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.62,
+     "true": [
+      0.1813,
+      0.0137,
+      -3.124
+     ],
+     "pose": [
+      0.2008,
+      0.0145,
+      -3.1139
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.48,
+     "true": [
+      0.1658,
+      0.0296,
+      -1.0815
+     ],
+     "pose": [
+      0.1832,
+      0.037,
+      -1.0627
+     ],
+     "moved": [
+      -0.0023,
+      0.0028,
+      0.0251
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 34.46,
+     "true": [
+      0.0482,
+      -0.0142,
+      -0.1541
+     ],
+     "pose": [
+      0.0644,
+      -0.0063,
+      -0.1455
+     ],
+     "steps": 8
+    },
+    {
+     "event": "charging",
+     "time": 38.96,
+     "true": [
+      -0.0118,
+      -0.0033,
+      -0.0446
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0023,
+      0.0045,
+      -0.0392
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2059,
+   "start": [
+    0.467,
+    0.322,
+    -3.092
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 36.8,
+   "least_force_n": 0.365,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.4517,
+      0.3579,
+      -2.4153
+     ],
+     "pose": [
+      0.4448,
+      0.3562,
+      -2.4048
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 9.24,
+     "true": [
+      0.2032,
+      0.0203,
+      -3.1364
+     ],
+     "pose": [
+      0.2018,
+      0.018,
+      -3.1343
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 15.76,
+     "true": [
+      0.1953,
+      0.0399,
+      -1.0752
+     ],
+     "pose": [
+      0.1937,
+      0.0388,
+      -1.0695
+     ],
+     "moved": [
+      0.0004,
+      0.0071,
+      0.0276
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 32.3,
+     "true": [
+      0.0587,
+      -0.0167,
+      -0.132
+     ],
+     "pose": [
+      0.0585,
+      -0.012,
+      -0.1356
+     ],
+     "steps": 9
+    },
+    {
+     "event": "charging",
+     "time": 36.8,
+     "true": [
+      -0.0122,
+      -0.0078,
+      -0.0935
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0086,
+      -0.0029,
+      -0.1017
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2060,
+   "start": [
+    0.886,
+    0.439,
+    0.048
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.3,
+   "least_force_n": 0.345,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.9733,
+      0.4708,
+      -2.7893
+     ],
+     "pose": [
+      0.9437,
+      0.492,
+      -2.7762
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 18.38,
+     "true": [
+      0.2062,
+      -0.0002,
+      -3.1009
+     ],
+     "pose": [
+      0.2055,
+      0.0004,
+      -3.1098
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 24.2,
+     "true": [
+      0.1919,
+      0.0163,
+      -1.0811
+     ],
+     "pose": [
+      0.1908,
+      0.0209,
+      -1.0821
+     ],
+     "moved": [
+      0.0017,
+      -0.0018,
+      0.0107
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.8,
+     "true": [
+      0.0618,
+      -0.0223,
+      -0.1378
+     ],
+     "pose": [
+      0.0635,
+      -0.0127,
+      -0.1342
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 33.3,
+     "true": [
+      -0.0091,
+      -0.0098,
+      -0.1125
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.006,
+      -0.0004,
+      -0.1044
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2061,
+   "start": [
+    0.467,
+    0.154,
+    0.374
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 31.2,
+   "least_force_n": 0.52,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.5683,
+      0.1746,
+      -3.0485
+     ],
+     "pose": [
+      0.5755,
+      0.179,
+      -3.0341
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.66,
+     "true": [
+      0.1953,
+      0.0165,
+      3.1197
+     ],
+     "pose": [
+      0.201,
+      0.0187,
+      3.1355
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.56,
+     "true": [
+      0.201,
+      0.0327,
+      1.0887
+     ],
+     "pose": [
+      0.2059,
+      0.0408,
+      1.1203
+     ],
+     "moved": [
+      -0.0025,
+      0.0083,
+      0.0258
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 26.66,
+     "true": [
+      0.0523,
+      -0.0111,
+      -0.1372
+     ],
+     "pose": [
+      0.0592,
+      -0.0039,
+      -0.1101
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 31.16,
+     "true": [
+      -0.0117,
+      -0.0023,
+      -0.0301
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0031,
+      0.0043,
+      -0.0055
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2062,
+   "start": [
+    0.845,
+    -0.388,
+    0.967
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 31.5,
+   "least_force_n": 0.52,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.9236,
+      -0.3544,
+      3.0582
+     ],
+     "pose": [
+      0.917,
+      -0.2628,
+      3.1357
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.66,
+     "true": [
+      0.2182,
+      0.0006,
+      -3.1206
+     ],
+     "pose": [
+      0.2069,
+      0.0011,
+      -3.121
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.48,
+     "true": [
+      0.2071,
+      0.0157,
+      -1.1342
+     ],
+     "pose": [
+      0.1955,
+      0.026,
+      -1.1048
+     ],
+     "moved": [
+      -0.001,
+      0.0101,
+      0.0236
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 27.02,
+     "true": [
+      0.0748,
+      -0.0148,
+      -0.2058
+     ],
+     "pose": [
+      0.0622,
+      -0.01,
+      -0.1657
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 31.52,
+     "true": [
+      0.0145,
+      -0.0001,
+      -0.0016
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0016,
+      0.0026,
+      0.0459
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2063,
+   "start": [
+    0.457,
+    -0.374,
+    1.728
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 26.4,
+   "least_force_n": 0.519,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.4835,
+      -0.3538,
+      2.4229
+     ],
+     "pose": [
+      0.4917,
+      -0.3698,
+      2.4124
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 10.18,
+     "true": [
+      0.1917,
+      0.0119,
+      3.1191
+     ],
+     "pose": [
+      0.2024,
+      0.0108,
+      3.1168
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 16.46,
+     "true": [
+      0.2043,
+      0.0301,
+      1.1039
+     ],
+     "pose": [
+      0.2155,
+      0.0232,
+      1.0915
+     ],
+     "moved": [
+      0.0046,
+      -0.005,
+      -0.0092
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 21.88,
+     "true": [
+      0.0526,
+      -0.0063,
+      -0.1785
+     ],
+     "pose": [
+      0.0642,
+      -0.0105,
+      -0.1821
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 26.38,
+     "true": [
+      -0.0119,
+      0.004,
+      0.0534
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0006,
+      -0.0012,
+      0.0574
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2064,
+   "start": [
+    0.656,
+    0.442,
+    -0.628
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 38.8,
+   "least_force_n": 0.382,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.7308,
+      0.4424,
+      -2.6852
+     ],
+     "pose": [
+      0.7592,
+      0.4749,
+      -2.6764
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 19.24,
+     "true": [
+      0.1896,
+      0.0048,
+      3.1259
+     ],
+     "pose": [
+      0.2044,
+      0.008,
+      3.1263
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 25.7,
+     "true": [
+      0.1939,
+      0.0238,
+      1.0928
+     ],
+     "pose": [
+      0.2026,
+      0.0625,
+      1.1812
+     ],
+     "moved": [
+      -0.0016,
+      0.0342,
+      0.0917
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 34.28,
+     "true": [
+      0.0497,
+      -0.0242,
+      -0.1959
+     ],
+     "pose": [
+      0.0594,
+      -0.0045,
+      -0.1178
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 38.78,
+     "true": [
+      -0.0122,
+      -0.0076,
+      -0.091
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0025,
+      0.0051,
+      -0.0182
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2065,
+   "start": [
+    0.795,
+    -0.301,
+    -0.116
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 30.6,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.8831,
+      -0.3357,
+      2.6476
+     ],
+     "pose": [
+      0.8775,
+      -0.3258,
+      2.6634
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.08,
+     "true": [
+      0.2122,
+      0.0007,
+      3.0994
+     ],
+     "pose": [
+      0.2073,
+      0.0015,
+      3.1145
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.32,
+     "true": [
+      0.2259,
+      0.014,
+      1.088
+     ],
+     "pose": [
+      0.2212,
+      0.0376,
+      1.1542
+     ],
+     "moved": [
+      0.0,
+      0.0221,
+      0.0486
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 26.06,
+     "true": [
+      0.064,
+      -0.0106,
+      -0.2024
+     ],
+     "pose": [
+      0.0554,
+      -0.0021,
+      -0.1347
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 30.56,
+     "true": [
+      -0.0054,
+      -0.0015,
+      -0.0188
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0189,
+      0.0001,
+      0.0502
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2066,
+   "start": [
+    0.318,
+    0.253,
+    1.713
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 35.6,
+   "least_force_n": 0.392,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.3323,
+      0.3391,
+      -2.4299
+     ],
+     "pose": [
+      0.3283,
+      0.3332,
+      -2.4445
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.36,
+     "true": [
+      0.2114,
+      0.0178,
+      -3.1191
+     ],
+     "pose": [
+      0.2089,
+      0.015,
+      -3.1373
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.1,
+     "true": [
+      0.1938,
+      0.0275,
+      -1.0206
+     ],
+     "pose": [
+      0.194,
+      0.0161,
+      -1.0573
+     ],
+     "moved": [
+      -0.0024,
+      -0.0101,
+      -0.0033
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 31.1,
+     "true": [
+      0.0596,
+      -0.0017,
+      -0.1204
+     ],
+     "pose": [
+      0.0565,
+      -0.0051,
+      -0.1762
+     ],
+     "steps": 7
+    },
+    {
+     "event": "charging",
+     "time": 35.6,
+     "true": [
+      -0.0115,
+      0.0077,
+      0.0919
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0124,
+      0.0115,
+      0.0296
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2067,
+   "start": [
+    0.883,
+    0.173,
+    2.066
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 26.2,
+   "least_force_n": 0.519,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.8981,
+      0.2312,
+      -2.8154
+     ],
+     "pose": [
+      0.8904,
+      0.2885,
+      -2.7407
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 11.2,
+     "true": [
+      0.1998,
+      0.0008,
+      -3.1153
+     ],
+     "pose": [
+      0.2042,
+      0.0014,
+      -3.0918
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 17.12,
+     "true": [
+      0.1913,
+      0.0157,
+      -1.1215
+     ],
+     "pose": [
+      0.195,
+      0.0171,
+      -1.0992
+     ],
+     "moved": [
+      0.0035,
+      -0.0031,
+      0.0223
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 21.68,
+     "true": [
+      0.0547,
+      -0.0081,
+      -0.1746
+     ],
+     "pose": [
+      0.0601,
+      -0.0118,
+      -0.151
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 26.18,
+     "true": [
+      -0.0118,
+      0.0016,
+      0.0206
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0078,
+      -0.0051,
+      0.0458
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2068,
+   "start": [
+    0.877,
+    0.007,
+    -0.425
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 40.4,
+   "least_force_n": 0.522,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.9668,
+      -0.0138,
+      3.1274
+     ],
+     "pose": [
+      0.9738,
+      0.121,
+      -3.0297
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.04,
+     "true": [
+      0.1914,
+      0.017,
+      -3.1398
+     ],
+     "pose": [
+      0.1997,
+      0.0174,
+      -3.1313
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.22,
+     "true": [
+      0.1803,
+      0.0252,
+      -1.1067
+     ],
+     "pose": [
+      0.189,
+      0.0252,
+      -1.1029
+     ],
+     "moved": [
+      0.0022,
+      -0.0043,
+      0.0108
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 35.86,
+     "true": [
+      0.0539,
+      -0.0097,
+      -0.1634
+     ],
+     "pose": [
+      0.0598,
+      -0.0083,
+      -0.1573
+     ],
+     "steps": 7
+    },
+    {
+     "event": "charging",
+     "time": 40.36,
+     "true": [
+      -0.0118,
+      0.0004,
+      0.0051
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0058,
+      0.0024,
+      0.0119
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2069,
+   "start": [
+    0.516,
+    0.281,
+    -0.018
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 39.4,
+   "least_force_n": 0.435,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.6152,
+      0.2812,
+      -2.8991
+     ],
+     "pose": [
+      0.6381,
+      0.2768,
+      -2.9176
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.68,
+     "true": [
+      0.1976,
+      -0.0165,
+      -3.1205
+     ],
+     "pose": [
+      0.2059,
+      -0.017,
+      -3.1277
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.86,
+     "true": [
+      0.1882,
+      -0.0033,
+      -1.0969
+     ],
+     "pose": [
+      0.1955,
+      0.0072,
+      -1.0804
+     ],
+     "moved": [
+      0.0022,
+      0.0082,
+      0.0313
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 34.88,
+     "true": [
+      0.056,
+      -0.0175,
+      -0.1362
+     ],
+     "pose": [
+      0.0607,
+      -0.012,
+      -0.1406
+     ],
+     "steps": 7
+    },
+    {
+     "event": "charging",
+     "time": 39.38,
+     "true": [
+      -0.0121,
+      -0.0067,
+      -0.0829
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0115,
+      0.0008,
+      -0.0945
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2070,
+   "start": [
+    0.524,
+    0.172,
+    0.195
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 32.7,
+   "least_force_n": 0.526,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.6187,
+      0.1591,
+      2.9349
+     ],
+     "pose": [
+      0.6454,
+      0.1164,
+      2.8963
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.48,
+     "true": [
+      0.1906,
+      0.0167,
+      3.1198
+     ],
+     "pose": [
+      0.1995,
+      0.0182,
+      3.1319
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.32,
+     "true": [
+      0.203,
+      0.0337,
+      1.0896
+     ],
+     "pose": [
+      0.213,
+      0.0197,
+      1.0678
+     ],
+     "moved": [
+      0.0092,
+      -0.0134,
+      -0.033
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.22,
+     "true": [
+      0.0569,
+      0.0021,
+      -0.0775
+     ],
+     "pose": [
+      0.0611,
+      -0.0101,
+      -0.0974
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 32.72,
+     "true": [
+      -0.012,
+      0.0047,
+      0.0628
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0083,
+      -0.0029,
+      0.0435
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2071,
+   "start": [
+    0.945,
+    0.076,
+    -0.724
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.3,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      1.0207,
+      0.0419,
+      -2.8601
+     ],
+     "pose": [
+      1.0313,
+      -0.0241,
+      -2.924
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 16.52,
+     "true": [
+      0.1976,
+      0.0116,
+      -3.0955
+     ],
+     "pose": [
+      0.2009,
+      0.0099,
+      -3.1058
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 22.3,
+     "true": [
+      0.2004,
+      0.032,
+      -1.0904
+     ],
+     "pose": [
+      0.2065,
+      0.0246,
+      -1.1161
+     ],
+     "moved": [
+      0.0015,
+      -0.0016,
+      0.0076
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.84,
+     "true": [
+      0.0565,
+      0.0002,
+      -0.1365
+     ],
+     "pose": [
+      0.0575,
+      -0.0025,
+      -0.1671
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 33.34,
+     "true": [
+      -0.0118,
+      0.0009,
+      0.0125
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0132,
+      0.0031,
+      -0.0216
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2072,
+   "start": [
+    0.555,
+    0.142,
+    0.651
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 48.5,
+   "least_force_n": 0.476,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.6449,
+      0.1796,
+      -2.9012
+     ],
+     "pose": [
+      0.6649,
+      0.1887,
+      -2.921
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.76,
+     "true": [
+      0.1948,
+      -0.0078,
+      -3.0781
+     ],
+     "pose": [
+      0.2034,
+      -0.0093,
+      -3.1059
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.34,
+     "true": [
+      0.1868,
+      0.0055,
+      -1.0792
+     ],
+     "pose": [
+      0.1973,
+      -0.0075,
+      -1.1411
+     ],
+     "moved": [
+      -0.0008,
+      -0.0144,
+      -0.0314
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 44.0,
+     "true": [
+      0.0554,
+      0.0056,
+      -0.0545
+     ],
+     "pose": [
+      0.065,
+      -0.0051,
+      -0.0857
+     ],
+     "steps": 15
+    },
+    {
+     "event": "charging",
+     "time": 48.5,
+     "true": [
+      -0.0121,
+      0.0059,
+      0.0746
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0054,
+      -0.0024,
+      0.0489
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2073,
+   "start": [
+    0.845,
+    0.514,
+    -0.481
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 45.4,
+   "least_force_n": 0.511,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.9242,
+      0.535,
+      -2.4686
+     ],
+     "pose": [
+      0.9558,
+      0.5732,
+      -2.4622
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 21.28,
+     "true": [
+      0.1882,
+      -0.0162,
+      3.139
+     ],
+     "pose": [
+      0.2051,
+      -0.0161,
+      3.1367
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 26.8,
+     "true": [
+      0.1934,
+      0.0093,
+      1.156
+     ],
+     "pose": [
+      0.2093,
+      -0.005,
+      1.1211
+     ],
+     "moved": [
+      -0.0008,
+      -0.01,
+      -0.0191
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 40.86,
+     "true": [
+      0.0427,
+      -0.0007,
+      -0.1097
+     ],
+     "pose": [
+      0.0619,
+      -0.0137,
+      -0.1586
+     ],
+     "steps": 8
+    },
+    {
+     "event": "charging",
+     "time": 45.36,
+     "true": [
+      -0.012,
+      0.0054,
+      0.0698
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0056,
+      -0.0046,
+      0.0165
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2074,
+   "start": [
+    0.448,
+    0.226,
+    -0.962
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 32.8,
+   "least_force_n": 0.52,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.5245,
+      0.1828,
+      -3.0991
+     ],
+     "pose": [
+      0.5401,
+      0.2035,
+      -3.0593
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.44,
+     "true": [
+      0.1897,
+      0.0158,
+      3.1318
+     ],
+     "pose": [
+      0.2001,
+      0.018,
+      -3.1312
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.46,
+     "true": [
+      0.1886,
+      0.0392,
+      -1.1131
+     ],
+     "pose": [
+      0.2002,
+      0.0364,
+      -1.1125
+     ],
+     "moved": [
+      0.0017,
+      -0.0112,
+      -0.0009
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.28,
+     "true": [
+      0.0472,
+      0.0002,
+      -0.1154
+     ],
+     "pose": [
+      0.0571,
+      -0.0065,
+      -0.1159
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 32.78,
+     "true": [
+      -0.0119,
+      0.0048,
+      0.0641
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0042,
+      -0.001,
+      0.063
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2075,
+   "start": [
+    0.725,
+    -0.289,
+    -0.896
+   ],
+   "attempts": 2,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 60.4,
+   "least_force_n": 0.535,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.8069,
+      -0.3493,
+      2.6058
+     ],
+     "pose": [
+      0.7699,
+      -0.2925,
+      2.6283
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 17.3,
+     "true": [
+      0.2324,
+      0.0095,
+      3.1252
+     ],
+     "pose": [
+      0.2093,
+      0.0086,
+      3.1154
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 22.88,
+     "true": [
+      0.2298,
+      0.0292,
+      1.1392
+     ],
+     "pose": [
+      0.2081,
+      0.0192,
+      1.1043
+     ],
+     "moved": [
+      0.0036,
+      -0.0046,
+      -0.0286
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.64,
+     "true": [
+      0.0975,
+      0.0004,
+      -0.0844
+     ],
+     "pose": [
+      0.0652,
+      -0.0096,
+      -0.1234
+     ],
+     "steps": 3
+    },
+    {
+     "event": "no_charge",
+     "time": 41.14,
+     "true": [
+      0.0267,
+      0.0062,
+      0.0626
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0078,
+      -0.0024,
+      0.0167
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 49.16,
+     "true": [
+      0.2961,
+      0.017,
+      1.1494
+     ],
+     "pose": [
+      0.2701,
+      0.0109,
+      1.1269
+     ],
+     "moved": [
+      -0.0092,
+      0.011,
+      0.0293
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 55.88,
+     "true": [
+      0.0809,
+      0.0031,
+      -0.1177
+     ],
+     "pose": [
+      0.0378,
+      -0.001,
+      -0.1442
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 60.38,
+     "true": [
+      0.0132,
+      0.0112,
+      0.111
+     ],
+     "attempt": 2,
+     "pose": [
+      -0.0342,
+      0.0086,
+      0.0818
+     ],
+     "aim": [
+      -0.016,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2076,
+   "start": [
+    0.481,
+    -0.002,
+    2.39
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 22.8,
+   "least_force_n": 0.467,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.4952,
+      0.0296,
+      3.0995
+     ],
+     "pose": [
+      0.5084,
+      0.0416,
+      3.1167
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 5.44,
+     "true": [
+      0.1926,
+      0.0073,
+      3.1212
+     ],
+     "pose": [
+      0.2014,
+      0.007,
+      3.1212
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 11.5,
+     "true": [
+      0.202,
+      0.0172,
+      1.1178
+     ],
+     "pose": [
+      0.2096,
+      0.0278,
+      1.144
+     ],
+     "moved": [
+      0.0017,
+      0.0168,
+      0.0234
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 18.3,
+     "true": [
+      0.0476,
+      -0.0127,
+      -0.1388
+     ],
+     "pose": [
+      0.0622,
+      -0.003,
+      -0.1111
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 22.8,
+     "true": [
+      -0.012,
+      -0.0062,
+      -0.0782
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0009,
+      0.0041,
+      -0.0491
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2077,
+   "start": [
+    0.977,
+    0.136,
+    -1.678
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 37.8,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 11.5,
+     "true": [
+      1.008,
+      0.0796,
+      -3.0452
+     ],
+     "pose": [
+      0.9839,
+      0.0602,
+      -3.0558
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 18.26,
+     "true": [
+      0.2222,
+      -0.0187,
+      -3.0692
+     ],
+     "pose": [
+      0.2132,
+      -0.0208,
+      -3.0683
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 25.32,
+     "true": [
+      0.2133,
+      -0.0024,
+      -1.0622
+     ],
+     "pose": [
+      0.2043,
+      -0.0111,
+      -1.0756
+     ],
+     "moved": [
+      0.0023,
+      -0.0076,
+      0.0191
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 33.3,
+     "true": [
+      0.0677,
+      -0.0044,
+      -0.1377
+     ],
+     "pose": [
+      0.0619,
+      -0.0111,
+      -0.1483
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 37.8,
+     "true": [
+      0.011,
+      0.0027,
+      0.0275
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0052,
+      -0.0047,
+      0.0185
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2078,
+   "start": [
+    0.695,
+    0.059,
+    3.041
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 38.7,
+   "least_force_n": 0.382,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.6937,
+      0.0578,
+      3.0257
+     ],
+     "pose": [
+      0.7034,
+      0.079,
+      3.0519
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 5.78,
+     "true": [
+      0.1959,
+      -0.0118,
+      -3.1201
+     ],
+     "pose": [
+      0.2005,
+      -0.0137,
+      -3.1233
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 11.74,
+     "true": [
+      0.1928,
+      0.0162,
+      -1.0818
+     ],
+     "pose": [
+      0.1991,
+      0.0077,
+      -1.1044
+     ],
+     "moved": [
+      0.0066,
+      -0.0146,
+      0.0001
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 34.18,
+     "true": [
+      0.0578,
+      0.0079,
+      -0.0843
+     ],
+     "pose": [
+      0.0554,
+      -0.0045,
+      -0.1358
+     ],
+     "steps": 12
+    },
+    {
+     "event": "charging",
+     "time": 38.68,
+     "true": [
+      -0.0122,
+      0.0077,
+      0.0931
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0192,
+      -0.0019,
+      0.0359
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2079,
+   "start": [
+    0.626,
+    0.346,
+    2.136
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 34.5,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.6394,
+      0.4057,
+      -2.7855
+     ],
+     "pose": [
+      0.6395,
+      0.3962,
+      -2.7866
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.02,
+     "true": [
+      0.2037,
+      0.0135,
+      3.082
+     ],
+     "pose": [
+      0.2013,
+      0.0164,
+      3.0981
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.96,
+     "true": [
+      0.2072,
+      0.0378,
+      1.0905
+     ],
+     "pose": [
+      0.2036,
+      0.0463,
+      1.1185
+     ],
+     "moved": [
+      0.0016,
+      0.0069,
+      -0.0016
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.96,
+     "true": [
+      0.0669,
+      -0.0123,
+      -0.21
+     ],
+     "pose": [
+      0.058,
+      -0.0086,
+      -0.1655
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 34.46,
+     "true": [
+      -0.0005,
+      -0.0012,
+      -0.014
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0091,
+      -0.0017,
+      0.0373
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2080,
+   "start": [
+    0.465,
+    0.013,
+    1.716
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 27.9,
+   "least_force_n": 0.513,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.5119,
+      0.0589,
+      3.0817
+     ],
+     "pose": [
+      0.5354,
+      0.0645,
+      3.0941
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 7.82,
+     "true": [
+      0.1823,
+      0.0135,
+      -3.1047
+     ],
+     "pose": [
+      0.1953,
+      0.0121,
+      -3.1065
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 13.72,
+     "true": [
+      0.1686,
+      0.0329,
+      -1.0713
+     ],
+     "pose": [
+      0.1827,
+      0.0269,
+      -1.0924
+     ],
+     "moved": [
+      -0.0036,
+      -0.0051,
+      0.0025
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 23.4,
+     "true": [
+      0.0511,
+      -0.0081,
+      -0.0823
+     ],
+     "pose": [
+      0.0665,
+      -0.014,
+      -0.1085
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 27.9,
+     "true": [
+      -0.0117,
+      -0.0021,
+      -0.0273
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0057,
+      -0.0064,
+      -0.0559
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2081,
+   "start": [
+    0.561,
+    -0.242,
+    0.196
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.5,
+   "least_force_n": 0.522,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.6557,
+      -0.237,
+      3.006
+     ],
+     "pose": [
+      0.6943,
+      -0.2439,
+      3.006
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 14.28,
+     "true": [
+      0.1892,
+      -0.0111,
+      -3.1084
+     ],
+     "pose": [
+      0.2044,
+      -0.0116,
+      -3.1142
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.0,
+     "true": [
+      0.1748,
+      0.0059,
+      -1.0532
+     ],
+     "pose": [
+      0.1909,
+      -0.011,
+      -1.1105
+     ],
+     "moved": [
+      0.0018,
+      -0.0131,
+      -0.0242
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.98,
+     "true": [
+      0.0494,
+      -0.0038,
+      -0.0815
+     ],
+     "pose": [
+      0.0574,
+      -0.0088,
+      -0.1501
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 33.48,
+     "true": [
+      -0.0117,
+      0.0011,
+      0.0148
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.003,
+      0.0008,
+      -0.059
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2082,
+   "start": [
+    0.608,
+    -0.292,
+    -0.518
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.1,
+   "least_force_n": 0.52,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.709,
+      -0.2977,
+      2.9964
+     ],
+     "pose": [
+      0.7365,
+      -0.2025,
+      3.0976
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 16.32,
+     "true": [
+      0.2068,
+      -0.0127,
+      3.102
+     ],
+     "pose": [
+      0.2076,
+      -0.0104,
+      3.1075
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.96,
+     "true": [
+      0.2038,
+      0.0055,
+      1.0879
+     ],
+     "pose": [
+      0.2045,
+      0.0115,
+      1.0998
+     ],
+     "moved": [
+      -0.0023,
+      0.0093,
+      0.0107
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 28.62,
+     "true": [
+      0.0675,
+      -0.0182,
+      -0.1349
+     ],
+     "pose": [
+      0.0647,
+      -0.0118,
+      -0.115
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 33.14,
+     "true": [
+      0.0063,
+      0.0016,
+      0.0176
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0005,
+      0.0069,
+      0.0426
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2083,
+   "start": [
+    0.97,
+    -0.158,
+    -0.226
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 31.1,
+   "least_force_n": 0.522,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      1.0695,
+      -0.1746,
+      -3.1088
+     ],
+     "pose": [
+      1.0841,
+      -0.019,
+      -2.9725
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.64,
+     "true": [
+      0.2071,
+      -0.0092,
+      3.1367
+     ],
+     "pose": [
+      0.2061,
+      -0.0084,
+      -3.1339
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.54,
+     "true": [
+      0.2179,
+      0.0177,
+      -1.1173
+     ],
+     "pose": [
+      0.2155,
+      0.0217,
+      -1.0955
+     ],
+     "moved": [
+      0.0049,
+      0.0062,
+      0.0235
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 26.64,
+     "true": [
+      0.049,
+      -0.0055,
+      -0.1795
+     ],
+     "pose": [
+      0.0602,
+      -0.0016,
+      -0.1497
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 31.14,
+     "true": [
+      -0.0117,
+      0.0021,
+      0.0285
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0022,
+      0.0029,
+      0.0654
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2084,
+   "start": [
+    0.89,
+    0.233,
+    -1.953
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 53.5,
+   "least_force_n": 0.53,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 11.5,
+     "true": [
+      0.9248,
+      0.1938,
+      2.9781
+     ],
+     "pose": [
+      0.9281,
+      0.1016,
+      2.8888
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 18.52,
+     "true": [
+      0.2151,
+      -0.0116,
+      3.132
+     ],
+     "pose": [
+      0.2131,
+      -0.0112,
+      3.1314
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 24.26,
+     "true": [
+      0.2201,
+      0.0107,
+      1.0841
+     ],
+     "pose": [
+      0.2159,
+      -0.0133,
+      1.0243
+     ],
+     "moved": [
+      0.0002,
+      -0.0259,
+      -0.0608
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 48.98,
+     "true": [
+      0.0819,
+      0.0031,
+      -0.0679
+     ],
+     "pose": [
+      0.0753,
+      -0.0112,
+      -0.1001
+     ],
+     "steps": 15
+    },
+    {
+     "event": "charging",
+     "time": 53.48,
+     "true": [
+      0.015,
+      0.009,
+      0.088
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0072,
+      -0.0007,
+      0.0608
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2085,
+   "start": [
+    0.688,
+    -0.331,
+    2.403
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 39.3,
+   "least_force_n": 0.526,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.6988,
+      -0.3,
+      3.1086
+     ],
+     "pose": [
+      0.6965,
+      -0.27,
+      -3.1384
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 10.34,
+     "true": [
+      0.2138,
+      0.0047,
+      3.1217
+     ],
+     "pose": [
+      0.2078,
+      0.0031,
+      3.119
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 16.28,
+     "true": [
+      0.2256,
+      0.0184,
+      1.1198
+     ],
+     "pose": [
+      0.2198,
+      0.0019,
+      1.0832
+     ],
+     "moved": [
+      0.0029,
+      -0.013,
+      -0.0326
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 34.76,
+     "true": [
+      0.0717,
+      -0.0011,
+      -0.1288
+     ],
+     "pose": [
+      0.0645,
+      -0.003,
+      -0.1506
+     ],
+     "steps": 10
+    },
+    {
+     "event": "charging",
+     "time": 39.26,
+     "true": [
+      0.0061,
+      0.0063,
+      0.0671
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0017,
+      0.0047,
+      0.049
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2086,
+   "start": [
+    0.363,
+    -0.266,
+    1.311
+   ],
+   "attempts": 2,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 59.8,
+   "least_force_n": 0.524,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 4.0,
+     "true": [
+      0.4137,
+      -0.2277,
+      2.7529
+     ],
+     "pose": [
+      0.3991,
+      -0.2273,
+      2.7287
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 9.54,
+     "true": [
+      0.2196,
+      -0.0105,
+      -3.1385
+     ],
+     "pose": [
+      0.213,
+      -0.0123,
+      3.1269
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 15.38,
+     "true": [
+      0.2167,
+      0.0163,
+      1.132
+     ],
+     "pose": [
+      0.2097,
+      0.0198,
+      1.1246
+     ],
+     "moved": [
+      -0.0015,
+      0.0031,
+      0.0186
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 24.02,
+     "true": [
+      0.088,
+      -0.0057,
+      -0.1386
+     ],
+     "pose": [
+      0.0669,
+      -0.0041,
+      -0.1478
+     ],
+     "steps": 4
+    },
+    {
+     "event": "no_charge",
+     "time": 35.52,
+     "true": [
+      0.0238,
+      0.0051,
+      0.0483
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0002,
+      0.008,
+      0.0357
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 43.52,
+     "true": [
+      0.2974,
+      0.0235,
+      1.1194
+     ],
+     "pose": [
+      0.2883,
+      0.0272,
+      1.1107
+     ],
+     "moved": [
+      0.0011,
+      0.0104,
+      0.0087
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 55.28,
+     "true": [
+      0.0634,
+      -0.0094,
+      -0.1492
+     ],
+     "pose": [
+      0.0485,
+      -0.0083,
+      -0.1606
+     ],
+     "steps": 6
+    },
+    {
+     "event": "charging",
+     "time": 59.78,
+     "true": [
+      -0.0049,
+      0.0011,
+      0.0127
+     ],
+     "attempt": 2,
+     "pose": [
+      -0.0214,
+      0.0034,
+      -0.0001
+     ],
+     "aim": [
+      -0.016,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2087,
+   "start": [
+    0.645,
+    0.084,
+    -3.043
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 30.5,
+   "least_force_n": 0.527,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.6439,
+      0.0832,
+      -3.0573
+     ],
+     "pose": [
+      0.642,
+      0.0899,
+      -3.0452
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 5.42,
+     "true": [
+      0.2009,
+      0.0229,
+      -3.1235
+     ],
+     "pose": [
+      0.2008,
+      0.0204,
+      -3.1267
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 11.36,
+     "true": [
+      0.1848,
+      0.037,
+      -1.0911
+     ],
+     "pose": [
+      0.184,
+      0.0398,
+      -1.0775
+     ],
+     "moved": [
+      -0.0009,
+      -0.001,
+      0.0172
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 25.98,
+     "true": [
+      0.0648,
+      -0.0186,
+      -0.1559
+     ],
+     "pose": [
+      0.0638,
+      -0.0116,
+      -0.1458
+     ],
+     "steps": 8
+    },
+    {
+     "event": "charging",
+     "time": 30.48,
+     "true": [
+      -0.0023,
+      -0.0064,
+      -0.0748
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0011,
+      -0.0031,
+      -0.066
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2088,
+   "start": [
+    0.529,
+    0.228,
+    3.022
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 23.5,
+   "least_force_n": 0.525,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 2.5,
+     "true": [
+      0.526,
+      0.2648,
+      -2.5784
+     ],
+     "pose": [
+      0.5117,
+      0.257,
+      -2.5889
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 8.22,
+     "true": [
+      0.2112,
+      -0.0096,
+      -3.1192
+     ],
+     "pose": [
+      0.204,
+      -0.0093,
+      -3.126
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 14.14,
+     "true": [
+      0.2068,
+      0.0127,
+      -1.0758
+     ],
+     "pose": [
+      0.1982,
+      0.0254,
+      -1.0484
+     ],
+     "moved": [
+      -0.0021,
+      0.0127,
+      0.0319
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 19.0,
+     "true": [
+      0.0766,
+      -0.0118,
+      -0.1553
+     ],
+     "pose": [
+      0.0597,
+      -0.0072,
+      -0.1262
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 23.5,
+     "true": [
+      0.0058,
+      -0.0049,
+      -0.0526
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0156,
+      0.0009,
+      -0.0215
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2089,
+   "start": [
+    0.419,
+    -0.193,
+    -2.595
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 43.9,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 13.0,
+     "true": [
+      0.4306,
+      -0.2368,
+      3.0529
+     ],
+     "pose": [
+      0.4557,
+      -0.2453,
+      3.0444
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 19.22,
+     "true": [
+      0.1887,
+      -0.0187,
+      -3.1358
+     ],
+     "pose": [
+      0.2035,
+      -0.0195,
+      -3.1405
+     ]
+    },
+    {
+     "event": "look_back_missed",
+     "time": 27.26,
+     "true": [
+      0.1732,
+      -0.0082,
+      -1.0365
+     ],
+     "pose": [
+      0.1851,
+      -0.0084,
+      -1.0707
+     ]
+    },
+    {
+     "event": "odometry_only",
+     "time": 27.26,
+     "true": [
+      0.1732,
+      -0.0082,
+      -1.0365
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 39.4,
+     "true": [
+      0.0617,
+      -0.0133,
+      -0.1605
+     ],
+     "pose": [
+      0.0655,
+      -0.0131,
+      -0.1367
+     ],
+     "steps": 7
+    },
+    {
+     "event": "charging",
+     "time": 43.9,
+     "true": [
+      -0.0085,
+      -0.003,
+      -0.0383
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0063,
+      -0.0039,
+      -0.0074
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2090,
+   "start": [
+    0.62,
+    -0.325,
+    0.591
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 34.2,
+   "least_force_n": 0.427,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 5.5,
+     "true": [
+      0.7061,
+      -0.3322,
+      2.6584
+     ],
+     "pose": [
+      0.6928,
+      -0.3629,
+      2.6359
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.96,
+     "true": [
+      0.1964,
+      -0.0026,
+      3.0867
+     ],
+     "pose": [
+      0.199,
+      -0.0012,
+      3.1002
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.3,
+     "true": [
+      0.2101,
+      0.0172,
+      1.0775
+     ],
+     "pose": [
+      0.2121,
+      0.0109,
+      1.0712
+     ],
+     "moved": [
+      0.0001,
+      -0.005,
+      -0.0071
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.66,
+     "true": [
+      0.0531,
+      0.0041,
+      -0.162
+     ],
+     "pose": [
+      0.0564,
+      -0.0069,
+      -0.1731
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 34.16,
+     "true": [
+      -0.0121,
+      0.007,
+      0.0855
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0061,
+      -0.0007,
+      0.0722
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2091,
+   "start": [
+    0.503,
+    0.032,
+    -2.464
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.8,
+   "least_force_n": 0.531,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 13.0,
+     "true": [
+      0.515,
+      0.0046,
+      -3.1006
+     ],
+     "pose": [
+      0.4984,
+      -0.0027,
+      -3.1157
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.96,
+     "true": [
+      0.2178,
+      -0.0017,
+      -3.0914
+     ],
+     "pose": [
+      0.2082,
+      -0.002,
+      -3.0931
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.7,
+     "true": [
+      0.2043,
+      0.0139,
+      -1.0599
+     ],
+     "pose": [
+      0.1922,
+      0.0252,
+      -1.028
+     ],
+     "moved": [
+      0.0053,
+      0.0109,
+      0.0326
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.34,
+     "true": [
+      0.0771,
+      -0.0217,
+      -0.1529
+     ],
+     "pose": [
+      0.067,
+      -0.0084,
+      -0.1205
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 33.84,
+     "true": [
+      0.0097,
+      -0.0095,
+      -0.0978
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0019,
+      0.0034,
+      -0.0647
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2092,
+   "start": [
+    0.703,
+    0.463,
+    -0.659
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 44.2,
+   "least_force_n": 0.512,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.7807,
+      0.4409,
+      -2.859
+     ],
+     "pose": [
+      0.8115,
+      0.4528,
+      -2.8698
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 19.76,
+     "true": [
+      0.189,
+      -0.0061,
+      -3.1085
+     ],
+     "pose": [
+      0.1998,
+      -0.0051,
+      -3.1198
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 25.34,
+     "true": [
+      0.1892,
+      0.0079,
+      -1.0834
+     ],
+     "pose": [
+      0.2002,
+      0.0084,
+      -1.1009
+     ],
+     "moved": [
+      -0.0005,
+      0.0005,
+      0.0097
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 39.74,
+     "true": [
+      0.0458,
+      -0.0096,
+      -0.1119
+     ],
+     "pose": [
+      0.0663,
+      -0.0033,
+      -0.111
+     ],
+     "steps": 8
+    },
+    {
+     "event": "charging",
+     "time": 44.24,
+     "true": [
+      -0.0117,
+      -0.0012,
+      -0.0151
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0092,
+      0.0057,
+      -0.0083
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2093,
+   "start": [
+    0.736,
+    -0.648,
+    2.603
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 32.3,
+   "least_force_n": 0.522,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.7345,
+      -0.6482,
+      2.5881
+     ],
+     "pose": [
+      0.7368,
+      -0.6443,
+      2.6116
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 12.34,
+     "true": [
+      0.204,
+      0.0135,
+      3.1152
+     ],
+     "pose": [
+      0.2039,
+      0.0142,
+      3.1353
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 18.0,
+     "true": [
+      0.2224,
+      0.0278,
+      1.0848
+     ],
+     "pose": [
+      0.2234,
+      0.0283,
+      1.1046
+     ],
+     "moved": [
+      0.0006,
+      0.0047,
+      -0.0044
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 27.84,
+     "true": [
+      0.0701,
+      -0.0057,
+      -0.122
+     ],
+     "pose": [
+      0.0656,
+      -0.0023,
+      -0.1104
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 32.34,
+     "true": [
+      0.0023,
+      0.001,
+      0.011
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0046,
+      0.0042,
+      0.0189
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2094,
+   "start": [
+    0.345,
+    -0.251,
+    -0.678
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.2,
+   "least_force_n": 0.161,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 8.5,
+     "true": [
+      0.4294,
+      -0.2845,
+      2.8034
+     ],
+     "pose": [
+      0.4541,
+      -0.296,
+      2.8165
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.16,
+     "true": [
+      0.1875,
+      -0.0115,
+      -3.1074
+     ],
+     "pose": [
+      0.2015,
+      -0.0115,
+      -3.0955
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 20.94,
+     "true": [
+      0.1747,
+      0.0037,
+      -1.0645
+     ],
+     "pose": [
+      0.1887,
+      -0.0246,
+      -1.1336
+     ],
+     "moved": [
+      -0.0007,
+      -0.0237,
+      -0.0641
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 26.7,
+     "true": [
+      0.053,
+      0.0118,
+      -0.058
+     ],
+     "pose": [
+      0.0656,
+      -0.0053,
+      -0.1186
+     ],
+     "steps": 3
+    },
+    {
+     "event": "charging",
+     "time": 33.2,
+     "true": [
+      -0.0114,
+      0.0104,
+      0.1181
+     ],
+     "attempt": 1,
+     "pose": [
+      0.0012,
+      -0.0039,
+      0.0673
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2095,
+   "start": [
+    0.896,
+    0.279,
+    0.229
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 28.5,
+   "least_force_n": 0.393,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.9925,
+      0.2612,
+      3.001
+     ],
+     "pose": [
+      1.02,
+      0.1808,
+      2.9166
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 13.8,
+     "true": [
+      0.1987,
+      -0.0063,
+      -3.1029
+     ],
+     "pose": [
+      0.2037,
+      -0.0069,
+      -3.1192
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 19.6,
+     "true": [
+      0.1959,
+      0.0108,
+      -1.0934
+     ],
+     "pose": [
+      0.1997,
+      0.0239,
+      -1.0763
+     ],
+     "moved": [
+      -0.0021,
+      0.0063,
+      0.0396
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 24.0,
+     "true": [
+      0.059,
+      -0.013,
+      -0.1182
+     ],
+     "pose": [
+      0.0606,
+      -0.0011,
+      -0.1004
+     ],
+     "steps": 2
+    },
+    {
+     "event": "charging",
+     "time": 28.5,
+     "true": [
+      -0.0122,
+      -0.0074,
+      -0.0892
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0107,
+      0.0027,
+      -0.0706
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2096,
+   "start": [
+    0.377,
+    0.316,
+    -0.721
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 37.3,
+   "least_force_n": 0.506,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 10.0,
+     "true": [
+      0.4655,
+      0.3083,
+      -2.7777
+     ],
+     "pose": [
+      0.4755,
+      0.3168,
+      -2.7685
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 16.98,
+     "true": [
+      0.1997,
+      0.0032,
+      3.1133
+     ],
+     "pose": [
+      0.2061,
+      0.0027,
+      3.1148
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 22.86,
+     "true": [
+      0.1996,
+      0.0192,
+      1.1157
+     ],
+     "pose": [
+      0.2058,
+      0.0286,
+      1.1422
+     ],
+     "moved": [
+      0.0054,
+      0.0077,
+      0.0199
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 32.78,
+     "true": [
+      0.0529,
+      -0.0107,
+      -0.1812
+     ],
+     "pose": [
+      0.0628,
+      -0.0097,
+      -0.1645
+     ],
+     "steps": 5
+    },
+    {
+     "event": "charging",
+     "time": 37.28,
+     "true": [
+      -0.0117,
+      0.001,
+      0.015
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0,
+      -0.0021,
+      0.0269
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2097,
+   "start": [
+    0.451,
+    0.099,
+    -1.685
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 34.1,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 11.5,
+     "true": [
+      0.49,
+      0.0587,
+      -3.1221
+     ],
+     "pose": [
+      0.4767,
+      0.0704,
+      -3.1216
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.16,
+     "true": [
+      0.2133,
+      -0.0152,
+      -3.1369
+     ],
+     "pose": [
+      0.2064,
+      -0.0137,
+      3.1342
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.44,
+     "true": [
+      0.2208,
+      -0.0,
+      1.1066
+     ],
+     "pose": [
+      0.2139,
+      0.0105,
+      1.1133
+     ],
+     "moved": [
+      0.003,
+      0.0125,
+      0.0188
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.64,
+     "true": [
+      0.0665,
+      -0.0092,
+      -0.1275
+     ],
+     "pose": [
+      0.0557,
+      -0.0055,
+      -0.1285
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 34.14,
+     "true": [
+      -0.0041,
+      -0.0021,
+      -0.0257
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0158,
+      0.0028,
+      -0.0314
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2098,
+   "start": [
+    0.501,
+    0.433,
+    -2.928
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 34.2,
+   "least_force_n": 0.522,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 1.0,
+     "true": [
+      0.5002,
+      0.4319,
+      -2.9397
+     ],
+     "pose": [
+      0.5045,
+      0.44,
+      -2.9358
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 10.06,
+     "true": [
+      0.2015,
+      0.0153,
+      3.1197
+     ],
+     "pose": [
+      0.2051,
+      0.014,
+      3.1152
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 16.42,
+     "true": [
+      0.2168,
+      0.0358,
+      1.1219
+     ],
+     "pose": [
+      0.2202,
+      0.0422,
+      1.1349
+     ],
+     "moved": [
+      -0.0012,
+      0.0108,
+      0.0289
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.66,
+     "true": [
+      0.0518,
+      -0.0064,
+      -0.1483
+     ],
+     "pose": [
+      0.059,
+      -0.0037,
+      -0.1311
+     ],
+     "steps": 7
+    },
+    {
+     "event": "charging",
+     "time": 34.16,
+     "true": [
+      -0.0118,
+      0.001,
+      0.0133
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0061,
+      0.0001,
+      0.032
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2099,
+   "start": [
+    0.672,
+    0.326,
+    0.432
+   ],
+   "attempts": 1,
+   "held": 1.0,
+   "left": true,
+   "outcome": "docked",
+   "seconds": 33.8,
+   "least_force_n": 0.523,
+   "longest_break_s": 0.0,
+   "events": [
+    {
+     "event": "found",
+     "time": 7.0,
+     "true": [
+      0.7668,
+      0.3572,
+      -3.08
+     ],
+     "pose": [
+      0.7482,
+      0.3446,
+      -3.1061
+     ]
+    },
+    {
+     "event": "at_turn",
+     "time": 15.6,
+     "true": [
+      0.215,
+      -0.011,
+      -3.0822
+     ],
+     "pose": [
+      0.2081,
+      -0.0105,
+      -3.0923
+     ]
+    },
+    {
+     "event": "look_back",
+     "time": 21.26,
+     "true": [
+      0.2044,
+      0.0024,
+      -1.048
+     ],
+     "pose": [
+      0.1975,
+      0.0035,
+      -1.051
+     ],
+     "moved": [
+      0.003,
+      0.0064,
+      0.0239
+     ]
+    },
+    {
+     "event": "lined_up",
+     "time": 29.34,
+     "true": [
+      0.0637,
+      -0.0041,
+      -0.1011
+     ],
+     "pose": [
+      0.057,
+      -0.0076,
+      -0.1159
+     ],
+     "steps": 4
+    },
+    {
+     "event": "charging",
+     "time": 33.84,
+     "true": [
+      -0.0056,
+      0.0014,
+      0.017
+     ],
+     "attempt": 1,
+     "pose": [
+      -0.0112,
+      -0.0003,
+      -0.004
+     ],
+     "aim": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ]
+}

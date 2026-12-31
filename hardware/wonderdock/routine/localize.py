@@ -14,8 +14,8 @@ import cv2
 import numpy as np
 
 TAG_ID = 0
-TAG_SIZE = .048                       # side of the black square, m
-TAG_POSITION = np.array([-.1795, 0., .179])  # centre of the tag on the sign
+TAG_SIZE = .08                        # side of the black square, m
+TAG_POSITION = np.array([-.1895, 0., .179])  # centre of the tag on the sign
 
 # From the trunk to the camera, as in Hiwonder's robot.xml: offset, then the joint that turns what follows.
 HEAD_CHAIN = (((.019989344, 0., .03966658), (0., -1., 0.)),     # neck_pitch

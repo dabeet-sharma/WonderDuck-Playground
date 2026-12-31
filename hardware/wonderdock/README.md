@@ -11,7 +11,7 @@ walking and sitting policies it comes with.
 
 [Video of one simulated docking](media/dock.mp4), at twice the real speed.
 
-**Status: works in simulation, not yet built.** The duck docked in 98 of 100 random starts, with simulated camera,
+**Status: works in simulation, not yet built.** The duck docked in 200 of 200 random starts, with simulated camera,
 odometry and servo errors. The program for the real robot has run against a stand-in for the robot's software only.
 Nothing has been printed, wired or tried on a real WonderDuck. It charges a lithium battery, so have someone who knows
 electronics check the wiring before use.
@@ -29,7 +29,7 @@ electronics check the wiring before use.
   the bare strips would be live whenever the duck walks around.
 - **A cutoff in the dock** switches the contacts on only for short probes until it finds a duck, and off again when the
   battery is full, after 120 minutes, or on a fault.
-- **An AprilTag** (36h11, id 0, 48 mm black square, centre 179 mm above the floor) shows the duck where the dock is.
+- **An AprilTag** (36h11, id 0, 80 mm black square, centre 179 mm above the floor) shows the duck where the dock is.
 
 ## Parts to buy
 
@@ -44,20 +44,20 @@ electronics check the wiring before use.
 | INA219 current sensor module | 1 | 0.1 ohm shunt, 3.2 A range |
 | 5 V relay module, 5 A or more, active high | 1 | must switch from a 3.3 V signal |
 | Buck converter, 8.4 V in, 5 V out | 1 | |
-| Phosphor bronze strip, 0.2 x 8 mm | 120 mm | two springs of about 52 mm |
+| Phosphor bronze strip, 0.25 x 8 mm | 120 mm | two springs of about 52 mm |
 | Copper or nickel strip, 0.2 mm, 34 x 27 mm | 2 | the tail's contacts |
 | M3 x 8 and M2 x 8 self-tapping screws, M3 ring terminals | few | |
 | 1.1 mm double-sided foam tape, rubber feet, 20 AWG silicone wire | | |
 
 ## Printing
 
-About 230 g of PETG. PLA softens near warm contacts, so avoid it. [`print/`](print) holds the STL files laid out for
-the bed, and the same parts on two plates as 3MF.
+About 250 g of PETG. PLA softens near warm contacts, so avoid it. [`print/`](print) holds the STL files laid out for
+the bed, and the same parts laid out together as 3MF.
 
 - 0.2 mm layers, 3 walls, 25 % infill.
 - The body prints on its base, the tail with its hollow side down, the mount and lid on their flat sides. These should
-  need no supports. Look at the sign in your slicer first; it has not been checked.
-- Print `wonderdock_tag.pdf` at 100 %. The black square must measure 48 mm.
+  need no supports. The sign prints lying on its back.
+- Print `wonderdock_tag.pdf` at 100 %. The black square must measure 80 mm.
 - The socket hole is 8 mm. Measure your socket's thread before printing the body.
 
 ## Assembly
@@ -69,7 +69,7 @@ the bed, and the same parts on two plates as 3MF.
    Bend the front edge back a little, so the tail can't catch it. Screw the top to its pad with a ring terminal, and lead
    the wire down the outside and through the lid's slot.
 5. Wire the bay, load the firmware, and test the dock with no duck.
-6. Close the lid, drop the sign into its sleeve and stick the tag inside the square.
+6. Close the lid, drop the sign into its sleeve and stick the tag inside the square, the right way up.
 7. Tape the mount to the battery cover, centred left to right. Sit the duck by the dock and set the height so the strips
    face the springs.
 8. Stand the dock on a hard, bare floor with its back against a wall, away from anything that burns. Stay with it for
@@ -82,13 +82,13 @@ the left leg within 14 mm of the port, where the plug is.
 
 | Check | Result | Limits |
 |---|---|---|
-| Docking from random starts 0.4 to 1 m away | 98 of 100 (95 % range 93 to 99 %), 87 at the first try, half within 37 s | simulation, with guessed sensor errors |
-| Rest in the dock for 20 s, then leave | all 98 stayed connected and walked out; 20 had contact breaks of 0.02 s | same |
-| Sitting in from a rough position (spread 5 mm, 7 mm, 3 degrees) | 97 of 100 connect | same, without the camera |
+| Docking from random starts 0.4 to 1 m away | 200 of 200 in two sets of 100 (95 % range 98 to 100 %), 193 at the first try, half within 35 s | simulation, with guessed sensor errors |
+| Rest in the dock for 20 s, then leave | all 200 stayed connected and walked out; 2 had contact breaks of 0.02 s | same |
+| Sitting down on purpose off target | connects from about 24 mm too deep to 16 mm too shallow and 16 mm to either side; 8 degrees of turn only toward one side | same, without the camera, on a grid of 189 positions |
 | The robot's own program | docks, leaves and calibrates against a stand-in for the robot's software | never run on a robot |
-| Gaps, seated duck in the dock | 17 mm at the closest, also with the head back and turned; 9 mm if it sits 5 mm deeper | Hiwonder's 3D model, not a real robot |
+| Gaps, seated duck in the dock | 17 mm at the closest, also with the head back and turned; 9 mm if it sits 5 mm deeper, 1 mm at 16 mm deeper. In the docking runs the duck's back usually came to rest against the mouth's front edges, about 12 mm deeper than drawn | Hiwonder's 3D model, not a real robot |
 | Plug beside the left leg | at least 27 mm free while sitting down | same |
-| Contact force | about 0.27 N on each side | computed spring, not measured |
+| Contact force | about 0.5 N on each side | computed spring, not measured |
 | Cutoff logic | all tests pass on a PC | never run on an ESP32 |
 | Tag | the printable file decodes as id 0 at the right size | not tried with the duck's camera |
 
