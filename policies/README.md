@@ -13,7 +13,7 @@ outputs as Hiwonder's walking policy.
 The exceptions are on each policy's page: basketball also carries a memory from
 step to step, long jump uses four of the command inputs for the gap, jump rope
 uses five for the rope and its own place, limbo uses one for how low to
-stay, and
+stay, balance beam uses the sideways and turning commands for where the beam is, and
 headstand uses three of them to follow how far it has got. The basketball's
 `down.onnx` uses the first one for the time since it took over.
 
