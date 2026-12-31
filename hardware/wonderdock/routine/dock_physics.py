@@ -17,7 +17,7 @@ from mjlab_microduck.wonderduck.fitted_control import policy_calibration
 WALK = Path(infer_velocity.__file__).parent / "teachers/walking.onnx"
 CAD_BACK = .0591            # trunk origin to the back of the battery cover
 SEAT_Z = .0627              # trunk height the dock was drawn for
-SPRING_K = 108.             # N/m sideways, computed for the 0.2 mm strip as drawn (3EI/L^3 on a 34 mm slanted cantilever)
+SPRING_K = 211.             # N/m sideways, computed for the 0.25 mm strip as drawn (3EI/L^3 on a 34 mm slanted cantilever)
 
 
 def cad(x, y, z):
@@ -34,19 +34,18 @@ def dock_solids():
     """The dock's convex pieces, as drawn in ../source."""
     h, c, lead, slope_z, lean_z, top = 15., 24., 22., 70., 62., 88.   # half throat, cheek, slope and its heights
     solids = {
-        "foot": prism([(-52, 8), (52, 8), (52, 128), (-52, 128)], 0, 4),
-        "bay": prism([(-36, 75), (36, 75), (36, 120), (-36, 120)], 0, 46.4),
-        "sign_neck": prism([(-25, 120.4), (25, 120.4), (25, 125.4), (-25, 125.4)], 6, 140),
-        "sign_head": [cad(47 * math.cos(a), y, 179 + 47 * math.sin(a))
-                      for a in np.linspace(0, 2 * math.pi, 16, endpoint=False) for y in (120.4, 125.4)],
-        "rear": prism([(-c, 70), (c, 70), (c, 75), (-c, 75)], 4, lean_z),
-        "rear_lean": prism([(-c, 70), (c, 70), (c, 75), (-c, 75)], lean_z, top,
-                           [(-c - 16, 70), (c + 16, 70), (c + 16, 75), (-c - 16, 75)]),
+        "foot": prism([(-52, 8), (52, 8), (52, 138), (-52, 138)], 0, 4),
+        "bay": prism([(-36, 85), (36, 85), (36, 130), (-36, 130)], 0, 46.4),
+        "sign_neck": prism([(-25, 130.4), (25, 130.4), (25, 135.4), (-25, 135.4)], 6, 140),
+        "sign_head": prism([(-56, 130.4), (56, 130.4), (56, 135.4), (-56, 135.4)], 123, 235),
+        "rear": prism([(-c, 80), (c, 80), (c, 85), (-c, 85)], 4, lean_z),
+        "rear_lean": prism([(-c, 80), (c, 80), (c, 85), (-c, 85)], lean_z, top,
+                           [(-c - 16, 80), (c + 16, 80), (c + 16, 85), (-c - 16, 85)]),
     }
     part = (slope_z - lean_z) / (top - lean_z)      # how much of the outer lean is reached where the slope starts
 
     def cheek(inner, outer):
-        return [(inner, 24), (inner, 75), (outer, 75), (outer, 24)]
+        return [(inner, 24), (inner, 85), (outer, 85), (outer, 24)]
 
     def flare(inner, outer_tip, outer_cheek):
         return [(inner, 24), (inner + 16, 8), (outer_tip, 8), (outer_tip, 11), (outer_cheek, 26)]
@@ -74,7 +73,7 @@ def tail_solids():
 
 
 STRIP = ((12., 46.), (54.5, 81.5))      # copper strips on the tail's sides: CAD Y and Z, mm
-SPRING_Y, SPRING_Z = 36., 64.           # where the springs touch, CAD mm
+SPRING_Y, SPRING_Z = 28., 64.           # where the springs touch, CAD mm
 SPRING_REACH = 4.5                      # mm the free spring stands out of the cheek
 
 
