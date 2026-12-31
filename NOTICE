@@ -124,9 +124,10 @@ Pollen Robotics) and squat-kick.gif (target motion by Viam).
 
 The browser demo in demo/ contains a simplified copy of Hiwonder's WonderDuck
 model (the scenes demo/assets/*.xml and shell.*), under CC BY-NC-SA 4.0, and
-Hiwonder's standing and walking policies in another file format
-(demo/assets/networks.bin), under the Apache License 2.0. demo/assets/moves.bin holds
-the running policy described above, and the front flip and cartwheel policies. The
+the policies it plays in another file format (demo/assets/networks/): Hiwonder's
+standing and walking policies, under the Apache License 2.0, and this project's
+policies, including the ones described above that were trained further from
+other people's weights. The
 published page also includes MuJoCo (https://github.com/google-deepmind/mujoco,
 Apache License 2.0)
 and three.js (https://github.com/mrdoob/three.js, MIT License).

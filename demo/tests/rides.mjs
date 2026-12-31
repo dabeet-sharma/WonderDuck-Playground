@@ -25,13 +25,13 @@ for (const shove of [0, .02, .04, .06, .08]) {
 const board = await loadSkill(Skateboard, 'skateboard'), hits = [];
 let falls = 0, seconds = 0;
 for (let trial = 0; trial < 20; trial++) {
-  board.reset(Math.PI / 180);
-  const gates = Array.from({ length: 6 }, (_, i) => [1.9 + 1.5 * i, (i % 2 ? 1 : -1) * (.06 + .12 * ((trial * .618 + i * .37) % 1))]);
+  board.reset(1.5 * Math.PI / 180);
+  const gates = Array.from({ length: 4 }, (_, i) => [1.5 + i, (i % 2 ? 1 : -1) * (.06 + .12 * ((trial * .618 + i * .37) % 1))]);
   let next = 0, score = 0, heading = 0, i = 0;
-  for (; i < 1500 && board.riding && board.pose[0] < 10.9; i++) {
+  for (; i < 1500 && board.riding && board.pose[0] < 5.5; i++) {
     const [x, y] = board.pose, gate = gates[next];
     if (gate && x > gate[0]) { score += Math.abs(y - gate[1]) < .18; next++; }
-    const [u, v] = gates[Math.min(next, 5)], want = Math.atan2(v - y, Math.max(u - x, .3)) - board.pose[2];
+    const [u, v] = gates[Math.min(next, 3)], want = Math.atan2(v - y, Math.max(u - x, .3)) - board.pose[2];
     const goal = Math.abs(want) < .05 ? 0 : .55 * Math.sign(want);   // on/off keys
     heading += clamp(goal - heading, -.032, .032);
     board.step(heading);
@@ -40,7 +40,7 @@ for (let trial = 0; trial < 20; trial++) {
   seconds += i / 50;
   hits.push(score);
 }
-console.log(`skateboard: gates passed ${hits.join(' ')} of 6, ${falls} falls, ${(seconds / 20).toFixed(1)} s down the hill`);
+console.log(`skateboard: gates passed ${hits.join(' ')} of 4, ${falls} falls, ${(seconds / 20).toFixed(1)} s down the hill`);
 
 const rink = await loadSkill(Rink, 'skating'), track = new Oval(rink.settings.track);
 for (const effort of [.55, .65, .8, 1]) {

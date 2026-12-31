@@ -1,0 +1,17 @@
+{
+ "unit": 7.751701406903287e-05,
+ "parts": [
+  {
+   "body": "world",
+   "colour": "white",
+   "vertices": 120,
+   "triangles": 60
+  },
+  {
+   "body": "world",
+   "colour": "grey",
+   "vertices": 96,
+   "triangles": 48
+  }
+ ]
+}

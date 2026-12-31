@@ -1,0 +1,35 @@
+{
+ "unit": 1e-05,
+ "parts": [
+  {
+   "body": "pogo",
+   "colour": "yellow",
+   "vertices": 258,
+   "triangles": 208
+  },
+  {
+   "body": "pogo",
+   "colour": "black",
+   "vertices": 366,
+   "triangles": 720
+  },
+  {
+   "body": "pogo",
+   "colour": "red",
+   "vertices": 244,
+   "triangles": 480
+  },
+  {
+   "body": "pogo_rod",
+   "colour": "red",
+   "vertices": 162,
+   "triangles": 160
+  },
+  {
+   "body": "pogo_rod",
+   "colour": "grey",
+   "vertices": 24,
+   "triangles": 12
+  }
+ ]
+}

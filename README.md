@@ -24,9 +24,9 @@ WonderDuck Playground teaches the [Hiwonder WonderDuck](https://github.com/Hiwon
 a small two-legged robot duck, to flip, breakdance, race go-karts and throw tantrums. Here you'll
 find the experiments, the trained policies and gear you can 3D print.
 
-[**Try ten of its skills in your browser**](https://dabeet-sharma.github.io/WonderDuck-Playground/):
-tantrums, soccer, go-karts, front flips, cartwheels, running, a swing, a bicycle, a skateboard and
-roller skates. It works on your phone or computer, no install needed. [See how it works](demo/README.md).
+[**Try 21 of its skills in your browser**](https://dabeet-sharma.github.io/WonderDuck-Playground/):
+tantrums, soccer, go-karts, flips, cartwheels, breakdance, a pogo stick, jump rope, limbo, a balance beam,
+balancing on a basketball and more. It works on your phone or computer, no install needed. [See how it works](demo/README.md).
 
 [Skills](#main-experiments) · [Use a skill](#use-a-skill) · [Community](#community-experiments) ·
 [Getting started](#getting-started) · [Printable gear](hardware/README.md) ·

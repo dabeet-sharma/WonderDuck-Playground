@@ -28,14 +28,17 @@ async function add(name, source, file, part = 'duck') {
 await add('engine', 'node_modules/@mujoco/mujoco/mujoco.wasm', 'mujoco.wasm');
 await add('scene', 'assets/scene.xml', 'scene.xml');
 await add('robot', 'assets/robot.json', 'robot.json');
-await add('networks', 'assets/networks.bin', 'networks.bin');
+// One network a file: the page fetches the two it starts with, and the others when a skill needs them.
+for (const file of (await readdir(here('assets/networks'))).sort()) {
+  const name = file.replace('.bin', '');
+  await add(`net-${name}`, `assets/networks/${file}`, `net-${file}`, ['stand', 'walk'].includes(name) ? 'duck' : `net-${name}`);
+}
 await add('shell', 'assets/shell.json', 'shell.json');
 await add('shellData', 'assets/shell.bin', 'shell.bin');
 for (const [name, file] of [['raceScene', 'race.xml'], ['race', 'race.json'], ['kart', 'kart.json'], ['kartData', 'kart.bin']])
   await add(name, `assets/${file}`, file, 'race');
 // Each of these is downloaded only by people who open that skill.
-await add('moves', 'assets/moves.bin', 'moves.bin', 'moves');
-for (const skill of ['swing', 'bicycle', 'skateboard', 'skating'])
+for (const skill of ['swing', 'bicycle', 'skateboard', 'skating', 'jump-rope', 'limbo', 'long-jump', 'pogo-stick', 'basketball', 'stairs', 'balance-beam'])
   for (const [name, file] of [['scene', '.xml'], ['settings', '.json'], ['look', '-look.json'], ['lookData', '-look.bin']])
     await add(name, `assets/${skill}${file}`, skill + file, skill);
 for (const file of (await readdir(here('assets/sounds'))).sort())

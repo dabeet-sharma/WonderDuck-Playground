@@ -1,4 +1,4 @@
-"""Write the simulation that the browser demo runs: one MuJoCo scene and two networks.
+"""Write the simulation that the browser demo runs: the MuJoCo scene and the robot's settings.
 
     uv run python demo/export_physics.py
 
@@ -14,11 +14,9 @@ from pathlib import Path
 
 import mujoco
 import numpy as np
-import onnx
-from onnx import numpy_helper
 
 from mjlab_microduck.wonderduck.cpu_actuator import load_wonderduck_model
-from mjlab_microduck.wonderduck.infer_velocity import load_session, parse_args, build_model
+from mjlab_microduck.wonderduck.infer_velocity import parse_args, build_model
 from mjlab_microduck.wonderduck.fitted_control import policy_calibration
 from mjlab_microduck.wonderduck.picked_up.evaluate import DETECTOR
 from mjlab_microduck.wonderduck.picked_up.tantrum import JOINTS
@@ -27,8 +25,6 @@ from mjlab_microduck.wonderduck.soccer import arena
 ASSETS = Path(__file__).parent / "assets"
 POLICIES = Path(__file__).parents[1] / "policies"
 TEACHERS = arena.WALKING_POLICY.parent
-MOVES = {"run": "running", "flip": "front-flip", "cartwheel": "cartwheel"}   # in policies/
-LAYERS = ("mlp.0", "mlp.2", "mlp.4", "mlp.6")
 INTEGRATORS = "Euler", "RK4", "implicit", "implicitfast"
 MOTOR = ("kt", "R", "error_gain_ratio", "max_velocity", "friction_base", "friction_stribeck",
          "load_friction_motor", "load_friction_external", "load_friction_motor_stribeck",
@@ -107,7 +103,8 @@ def scene(model, home=None):
                 out.append(f'<freejoint name="{title}"/>')
                 continue
             dof = m.jnt_dofadr[j]
-            out.append(f'<joint name="{title}" type="hinge" axis="{numbers(m.jnt_axis[j])}"'
+            kind = {mujoco.mjtJoint.mjJNT_HINGE: "hinge", mujoco.mjtJoint.mjJNT_SLIDE: "slide"}[m.jnt_type[j]]
+            out.append(f'<joint name="{title}" type="{kind}" axis="{numbers(m.jnt_axis[j])}"'
                        f' pos="{numbers(m.jnt_pos[j])}" limited="{str(bool(m.jnt_limited[j])).lower()}"'
                        f' range="{numbers(m.jnt_range[j])}" stiffness="{m.jnt_stiffness[j]:.9g}"'
                        f' springref="{m.qpos_spring[m.jnt_qposadr[j]]:.9g}" damping="{m.dof_damping[dof]:.9g}"'
@@ -149,6 +146,10 @@ def scene(model, home=None):
         elif m.eq_type[e] == mujoco.mjtEq.mjEQ_CONNECT and m.eq_objtype[e] == obj.mjOBJ_SITE:
             one, two = (name(obj.mjOBJ_SITE, index) for index in (m.eq_obj1id[e], m.eq_obj2id[e]))
             out.append(f'<connect site1="{one}" site2="{two}" {solver}/>')
+        elif m.eq_type[e] == mujoco.mjtEq.mjEQ_WELD and m.eq_objtype[e] == obj.mjOBJ_BODY:
+            one, two = (name(obj.mjOBJ_BODY, index) for index in (m.eq_obj1id[e], m.eq_obj2id[e]))
+            out.append(f'<weld body1="{one}" body2="{two}" anchor="{numbers(m.eq_data[e, :3])}"'
+                       f' relpose="{numbers(m.eq_data[e, 3:10])}" torquescale="{m.eq_data[e, 10]:.9g}" {solver}/>')
         else:
             raise ValueError("The browser scene cannot hold this kind of constraint")
     out += ["</equality>", "<actuator>"]
@@ -160,19 +161,6 @@ def scene(model, home=None):
     if home is not None:
         out.append(f'<keyframe><key name="home" qpos="{numbers(home)}"/></keyframe>')
     return "\n".join([*out, "</mujoco>"])
-
-
-def network(path):
-    graph = onnx.load(path).graph
-    values = {item.name: numpy_helper.to_array(item) for item in graph.initializer}
-    for node in graph.node:
-        if node.op_type == "Constant":
-            values[node.output[0]] = numpy_helper.to_array(node.attribute[0].t)
-    centre, scale = (node for node in graph.node if node.op_type in ("Sub", "Div"))
-    parts = [values[centre.input[1]], values[scale.input[1]]]
-    for layer in LAYERS:
-        parts += [values[f"{layer}.weight"], values[f"{layer}.bias"]]
-    return parts
 
 
 def main():
@@ -198,27 +186,10 @@ def main():
            "deadband": motor.deadband_rad.value},
         "home": model.key_ctrl[model.key("home").id].tolist(),
         "joints": names,
-        "networks": ["stand", "walk"],
-        "moves": list(MOVES),
-        "layers": [61, 512, 256, 128, 14],
         "detector": json.loads(DETECTOR.read_text())["modes"],
     }
     (ASSETS / "robot.json").write_text(json.dumps(settings, indent=1) + "\n")
-    with (ASSETS / "networks.bin").open("wb") as target:
-        for file in ("standing.onnx", "walking.onnx"):
-            load_session(TEACHERS / file)
-            for part in network(TEACHERS / file):
-                target.write(np.ascontiguousarray(part, "<f4").tobytes())
-    with (ASSETS / "moves.bin").open("wb") as target:
-        for folder in MOVES.values():
-            path = POLICIES / folder / "policy.onnx"
-            load_session(path)
-            home = {entry.key: entry.value for entry in onnx.load(path).metadata_props}["default_joint_pos"]
-            if not np.allclose([float(value) for value in home.split(",")], settings["home"], atol=1e-6):
-                raise ValueError(f"{folder} counts from another pose")
-            for part in network(path):
-                target.write(np.ascontiguousarray(part, "<f4").tobytes())
-    for file in ("scene.xml", "robot.json", "networks.bin", "moves.bin"):
+    for file in ("scene.xml", "robot.json"):
         print(f"{file}: {(ASSETS / file).stat().st_size / 1e3:.0f} kB")
 
 

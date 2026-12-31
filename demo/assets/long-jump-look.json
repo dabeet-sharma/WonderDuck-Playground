@@ -1,0 +1,17 @@
+{
+ "unit": 0.00018311105685598315,
+ "parts": [
+  {
+   "body": "world",
+   "colour": "wood",
+   "vertices": 24,
+   "triangles": 12
+  },
+  {
+   "body": "far_side",
+   "colour": "wood",
+   "vertices": 24,
+   "triangles": 12
+  }
+ ]
+}

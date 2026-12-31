@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <title>Don’t pick up the duck</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Play with a simulated robot duck in your browser. Pick it up and it gets mad, race it in go-karts, or watch it flip, swing, skate and ride a bicycle.">
+<meta name="description" content="Play with a simulated robot duck in your browser. Pick it up and it gets mad, race it in go-karts, or watch it flip, breakdance, skip rope and bounce on a pogo stick. Twenty-one skills.">
+<meta property="og:title" content="Don’t pick up the duck">
+<meta property="og:description" content="Twenty-one skills of a simulated robot duck, running live in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dabeet-sharma.github.io/WonderDuck-Playground/pictures/mad.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -53,8 +58,9 @@
   browser and decides what to do 50 times a second. Pick a skill and try to break it.</p>
   <p>It has no sensors in its feet. It notices that you picked it up because its motors stop sagging under its
   weight. Then it snaps, shouts and kicks until you put it down, or until it gives up and sulks.</p>
-  <p>The run, front flip and cartwheel are networks trained for this project. On the swing, bicycle, skateboard and
-  roller skates it follows rules instead: it feels which way it leans and answers with its legs or head.</p>
+  <p>Most skills are networks trained for this project: the run, front flip, cartwheel, breakdance, pirouette,
+  headstand, moonwalk, long jump, jump rope, limbo, balance beam, stairs, pogo stick and basketball. On the swing, bicycle,
+  skateboard and roller skates it follows rules instead: it feels which way it leans and answers with its legs or head.</p>
   <p>In the go-kart, each foot pushes a pedal that drives the wheel on its own side, so the duck steers by easing off
   one foot. Both ducks really sit in their karts and push real pedals in the simulation. The kart and the bicycle can be printed.</p>
   <p>It's a simulation. Nothing here has run on a real robot yet.</p>
@@ -64,8 +70,9 @@
   <p>Demo, skills, go-kart and bicycle by <a href="https://github.com/dabeet-sharma">dabeet-sharma</a>. Robot model,
   walking and standing networks, and duck sounds by <a href="https://github.com/Hiwonder">Hiwonder</a>, building on
   <a href="https://github.com/pollen-robotics/microduck_rl">Pollen Robotics' Microduck</a>. The robot model was
-  simplified for this page. The running network was trained further from
-  <a href="https://huggingface.co/HannesVonEssen/microduck-running">Hannes von Essen's</a>. Models are under
+  simplified for this page. The running and basketball networks were trained further from
+  <a href="https://huggingface.co/HannesVonEssen">Hannes von Essen's</a>, and the moonwalk, limbo, balance beam and
+  stairs networks from Hiwonder's walking network. Models are under
   <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, so this page is
   non-commercial. Physics by <a href="https://mujoco.org">MuJoCo</a>, motor model by
   <a href="https://github.com/Rhoban/bam">BAM</a>, drawing by <a href="https://threejs.org">three.js</a>. This is an
