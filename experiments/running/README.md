@@ -44,6 +44,9 @@ the sprint did stop every time, but one fell more often when shoved (182 of 200
 upright, against 200 of 200) and the other ran about 7% slower, so the released
 policy stays and the jog is part of the skill.
 
+On 100 other robots (seeds 910000 to 910099) all stayed up straight ahead, when shoved and through the whole skill.
+Three fell when halting straight from the sprint, and three while turning at 0.8 rad/s.
+
 Each robot has its own battery voltage (7.0 to 8.2 V), motor delay, floor grip,
 weight and starting tilt. A steering command keeps it on course, as an operator
 would; without one it drifts. The test runs in the repository's replay simulator,
