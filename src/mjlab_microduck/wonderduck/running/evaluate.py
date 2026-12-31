@@ -53,17 +53,40 @@ def load(policy):
 class LimpFall:
     """The reflex that makes the robot go limp when it seems to be falling.
 
-    Same rule and settings as Hiwonder's robotd and its robotd.toml.
+    Same rule and settings as Hiwonder's robotd and its robotd.toml. With ``arming``
+    it also waits as robotd does (fall.rs and main.rs at commit ef02deb): the reflex
+    only counts once the robot has stood upright and quiet for a second, it has to earn
+    that again after every skill and every trip, and it never trips on a robot that
+    already lies on the floor. Without it, the reflex is always ready, which is stricter.
     """
 
-    def __init__(self):
-        self.ticks = 0
+    def __init__(self, arming=False):
+        self.ticks, self.arming = 0, arming
+        self.upright, self.down, self.armed = 0, 0, False
+
+    def reset(self):
+        """A skill is running, or the reflex just tripped: start again."""
+        self.ticks, self.upright, self.armed = 0, 0, False
 
     def trips(self, gravity, gyro):
+        if self.arming:
+            self.down = self.down + 1 if gravity[2] > -.5 else 0
+            if self.down >= 10:  # Fallen for 0.2 s: nothing left to catch.
+                self.reset()
+                return False
+            if not self.armed:
+                quiet = gravity[2] < -.9397 and float(np.square(gyro).sum()) < .3 ** 2
+                self.upright = self.upright + 1 if quiet else 0
+                self.armed = self.upright >= 50
+                return False
         rate = -(gyro[0] * gravity[1] - gyro[1] * gravity[0])
         falling = gravity[2] > -.9 and rate > 0 and gravity[2] + .3 * rate > -.5
         self.ticks = self.ticks + 1 if falling else 0
-        return self.ticks >= 3
+        if self.ticks < 3:
+            return False
+        if self.arming:
+            self.reset()
+        return True
 
 
 def run(policy, test, seed, *, speed=1.6, seconds=None, steer=True, record=None):

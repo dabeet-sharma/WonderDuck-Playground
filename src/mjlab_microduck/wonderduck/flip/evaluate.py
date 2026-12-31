@@ -108,11 +108,13 @@ def randomize(simulation, test, rng, body_grip=None):
 
 
 def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL, turning=forward_turn,
-        body_grip=None):
+        body_grip=None, limp_for=0., reflex=None):
     """One attempt. Returns what happened.
 
     ``skill`` is how many steps the policy is in charge, and ``turning`` measures the turn.
-    ``body_grip`` is the friction of everything but the feet, 1 if left out.
+    ``body_grip`` is the friction of everything but the feet, 1 if left out. With
+    ``limp_for``, the motors go slack for that many seconds each time the limp reflex trips.
+    ``reflex`` is the limp reflex to watch with; left out, one that is always ready.
     """
     rng = np.random.default_rng(seed)
     simulation = load(policy)
@@ -126,14 +128,19 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL
     stretch, longest = 0., 0.
     rest_time, rest_peak, foot_peak, parts, late_parts = 0., 0., 0., set(), set()
     landed_at, power = None, []
-    reflex, limp = LimpFall(), None  # The robot switches this reflex off while a skill runs.
+    reflex, limp = reflex or LimpFall(), None  # The robot switches this reflex off while a skill runs.
+    slack_until, times_limp = 0, 0
     for step in range(round(seconds / CONTROL_DT)):
         flipping = begin <= step < begin + skill
         simulation.session = simulation.flipping if flipping else simulation.standing
         simulation.clip_targets = True  # The robot's software holds targets inside the joints' travel.
         simulation.control_step()
         for _ in range(SUBSTEPS):
-            simulation.physics_step()
+            if step < slack_until:
+                data.ctrl[:] = 0.
+                mujoco.mj_step(model, data)
+            else:
+                simulation.physics_step()
             power.append(np.abs(data.ctrl * data.qvel[joints]).sum())
             feet, rest, touching = floor_forces(simulation)
             change, before = turning(world_down(data.qpos[None, root + 3:root + 7]), before)
@@ -150,10 +157,13 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL
             if landed_at is None and turned > TURN - .8 and feet > 0:
                 landed_at = data.time
             (parts if landed_at is None else late_parts).update(touching)
-        if step < begin + skill:
-            reflex.ticks = 0
-        elif limp is None and reflex.trips(-data.xmat[trunk].reshape(3, 3)[2], simulation.adapter.body_gyro()):
-            limp = round((step + 1 - begin - skill) * CONTROL_DT, 2)
+        if step < max(begin + skill, slack_until):
+            reflex.reset()
+        elif (limp is None or limp_for) and reflex.trips(-data.xmat[trunk].reshape(3, 3)[2],
+                                                         simulation.adapter.body_gyro()):
+            limp = limp if limp is not None else round((step + 1 - begin - skill) * CONTROL_DT, 2)
+            times_limp += 1
+            slack_until = step + 1 + round(limp_for / CONTROL_DT)
         if record is not None:
             record.append(data.qpos.copy())
     upright = data.xmat[trunk][8]
@@ -162,7 +172,7 @@ def run(policy, test, seed, *, seconds=4., start=START, record=None, skill=SKILL
     round_once = TURN - .3 < turned < TURN + .3
     return dict(
         seed=seed, landed=bool(round_once and standing), clean=bool(round_once and standing and not late_parts),
-        standing=standing, limp_reflex_s=limp,
+        standing=standing, limp_reflex_s=limp, times_limp=times_limp,
         turned_deg=round(math.degrees(turned)), turned_in_air_deg=round(math.degrees(flown)),
         longest_airtime_s=round(longest, 3), floor_time_s=round(float(rest_time), 3), parts_on_floor=sorted(parts),
         parts_on_floor_after_landing=sorted(late_parts), body_force_n=round(float(rest_peak), 1),

@@ -9,6 +9,7 @@ import pytest
 
 from mjlab_microduck.wonderduck.breakdance import evaluate, search
 from mjlab_microduck.wonderduck.breakdance.measure import TURN, turns_since
+from mjlab_microduck.wonderduck.running.evaluate import LimpFall
 from mjlab_microduck.wonderduck.breakdance.task import SKILL, BreakdanceTask, load_motion
 from mjlab_microduck.wonderduck.running.fastsim import RobotPool
 
@@ -82,7 +83,46 @@ def test_shell_grip_changes_the_shell_only():
     assert moved[.05] > 1.5 * moved[1.]
 
 
+def tips(reflex, steps=5):
+    """Whether the reflex trips on a duck that tips over forwards."""
+    return any(reflex.trips(np.array([.6, 0., -.8]), np.array([0., 3., 0.])) for _ in range(steps))
+
+
+def test_limp_reflex_waits_for_a_quiet_stand():
+    upright, still = np.array([0., 0., -1.]), np.zeros(3)
+    assert tips(LimpFall())  # Always ready: stricter than the robot.
+    reflex = LimpFall(arming=True)
+    assert not tips(reflex)  # Not armed yet.
+    assert not any(reflex.trips(upright, still) for _ in range(50))
+    assert tips(reflex)  # One second of quiet standing arms it.
+    assert not tips(reflex)  # A trip has to be earned again.
+    for _ in range(50):
+        reflex.trips(upright, still)
+    reflex.reset()  # As during a skill.
+    assert not tips(reflex)
+
+
+def test_limp_reflex_leaves_a_fallen_duck_alone():
+    reflex = LimpFall(arming=True)
+    for _ in range(50):
+        reflex.trips(np.array([0., 0., -1.]), np.zeros(3))
+    lying, rocking = np.array([.95, 0., -.3]), np.array([0., 1., 0.])
+    assert not any(reflex.trips(lying, np.zeros(3)) for _ in range(10))  # Fallen for 0.2 s.
+    assert not any(reflex.trips(lying, rocking) for _ in range(20))
+    assert not tips(reflex)  # Still off while it gets up.
+
+
 @pytest.mark.skipif(not Path(evaluate.POLICY).is_file(), reason="no trained policy yet")
 def test_released_policy_goes_round_and_gets_up():
     results = [evaluate.run(evaluate.POLICY, "windmill", seed) for seed in range(4)]
     assert sum(result["done"] for result in results) >= 3
+    assert sum(result["turns"] >= 2 for result in results) >= 3
+    assert all(result["times_limp"] == 0 for result in results)
+
+
+@pytest.mark.skipif(not Path(evaluate.POLICY).is_file(), reason="no trained policy yet")
+def test_released_policy_copes_with_a_slippery_floor_and_bad_timing():
+    """On the slippery floor some ducks take a few seconds longer to get up, so they get them."""
+    for test, seconds in (("slippery floor", 12.), ("cut short", evaluate.SECONDS), ("runs long", evaluate.SECONDS)):
+        results = [evaluate.run(evaluate.POLICY, test, seed, seconds=seconds) for seed in range(3)]
+        assert sum(result["done"] and result["turns"] >= 1.5 for result in results) >= 2, test
