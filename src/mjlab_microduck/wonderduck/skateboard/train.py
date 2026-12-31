@@ -26,7 +26,7 @@ from ..tasks import skateboard_terms as terms
 from ..tasks.wonderduck_skateboard_env_cfg import EPISODE_S, make_skateboard_config
 from .board import add_skateboard
 
-TASK_REWARDS = ("ride_speed", "ride_turn", "over_board", "feet_on_deck", "push", "restless", "resting_foot", "look_ahead")
+TASK_REWARDS = ("ride_speed", "ride_turn", "over_board", "feet_on_deck", "push", "restless", "resting_foot", "crouching", "slouching", "look_ahead")
 FALL_COST = 2.
 
 
@@ -81,7 +81,7 @@ class Entity:
 
 
 class SkateboardTask:
-    def __init__(self, count, seed=1, push=.08, **starts):
+    def __init__(self, count, seed=1, push=.08, hurry=1., **starts):
         self.pool = pool = RobotPool(count, "ground", change=_change)
         model = pool.model
         self.count = self.num_envs = count
@@ -112,7 +112,13 @@ class SkateboardTask:
             if "asset_cfg" in params:
                 params["asset_cfg"] = (SimpleNamespace(joint_ids=[pool.joint_names.index("head_yaw")])
                                        if name == "look_ahead" else self.feet)
+            if "head_cfg" in params:
+                params["head_cfg"] = SimpleNamespace(body_ids=[0])
             self.rewards[name] = term.func, term.weight, params
+        # Some costs grow while training goes on. ``hurry`` makes that quicker, for short practice.
+        self.stages = {term.params["reward_name"]: term.params["weight_stages"] for term in cfg.curriculum.values()
+                       if term.params.get("reward_name") in self.rewards}
+        self.hurry, self.steps = hurry, 0
         self.fell = dict(cfg.terminations["fell"].params, asset_cfg=self.feet, head_cfg=SimpleNamespace(body_ids=[0]))
         self.start = dict(cfg.events["reset_on_board"].params, **starts)
         width = (count, 14)
@@ -215,6 +221,10 @@ class SkateboardTask:
         pool.step(np.clip(pool.home + action, *pool.limits.T))
         broken = ~np.isfinite(pool.qpos).all(1) | ~np.isfinite(pool.qvel).all(1)
         self._refresh(True)
+        self.steps += 1
+        for name, stages in self.stages.items():
+            weight = [stage["weight"] for stage in stages if self.steps * self.hurry >= stage["step"]][-1]
+            self.rewards[name] = self.rewards[name][0], weight, self.rewards[name][2]
         rewards = {name: weight * function(self, **params).numpy()
                    for name, (function, weight, params) in self.rewards.items()}
         down, joints = self.robot.data.projected_gravity_b.numpy(), pool.qpos[:, self.robot.joint_q] - pool.home
@@ -270,6 +280,7 @@ def main():
     parser.add_argument("--minutes", type=float, default=60)
     parser.add_argument("--iterations", type=int, default=100000)
     parser.add_argument("--push", type=float, default=.08, help="largest shove, m/s")
+    parser.add_argument("--hurry", type=float, default=1., help="how much faster the costs of bad habits grow")
     parser.add_argument("--std", type=float, help="exploration noise at the start; default: 0.2, or as --start left it")
     parser.add_argument("--entropy", type=float, default=.002)
     parser.add_argument("--rate", type=float, default=2e-4)
@@ -283,7 +294,7 @@ def main():
         return
     args.output.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
-    task = SkateboardTask(args.robots, seed=args.seed, push=args.push)
+    task = SkateboardTask(args.robots, seed=args.seed, push=args.push, hurry=args.hurry)
     actor, critic = stair_actor(), Critic(task.observe()[1].shape[1])
     if args.start:
         saved = torch.load(args.start, map_location="cpu", weights_only=True)

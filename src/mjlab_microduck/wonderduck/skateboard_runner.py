@@ -13,12 +13,13 @@ import numpy as np
 import torch
 
 from .runner import PatientOnPolicyRunner
-from .stair_runner import INITIAL_STD, NORMALIZER_SAMPLES, load_walking_actor
+from .stair_runner import NORMALIZER_SAMPLES, load_walking_actor
 
 STAIR_POLICY = Path(__file__).resolve().parents[3] / "policies/stairs/policy.onnx"
 PRACTISED = STAIR_POLICY.parents[2] / "experiments/skateboard/start.npz"
 FROM_SCRATCH_ENV = "WONDERDUCK_SKATEBOARD_FROM_SCRATCH"
 START_ENV = "WONDERDUCK_SKATEBOARD_START"  # A checkpoint (.pt) whose actor to begin with instead.
+INITIAL_STD = .2
 FIRST_NEW_INPUT = 49  # Forward speed, input 48, still means the same.
 
 

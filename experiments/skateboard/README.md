@@ -99,12 +99,15 @@ bash experiments/skateboard/train_and_test.sh skateboard-result
 - **Starts:** always on the board: at rest, rolling, or in the middle of a push.
   `scripts/prepare_skateboard_starts.py` collected the moments in `pushing.npz` from
   hand-tuned pushes that got the board rolling but ended in a fall.
-- **First policy:** `start.npz`, which was practised on a CPU and can mostly stand on
-  the board. It cannot push off.
-- **No props:** a first run of 1,340 rounds learned to push off to one side, but held
-  still with its head and one foot on the floor. Now a low head ends the try, and a foot
-  on the floor costs reward unless it pushes or brakes. To go on from a checkpoint's
-  skills with new rules, set `WONDERDUCK_SKATEBOARD_START` to its `.pt` file.
+- **First policy:** `start.npz`, practised on a CPU. One policy practised standing still
+  and another riding; a third learned to do both. It pushes off to
+  either side, but rides in a low crouch with a foot on the floor and often falls when
+  it brakes.
+- **No props:** a first run of 1,340 rounds held still with its head and one foot on the
+  floor. Now a low head ends the try. Crouching, and a foot on the floor that neither
+  pushes nor brakes, cost reward. These costs grow over the first 1,000 rounds: with all
+  of them at once, the duck stopped riding. To go on from a checkpoint's skills with new
+  rules, set `WONDERDUCK_SKATEBOARD_START` to its `.pt` file.
 - **What the policy sees:** the same 61 values as the walking policy, with a beat for
   the pushes in place of the head commands. It never sees the board's speed. Only the
   critic, which helps during training, does.

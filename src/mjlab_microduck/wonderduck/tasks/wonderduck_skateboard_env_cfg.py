@@ -23,11 +23,15 @@ from . import skateboard_terms as terms
 from .geometry import HEAD_BODY_NAMES
 from .wonderduck_velocity_env_cfg import VelocityPpoCfg
 
-EPISODE_S = 16.
+EPISODE_S = 12.
 STEPS_PER_ITERATION = 24
 STANCE = .0425         # Half the distance between the feet in the home pose.
 FOOT_FORWARD = -.0018  # Middle of the soles, ahead of the trunk's origin.
 LOOK_ANGLE = 1.2
+# Riding low with a foot on the floor is easy to find, but not good. Forbidding it at once makes
+# the duck stand still or fall as it jumps up, so these costs grow, in stages of 250 rounds.
+TIGHTEN = {"resting_foot": (-.25, -.5, -1., -1.5, -2.), "crouching": (-.5, -1., -2., -3., -4.),
+           "slouching": (-.25, -.5, -1., -2., -3.)}
 
 _WALKING_ONLY_REWARDS = (
     "track_linear_velocity", "track_angular_velocity", "air_time", "foot_clearance", "foot_swing_height",
@@ -61,6 +65,7 @@ def make_skateboard_config(*, play=False):
 
     # Commands and observations.
     feet = SceneEntityCfg("robot", site_names=("left_foot", "right_foot"), preserve_order=True)
+    head = SceneEntityCfg("robot", body_names=("head_roll",))
     cfg.commands = {"twist": terms.RideCommandCfg()}
     for group in ("actor", "critic"):
         observations = cfg.observations[group].terms
@@ -76,13 +81,17 @@ def make_skateboard_config(*, play=False):
     for name in _WALKING_ONLY_REWARDS:
         del cfg.rewards[name]
     for name, func, weight, params in (
-            ("ride_speed", terms.track_ride_speed, 3., {"std": .12}),
+            ("ride_speed", terms.track_ride_speed, 5., {"std": .08}),
             ("ride_turn", terms.track_ride_turn, 1.5, {"std": .15}),
             ("over_board", terms.over_board, 1., {"std": .04}),
             ("feet_on_deck", terms.feet_on_deck, 2., {"asset_cfg": feet, "stance": STANCE, "std": .03}),
             ("push", terms.push_with_rear_foot, 4., {"asset_cfg": feet, "speed": .3}),
-            ("restless", terms.restless, -2., {}),
-            ("resting_foot", terms.resting_foot, -3., {"asset_cfg": feet, "height": .012}),
+            ("restless", terms.restless, -4., {}),
+            ("resting_foot", terms.resting_foot, TIGHTEN["resting_foot"][0], {"asset_cfg": feet, "height": .012}),
+            ("crouching", terms.crouching, TIGHTEN["crouching"][0], {
+                "head_cfg": head, "trunk_height": .115, "head_height": .19}),
+            ("slouching", terms.slouching, TIGHTEN["slouching"][0], {
+                "asset_cfg": feet, "head_cfg": head, "height": .012, "trunk_height": .115, "head_height": .19}),
             ("fell", is_terminated, -100., {}),
             ("look_ahead", terms.look_ahead, .3, {
                 "asset_cfg": SceneEntityCfg("robot", joint_names=("head_yaw",)),
@@ -97,14 +106,13 @@ def make_skateboard_config(*, play=False):
     # Falling, resets and randomization.
     del cfg.terminations["fell_over"]
     cfg.terminations["fell"] = TerminationTermCfg(func=terms.fell, params={
-        "asset_cfg": feet, "head_cfg": SceneEntityCfg("robot", body_names=("head_roll",)),
-        "max_tilt_deg": 55., "min_height": .085, "min_head_height": .15})
+        "asset_cfg": feet, "head_cfg": head, "max_tilt_deg": 55., "min_height": .07, "min_head_height": .09})
     del cfg.events["reset_base"], cfg.events["reset_robot_joints"]
     cfg.events = {
         "reset_on_board": EventTermCfg(func=terms.reset_on_board, mode="reset", params={
             "pushing": 0. if play else .35, "root_height": WONDERDUCK_HOME_BASE_HEIGHT,
-            "foot_forward": FOOT_FORWARD, "xy_noise": .005, "yaw_noise": .05, "tilt_noise_deg": 2.,
-            "joint_noise": .04}),
+            "foot_forward": FOOT_FORWARD, "xy_noise": .008, "yaw_noise": .1, "tilt_noise_deg": 3.,
+            "joint_noise": .05}),
         "bearing_friction": EventTermCfg(func=dr.joint_friction, mode="reset", params={
             "asset_cfg": SceneEntityCfg("board", joint_names=(".*_wheel",)),
             "operation": "scale", "ranges": (.4, 2.)}),
@@ -125,6 +133,10 @@ def make_skateboard_config(*, play=False):
             del cfg.curriculum[name]
     cfg.curriculum["action_rate_weight"].params["weight_stages"] = [
         {"step": 0, "weight": -.05}, {"step": 1500 * STEPS_PER_ITERATION, "weight": -.1}, {"step": 3000 * STEPS_PER_ITERATION, "weight": -.2}]
+    for name, weights in TIGHTEN.items():
+        cfg.curriculum[f"{name}_weight"] = replace(cfg.curriculum["action_rate_weight"], params={
+            "reward_name": name, "weight_stages": [
+                {"step": 250 * stage * STEPS_PER_ITERATION, "weight": weight} for stage, weight in enumerate(weights)]})
     cfg.scene.num_envs = cfg.scene.terrain.num_envs = 1 if play else 4096
     cfg.seed = 42
 

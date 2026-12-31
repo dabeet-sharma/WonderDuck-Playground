@@ -114,6 +114,9 @@ class RideCommand(CommandTerm):
         """Called by the reset. Robots that start in the middle of a push go on to the left."""
         self.wanted[env_ids] = 0.
         self._draw(env_ids)
+        # A duck that falls over at once gives few examples, so more tries begin with standing.
+        standing = torch.rand(len(env_ids), device=self.device) < self.cfg.stand_first
+        self.wanted[env_ids] *= ~standing[:, None]
         speed = self.wanted[env_ids, 0]
         low = session.LEAST_SPEED + (session.TOP_SPEED - session.LEAST_SPEED) * torch.rand_like(speed)
         self.wanted[env_ids, 0] = torch.where(pushing, low, speed)
@@ -170,6 +173,7 @@ class RideCommand(CommandTerm):
 @dataclass(kw_only=True)
 class RideCommandCfg(CommandTermCfg):
     stand_still: float = .3
+    stand_first: float = .4
     resampling_time_range: tuple[float, float] = field(default=(4., 7.))
 
     def build(self, env) -> RideCommand:
@@ -245,7 +249,8 @@ def beside_deck(feet: torch.Tensor) -> torch.Tensor:
 def push_with_rear_foot(env, asset_cfg, speed: float) -> torch.Tensor:
     """The rear foot leaves the deck, reaches the floor and goes backwards against the board.
 
-    Each of these pays a little by itself, so that the push can be found bit by bit.
+    Each of these pays a little by itself, so that the push can be found bit by bit. A foot
+    that only rests on the floor must not pay, or the duck parks.
     """
     feet = feet_in_board_frame(env, asset_cfg)
     down = (1. - (feet[..., 2] - FLOOR) / DECK_TOP).clamp(0., 1.)
@@ -254,16 +259,36 @@ def push_with_rear_foot(env, asset_cfg, speed: float) -> torch.Tensor:
     along = quat_apply_inverse(board.root_link_quat_w.unsqueeze(1).expand(-1, 2, -1), moving)[..., 0]
     backwards = -_finite(along) * env.command_manager.get_command("twist")[:, 1:2].sign()
     touching = down.square().square()
-    stroke = beside_deck(feet) * (.2 + .3 * down + .5 * touching * (backwards / speed).clamp(0., 1.))
+    stroke = beside_deck(feet) * (.05 + .05 * down + .9 * touching * (backwards / speed).clamp(0., 1.))
     return push_time(env) * (stroke * _rear(env)).sum(-1)
+
+
+def _braking(env) -> torch.Tensor:
+    """Asked to stop and still rolling. Not for long, or the duck rolls on to put off standing up."""
+    plan = _plan(env)
+    return (plan.wanted[:, 0] == 0.) & (ride_speed(env).abs() > .05) & (plan.since_change < 2.5)
 
 
 def resting_foot(env, asset_cfg, height: float) -> torch.Tensor:
     """How many feet are down on the floor without need. Only the rear one may be, to push or to brake."""
     soles = env.scene["robot"].data.site_pos_w[:, asset_cfg.site_ids, 2] - env.scene.env_origins[:, 2:3]
-    braking = (_plan(env).wanted[:, 0] == 0.) & (ride_speed(env).abs() > .05)
+    braking = _braking(env)
     needed = torch.maximum(push_time(env)[:, None] * _rear(env), braking.float()[:, None])
     return ((_finite(soles) < height) * (1. - needed)).sum(-1)
+
+
+def crouching(env, head_cfg, trunk_height: float, head_height: float) -> torch.Tensor:
+    """From 0 with trunk and head high enough to 2 with both down by the floor."""
+    robot, floor = env.scene["robot"].data, env.scene.env_origins[:, 2]
+    trunk = _finite(robot.root_link_pos_w[:, 2]) - floor
+    head = _finite(robot.body_link_pos_w[:, head_cfg.body_ids, 2].amin(-1)) - floor
+    return ((trunk_height - trunk) / .035).clamp(0., 1.) + ((head_height - head) / .1).clamp(0., 1.)
+
+
+def slouching(env, asset_cfg, head_cfg, height: float, trunk_height: float, head_height: float) -> torch.Tensor:
+    """Holding still any other way than upright with both feet on the board."""
+    parked = (_plan(env).wanted[:, 0] == 0.) & ~_braking(env)
+    return parked * (resting_foot(env, asset_cfg, height) + crouching(env, head_cfg, trunk_height, head_height))
 
 
 def off_the_board(env, asset_cfg) -> torch.Tensor:

@@ -68,7 +68,7 @@ ON = ((.0425, 0., .033), (-.0425, 0., .033))
 
 
 def fake_env(robot, board_position, *, gravity=(0., 0., -1.), speed=0., command=0., board_yaw=0.,
-             soles=ON, board_tilt=0., beat=(1., 0.), head=.264):
+             soles=ON, board_tilt=0., beat=(1., 0.), head=.264, since=1.):
     quat = torch.tensor([[math.cos(board_yaw / 2), 0., 0., math.sin(board_yaw / 2)]])
     velocity = speed * torch.tensor([[math.cos(board_yaw), math.sin(board_yaw), 0.]])
     if board_tilt:
@@ -80,7 +80,7 @@ def fake_env(robot, board_position, *, gravity=(0., 0., -1.), speed=0., command=
     scene = SceneStandIn(robot=entity(robot), board=entity(board_position))
     scene.env_origins = torch.zeros(1, 3)
     twist = torch.tensor([[0., command, 0.]])
-    plan = SimpleNamespace(command=twist, extra=torch.tensor([beat]), wanted=twist[:, 1:])
+    plan = SimpleNamespace(command=twist, extra=torch.tensor([beat]), wanted=twist[:, 1:], since_change=torch.tensor([since]))
     return SimpleNamespace(num_envs=1, device="cpu", scene=scene, command_manager=SimpleNamespace(
         get_command=lambda name: twist, get_term=lambda name: plan))
 
@@ -127,13 +127,19 @@ def test_a_push_is_only_asked_for_in_its_part_of_the_beat_and_when_too_slow():
     assert terms._rear(fake_env((0., 0., .14), (0., 0., .03), command=.3)).tolist() == [[0., 1.]]  # The right foot pushes to the left.
 
 
+def test_crouching_costs():
+    costs = lambda trunk, head: terms.crouching(fake_env((0., 0., trunk), (0., 0., .03), head=head), HEAD,
+                                                trunk_height=.12, head_height=.19).item()
+    assert costs(.145, .264) == 0. and 1. < costs(.088, .1) < 2.
+
+
 def test_a_foot_on_the_floor_costs_unless_it_pushes_or_brakes():
     costs = lambda foot, **kwargs: terms.resting_foot(
         fake_env((0., 0., .14), (0., 0., .03), soles=tuple((x, .06, 0.) if i == foot else ON[i] for i, (x, _, _) in enumerate(ON)),
                  **kwargs), FEET, height=.012).item()
     assert costs(None) == 0. and costs(1) == 1. and costs(0, command=.3) == 1.
     assert costs(1, command=.3) == 0. and costs(1, command=.3, speed=.3) == 1.  # The right foot pushes to the left.
-    assert costs(1, speed=.3) == 0.
+    assert costs(1, speed=.3) == 0. and costs(1, speed=.3, since=3.) == 1.  # Braking, but not forever.
 
 
 def test_the_head_is_found_where_the_simulator_has_it(practice):
