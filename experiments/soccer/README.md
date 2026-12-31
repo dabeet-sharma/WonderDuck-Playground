@@ -36,6 +36,9 @@ used before:
 | Told where the goal is (seeds 50000 to 50199) | 180 goals, 8.7 s | 150 goals, 15.1 s |
 | Finds the goal itself (seeds 51000 to 51199) | 182 goals, 10.8 s | 168 goals, 19.7 s |
 
+A third set of 200 starts (seeds 910000 to 910199, told where the goal is) gave
+181 goals in 8.5 s for the learned version and 164 in 15.9 s for the planner.
+
 The lead is smaller when the duck has to find the goal first, and with 200 starts
 that gap of 14 goals is only just more than chance. The same attempt does not
 play out identically on two computers: of 60 repeated attempts, 53 ended the
