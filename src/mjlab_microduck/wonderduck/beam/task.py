@@ -54,11 +54,11 @@ def stance(home, width):
 
 
 class BeamTask(RunningTask):
-    """``width`` is the narrowest beam it practises on, in metres. It shrinks to ``narrowest``
-    while at least ``pass_mark`` of the attempts stay on. Every
-    robot's beam is up to ``spread`` wider. ``lane`` is how far from the middle of the beam a foot may
-    stand for free. It does not depend on the width, so that the duck learns to set its feet closer
-    together while a wide beam still forgives mistakes.
+    """``width`` is the narrowest beam it practises on, in metres. It shrinks to ``narrowest`` while
+    at least ``pass_mark`` of the attempts stay on. Every robot's beam is up to ``spread`` wider.
+
+    A foot may stand up to ``lane`` from the middle of the beam for free, and further out costs
+    ``lane_cost``. Without that the feet stay as far apart as in a normal walk.
     """
 
     def __init__(self, count, *, width=WIDEST, narrowest=.04, spread=.01, pass_mark=.85, shrink=6e-6,
@@ -190,7 +190,6 @@ class BeamTask(RunningTask):
         limit, k = pool.limits, self.tidiness
         target = pool.home + action
         beyond = np.clip(limit[:, 0] - target, 0, 6).sum(1) + np.clip(target - limit[:, 1], 0, 6).sum(1)
-        # Without this the feet stay as far apart as in a normal walk, and balance on their inner edges.
         beside = np.clip(np.abs(extra[:, 13:15]) - self.lane, 0, .04)
         return dict(
             alive=np.full(self.count, 1.),

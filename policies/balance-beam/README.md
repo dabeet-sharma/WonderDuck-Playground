@@ -7,8 +7,8 @@
 | Starting weights | Hiwonder's `walking.onnx` |
 | Hardware | 4-core cloud processor, no graphics card |
 | Training | about 3 hours 50 minutes, 3,682 updates, 90 million robot steps |
-| Score | Walks a 1.4 m stretch of beam, stops and stands still: 100 of 100 on a 60 mm beam, 99 of 100 on 50 mm, 98 of 100 on 45 mm |
-| Trials | 100 per test, seeds 960000 to 960099, in simulation |
+| Score | Walks a 1.4 m stretch of beam, stops and stands still: 100 of 100 on a 60 mm beam, 99 of 100 on 50 mm, 98 of 100 on 45 mm; 97 of 100 when lowered onto the 60 mm beam by hand |
+| Trials | 100 per test, seeds 960000 to 960099, in simulation; repeated on seeds 970000 to 970099 with 100, 100 and 96 |
 | Real robot | Not tried yet |
 
 It takes the same 61 values and gives the same 14 joint targets as the walking policy. Ask

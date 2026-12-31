@@ -1,6 +1,7 @@
 {
  "policy": "Hiwonder walking.onnx",
  "speed": 0.15,
+ "contact_time": null,
  "beam_height": 0.04,
  "beam_length": 1.6,
  "first_seed": 960000,
@@ -16,7 +17,9 @@
     "speed": 0.139,
     "off_middle_mm": 48.7,
     "moved_after_stop_mm": 40.9,
-    "motor_watts": 0.74
+    "motor_watts": 0.74,
+    "joint_speed": 6.7,
+    "torque_share": 0.39
    },
    "trials": [
     {
@@ -26,6 +29,9 @@
      "distance": 1.404,
      "off_middle_mm": 55.5,
      "motor_watts": 0.86,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.8,
+     "torque_share": 0.37,
      "speed": 0.137,
      "moved_after_stop_mm": 51.0,
      "done": false
@@ -37,6 +43,9 @@
      "distance": 1.406,
      "off_middle_mm": 52.9,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.45,
      "speed": 0.141,
      "moved_after_stop_mm": 47.3,
      "done": false
@@ -48,6 +57,9 @@
      "distance": 1.414,
      "off_middle_mm": 37.2,
      "motor_watts": 0.73,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.36,
      "speed": 0.141,
      "moved_after_stop_mm": 47.6,
      "done": false
@@ -59,6 +71,9 @@
      "distance": 1.408,
      "off_middle_mm": 52.5,
      "motor_watts": 0.71,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.42,
      "speed": 0.137,
      "moved_after_stop_mm": 27.4,
      "done": false
@@ -70,6 +85,9 @@
      "distance": 1.408,
      "off_middle_mm": 48.6,
      "motor_watts": 0.73,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.39,
      "speed": 0.139,
      "moved_after_stop_mm": 46.6,
      "done": false
@@ -81,6 +99,9 @@
      "distance": 1.411,
      "off_middle_mm": 54.8,
      "motor_watts": 0.67,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.3,
+     "torque_share": 0.41,
      "speed": 0.14,
      "moved_after_stop_mm": 34.6,
      "done": false
@@ -92,6 +113,9 @@
      "distance": 1.406,
      "off_middle_mm": 50.9,
      "motor_watts": 0.78,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.35,
      "speed": 0.132,
      "moved_after_stop_mm": 50.6,
      "done": false
@@ -103,6 +127,9 @@
      "distance": 1.408,
      "off_middle_mm": 42.2,
      "motor_watts": 0.72,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.41,
      "speed": 0.137,
      "moved_after_stop_mm": 25.3,
      "done": false
@@ -114,6 +141,9 @@
      "distance": 1.413,
      "off_middle_mm": 49.2,
      "motor_watts": 0.78,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.6,
+     "torque_share": 0.39,
      "speed": 0.132,
      "moved_after_stop_mm": 29.5,
      "done": false
@@ -125,6 +155,9 @@
      "distance": 0.121,
      "off_middle_mm": 99.8,
      "motor_watts": 0.64,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 10.4,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -134,6 +167,9 @@
      "distance": 1.403,
      "off_middle_mm": 46.0,
      "motor_watts": 0.75,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.33,
      "speed": 0.136,
      "moved_after_stop_mm": 41.6,
      "done": false
@@ -145,6 +181,9 @@
      "distance": 1.409,
      "off_middle_mm": 49.7,
      "motor_watts": 0.72,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.6,
+     "torque_share": 0.4,
      "speed": 0.136,
      "moved_after_stop_mm": 35.7,
      "done": false
@@ -156,6 +195,9 @@
      "distance": 1.405,
      "off_middle_mm": 56.3,
      "motor_watts": 0.74,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.38,
      "speed": 0.136,
      "moved_after_stop_mm": 27.5,
      "done": false
@@ -167,6 +209,9 @@
      "distance": 1.402,
      "off_middle_mm": 55.1,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.43,
      "speed": 0.135,
      "moved_after_stop_mm": 45.6,
      "done": false
@@ -178,6 +223,9 @@
      "distance": 1.422,
      "off_middle_mm": 51.7,
      "motor_watts": 0.65,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.0,
+     "torque_share": 0.41,
      "speed": 0.143,
      "moved_after_stop_mm": 1.6,
      "done": true
@@ -189,6 +237,9 @@
      "distance": 1.418,
      "off_middle_mm": 54.4,
      "motor_watts": 0.82,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.4,
+     "torque_share": 0.41,
      "speed": 0.144,
      "moved_after_stop_mm": 26.1,
      "done": false
@@ -200,6 +251,9 @@
      "distance": 1.422,
      "off_middle_mm": 50.4,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.6,
+     "torque_share": 0.45,
      "speed": 0.142,
      "moved_after_stop_mm": 35.2,
      "done": false
@@ -211,6 +265,9 @@
      "distance": 1.407,
      "off_middle_mm": 46.6,
      "motor_watts": 0.64,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.43,
      "speed": 0.139,
      "moved_after_stop_mm": 27.3,
      "done": false
@@ -222,6 +279,9 @@
      "distance": 1.4,
      "off_middle_mm": 40.9,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.34,
      "speed": 0.141,
      "moved_after_stop_mm": 45.7,
      "done": false
@@ -233,6 +293,9 @@
      "distance": 1.415,
      "off_middle_mm": 48.0,
      "motor_watts": 0.78,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.3,
+     "torque_share": 0.38,
      "speed": 0.142,
      "moved_after_stop_mm": 32.8,
      "done": false
@@ -244,6 +307,9 @@
      "distance": 1.41,
      "off_middle_mm": 41.7,
      "motor_watts": 0.6,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.4,
      "speed": 0.139,
      "moved_after_stop_mm": 0.8,
      "done": true
@@ -255,6 +321,9 @@
      "distance": 1.404,
      "off_middle_mm": 46.1,
      "motor_watts": 0.62,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.36,
      "speed": 0.144,
      "moved_after_stop_mm": 1.0,
      "done": true
@@ -266,6 +335,9 @@
      "distance": 1.404,
      "off_middle_mm": 51.6,
      "motor_watts": 0.74,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.1,
+     "torque_share": 0.37,
      "speed": 0.141,
      "moved_after_stop_mm": 41.9,
      "done": false
@@ -277,6 +349,9 @@
      "distance": 1.417,
      "off_middle_mm": 54.6,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.1,
+     "torque_share": 0.37,
      "speed": 0.139,
      "moved_after_stop_mm": 31.6,
      "done": false
@@ -288,6 +363,9 @@
      "distance": 1.404,
      "off_middle_mm": 47.7,
      "motor_watts": 0.61,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.4,
      "speed": 0.141,
      "moved_after_stop_mm": 3.5,
      "done": true
@@ -299,6 +377,9 @@
      "distance": 1.41,
      "off_middle_mm": 46.7,
      "motor_watts": 0.71,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.4,
      "speed": 0.138,
      "moved_after_stop_mm": 45.7,
      "done": false
@@ -310,6 +391,9 @@
      "distance": 1.404,
      "off_middle_mm": 45.2,
      "motor_watts": 0.73,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.36,
      "speed": 0.138,
      "moved_after_stop_mm": 43.9,
      "done": false
@@ -321,6 +405,9 @@
      "distance": 1.412,
      "off_middle_mm": 50.5,
      "motor_watts": 0.73,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.39,
      "speed": 0.144,
      "moved_after_stop_mm": 31.8,
      "done": false
@@ -332,6 +419,9 @@
      "distance": 1.408,
      "off_middle_mm": 47.0,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.0,
+     "torque_share": 0.34,
      "speed": 0.136,
      "moved_after_stop_mm": 40.5,
      "done": false
@@ -343,6 +433,9 @@
      "distance": 1.403,
      "off_middle_mm": 50.9,
      "motor_watts": 0.63,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.42,
      "speed": 0.139,
      "moved_after_stop_mm": 3.5,
      "done": true
@@ -354,6 +447,9 @@
      "distance": 1.416,
      "off_middle_mm": 44.4,
      "motor_watts": 0.61,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.4,
      "speed": 0.141,
      "moved_after_stop_mm": 0.4,
      "done": true
@@ -365,6 +461,9 @@
      "distance": 0.054,
      "off_middle_mm": 78.4,
      "motor_watts": 0.44,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -374,6 +473,9 @@
      "distance": 1.409,
      "off_middle_mm": 52.4,
      "motor_watts": 0.64,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.45,
      "speed": 0.14,
      "moved_after_stop_mm": 16.5,
      "done": true
@@ -385,6 +487,9 @@
      "distance": 1.41,
      "off_middle_mm": 45.6,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.42,
      "speed": 0.133,
      "moved_after_stop_mm": 51.1,
      "done": false
@@ -396,6 +501,9 @@
      "distance": 1.404,
      "off_middle_mm": 46.4,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.38,
      "speed": 0.137,
      "moved_after_stop_mm": 33.9,
      "done": false
@@ -407,6 +515,9 @@
      "distance": 1.408,
      "off_middle_mm": 56.5,
      "motor_watts": 0.82,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.4,
+     "torque_share": 0.38,
      "speed": 0.141,
      "moved_after_stop_mm": 41.2,
      "done": false
@@ -418,6 +529,9 @@
      "distance": 1.406,
      "off_middle_mm": 50.4,
      "motor_watts": 0.81,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.33,
      "speed": 0.137,
      "moved_after_stop_mm": 47.4,
      "done": false
@@ -429,6 +543,9 @@
      "distance": 1.403,
      "off_middle_mm": 45.9,
      "motor_watts": 0.6,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.43,
      "speed": 0.136,
      "moved_after_stop_mm": 2.0,
      "done": true
@@ -440,6 +557,9 @@
      "distance": 1.412,
      "off_middle_mm": 46.3,
      "motor_watts": 0.6,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.6,
+     "torque_share": 0.35,
      "speed": 0.136,
      "moved_after_stop_mm": 1.1,
      "done": true
@@ -451,6 +571,9 @@
      "distance": 1.402,
      "off_middle_mm": 46.8,
      "motor_watts": 0.63,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.39,
      "speed": 0.135,
      "moved_after_stop_mm": 51.4,
      "done": false
@@ -462,6 +585,9 @@
      "distance": 1.408,
      "off_middle_mm": 52.1,
      "motor_watts": 0.72,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.36,
      "speed": 0.135,
      "moved_after_stop_mm": 31.1,
      "done": false
@@ -473,6 +599,9 @@
      "distance": 1.421,
      "off_middle_mm": 56.5,
      "motor_watts": 0.8,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.4,
+     "torque_share": 0.37,
      "speed": 0.137,
      "moved_after_stop_mm": 44.4,
      "done": false
@@ -484,6 +613,9 @@
      "distance": 1.413,
      "off_middle_mm": 38.3,
      "motor_watts": 0.72,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.6,
+     "torque_share": 0.39,
      "speed": 0.142,
      "moved_after_stop_mm": 36.8,
      "done": false
@@ -495,6 +627,9 @@
      "distance": 1.415,
      "off_middle_mm": 39.6,
      "motor_watts": 0.62,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.4,
      "speed": 0.141,
      "moved_after_stop_mm": 2.2,
      "done": true
@@ -506,6 +641,9 @@
      "distance": 1.415,
      "off_middle_mm": 45.6,
      "motor_watts": 0.68,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.4,
+     "torque_share": 0.38,
      "speed": 0.143,
      "moved_after_stop_mm": 1.8,
      "done": true
@@ -517,6 +655,9 @@
      "distance": 1.404,
      "off_middle_mm": 46.0,
      "motor_watts": 0.69,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.38,
      "speed": 0.14,
      "moved_after_stop_mm": 48.1,
      "done": false
@@ -528,6 +669,9 @@
      "distance": 1.412,
      "off_middle_mm": 48.7,
      "motor_watts": 0.7,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.6,
+     "torque_share": 0.44,
      "speed": 0.135,
      "moved_after_stop_mm": 47.9,
      "done": false
@@ -539,6 +683,9 @@
      "distance": 1.404,
      "off_middle_mm": 42.8,
      "motor_watts": 0.66,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.32,
      "speed": 0.141,
      "moved_after_stop_mm": 26.6,
      "done": false
@@ -550,6 +697,9 @@
      "distance": 1.402,
      "off_middle_mm": 59.7,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.9,
+     "torque_share": 0.42,
      "speed": 0.13,
      "moved_after_stop_mm": 50.9,
      "done": false
@@ -561,6 +711,9 @@
      "distance": 1.408,
      "off_middle_mm": 48.7,
      "motor_watts": 0.72,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.4,
+     "torque_share": 0.38,
      "speed": 0.146,
      "moved_after_stop_mm": 47.3,
      "done": false
@@ -572,6 +725,9 @@
      "distance": 1.404,
      "off_middle_mm": 53.6,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.38,
      "speed": 0.141,
      "moved_after_stop_mm": 41.2,
      "done": false
@@ -583,6 +739,9 @@
      "distance": 1.422,
      "off_middle_mm": 54.7,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.6,
+     "torque_share": 0.43,
      "speed": 0.143,
      "moved_after_stop_mm": 29.5,
      "done": false
@@ -594,6 +753,9 @@
      "distance": 1.412,
      "off_middle_mm": 48.1,
      "motor_watts": 0.78,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.35,
      "speed": 0.132,
      "moved_after_stop_mm": 45.8,
      "done": false
@@ -605,6 +767,9 @@
      "distance": 1.408,
      "off_middle_mm": 48.8,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.5,
+     "torque_share": 0.35,
      "speed": 0.138,
      "moved_after_stop_mm": 30.3,
      "done": false
@@ -616,6 +781,9 @@
      "distance": 1.404,
      "off_middle_mm": 48.3,
      "motor_watts": 0.67,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.43,
      "speed": 0.141,
      "moved_after_stop_mm": 37.0,
      "done": false
@@ -627,6 +795,9 @@
      "distance": 1.401,
      "off_middle_mm": 45.0,
      "motor_watts": 0.71,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.6,
+     "torque_share": 0.39,
      "speed": 0.137,
      "moved_after_stop_mm": 37.7,
      "done": false
@@ -638,6 +809,9 @@
      "distance": 0.138,
      "off_middle_mm": 87.9,
      "motor_watts": 0.65,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.7,
+     "torque_share": 0.42,
      "done": false
     },
     {
@@ -647,6 +821,9 @@
      "distance": 1.411,
      "off_middle_mm": 52.9,
      "motor_watts": 0.81,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.6,
+     "torque_share": 0.37,
      "speed": 0.143,
      "moved_after_stop_mm": 46.0,
      "done": false
@@ -658,6 +835,9 @@
      "distance": 1.409,
      "off_middle_mm": 44.1,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.39,
      "speed": 0.139,
      "moved_after_stop_mm": 29.0,
      "done": false
@@ -669,6 +849,9 @@
      "distance": 1.421,
      "off_middle_mm": 48.4,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.4,
      "speed": 0.14,
      "moved_after_stop_mm": 36.8,
      "done": false
@@ -680,6 +863,9 @@
      "distance": 1.409,
      "off_middle_mm": 49.5,
      "motor_watts": 0.73,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.43,
      "speed": 0.139,
      "moved_after_stop_mm": 32.4,
      "done": false
@@ -691,6 +877,9 @@
      "distance": 1.412,
      "off_middle_mm": 51.8,
      "motor_watts": 0.83,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.8,
+     "torque_share": 0.37,
      "speed": 0.144,
      "moved_after_stop_mm": 51.0,
      "done": false
@@ -702,6 +891,9 @@
      "distance": 1.411,
      "off_middle_mm": 52.2,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.4,
      "speed": 0.139,
      "moved_after_stop_mm": 41.9,
      "done": false
@@ -713,6 +905,9 @@
      "distance": 1.405,
      "off_middle_mm": 46.0,
      "motor_watts": 0.71,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.4,
      "speed": 0.138,
      "moved_after_stop_mm": 45.7,
      "done": false
@@ -724,6 +919,9 @@
      "distance": 1.408,
      "off_middle_mm": 52.6,
      "motor_watts": 0.78,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.4,
      "speed": 0.136,
      "moved_after_stop_mm": 26.8,
      "done": false
@@ -735,6 +933,9 @@
      "distance": 1.408,
      "off_middle_mm": 51.5,
      "motor_watts": 0.71,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.36,
      "speed": 0.135,
      "moved_after_stop_mm": 45.5,
      "done": false
@@ -746,6 +947,9 @@
      "distance": 1.416,
      "off_middle_mm": 49.6,
      "motor_watts": 0.86,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.7,
+     "torque_share": 0.37,
      "speed": 0.143,
      "moved_after_stop_mm": 44.1,
      "done": false
@@ -757,6 +961,9 @@
      "distance": 1.405,
      "off_middle_mm": 43.9,
      "motor_watts": 0.72,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.43,
      "speed": 0.137,
      "moved_after_stop_mm": 42.5,
      "done": false
@@ -768,6 +975,9 @@
      "distance": 1.401,
      "off_middle_mm": 56.3,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.0,
+     "torque_share": 0.42,
      "speed": 0.133,
      "moved_after_stop_mm": 48.8,
      "done": false
@@ -779,6 +989,9 @@
      "distance": 1.399,
      "off_middle_mm": 47.0,
      "motor_watts": 0.78,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.34,
      "speed": 0.139,
      "moved_after_stop_mm": 48.6,
      "done": false
@@ -790,6 +1003,9 @@
      "distance": 1.409,
      "off_middle_mm": 44.7,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.35,
      "speed": 0.141,
      "moved_after_stop_mm": 43.0,
      "done": false
@@ -801,6 +1017,9 @@
      "distance": 1.408,
      "off_middle_mm": 53.1,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.3,
+     "torque_share": 0.41,
      "speed": 0.143,
      "moved_after_stop_mm": 40.9,
      "done": false
@@ -812,6 +1031,9 @@
      "distance": 1.41,
      "off_middle_mm": 48.8,
      "motor_watts": 0.73,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.35,
      "speed": 0.134,
      "moved_after_stop_mm": 48.8,
      "done": false
@@ -823,6 +1045,9 @@
      "distance": 1.412,
      "off_middle_mm": 46.8,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.33,
      "speed": 0.141,
      "moved_after_stop_mm": 49.8,
      "done": false
@@ -834,6 +1059,9 @@
      "distance": 1.4,
      "off_middle_mm": 47.4,
      "motor_watts": 0.78,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.6,
+     "torque_share": 0.34,
      "speed": 0.143,
      "moved_after_stop_mm": 26.4,
      "done": false
@@ -845,6 +1073,9 @@
      "distance": 1.407,
      "off_middle_mm": 39.3,
      "motor_watts": 0.64,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.45,
      "speed": 0.136,
      "moved_after_stop_mm": 52.5,
      "done": false
@@ -856,6 +1087,9 @@
      "distance": 0.083,
      "off_middle_mm": 76.0,
      "motor_watts": 0.53,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.6,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -865,6 +1099,9 @@
      "distance": 1.413,
      "off_middle_mm": 54.1,
      "motor_watts": 0.8,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.0,
+     "torque_share": 0.41,
      "speed": 0.144,
      "moved_after_stop_mm": 35.8,
      "done": false
@@ -876,6 +1113,9 @@
      "distance": 1.423,
      "off_middle_mm": 48.7,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.4,
      "speed": 0.142,
      "moved_after_stop_mm": 35.0,
      "done": false
@@ -887,6 +1127,9 @@
      "distance": 1.406,
      "off_middle_mm": 44.4,
      "motor_watts": 0.75,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.39,
      "speed": 0.139,
      "moved_after_stop_mm": 43.9,
      "done": false
@@ -898,6 +1141,9 @@
      "distance": 1.404,
      "off_middle_mm": 54.9,
      "motor_watts": 0.78,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.37,
      "speed": 0.142,
      "moved_after_stop_mm": 42.9,
      "done": false
@@ -909,6 +1155,9 @@
      "distance": 1.42,
      "off_middle_mm": 49.9,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.1,
+     "torque_share": 0.36,
      "speed": 0.14,
      "moved_after_stop_mm": 48.1,
      "done": false
@@ -920,6 +1169,9 @@
      "distance": 1.41,
      "off_middle_mm": 45.3,
      "motor_watts": 0.72,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.42,
      "speed": 0.136,
      "moved_after_stop_mm": 29.1,
      "done": false
@@ -931,6 +1183,9 @@
      "distance": 1.407,
      "off_middle_mm": 45.8,
      "motor_watts": 0.62,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.42,
      "speed": 0.135,
      "moved_after_stop_mm": 47.2,
      "done": false
@@ -942,6 +1197,9 @@
      "distance": 1.415,
      "off_middle_mm": 50.4,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.33,
      "speed": 0.144,
      "moved_after_stop_mm": 42.0,
      "done": false
@@ -953,6 +1211,9 @@
      "distance": 1.408,
      "off_middle_mm": 48.4,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.34,
      "speed": 0.135,
      "moved_after_stop_mm": 47.1,
      "done": false
@@ -964,6 +1225,9 @@
      "distance": 0.036,
      "off_middle_mm": 85.8,
      "motor_watts": 0.38,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.39,
      "done": false
     },
     {
@@ -973,6 +1237,9 @@
      "distance": 1.4,
      "off_middle_mm": 52.6,
      "motor_watts": 0.71,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.41,
      "speed": 0.138,
      "moved_after_stop_mm": 47.9,
      "done": false
@@ -984,6 +1251,9 @@
      "distance": 1.406,
      "off_middle_mm": 51.0,
      "motor_watts": 0.67,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.0,
+     "torque_share": 0.37,
      "speed": 0.14,
      "moved_after_stop_mm": 9.0,
      "done": true
@@ -995,6 +1265,9 @@
      "distance": 1.414,
      "off_middle_mm": 46.5,
      "motor_watts": 0.76,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.0,
+     "torque_share": 0.42,
      "speed": 0.141,
      "moved_after_stop_mm": 43.8,
      "done": false
@@ -1006,6 +1279,9 @@
      "distance": 1.415,
      "off_middle_mm": 45.7,
      "motor_watts": 0.75,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.38,
      "speed": 0.14,
      "moved_after_stop_mm": 39.7,
      "done": false
@@ -1017,6 +1293,9 @@
      "distance": 1.416,
      "off_middle_mm": 50.9,
      "motor_watts": 0.74,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.41,
      "speed": 0.141,
      "moved_after_stop_mm": 27.7,
      "done": false
@@ -1028,6 +1307,9 @@
      "distance": 1.419,
      "off_middle_mm": 46.7,
      "motor_watts": 0.79,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.4,
      "speed": 0.14,
      "moved_after_stop_mm": 35.6,
      "done": false
@@ -1039,6 +1321,9 @@
      "distance": 1.408,
      "off_middle_mm": 46.1,
      "motor_watts": 0.74,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.4,
+     "torque_share": 0.36,
      "speed": 0.138,
      "moved_after_stop_mm": 48.5,
      "done": false
@@ -1050,6 +1335,9 @@
      "distance": 1.41,
      "off_middle_mm": 47.3,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.38,
      "speed": 0.138,
      "moved_after_stop_mm": 27.6,
      "done": false
@@ -1061,6 +1349,9 @@
      "distance": 0.105,
      "off_middle_mm": 95.6,
      "motor_watts": 0.61,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 11.3,
+     "torque_share": 0.39,
      "done": false
     },
     {
@@ -1070,6 +1361,9 @@
      "distance": 1.411,
      "off_middle_mm": 45.4,
      "motor_watts": 0.71,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.37,
      "speed": 0.141,
      "moved_after_stop_mm": 42.6,
      "done": false
@@ -1081,6 +1375,9 @@
      "distance": 0.122,
      "off_middle_mm": 90.8,
      "motor_watts": 0.58,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.8,
+     "torque_share": 0.44,
      "done": false
     },
     {
@@ -1090,6 +1387,9 @@
      "distance": 1.406,
      "off_middle_mm": 47.2,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.36,
      "speed": 0.134,
      "moved_after_stop_mm": 52.9,
      "done": false
@@ -1101,6 +1401,9 @@
      "distance": 1.4,
      "off_middle_mm": 48.4,
      "motor_watts": 0.61,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.39,
      "speed": 0.136,
      "moved_after_stop_mm": 2.0,
      "done": true
@@ -1115,9 +1418,11 @@
     "reflex_never_tripped": 100,
     "distance": 0.035,
     "speed": 0.141,
-    "off_middle_mm": 65.3,
+    "off_middle_mm": 64.75,
     "moved_after_stop_mm": 41.2,
-    "motor_watts": 0.4
+    "motor_watts": 0.4,
+    "joint_speed": 7.1,
+    "torque_share": 0.38
    },
    "trials": [
     {
@@ -1127,6 +1432,9 @@
      "distance": 0.014,
      "off_middle_mm": 59.3,
      "motor_watts": 0.3,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -1136,6 +1444,9 @@
      "distance": 0.022,
      "off_middle_mm": 56.6,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.2,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1145,6 +1456,9 @@
      "distance": 1.411,
      "off_middle_mm": 37.0,
      "motor_watts": 0.74,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.35,
      "speed": 0.142,
      "moved_after_stop_mm": 33.3,
      "done": false
@@ -1156,6 +1470,9 @@
      "distance": 0.018,
      "off_middle_mm": 73.1,
      "motor_watts": 0.32,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.2,
+     "torque_share": 0.39,
      "done": false
     },
     {
@@ -1165,6 +1482,9 @@
      "distance": 0.035,
      "off_middle_mm": 79.4,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.3,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1174,6 +1494,9 @@
      "distance": 0.014,
      "off_middle_mm": 61.5,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.5,
+     "torque_share": 0.35,
      "done": false
     },
     {
@@ -1183,6 +1506,9 @@
      "distance": 0.023,
      "off_middle_mm": 67.4,
      "motor_watts": 0.36,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.6,
+     "torque_share": 0.39,
      "done": false
     },
     {
@@ -1192,6 +1518,9 @@
      "distance": 1.402,
      "off_middle_mm": 43.2,
      "motor_watts": 0.69,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.44,
      "speed": 0.137,
      "moved_after_stop_mm": 40.4,
      "done": false
@@ -1203,6 +1532,9 @@
      "distance": 0.051,
      "off_middle_mm": 81.0,
      "motor_watts": 0.4,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.9,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1212,15 +1544,21 @@
      "distance": 0.018,
      "off_middle_mm": 62.4,
      "motor_watts": 0.28,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.29,
      "done": false
     },
     {
      "seed": 960010,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.08,
-     "off_middle_mm": 72.4,
-     "motor_watts": 0.46,
+     "distance": 0.071,
+     "off_middle_mm": 46.8,
+     "motor_watts": 0.42,
+     "body_on_beam_n": 1.7,
+     "joint_speed": 6.6,
+     "torque_share": 0.43,
      "done": false
     },
     {
@@ -1230,6 +1568,9 @@
      "distance": 0.026,
      "off_middle_mm": 79.4,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.7,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1239,6 +1580,9 @@
      "distance": 0.019,
      "off_middle_mm": 81.9,
      "motor_watts": 0.36,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.3,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1248,6 +1592,9 @@
      "distance": 0.02,
      "off_middle_mm": 60.4,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -1257,6 +1604,9 @@
      "distance": 0.019,
      "off_middle_mm": 64.2,
      "motor_watts": 0.33,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.7,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1266,6 +1616,9 @@
      "distance": 0.021,
      "off_middle_mm": 60.2,
      "motor_watts": 0.3,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.8,
+     "torque_share": 0.35,
      "done": false
     },
     {
@@ -1275,6 +1628,9 @@
      "distance": 0.024,
      "off_middle_mm": 64.9,
      "motor_watts": 0.33,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.6,
+     "torque_share": 0.35,
      "done": false
     },
     {
@@ -1284,6 +1640,9 @@
      "distance": 0.048,
      "off_middle_mm": 55.0,
      "motor_watts": 0.42,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.44,
      "done": false
     },
     {
@@ -1293,6 +1652,9 @@
      "distance": 1.406,
      "off_middle_mm": 42.7,
      "motor_watts": 0.77,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.35,
      "speed": 0.141,
      "moved_after_stop_mm": 31.9,
      "done": false
@@ -1304,6 +1666,9 @@
      "distance": 0.052,
      "off_middle_mm": 57.2,
      "motor_watts": 0.46,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.42,
      "done": false
     },
     {
@@ -1313,6 +1678,9 @@
      "distance": 1.4,
      "off_middle_mm": 41.8,
      "motor_watts": 0.63,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.39,
      "speed": 0.141,
      "moved_after_stop_mm": 41.2,
      "done": false
@@ -1324,6 +1692,9 @@
      "distance": 0.059,
      "off_middle_mm": 61.5,
      "motor_watts": 0.47,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.47,
      "done": false
     },
     {
@@ -1333,6 +1704,9 @@
      "distance": 0.016,
      "off_middle_mm": 61.0,
      "motor_watts": 0.29,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.7,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -1342,6 +1716,9 @@
      "distance": 0.019,
      "off_middle_mm": 66.5,
      "motor_watts": 0.33,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.8,
+     "torque_share": 0.35,
      "done": false
     },
     {
@@ -1351,6 +1728,9 @@
      "distance": 0.067,
      "off_middle_mm": 70.4,
      "motor_watts": 0.43,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.49,
      "done": false
     },
     {
@@ -1360,15 +1740,21 @@
      "distance": 0.07,
      "off_middle_mm": 70.3,
      "motor_watts": 0.48,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.43,
      "done": false
     },
     {
      "seed": 960026,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.072,
-     "off_middle_mm": 64.0,
-     "motor_watts": 0.44,
+     "distance": 0.069,
+     "off_middle_mm": 47.3,
+     "motor_watts": 0.42,
+     "body_on_beam_n": 1.1,
+     "joint_speed": 6.1,
+     "torque_share": 0.44,
      "done": false
     },
     {
@@ -1378,6 +1764,9 @@
      "distance": 0.019,
      "off_middle_mm": 78.6,
      "motor_watts": 0.41,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.5,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1387,6 +1776,9 @@
      "distance": 0.049,
      "off_middle_mm": 81.0,
      "motor_watts": 0.4,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.6,
+     "torque_share": 0.36,
      "done": false
     },
     {
@@ -1396,6 +1788,9 @@
      "distance": 0.02,
      "off_middle_mm": 74.7,
      "motor_watts": 0.38,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.0,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1405,6 +1800,9 @@
      "distance": 0.078,
      "off_middle_mm": 75.6,
      "motor_watts": 0.5,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.43,
      "done": false
     },
     {
@@ -1414,6 +1812,9 @@
      "distance": 0.025,
      "off_middle_mm": 64.7,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.36,
      "done": false
     },
     {
@@ -1423,6 +1824,9 @@
      "distance": 0.016,
      "off_middle_mm": 74.7,
      "motor_watts": 0.35,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.5,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -1432,6 +1836,9 @@
      "distance": 0.076,
      "off_middle_mm": 64.8,
      "motor_watts": 0.44,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.44,
      "done": false
     },
     {
@@ -1441,6 +1848,9 @@
      "distance": 0.071,
      "off_middle_mm": 59.7,
      "motor_watts": 0.42,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.41,
      "done": false
     },
     {
@@ -1450,6 +1860,9 @@
      "distance": 0.016,
      "off_middle_mm": 84.2,
      "motor_watts": 0.42,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.1,
+     "torque_share": 0.36,
      "done": false
     },
     {
@@ -1459,6 +1872,9 @@
      "distance": 0.016,
      "off_middle_mm": 59.7,
      "motor_watts": 0.35,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.0,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -1468,6 +1884,9 @@
      "distance": 0.043,
      "off_middle_mm": 57.1,
      "motor_watts": 0.41,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.5,
+     "torque_share": 0.43,
      "done": false
     },
     {
@@ -1477,6 +1896,9 @@
      "distance": 0.079,
      "off_middle_mm": 82.1,
      "motor_watts": 0.51,
+     "body_on_beam_n": 0.6,
+     "joint_speed": 7.7,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1486,6 +1908,9 @@
      "distance": 0.063,
      "off_middle_mm": 59.9,
      "motor_watts": 0.36,
+     "body_on_beam_n": 0.5,
+     "joint_speed": 5.9,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1495,6 +1920,9 @@
      "distance": 0.018,
      "off_middle_mm": 79.6,
      "motor_watts": 0.34,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.3,
+     "torque_share": 0.35,
      "done": false
     },
     {
@@ -1504,6 +1932,9 @@
      "distance": 0.012,
      "off_middle_mm": 60.6,
      "motor_watts": 0.32,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.8,
+     "torque_share": 0.35,
      "done": false
     },
     {
@@ -1513,6 +1944,9 @@
      "distance": 1.408,
      "off_middle_mm": 38.4,
      "motor_watts": 0.68,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.35,
      "speed": 0.142,
      "moved_after_stop_mm": 44.7,
      "done": false
@@ -1524,6 +1958,9 @@
      "distance": 1.412,
      "off_middle_mm": 41.2,
      "motor_watts": 0.73,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.45,
      "speed": 0.142,
      "moved_after_stop_mm": 49.5,
      "done": false
@@ -1535,6 +1972,9 @@
      "distance": 0.062,
      "off_middle_mm": 67.7,
      "motor_watts": 0.49,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.45,
      "done": false
     },
     {
@@ -1544,6 +1984,9 @@
      "distance": 0.061,
      "off_middle_mm": 60.8,
      "motor_watts": 0.46,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.46,
      "done": false
     },
     {
@@ -1553,6 +1996,9 @@
      "distance": 0.029,
      "off_middle_mm": 79.3,
      "motor_watts": 0.41,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.1,
+     "torque_share": 0.39,
      "done": false
     },
     {
@@ -1562,15 +2008,21 @@
      "distance": 0.097,
      "off_middle_mm": 73.5,
      "motor_watts": 0.57,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.5,
+     "torque_share": 0.38,
      "done": false
     },
     {
      "seed": 960048,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.015,
-     "off_middle_mm": 62.7,
-     "motor_watts": 0.25,
+     "distance": 0.013,
+     "off_middle_mm": 52.9,
+     "motor_watts": 0.21,
+     "body_on_beam_n": 5.7,
+     "joint_speed": 6.2,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -1580,6 +2032,9 @@
      "distance": 0.031,
      "off_middle_mm": 81.0,
      "motor_watts": 0.49,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.2,
+     "torque_share": 0.39,
      "done": false
     },
     {
@@ -1589,6 +2044,9 @@
      "distance": 0.021,
      "off_middle_mm": 59.3,
      "motor_watts": 0.26,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.33,
      "done": false
     },
     {
@@ -1598,6 +2056,9 @@
      "distance": 0.018,
      "off_middle_mm": 58.8,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -1607,6 +2068,9 @@
      "distance": 0.038,
      "off_middle_mm": 79.5,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.2,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -1616,6 +2080,9 @@
      "distance": 0.045,
      "off_middle_mm": 60.3,
      "motor_watts": 0.42,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.39,
      "done": false
     },
     {
@@ -1625,6 +2092,9 @@
      "distance": 0.041,
      "off_middle_mm": 67.1,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.43,
      "done": false
     },
     {
@@ -1634,6 +2104,9 @@
      "distance": 0.089,
      "off_middle_mm": 81.4,
      "motor_watts": 0.54,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.3,
+     "torque_share": 0.43,
      "done": false
     },
     {
@@ -1643,6 +2116,9 @@
      "distance": 0.019,
      "off_middle_mm": 62.5,
      "motor_watts": 0.28,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -1652,6 +2128,9 @@
      "distance": 0.022,
      "off_middle_mm": 81.9,
      "motor_watts": 0.43,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.6,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1661,6 +2140,9 @@
      "distance": 0.081,
      "off_middle_mm": 78.4,
      "motor_watts": 0.54,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.45,
      "done": false
     },
     {
@@ -1670,6 +2152,9 @@
      "distance": 0.06,
      "off_middle_mm": 75.5,
      "motor_watts": 0.42,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.4,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -1679,6 +2164,9 @@
      "distance": 0.035,
      "off_middle_mm": 73.5,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1688,6 +2176,9 @@
      "distance": 0.02,
      "off_middle_mm": 58.8,
      "motor_watts": 0.3,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -1697,6 +2188,9 @@
      "distance": 0.018,
      "off_middle_mm": 71.5,
      "motor_watts": 0.35,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.5,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1706,6 +2200,9 @@
      "distance": 0.057,
      "off_middle_mm": 60.2,
      "motor_watts": 0.44,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.52,
      "done": false
     },
     {
@@ -1715,6 +2212,9 @@
      "distance": 0.024,
      "off_middle_mm": 81.0,
      "motor_watts": 0.43,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.7,
+     "torque_share": 0.39,
      "done": false
     },
     {
@@ -1724,6 +2224,9 @@
      "distance": 0.022,
      "off_middle_mm": 75.5,
      "motor_watts": 0.38,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.5,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1733,6 +2236,9 @@
      "distance": 0.024,
      "off_middle_mm": 79.6,
      "motor_watts": 0.45,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.1,
+     "torque_share": 0.36,
      "done": false
     },
     {
@@ -1742,6 +2248,9 @@
      "distance": 0.087,
      "off_middle_mm": 77.0,
      "motor_watts": 0.48,
+     "body_on_beam_n": 0.9,
+     "joint_speed": 6.6,
+     "torque_share": 0.46,
      "done": false
     },
     {
@@ -1751,6 +2260,9 @@
      "distance": 0.018,
      "off_middle_mm": 60.8,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -1760,15 +2272,21 @@
      "distance": 0.071,
      "off_middle_mm": 68.1,
      "motor_watts": 0.49,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.7,
+     "torque_share": 0.36,
      "done": false
     },
     {
      "seed": 960070,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.089,
-     "off_middle_mm": 71.5,
-     "motor_watts": 0.5,
+     "distance": 0.082,
+     "off_middle_mm": 46.0,
+     "motor_watts": 0.48,
+     "body_on_beam_n": 1.6,
+     "joint_speed": 7.1,
+     "torque_share": 0.45,
      "done": false
     },
     {
@@ -1778,6 +2296,9 @@
      "distance": 0.017,
      "off_middle_mm": 59.5,
      "motor_watts": 0.3,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.6,
+     "torque_share": 0.36,
      "done": false
     },
     {
@@ -1787,6 +2308,9 @@
      "distance": 0.032,
      "off_middle_mm": 85.8,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.8,
+     "torque_share": 0.36,
      "done": false
     },
     {
@@ -1796,6 +2320,9 @@
      "distance": 0.063,
      "off_middle_mm": 62.5,
      "motor_watts": 0.4,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.1,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1805,6 +2332,9 @@
      "distance": 0.038,
      "off_middle_mm": 70.9,
      "motor_watts": 0.46,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.34,
      "done": false
     },
     {
@@ -1814,6 +2344,9 @@
      "distance": 1.399,
      "off_middle_mm": 39.3,
      "motor_watts": 0.71,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.34,
      "speed": 0.136,
      "moved_after_stop_mm": 49.5,
      "done": false
@@ -1825,6 +2358,9 @@
      "distance": 0.019,
      "off_middle_mm": 61.1,
      "motor_watts": 0.28,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.33,
      "done": false
     },
     {
@@ -1834,6 +2370,9 @@
      "distance": 0.02,
      "off_middle_mm": 58.9,
      "motor_watts": 0.27,
+     "body_on_beam_n": 4.2,
+     "joint_speed": 7.6,
+     "torque_share": 0.33,
      "done": false
     },
     {
@@ -1843,6 +2382,9 @@
      "distance": 0.035,
      "off_middle_mm": 70.4,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.4,
      "done": false
     },
     {
@@ -1852,6 +2394,9 @@
      "distance": 0.086,
      "off_middle_mm": 78.4,
      "motor_watts": 0.58,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.6,
+     "torque_share": 0.42,
      "done": false
     },
     {
@@ -1861,6 +2406,9 @@
      "distance": 0.015,
      "off_middle_mm": 58.6,
      "motor_watts": 0.31,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.4,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -1870,6 +2418,9 @@
      "distance": 0.031,
      "off_middle_mm": 81.4,
      "motor_watts": 0.43,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.5,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -1879,6 +2430,9 @@
      "distance": 0.073,
      "off_middle_mm": 65.7,
      "motor_watts": 0.42,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.44,
      "done": false
     },
     {
@@ -1888,6 +2442,9 @@
      "distance": 0.064,
      "off_middle_mm": 65.3,
      "motor_watts": 0.41,
+     "body_on_beam_n": 0.5,
+     "joint_speed": 5.9,
+     "torque_share": 0.42,
      "done": false
     },
     {
@@ -1897,6 +2454,9 @@
      "distance": 0.022,
      "off_middle_mm": 73.3,
      "motor_watts": 0.42,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 10.0,
+     "torque_share": 0.41,
      "done": false
     },
     {
@@ -1906,6 +2466,9 @@
      "distance": 0.064,
      "off_middle_mm": 65.3,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1915,6 +2478,9 @@
      "distance": 0.019,
      "off_middle_mm": 64.7,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -1924,6 +2490,9 @@
      "distance": 0.015,
      "off_middle_mm": 73.2,
      "motor_watts": 0.34,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.3,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -1933,6 +2502,9 @@
      "distance": 0.017,
      "off_middle_mm": 65.8,
      "motor_watts": 0.36,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.1,
+     "torque_share": 0.36,
      "done": false
     },
     {
@@ -1942,6 +2514,9 @@
      "distance": 0.065,
      "off_middle_mm": 60.8,
      "motor_watts": 0.39,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.7,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -1951,6 +2526,9 @@
      "distance": 0.069,
      "off_middle_mm": 60.0,
      "motor_watts": 0.41,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.2,
+     "torque_share": 0.38,
      "done": false
     },
     {
@@ -1960,6 +2538,9 @@
      "distance": 0.051,
      "off_middle_mm": 65.6,
      "motor_watts": 0.41,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1969,6 +2550,9 @@
      "distance": 0.071,
      "off_middle_mm": 60.6,
      "motor_watts": 0.38,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.6,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1978,6 +2562,9 @@
      "distance": 0.054,
      "off_middle_mm": 60.7,
      "motor_watts": 0.45,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.46,
      "done": false
     },
     {
@@ -1987,6 +2574,9 @@
      "distance": 0.044,
      "off_middle_mm": 75.0,
      "motor_watts": 0.4,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.7,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -1996,15 +2586,21 @@
      "distance": 0.017,
      "off_middle_mm": 61.6,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.3,
      "done": false
     },
     {
      "seed": 960096,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.067,
-     "off_middle_mm": 67.0,
-     "motor_watts": 0.43,
+     "distance": 0.065,
+     "off_middle_mm": 45.8,
+     "motor_watts": 0.41,
+     "body_on_beam_n": 2.5,
+     "joint_speed": 6.5,
+     "torque_share": 0.41,
      "done": false
     },
     {
@@ -2014,6 +2610,9 @@
      "distance": 0.015,
      "off_middle_mm": 61.7,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2023,6 +2622,9 @@
      "distance": 0.065,
      "off_middle_mm": 61.8,
      "motor_watts": 0.43,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.37,
      "done": false
     },
     {
@@ -2032,6 +2634,9 @@
      "distance": 0.02,
      "off_middle_mm": 81.6,
      "motor_watts": 0.4,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.1,
+     "torque_share": 0.4,
      "done": false
     }
    ]
@@ -2043,8 +2648,10 @@
     "stayed_on": 0,
     "reflex_never_tripped": 100,
     "distance": 0.019,
-    "off_middle_mm": 54.3,
-    "motor_watts": 0.24
+    "off_middle_mm": 54.2,
+    "motor_watts": 0.24,
+    "joint_speed": 5.7,
+    "torque_share": 0.29
    },
    "trials": [
     {
@@ -2054,6 +2661,9 @@
      "distance": 0.016,
      "off_middle_mm": 57.2,
      "motor_watts": 0.28,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2063,6 +2673,9 @@
      "distance": 0.023,
      "off_middle_mm": 56.3,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2072,6 +2685,9 @@
      "distance": 0.028,
      "off_middle_mm": 68.3,
      "motor_watts": 0.56,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.2,
+     "torque_share": 0.41,
      "done": false
     },
     {
@@ -2081,6 +2697,9 @@
      "distance": 0.018,
      "off_middle_mm": 57.7,
      "motor_watts": 0.21,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.3,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2090,6 +2709,9 @@
      "distance": 0.019,
      "off_middle_mm": 55.6,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2099,6 +2721,9 @@
      "distance": 0.015,
      "off_middle_mm": 55.1,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2108,6 +2733,9 @@
      "distance": 0.022,
      "off_middle_mm": 54.2,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2117,6 +2745,9 @@
      "distance": 0.014,
      "off_middle_mm": 52.7,
      "motor_watts": 0.28,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 7.5,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2126,6 +2757,9 @@
      "distance": 0.02,
      "off_middle_mm": 53.8,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2135,6 +2769,9 @@
      "distance": 0.017,
      "off_middle_mm": 57.1,
      "motor_watts": 0.26,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -2144,6 +2781,9 @@
      "distance": 0.021,
      "off_middle_mm": 52.2,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2153,6 +2793,9 @@
      "distance": 0.015,
      "off_middle_mm": 53.3,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2162,6 +2805,9 @@
      "distance": 0.015,
      "off_middle_mm": 53.7,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2171,6 +2817,9 @@
      "distance": 0.021,
      "off_middle_mm": 56.5,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2180,6 +2829,9 @@
      "distance": 0.018,
      "off_middle_mm": 53.5,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2189,6 +2841,9 @@
      "distance": 0.021,
      "off_middle_mm": 54.0,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2198,6 +2853,9 @@
      "distance": 0.024,
      "off_middle_mm": 56.1,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.3,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2207,6 +2865,9 @@
      "distance": 0.016,
      "off_middle_mm": 53.4,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2216,15 +2877,21 @@
      "distance": 0.023,
      "off_middle_mm": 53.1,
      "motor_watts": 0.28,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.4,
+     "torque_share": 0.29,
      "done": false
     },
     {
      "seed": 960019,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.018,
-     "off_middle_mm": 53.4,
-     "motor_watts": 0.27,
+     "distance": 0.016,
+     "off_middle_mm": 44.3,
+     "motor_watts": 0.24,
+     "body_on_beam_n": 1.5,
+     "joint_speed": 6.1,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2234,6 +2901,9 @@
      "distance": 0.019,
      "off_middle_mm": 51.5,
      "motor_watts": 0.25,
+     "body_on_beam_n": 3.5,
+     "joint_speed": 7.0,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2243,6 +2913,9 @@
      "distance": 0.016,
      "off_middle_mm": 50.3,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2252,6 +2925,9 @@
      "distance": 0.017,
      "off_middle_mm": 56.4,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2261,6 +2937,9 @@
      "distance": 0.019,
      "off_middle_mm": 53.5,
      "motor_watts": 0.26,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2270,6 +2949,9 @@
      "distance": 0.017,
      "off_middle_mm": 51.5,
      "motor_watts": 0.21,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2279,6 +2961,9 @@
      "distance": 0.021,
      "off_middle_mm": 53.4,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2288,6 +2973,9 @@
      "distance": 0.024,
      "off_middle_mm": 52.1,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2297,6 +2985,9 @@
      "distance": 0.016,
      "off_middle_mm": 55.9,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2306,6 +2997,9 @@
      "distance": 0.028,
      "off_middle_mm": 55.6,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2315,6 +3009,9 @@
      "distance": 0.015,
      "off_middle_mm": 52.3,
      "motor_watts": 0.2,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.4,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2324,6 +3021,9 @@
      "distance": 0.018,
      "off_middle_mm": 50.1,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2333,6 +3033,9 @@
      "distance": 0.026,
      "off_middle_mm": 58.2,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -2342,6 +3045,9 @@
      "distance": 0.015,
      "off_middle_mm": 56.4,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2351,6 +3057,9 @@
      "distance": 0.027,
      "off_middle_mm": 56.8,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.4,
+     "torque_share": 0.34,
      "done": false
     },
     {
@@ -2360,6 +3069,9 @@
      "distance": 0.029,
      "off_middle_mm": 55.5,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.33,
      "done": false
     },
     {
@@ -2369,6 +3081,9 @@
      "distance": 0.014,
      "off_middle_mm": 54.2,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -2378,6 +3093,9 @@
      "distance": 0.017,
      "off_middle_mm": 54.5,
      "motor_watts": 0.28,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2387,6 +3105,9 @@
      "distance": 0.019,
      "off_middle_mm": 53.6,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2396,6 +3117,9 @@
      "distance": 0.017,
      "off_middle_mm": 54.1,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2405,6 +3129,9 @@
      "distance": 0.023,
      "off_middle_mm": 54.3,
      "motor_watts": 0.21,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.3,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2414,6 +3141,9 @@
      "distance": 0.017,
      "off_middle_mm": 54.6,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2423,6 +3153,9 @@
      "distance": 0.014,
      "off_middle_mm": 57.5,
      "motor_watts": 0.29,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -2432,6 +3165,9 @@
      "distance": 0.023,
      "off_middle_mm": 58.4,
      "motor_watts": 0.43,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 9.1,
+     "torque_share": 0.43,
      "done": false
     },
     {
@@ -2441,6 +3177,9 @@
      "distance": 0.024,
      "off_middle_mm": 51.0,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.8,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2450,6 +3189,9 @@
      "distance": 0.014,
      "off_middle_mm": 49.9,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2459,6 +3201,9 @@
      "distance": 0.018,
      "off_middle_mm": 54.0,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2468,6 +3213,9 @@
      "distance": 0.023,
      "off_middle_mm": 55.2,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.4,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2477,15 +3225,21 @@
      "distance": 0.025,
      "off_middle_mm": 53.3,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.3,
+     "torque_share": 0.28,
      "done": false
     },
     {
      "seed": 960048,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.015,
-     "off_middle_mm": 58.9,
-     "motor_watts": 0.22,
+     "distance": 0.012,
+     "off_middle_mm": 47.9,
+     "motor_watts": 0.2,
+     "body_on_beam_n": 5.7,
+     "joint_speed": 5.7,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2495,6 +3249,9 @@
      "distance": 0.02,
      "off_middle_mm": 52.7,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2504,6 +3261,9 @@
      "distance": 0.019,
      "off_middle_mm": 54.9,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2513,6 +3273,9 @@
      "distance": 0.019,
      "off_middle_mm": 58.1,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2522,6 +3285,9 @@
      "distance": 0.016,
      "off_middle_mm": 56.5,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.34,
      "done": false
     },
     {
@@ -2531,6 +3297,9 @@
      "distance": 0.014,
      "off_middle_mm": 52.7,
      "motor_watts": 0.26,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2540,6 +3309,9 @@
      "distance": 0.02,
      "off_middle_mm": 52.9,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2549,6 +3321,9 @@
      "distance": 0.016,
      "off_middle_mm": 53.0,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.33,
      "done": false
     },
     {
@@ -2558,6 +3333,9 @@
      "distance": 0.019,
      "off_middle_mm": 58.2,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -2567,6 +3345,9 @@
      "distance": 0.015,
      "off_middle_mm": 55.3,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2576,6 +3357,9 @@
      "distance": 0.021,
      "off_middle_mm": 53.3,
      "motor_watts": 0.26,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.27,
      "done": false
     },
     {
@@ -2585,6 +3369,9 @@
      "distance": 0.019,
      "off_middle_mm": 54.4,
      "motor_watts": 0.26,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -2594,6 +3381,9 @@
      "distance": 0.017,
      "off_middle_mm": 54.3,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2603,6 +3393,9 @@
      "distance": 0.02,
      "off_middle_mm": 55.8,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2612,6 +3405,9 @@
      "distance": 0.018,
      "off_middle_mm": 57.0,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.4,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2621,6 +3417,9 @@
      "distance": 0.015,
      "off_middle_mm": 52.7,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2630,6 +3429,9 @@
      "distance": 0.022,
      "off_middle_mm": 54.9,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -2639,15 +3441,21 @@
      "distance": 0.02,
      "off_middle_mm": 54.7,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.3,
+     "torque_share": 0.29,
      "done": false
     },
     {
      "seed": 960066,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.014,
-     "off_middle_mm": 51.8,
-     "motor_watts": 0.28,
+     "distance": 0.011,
+     "off_middle_mm": 41.0,
+     "motor_watts": 0.25,
+     "body_on_beam_n": 4.5,
+     "joint_speed": 6.3,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2657,6 +3465,9 @@
      "distance": 0.027,
      "off_middle_mm": 53.7,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.4,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2666,6 +3477,9 @@
      "distance": 0.018,
      "off_middle_mm": 57.4,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2675,6 +3489,9 @@
      "distance": 0.023,
      "off_middle_mm": 54.8,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2684,6 +3501,9 @@
      "distance": 0.028,
      "off_middle_mm": 53.2,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2693,6 +3513,9 @@
      "distance": 0.018,
      "off_middle_mm": 54.0,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2702,6 +3525,9 @@
      "distance": 0.022,
      "off_middle_mm": 54.3,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.4,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2711,6 +3537,9 @@
      "distance": 0.025,
      "off_middle_mm": 56.4,
      "motor_watts": 0.27,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2720,6 +3549,9 @@
      "distance": 0.018,
      "off_middle_mm": 52.3,
      "motor_watts": 0.26,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2729,6 +3561,9 @@
      "distance": 0.018,
      "off_middle_mm": 61.7,
      "motor_watts": 0.45,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 8.9,
+     "torque_share": 0.42,
      "done": false
     },
     {
@@ -2738,6 +3573,9 @@
      "distance": 0.02,
      "off_middle_mm": 58.1,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2747,6 +3585,9 @@
      "distance": 0.021,
      "off_middle_mm": 56.3,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.0,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2756,6 +3597,9 @@
      "distance": 0.015,
      "off_middle_mm": 51.9,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2765,6 +3609,9 @@
      "distance": 0.018,
      "off_middle_mm": 52.3,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.1,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2774,6 +3621,9 @@
      "distance": 0.016,
      "off_middle_mm": 55.1,
      "motor_watts": 0.28,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 6.2,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2783,6 +3633,9 @@
      "distance": 0.019,
      "off_middle_mm": 52.3,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2792,6 +3645,9 @@
      "distance": 0.022,
      "off_middle_mm": 52.1,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2801,6 +3657,9 @@
      "distance": 0.018,
      "off_middle_mm": 53.5,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.3,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2810,6 +3669,9 @@
      "distance": 0.022,
      "off_middle_mm": 57.3,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2819,6 +3681,9 @@
      "distance": 0.024,
      "off_middle_mm": 53.8,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2828,6 +3693,9 @@
      "distance": 0.019,
      "off_middle_mm": 57.5,
      "motor_watts": 0.19,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2837,6 +3705,9 @@
      "distance": 0.017,
      "off_middle_mm": 56.4,
      "motor_watts": 0.21,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.2,
+     "torque_share": 0.3,
      "done": false
     },
     {
@@ -2846,6 +3717,9 @@
      "distance": 0.018,
      "off_middle_mm": 55.0,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2855,6 +3729,9 @@
      "distance": 0.022,
      "off_middle_mm": 55.2,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.5,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2864,6 +3741,9 @@
      "distance": 0.024,
      "off_middle_mm": 54.9,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.3,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2873,6 +3753,9 @@
      "distance": 0.02,
      "off_middle_mm": 52.4,
      "motor_watts": 0.23,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.7,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2882,6 +3765,9 @@
      "distance": 0.026,
      "off_middle_mm": 53.6,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.32,
      "done": false
     },
     {
@@ -2891,6 +3777,9 @@
      "distance": 0.015,
      "off_middle_mm": 50.1,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2900,6 +3789,9 @@
      "distance": 0.021,
      "off_middle_mm": 57.5,
      "motor_watts": 0.26,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.4,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2909,6 +3801,9 @@
      "distance": 0.017,
      "off_middle_mm": 55.2,
      "motor_watts": 0.22,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.8,
+     "torque_share": 0.31,
      "done": false
     },
     {
@@ -2918,15 +3813,21 @@
      "distance": 0.019,
      "off_middle_mm": 52.9,
      "motor_watts": 0.25,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.6,
+     "torque_share": 0.28,
      "done": false
     },
     {
      "seed": 960097,
      "stayed_on": false,
      "limp_reflex_s": null,
-     "distance": 0.016,
-     "off_middle_mm": 60.5,
-     "motor_watts": 0.22,
+     "distance": 0.013,
+     "off_middle_mm": 49.0,
+     "motor_watts": 0.2,
+     "body_on_beam_n": 3.6,
+     "joint_speed": 5.6,
+     "torque_share": 0.29,
      "done": false
     },
     {
@@ -2936,6 +3837,9 @@
      "distance": 0.024,
      "off_middle_mm": 53.0,
      "motor_watts": 0.24,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.9,
+     "torque_share": 0.28,
      "done": false
     },
     {
@@ -2945,6 +3849,9 @@
      "distance": 0.015,
      "off_middle_mm": 52.4,
      "motor_watts": 0.2,
+     "body_on_beam_n": 0.0,
+     "joint_speed": 5.3,
+     "torque_share": 0.29,
      "done": false
     }
    ]

@@ -12,8 +12,8 @@ and stands still. Its normal walk needs a beam more than three times as wide.
 The beam is 1.6 m long and 40 mm high. One foot is 47 mm wide, and in a normal stand the
 feet take up 135 mm. Each trial goes from start to finish: the duck stands still for a
 second, walks 1.4 m, stops 12 cm before the end, and stands still for three seconds. It
-counts only if nothing ever touched the floor and the duck moved less than 2 cm in the
-last two seconds.
+counts only if nothing ever touched the floor, nothing but its feet touched the beam, and
+the duck moved less than 2 cm in the last two seconds.
 
 100 random robots per test, seeds 960000 to 960099:
 
@@ -26,6 +26,15 @@ last two seconds.
 | Beam position three times as far off | 94 | 72 | 40 |
 | Slippery beam, grip 0.4 | 79 | 37 | 7 |
 
+Starting and finishing, on the same robots:
+
+| Test | 60 mm beam | 50 mm beam | 45 mm beam |
+| --- | ---: | ---: | ---: |
+| Placed by hand: lowered onto the beam in its normal stance | 97 | 86 | 75 |
+| Sloppy start: up to 1 cm off the middle and turned up to 6° | 100 | 100 | 94 |
+| Stops for two seconds halfway, then goes on | 100 | 98 | 89 |
+| Stands for 15 seconds at the end | 100 | 95 | 85 |
+
 Hiwonder's walking policy, told the same things:
 
 | | 160 mm beam | 140 mm beam | 120 mm beam |
@@ -33,13 +42,48 @@ Hiwonder's walking policy, told the same things:
 | Stayed on | 93 | 7 | 0 |
 | Also stopped and stood still | 13 | 0 | 0 |
 
+The second row is low even on the widest beam because the walking policy keeps stepping
+to follow the steering when it is asked to stop.
+
 It walks at 0.16 m/s, sways up to about 1 cm to each side of the middle, and moves 3 to
-4 mm after it has stopped. The motors use about 2.7 W, against 0.7 W for the normal walk.
+4 mm after it has stopped. Asked for 0.1 m/s it does 0.13, and asked for 0.2 it does 0.19.
+
+### A repeat on other robots
+
+All of this was repeated on seeds 970000 to 970099, which were not used for training,
+for choosing the policy or for the tables above
+([`eval/repeat.json`](eval/repeat.json)):
+
+| Test | 60 mm beam | 50 mm beam |
+| --- | ---: | ---: |
+| Walk | 100 | 100 |
+| Shoved | 100 | 99 |
+| Weak battery | 100 | 99 |
+| Beam position late | 98 | 92 |
+| Beam position far off | 96 | 72 |
+| Slippery beam | 73 | 39 |
+| Placed by hand | 95 | 88 |
+| Sloppy start | 100 | 98 |
+| Stop halfway | 100 | 98 |
+| Stands for 15 seconds | 100 | 98 |
+| Walk, contacts twice as stiff | 99 | 97 |
+| Placed by hand, contacts twice as stiff | 98 | 91 |
+| Walk, asked for 0.1 m/s | 100 | 100 |
+| Walk, asked for 0.2 m/s | 100 | 95 |
+
+The simulator's contacts are a little springy. Twice as stiff is the stiffest it takes,
+and the walk does not depend on the springiness.
 
 What is not perfect yet:
 
 - **Slippery beams.** This is the weakest point. The duck has no joint that rolls its
   foot sideways, so on a narrow beam it stands on the edges of its feet and needs grip.
+- **Being put down.** Lowered onto the beam in its normal stance, it steps its feet
+  together by itself, but 3 to 5 in 100 fall off a 60 mm beam while doing that, and more
+  on narrower ones.
+- **The motors work about twice as hard as in a normal walk.** Joints peak at 14 rad/s
+  and 65% of the motors' strongest push, against 7 rad/s and 38% for Hiwonder's walk. They
+  use about 2.6 W, against 0.7 W. A real motor may not keep up as well as the simulated one.
 - **It leans its head forward** the whole way. Nothing asks for that.
 
 Each robot has its own battery voltage, motor delay, grip (0.6 to 1.3), weight and
@@ -65,10 +109,13 @@ Not tried.
 - **Something has to measure the beam**, such as the duck's camera or one above the beam.
   That program is not written yet. From the table: about 1 cm accurate and no more than
   0.1 s late is enough on 60 mm.
-- **A person puts the duck on the beam and lifts it off.** Its feet have to stand closer
-  together than usual. Start the policy with zero speed while you still hold the duck: it
-  then stands still until it is asked to walk. Hiwonder's standing policy keeps the feet
-  too far apart for this.
+- **A person puts the duck on the beam and lifts it off.** Start the policy with zero
+  speed while you still hold the duck just above the beam, then lower it. It brings its
+  feet together and stands still until it is asked to walk. Keep a hand close: this is
+  where it falls most often. Hiwonder's standing policy keeps the feet too far apart to
+  stand on a narrow beam, so lift the duck off before switching back to it.
+- **Motors.** See the motor load above. Start with short walks and feel whether the leg
+  motors get hot.
 - **Set-up.** [`policies/balance-beam/policy.onnx`](../../policies/balance-beam/README.md)
   has the same inputs and outputs as the walking policy, so it is made for the walking slot.
 - **Start wide and low.** Try a line on the floor first, then a 100 mm plank, then a
@@ -79,6 +126,7 @@ Not tried.
 ```bash
 uv run python -m mjlab_microduck.wonderduck.beam.evaluate --out result.json
 uv run python -m mjlab_microduck.wonderduck.beam.evaluate --walking --widths .16 .14 .12 --tests walk
+uv run python -m mjlab_microduck.wonderduck.beam.evaluate --seed 970000 --contact-time 0.01 --tests walk
 MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.beam.video balance-beam.mp4
 ```
 

@@ -86,3 +86,16 @@ def test_released_policy_walks_the_beam_and_stops():
         result = evaluate.run(evaluate.POLICY, "walk", .06, seed)
         assert result["done"], result
         assert result["distance"] < evaluate.LENGTH - evaluate.BEHIND
+
+
+@pytest.mark.skipif(not evaluate.POLICY.exists(), reason="no released policy")
+def test_released_policy_takes_over_from_a_hand_and_stands_for_long():
+    placed = evaluate.run(evaluate.POLICY, "placed by hand", .06, 4)
+    assert placed["done"] and placed["body_on_beam_n"] == 0, placed
+    stood = evaluate.run(evaluate.POLICY, "long stand", .06, 5)
+    assert stood["done"] and stood["moved_after_stop_mm"] < 10, stood
+
+
+def test_walking_policy_falls_off_a_narrow_beam():
+    result = evaluate.run(evaluate.WALKING, "walk", .08, 1)
+    assert not result["stayed_on"] and not result["done"]
