@@ -11,7 +11,8 @@ a second it takes 61 numbers (the motion sensor, the commands, the joints and
 its own last action) and returns 14 joint targets. These are the same inputs and
 outputs as Hiwonder's walking policy.
 The exceptions are on each policy's page: basketball also carries a memory from
-step to step, long jump uses four of the command inputs for the gap, and
+step to step, long jump uses four of the command inputs for the gap, jump rope
+uses five for the rope and its own place, and
 headstand uses three of them to follow how far it has got. The basketball's
 `down.onnx` uses the first one for the time since it took over.
 
@@ -33,6 +34,7 @@ current policy where there is one. All scores are measured in simulation.
 | [Pirouette](../experiments/pirouette/README.md) | [December 28, 2026](pirouette/README.md) | 100/100 standing and facing the start, 77/100 with 300° or more on one foot | The same; then 0/100 with 300° on a slippery floor | One pirouette from standing, on random robots |
 | [Pogo stick](../experiments/pogo-stick/README.md) | [December 28, 2026](pogo-stick/README.md) | 96/100 kept bouncing; 87/100 whole rides with a stop | The same; then 62/100 on a slippery floor, and stops that tip less than 8 in 100 | 20 s in place, on random robots; a ride is standing, 20 s of bouncing, stopping and standing |
 | [Long jump](../experiments/long-jump/README.md) | [December 30, 2026](long-jump/README.md) | 95/100 cleared a 14 cm gap | The same; then 85/100 on a slippery floor, where the first version cleared 60/100 | A running start and a leap over a trench, on random robots |
+| [Jump rope](../experiments/jump-rope/README.md) | [December 31, 2026](jump-rope/README.md) | 100/100 did ten skips without a touch and ended standing | The same; then 58/100 when shoved, and sixty skips in a row, 12/20 now | Ten skips over a solid rope from standing to standing, on random robots |
 | [Basketball](../experiments/basketball/README.md) | [December 29, 2026](basketball/README.md) | 95.9% still up after 60 s; 596/600 got off the ball and ended standing, with a knock of 44 N in the middle trial | The same; then getting on by itself and getting off feet first | 60 s on a free ball with pushes, 3,072 random robots |
 | [Basketball, steering](../experiments/basketball/README.md#steering) | [December 30, 2026](basketball-steer/README.md) | Follows 46 to 49% of the requested speed, 91.8% still up after 60 s | The same; then 94.3% up, as the balance policy does on the same test | 60 s on a free ball with pushes and random requests, 3,072 random robots |
 | [Stair climbing](../experiments/stairs/README.md) | [December 29, 2026](stairs/README.md) | 78/80 flights of 40 mm steps, 80/80 at 30 mm | The same; then 73/80 at 50 mm, and climbing down | Six steps, 120 and 90 mm deep, 40 trials each |
