@@ -45,6 +45,8 @@ class CartwheelTask(FlipTask):
     """``midair`` is the share of attempts that start part-way through the found motion."""
 
     skill = SKILL
+    grip, volts = (.5, 1.4), (6.8, 8.2)  # The floor grips and battery voltages to practise on.
+    timing = 0  # The robot may end the skill this many steps early or late.
 
     def load_example(self):
         """Also play the motion once, to have poses to start from."""
@@ -65,7 +67,7 @@ class CartwheelTask(FlipTask):
         """One row per robot, see PARAMETERS in fastsim.py."""
         rng, u = self.rng, self.rng.uniform
         return np.column_stack([
-            rng.integers(3, 7, n), u(6.8, 8.2, n), u(.9, 1.1, n), u(.5, 1.4, n), u(.95, 1.05, n),
+            rng.integers(3, 7, n), u(*self.volts, n), u(.9, 1.1, n), u(*self.grip, n), u(.95, 1.05, n),
             u(-.006, .006, (n, 3)), u(-.005, .005, (n, 3))])
 
     def restart(self, ids):
@@ -104,7 +106,7 @@ class CartwheelTask(FlipTask):
         self.gyro[ids], self.down[ids], self.tilt[ids] = qvel[:, 3:6], down, lean_of(down)
         # Those that start part-way are treated as having begun ``frame`` steps ago.
         self.begin[ids] = np.where(later, -frame, rng.integers(10, 50, n))
-        self.end[ids] = self.begin[ids] + self.skill
+        self.end[ids] = self.begin[ids] + self.skill + rng.integers(-self.timing, self.timing + 1, n)
 
     def example(self):
         since = self.age - self.begin

@@ -13,6 +13,7 @@ import numpy as np
 import torch
 
 from ..flip.train import export, fresh_actor, imitate
+from ..running.fastsim import CONTROL_DT
 from ..running.train import Critic, learn
 from .task import CartwheelTask
 
@@ -28,6 +29,11 @@ def main():
     parser.add_argument("--floor-cost", type=float, default=1., help="cost of knocks, and of touching after landing")
     parser.add_argument("--tidiness", type=float, default=.3, help="weight of the smooth-motion costs")
     parser.add_argument("--follow", type=float, default=3., help="pay for copying the motion of search.py")
+    parser.add_argument("--grip", type=float, nargs=2, default=CartwheelTask.grip, metavar=("LOW", "HIGH"),
+                        help="floor grips to practise on")
+    parser.add_argument("--volts", type=float, nargs=2, default=CartwheelTask.volts, metavar=("LOW", "HIGH"),
+                        help="battery voltages to practise on")
+    parser.add_argument("--timing", type=float, default=0., help="practise with the skill ended up to this many seconds early or late")
     parser.add_argument("--std", type=float, help="exploration noise at the start; default: 0.3, or as --start left it")
     parser.add_argument("--entropy", type=float, default=.002)
     parser.add_argument("--rate", type=float, default=3e-4)
@@ -35,6 +41,8 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
+    CartwheelTask.grip, CartwheelTask.volts = tuple(args.grip), tuple(args.volts)
+    CartwheelTask.timing = round(args.timing / CONTROL_DT)
     task = CartwheelTask(args.robots, seed=args.seed, midair=args.partway, airborne_bonus=0.,
                          tidiness=args.tidiness, floor_cost=args.floor_cost, follow=args.follow)
     actor, critic = fresh_actor(), Critic(task.observe()[1].shape[1])

@@ -27,7 +27,7 @@ current policy where there is one. All scores are measured in simulation.
 | --- | --- | --- | --- | --- |
 | [Running](../experiments/running/README.md) | [December 27, 2026](running/README.md) | 1.09 m/s, 499/500 upright | The same; the stock walk does 0.31 m/s | 10 s straight, shoved, halting and turning, and 12 s from standing to standing |
 | [Front flip](../experiments/front-flip/README.md) | [December 27, 2026](front-flip/README.md) | 100/100 landed | The same, with the limp reflex quiet after the flip (100/100 now); then a landing on the feet alone, 2/100 now | One flip from standing, on random robots |
-| [Cartwheel](../experiments/cartwheel/README.md) | [December 27, 2026](cartwheel/README.md) | 100/100 landed | The same; then 97/100 on a slippery floor | One cartwheel from standing, on random robots |
+| [Cartwheel](../experiments/cartwheel/README.md) | [December 31, 2026](cartwheel/README.md) | 100/100 landed, 98/100 on a slippery floor | The same | One cartwheel from standing, on random robots |
 | [Breakdance](../experiments/breakdance/README.md) | [December 31, 2026](breakdance/README.md) | 100/100 done, 3.9 windmills | The same; then 96/100 on a slippery floor | Windmills from standing and getting up, on random robots |
 | [Moonwalk](../experiments/moonwalk/README.md) | [December 31, 2026](moonwalk/README.md) | 73% of the way slid, 100/100 upright | The same; then 98/100 upright when shoved | 10 s backward on random robots |
 | [Pirouette](../experiments/pirouette/README.md) | [December 28, 2026](pirouette/README.md) | 100/100 standing and facing the start, 77/100 with 300° or more on one foot | The same; then 0/100 with 300° on a slippery floor | One pirouette from standing, on random robots |
@@ -67,3 +67,4 @@ them.
 - Breakdance, December 27, 2026: 100/100 done, 3.0 windmills, 94/100 on a slippery floor.
 - Moonwalk, December 27, 2026: 62% of the way slid, 100/100 upright, 90/100 when shoved.
 - Long jump, December 28, 2026: 95/100 cleared a 14 cm gap, 60/100 on a slippery floor.
+- Cartwheel, December 27, 2026: 100/100 landed, 97/100 on a slippery floor; 185/200 on a slippery floor on other robots, where the current one lands 200.
