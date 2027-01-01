@@ -39,10 +39,16 @@ jobs:
           free -h
 
       - name: Run CPU tests
-        # In two parts, because together they need more memory than the machine has.
+        # All at once need more memory than the machine has, so the three files that need
+        # the most run alone and the others ten at a time. A failed group doesn't stop the next.
         run: |
-          uv run --frozen --with pytest --with opencv-python-headless pytest -q --ignore tests/test_community.py
-          uv run --frozen --with pytest --with opencv-python-headless pytest -q tests/test_community.py
+          heavy='community|stairs'
+          failed=0
+          ls tests/test_*.py | grep -vE "$heavy" | xargs -t -n 10 \
+            uv run --frozen --with pytest --with opencv-python-headless pytest -q || failed=1
+          ls tests/test_*.py | grep -E "$heavy" | xargs -t -n 1 \
+            uv run --frozen --with pytest --with opencv-python-headless pytest -q || failed=1
+          exit $failed
 
       - name: Short WonderDuck training run on the CPU
         run: >

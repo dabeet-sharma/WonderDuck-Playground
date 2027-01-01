@@ -180,12 +180,12 @@ easy to compare with Hiwonder's version. See [experiments](experiments/README.md
 
 ## Tests
 
-The tests run on a CPU and take about ten minutes. Run them in two parts, as
-below: a single run can need more than 15 GB of memory.
+The tests run on a CPU and take about ten minutes. Run them in small
+groups, as below: a single run can need more than 15 GB of memory.
 
 ```bash
-uv run --with pytest --with opencv-python-headless pytest -q --ignore tests/test_community.py
-uv run --with pytest --with opencv-python-headless pytest -q tests/test_community.py
+ls tests/test_*.py | grep -vE 'community|stairs' | xargs -n 10 uv run --with pytest --with opencv-python-headless pytest -q
+ls tests/test_*.py | grep -E 'community|stairs' | xargs -n 1 uv run --with pytest --with opencv-python-headless pytest -q
 uv run python scripts/check_relative_links.py
 python3 scripts/check_blocked_words.py
 ```
