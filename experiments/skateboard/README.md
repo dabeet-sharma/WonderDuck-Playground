@@ -60,6 +60,9 @@ holds still again:
 | Shoves of 0.1 m/s | 77 | 11 | 58 | 2 |
 | Top speed (0.4 m/s) | 76 | 28 | 37 | 5 |
 
+A repeat of the ordinary rides on seeds 910000 to 910099 came out alike: 76 reached half the
+speed, 31 never fell and 4 were done well.
+
 "Done well" also means that it stopped and stood with both feet on the board before and
 after the ride.
 
