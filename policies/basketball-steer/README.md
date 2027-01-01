@@ -11,7 +11,8 @@
 | Trials | 1,024 for each of the seeds 707, 808 and 909, in simulation |
 | Real robot | Not tried yet |
 
-It steers the ball at about half the requested speed. Requests in training went
+It steers the ball at about half the requested speed. Work on that is set aside for now, with
+more training planned for later. Requests in training went
 up to 0.15 m/s forward, 0.10 m/s sideways and 0.5 rad/s of turning. On the same
 test the balance policy stays up more often (94.3%) but ignores requests.
 Someone has to place the robot on the ball and catch it.

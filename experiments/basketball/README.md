@@ -69,6 +69,9 @@ it has nearly stopped the constant turning. It pays for that with more falls:
 8.2% of tries ended within a minute, against 5.7%. Use the balance policy to
 stay up as long as possible, and the steering policy to move the ball around.
 
+Steering is set aside for now. More training is planned for later, to follow the requests
+more closely.
+
 The steering policy is round 2,500 of 4,000. It was chosen on seed 1000 as the
 best follower among the rounds that kept at least 93% up there; on the three new
 seeds it kept 91.8% up. The last round followed a little better (52% against 46%

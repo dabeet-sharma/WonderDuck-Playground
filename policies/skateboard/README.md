@@ -1,7 +1,8 @@
 # Skateboard policy
 
 **Unfinished:** it pushes off and rides, but when it brakes it usually drops onto a leg
-beside the board. It also doesn't follow the turn it is asked for.
+beside the board. It also doesn't follow the turn it is asked for. It is set aside for now, with
+more training planned for later.
 
 | | |
 | --- | --- |

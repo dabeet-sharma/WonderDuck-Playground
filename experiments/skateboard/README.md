@@ -8,7 +8,7 @@ steers once the board is rolling. A [trained policy](../../policies/skateboard/R
 also pushes itself off with its rear foot and gets close to the speed it is asked for. But
 when it brakes, it usually drops onto a leg beside the board instead of standing on it, so
 **it can't finish a ride safely yet**. It doesn't steer either. The
-training was ended early and is not being continued for now. The board has a
+training was ended early. It is set aside for now, with more training planned for later. The board has a
 [printable design](../../hardware/skateboard/README.md) but has not been built.
 
 - [The trained policy](media/push.mp4) pushing off and riding, until a leg hits the
