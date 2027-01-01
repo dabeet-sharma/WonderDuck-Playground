@@ -3,16 +3,19 @@
 The WonderDuck rides a small skateboard. It stands sideways with its left foot
 in front, balances, and steers by leaning, as a person does.
 
-**Status:** once the board is rolling, balancing and steering work in
-simulation. The duck cannot get itself going yet: pushing off the floor needs a
-trained policy, and the training task for that is ready but not trained. Nothing
-here has run on a real robot. The board has a
+**Status:** two ways to ride, both only in simulation. A written program balances and
+steers once the board is rolling. A [trained policy](../../policies/skateboard/README.md)
+also pushes itself off with its rear foot and rides at about the speed it is asked for,
+but it usually falls when it brakes, so **it can't finish a ride safely yet**. The
+training was ended early and is not being continued for now. The board has a
 [printable design](../../hardware/skateboard/README.md) but has not been built.
 
-[Video of a simulated ride](media/ride.mp4), carving down a 1 degree slope (seed
-500000). The slope is simulated by tilting gravity, so the floor looks level.
+- [The trained policy](media/push.mp4) pushing off and riding, until it falls while
+  braking, as it does on about half of its rides (seed 620002).
+- [The written program](media/ride.mp4) carving down a 1 degree slope (seed 500000). The
+  slope is simulated by tilting gravity, so the floor looks level.
 
-## Results so far
+## The written program
 
 100 trials of 10 seconds for each row, seeds 500000 to 500099, all simulated:
 
@@ -42,6 +45,36 @@ wheel's 24 mm outside its axle.
   because it reacts late and drifts to one side. It turns the way it is told but
   does not follow a line. The numbers are in [`eval/rider.json`](eval/rider.json).
 
+## The trained policy
+
+100 whole rides for each row, seeds 620000 to 620099, each with another random robot, in
+a simulator it was not trained in. The duck starts at rest on the board, holds still for a
+second, pushes off, rides for 6 to 9 s at 0.15 to 0.4 m/s to either side, brakes and
+holds still again:
+
+| Ride | Reached half the speed or more | Never fell | Fell while braking | Whole ride done well |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary | 80 | 24 | 47 | 3 |
+| Weak battery (6.6 V) | 73 | 22 | 47 | 5 |
+| Slippery floor | 23 | 3 | 12 | 1 |
+| Shoves of 0.1 m/s | 77 | 11 | 58 | 2 |
+| Top speed (0.4 m/s) | 76 | 28 | 37 | 5 |
+
+"Done well" also means that it stopped and stood with both feet on the board before and
+after the ride.
+
+- **Pushing works.** In the ordinary rides only the rear foot touched the floor, about 38%
+  of the time, and the duck covered 1.8 m in the middle ride. It averaged 77% of the
+  requested speed, rides with a fall included.
+- **Braking doesn't.** Nearly half of the ordinary rides end in a fall there. Another 10 in
+  100 fall before they push off.
+- **More training made it worse.** Seven checkpoints were compared on seeds 610000 to
+  610039. Round 2,500 was the best of them. By rounds 3,500 and 4,000 most ducks fell
+  during the ride, although the training's own numbers looked fine when last checked at
+  round 2,052. The run was stopped at round 4,152 of 5,000.
+
+All numbers, also of the other checkpoints, are in [`eval/trained.json`](eval/trained.json).
+
 ## The board
 
 [`board.py`](../../src/mjlab_microduck/wonderduck/skateboard/board.py) describes
@@ -64,7 +97,7 @@ Guesses to replace with measurements: rolling resistance (1% of the weight,
 varied from 0.4% to 2%) and truck stiffness (0.3 Nm/rad, varied from 0.18 to
 0.48). The hardware page has a quick way to check the stiffness with a weight.
 
-## How the rider works
+## How the written program works
 
 [`rider.py`](../../src/mjlab_microduck/wonderduck/skateboard/rider.py) is plain
 feedback, not a neural network. It uses the gyroscope and the direction of
@@ -77,11 +110,17 @@ asks for a small lean of up to 4 degrees: backward for left, forward for right.
 uv run python -m mjlab_microduck.wonderduck.skateboard.evaluate \
   --out experiments/skateboard/eval/rider.json
 MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.skateboard.video ride.mp4
+
+# The trained policy
+uv run python -m mjlab_microduck.wonderduck.skateboard.sessions \
+  policies/skateboard/policy.onnx --seed 620000 --out trained.json
+MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.skateboard.video push.mp4 \
+  --policy policies/skateboard/policy.onnx --seed 620002
 ```
 
-## Train a policy that can push off
+## Train the policy
 
-Not trained yet. The goal: a person puts the duck on the board. It holds still, pushes
+The goal: a person puts the duck on the board. It holds still, pushes
 off, rides at the speed and turn rate it is asked for (up to 0.4 m/s, to either side),
 brakes and holds still again. Then a person lifts it off.
 
@@ -121,5 +160,7 @@ reach. If it stays near 0, they only stand on the board, and the script ends ear
 ## Before trying it on the robot
 
 - Start with a person walking beside it, a soft floor and no slope.
-- The rider has not been connected to the robot's software yet.
-- It cannot get on or off, so a person has to do that. The feedback rider cannot brake.
+- Neither way of riding has been connected to the robot's software yet.
+- With the trained policy, catch the duck or lift it off while it still rides. Don't let
+  it brake on its own.
+- It cannot get on or off, so a person has to do that. The written program cannot brake.

@@ -1,6 +1,8 @@
 """Film one simulated ride with the robot's detailed appearance.
 
     MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.skateboard.video ride.mp4
+    MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.skateboard.video push.mp4 \
+      --policy policies/skateboard/policy.onnx --seed 620002
 
 Needs ffmpeg and about 5 GB of memory, because the display meshes are detailed.
 Use MUJOCO_GL=osmesa on a machine without a GPU, where it takes a few minutes.
@@ -14,9 +16,10 @@ import mujoco
 import numpy as np
 
 from ..robot.resources import ROBOT_DIRECTORY
+from . import sessions
 from .board import add_skateboard
 from .evaluate import CARVE, ride
-from .simulate import SkateSimulation
+from .simulate import CONTROL_DT, SkateSimulation
 
 FPS = 25  # Every second control step.
 
@@ -37,19 +40,26 @@ def main():
     parser.add_argument("--seconds", type=float, default=10.)
     parser.add_argument("--speed", type=float, default=.6)
     parser.add_argument("--slope", type=float, default=1., help="degrees")
+    parser.add_argument("--policy", type=Path, help="film an ordinary test ride of this trained policy instead")
     parser.add_argument("--size", type=int, nargs=2, default=(960, 540), metavar=("W", "H"))
     args = parser.parse_args()
     width, height = args.size
 
-    simulation, poses = SkateSimulation(), []
+    simulation, poses = sessions.simulation() if args.policy else SkateSimulation(), []
 
     def record(sim, step):
         if step % 2 == 0:
             poses.append(sim.data.qpos.copy())
 
-    held, distance, _ = ride(simulation, args.seed, args.speed, args.slope, CARVE,
-                             seconds=args.seconds, on_step=record)
-    print(f"seed {args.seed}: up for {held:.1f} s, rode {distance:.1f} m")
+    if args.policy:
+        result = sessions.run((args.policy, "ordinary", args.seed),
+                              lambda sim, clock, now: record(sim, round(clock / CONTROL_DT)))
+        print(f"seed {args.seed}: asked for {result['asked']:.2f} m/s, rode at {result['speed']:.2f} m/s, "
+              f"fell during: {result['fell_during'] or 'nothing'}")
+    else:
+        held, distance, _ = ride(simulation, args.seed, args.speed, args.slope, CARVE,
+                                 seconds=args.seconds, on_step=record)
+        print(f"seed {args.seed}: up for {held:.1f} s, rode {distance:.1f} m")
 
     model = visual_model(width, height)
     if model.nq != simulation.model.nq:

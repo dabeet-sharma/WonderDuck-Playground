@@ -1,0 +1,837 @@
+{
+ "screen": {
+  "best": "model_2500.onnx",
+  "seed": 610000,
+  "policies": {
+   "model_1000.onnx": {
+    "score": 0.005,
+    "tests": {
+     "ordinary": {
+      "safe": 0,
+      "rode": 1,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.029,
+      "turn_error": 0.117,
+      "fell_during": {
+       "before": 15,
+       "ride": 24,
+       "brake": 1
+      }
+     },
+     "weak battery": {
+      "safe": 1,
+      "rode": 0,
+      "stopped": 1,
+      "stood": 1,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.003,
+      "turn_error": 0.118,
+      "fell_during": {
+       "before": 13,
+       "ride": 26
+      }
+     },
+     "slippery floor": {
+      "safe": 2,
+      "rode": 3,
+      "stopped": 2,
+      "stood": 2,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.08,
+      "turn_error": 0.107,
+      "fell_during": {
+       "before": 18,
+       "ride": 17,
+       "brake": 3
+      }
+     },
+     "shoves": {
+      "safe": 0,
+      "rode": 1,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.024,
+      "turn_error": 0.117,
+      "fell_during": {
+       "before": 15,
+       "ride": 24,
+       "brake": 1
+      }
+     },
+     "top speed": {
+      "safe": 0,
+      "rode": 4,
+      "stopped": 1,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.092,
+      "turn_error": 0.191,
+      "fell_during": {
+       "before": 15,
+       "ride": 21,
+       "brake": 3,
+       "after": 1
+      }
+     }
+    }
+   },
+   "model_1500.onnx": {
+    "score": 0.0067,
+    "tests": {
+     "ordinary": {
+      "safe": 1,
+      "rode": 27,
+      "stopped": 1,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.595,
+      "turn_error": 0.165,
+      "fell_during": {
+       "before": 7,
+       "ride": 6,
+       "brake": 26
+      }
+     },
+     "weak battery": {
+      "safe": 0,
+      "rode": 27,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.579,
+      "turn_error": 0.144,
+      "fell_during": {
+       "before": 7,
+       "ride": 7,
+       "brake": 26
+      }
+     },
+     "slippery floor": {
+      "safe": 0,
+      "rode": 15,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.397,
+      "turn_error": 0.137,
+      "fell_during": {
+       "before": 12,
+       "ride": 14,
+       "brake": 14
+      }
+     },
+     "shoves": {
+      "safe": 0,
+      "rode": 22,
+      "stopped": 1,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.489,
+      "turn_error": 0.148,
+      "fell_during": {
+       "before": 7,
+       "ride": 13,
+       "brake": 19,
+       "after": 1
+      }
+     },
+     "top speed": {
+      "safe": 1,
+      "rode": 23,
+      "stopped": 1,
+      "stood": 1,
+      "good": 1,
+      "rides": 40,
+      "share_of_speed": 0.528,
+      "turn_error": 0.256,
+      "fell_during": {
+       "before": 6,
+       "ride": 12,
+       "brake": 21
+      }
+     }
+    }
+   },
+   "model_2000.onnx": {
+    "score": 0.0483,
+    "tests": {
+     "ordinary": {
+      "safe": 3,
+      "rode": 28,
+      "stopped": 4,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.627,
+      "turn_error": 0.137,
+      "fell_during": {
+       "before": 7,
+       "ride": 5,
+       "brake": 23,
+       "after": 2
+      }
+     },
+     "weak battery": {
+      "safe": 6,
+      "rode": 30,
+      "stopped": 6,
+      "stood": 3,
+      "good": 3,
+      "rides": 40,
+      "share_of_speed": 0.647,
+      "turn_error": 0.148,
+      "fell_during": {
+       "before": 5,
+       "ride": 5,
+       "brake": 24
+      }
+     },
+     "slippery floor": {
+      "safe": 0,
+      "rode": 12,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.314,
+      "turn_error": 0.146,
+      "fell_during": {
+       "before": 18,
+       "ride": 15,
+       "brake": 6,
+       "after": 1
+      }
+     },
+     "shoves": {
+      "safe": 4,
+      "rode": 29,
+      "stopped": 5,
+      "stood": 3,
+      "good": 3,
+      "rides": 40,
+      "share_of_speed": 0.651,
+      "turn_error": 0.149,
+      "fell_during": {
+       "before": 7,
+       "ride": 6,
+       "brake": 22,
+       "after": 1
+      }
+     },
+     "top speed": {
+      "safe": 4,
+      "rode": 29,
+      "stopped": 5,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.691,
+      "turn_error": 0.23,
+      "fell_during": {
+       "before": 6,
+       "ride": 5,
+       "brake": 24,
+       "after": 1
+      }
+     }
+    }
+   },
+   "model_2500.onnx": {
+    "score": 0.095,
+    "tests": {
+     "ordinary": {
+      "safe": 7,
+      "rode": 31,
+      "stopped": 7,
+      "stood": 4,
+      "good": 4,
+      "rides": 40,
+      "share_of_speed": 0.742,
+      "turn_error": 0.148,
+      "fell_during": {
+       "before": 5,
+       "ride": 4,
+       "brake": 24
+      }
+     },
+     "weak battery": {
+      "safe": 10,
+      "rode": 33,
+      "stopped": 11,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.739,
+      "turn_error": 0.167,
+      "fell_during": {
+       "before": 5,
+       "ride": 3,
+       "brake": 21,
+       "after": 1
+      }
+     },
+     "slippery floor": {
+      "safe": 3,
+      "rode": 15,
+      "stopped": 3,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.396,
+      "turn_error": 0.168,
+      "fell_during": {
+       "before": 15,
+       "ride": 14,
+       "brake": 8
+      }
+     },
+     "shoves": {
+      "safe": 6,
+      "rode": 32,
+      "stopped": 7,
+      "stood": 1,
+      "good": 1,
+      "rides": 40,
+      "share_of_speed": 0.764,
+      "turn_error": 0.171,
+      "fell_during": {
+       "before": 5,
+       "ride": 7,
+       "brake": 21,
+       "after": 1
+      }
+     },
+     "top speed": {
+      "safe": 15,
+      "rode": 28,
+      "stopped": 18,
+      "stood": 3,
+      "good": 3,
+      "rides": 40,
+      "share_of_speed": 0.67,
+      "turn_error": 0.199,
+      "fell_during": {
+       "before": 5,
+       "ride": 8,
+       "brake": 9,
+       "after": 3
+      }
+     }
+    }
+   },
+   "model_3000.onnx": {
+    "score": 0.045,
+    "tests": {
+     "ordinary": {
+      "safe": 6,
+      "rode": 32,
+      "stopped": 9,
+      "stood": 2,
+      "good": 2,
+      "rides": 40,
+      "share_of_speed": 0.846,
+      "turn_error": 0.172,
+      "fell_during": {
+       "before": 5,
+       "ride": 4,
+       "brake": 21,
+       "after": 4
+      }
+     },
+     "weak battery": {
+      "safe": 4,
+      "rode": 31,
+      "stopped": 7,
+      "stood": 1,
+      "good": 1,
+      "rides": 40,
+      "share_of_speed": 0.773,
+      "turn_error": 0.18,
+      "fell_during": {
+       "before": 4,
+       "ride": 6,
+       "brake": 23,
+       "after": 3
+      }
+     },
+     "slippery floor": {
+      "safe": 0,
+      "rode": 15,
+      "stopped": 1,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.346,
+      "turn_error": 0.152,
+      "fell_during": {
+       "before": 16,
+       "ride": 12,
+       "brake": 11,
+       "after": 1
+      }
+     },
+     "shoves": {
+      "safe": 4,
+      "rode": 31,
+      "stopped": 10,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.812,
+      "turn_error": 0.155,
+      "fell_during": {
+       "before": 5,
+       "ride": 6,
+       "brake": 19,
+       "after": 6
+      }
+     },
+     "top speed": {
+      "safe": 5,
+      "rode": 33,
+      "stopped": 11,
+      "stood": 1,
+      "good": 1,
+      "rides": 40,
+      "share_of_speed": 0.813,
+      "turn_error": 0.263,
+      "fell_during": {
+       "before": 6,
+       "ride": 1,
+       "brake": 22,
+       "after": 6
+      }
+     }
+    }
+   },
+   "model_3500.onnx": {
+    "score": 0.0267,
+    "tests": {
+     "ordinary": {
+      "safe": 1,
+      "rode": 10,
+      "stopped": 2,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.266,
+      "turn_error": 0.141,
+      "fell_during": {
+       "before": 4,
+       "ride": 33,
+       "brake": 1,
+       "after": 1
+      }
+     },
+     "weak battery": {
+      "safe": 8,
+      "rode": 21,
+      "stopped": 8,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.541,
+      "turn_error": 0.169,
+      "fell_during": {
+       "before": 4,
+       "ride": 22,
+       "brake": 6
+      }
+     },
+     "slippery floor": {
+      "safe": 0,
+      "rode": 5,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.126,
+      "turn_error": 0.142,
+      "fell_during": {
+       "before": 25,
+       "ride": 15
+      }
+     },
+     "shoves": {
+      "safe": 0,
+      "rode": 8,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.193,
+      "turn_error": 0.132,
+      "fell_during": {
+       "before": 4,
+       "ride": 34,
+       "brake": 2
+      }
+     },
+     "top speed": {
+      "safe": 5,
+      "rode": 18,
+      "stopped": 6,
+      "stood": 1,
+      "good": 1,
+      "rides": 40,
+      "share_of_speed": 0.45,
+      "turn_error": 0.266,
+      "fell_during": {
+       "before": 5,
+       "ride": 24,
+       "brake": 5,
+       "after": 1
+      }
+     }
+    }
+   },
+   "model_4000.onnx": {
+    "score": 0.01,
+    "tests": {
+     "ordinary": {
+      "safe": 0,
+      "rode": 8,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.194,
+      "turn_error": 0.131,
+      "fell_during": {
+       "before": 4,
+       "ride": 32,
+       "brake": 4
+      }
+     },
+     "weak battery": {
+      "safe": 1,
+      "rode": 9,
+      "stopped": 1,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.232,
+      "turn_error": 0.116,
+      "fell_during": {
+       "before": 4,
+       "ride": 33,
+       "brake": 2
+      }
+     },
+     "slippery floor": {
+      "safe": 0,
+      "rode": 4,
+      "stopped": 0,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.107,
+      "turn_error": 0.132,
+      "fell_during": {
+       "before": 14,
+       "ride": 24,
+       "brake": 2
+      }
+     },
+     "shoves": {
+      "safe": 2,
+      "rode": 9,
+      "stopped": 2,
+      "stood": 1,
+      "good": 1,
+      "rides": 40,
+      "share_of_speed": 0.215,
+      "turn_error": 0.137,
+      "fell_during": {
+       "before": 4,
+       "ride": 33,
+       "brake": 1
+      }
+     },
+     "top speed": {
+      "safe": 1,
+      "rode": 14,
+      "stopped": 1,
+      "stood": 0,
+      "good": 0,
+      "rides": 40,
+      "share_of_speed": 0.282,
+      "turn_error": 0.25,
+      "fell_during": {
+       "before": 3,
+       "ride": 27,
+       "brake": 9
+      }
+     }
+    }
+   }
+  }
+ },
+ "final": {
+  "best": "model_2500.onnx",
+  "seed": 620000,
+  "policies": {
+   "model_2500.onnx": {
+    "score": 0.08,
+    "tests": {
+     "ordinary": {
+      "safe": 24,
+      "rode": 80,
+      "stopped": 30,
+      "stood": 3,
+      "good": 3,
+      "rides": 100,
+      "share_of_speed": 0.77,
+      "turn_error": 0.194,
+      "fell_during": {
+       "before": 10,
+       "ride": 13,
+       "brake": 47,
+       "after": 6
+      }
+     },
+     "weak battery": {
+      "safe": 22,
+      "rode": 73,
+      "stopped": 25,
+      "stood": 5,
+      "good": 5,
+      "rides": 100,
+      "share_of_speed": 0.66,
+      "turn_error": 0.175,
+      "fell_during": {
+       "before": 10,
+       "ride": 18,
+       "brake": 47,
+       "after": 3
+      }
+     },
+     "slippery floor": {
+      "safe": 3,
+      "rode": 23,
+      "stopped": 3,
+      "stood": 1,
+      "good": 1,
+      "rides": 100,
+      "share_of_speed": 0.221,
+      "turn_error": 0.215,
+      "fell_during": {
+       "before": 42,
+       "ride": 43,
+       "brake": 12
+      }
+     },
+     "shoves": {
+      "safe": 11,
+      "rode": 77,
+      "stopped": 15,
+      "stood": 2,
+      "good": 2,
+      "rides": 100,
+      "share_of_speed": 0.746,
+      "turn_error": 0.183,
+      "fell_during": {
+       "before": 10,
+       "ride": 17,
+       "brake": 58,
+       "after": 4
+      }
+     },
+     "top speed": {
+      "safe": 28,
+      "rode": 76,
+      "stopped": 34,
+      "stood": 5,
+      "good": 5,
+      "rides": 100,
+      "share_of_speed": 0.712,
+      "turn_error": 0.267,
+      "fell_during": {
+       "before": 11,
+       "ride": 17,
+       "brake": 37,
+       "after": 7
+      }
+     }
+    }
+   },
+   "model_3000.onnx": {
+    "score": 0.0547,
+    "tests": {
+     "ordinary": {
+      "safe": 14,
+      "rode": 83,
+      "stopped": 25,
+      "stood": 5,
+      "good": 5,
+      "rides": 100,
+      "share_of_speed": 0.844,
+      "turn_error": 0.203,
+      "fell_during": {
+       "before": 10,
+       "ride": 13,
+       "brake": 52,
+       "after": 11
+      }
+     },
+     "weak battery": {
+      "safe": 13,
+      "rode": 80,
+      "stopped": 18,
+      "stood": 1,
+      "good": 1,
+      "rides": 100,
+      "share_of_speed": 0.776,
+      "turn_error": 0.19,
+      "fell_during": {
+       "before": 8,
+       "ride": 13,
+       "brake": 61,
+       "after": 5
+      }
+     },
+     "slippery floor": {
+      "safe": 0,
+      "rode": 35,
+      "stopped": 3,
+      "stood": 0,
+      "good": 0,
+      "rides": 100,
+      "share_of_speed": 0.34,
+      "turn_error": 0.204,
+      "fell_during": {
+       "before": 42,
+       "ride": 30,
+       "brake": 23,
+       "after": 5
+      }
+     },
+     "shoves": {
+      "safe": 14,
+      "rode": 80,
+      "stopped": 24,
+      "stood": 1,
+      "good": 1,
+      "rides": 100,
+      "share_of_speed": 0.804,
+      "turn_error": 0.189,
+      "fell_during": {
+       "before": 10,
+       "ride": 18,
+       "brake": 47,
+       "after": 11
+      }
+     },
+     "top speed": {
+      "safe": 21,
+      "rode": 76,
+      "stopped": 29,
+      "stood": 3,
+      "good": 3,
+      "rides": 100,
+      "share_of_speed": 0.729,
+      "turn_error": 0.29,
+      "fell_during": {
+       "before": 11,
+       "ride": 14,
+       "brake": 46,
+       "after": 8
+      }
+     }
+    }
+   },
+   "start": {
+    "score": 0.0567,
+    "tests": {
+     "ordinary": {
+      "safe": 27,
+      "rode": 62,
+      "stopped": 26,
+      "stood": 0,
+      "good": 0,
+      "rides": 100,
+      "share_of_speed": 0.698,
+      "turn_error": 0.16,
+      "fell_during": {
+       "before": 10,
+       "ride": 28,
+       "brake": 35
+      }
+     },
+     "weak battery": {
+      "safe": 14,
+      "rode": 54,
+      "stopped": 13,
+      "stood": 0,
+      "good": 0,
+      "rides": 100,
+      "share_of_speed": 0.546,
+      "turn_error": 0.144,
+      "fell_during": {
+       "before": 13,
+       "ride": 33,
+       "brake": 40
+      }
+     },
+     "slippery floor": {
+      "safe": 4,
+      "rode": 49,
+      "stopped": 4,
+      "stood": 0,
+      "good": 0,
+      "rides": 100,
+      "share_of_speed": 0.516,
+      "turn_error": 0.182,
+      "fell_during": {
+       "before": 18,
+       "ride": 61,
+       "brake": 17
+      }
+     },
+     "shoves": {
+      "safe": 20,
+      "rode": 59,
+      "stopped": 20,
+      "stood": 0,
+      "good": 0,
+      "rides": 100,
+      "share_of_speed": 0.658,
+      "turn_error": 0.158,
+      "fell_during": {
+       "before": 10,
+       "ride": 31,
+       "brake": 39
+      }
+     },
+     "top speed": {
+      "safe": 20,
+      "rode": 57,
+      "stopped": 19,
+      "stood": 0,
+      "good": 0,
+      "rides": 100,
+      "share_of_speed": 0.529,
+      "turn_error": 0.222,
+      "fell_during": {
+       "before": 9,
+       "ride": 39,
+       "brake": 32
+      }
+     }
+    }
+   }
+  }
+ }
+}
