@@ -48,6 +48,7 @@ current policy where there is one. All scores are measured in simulation.
 | [Roller skating](../experiments/skating/README.md) | [December 30, 2026](skating/README.md) | 160/160 ducks finish a two-lap race of four, 0.97 m/s alone | The same; then fewer than 2.1 bumps per race | `evaluate race --policy` on seeds 5000–5039, four random ducks per race |
 
 The [dock](../hardware/wonderdock/README.md),
+the [flight jacket](../hardware/flight-jacket/README.md),
 [riding a bicycle](../experiments/bicycle/README.md),
 [racing a go-kart](../experiments/kart-racing/README.md) and
 [getting mad when picked up](../experiments/picked-up/README.md) run on written

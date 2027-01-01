@@ -11,6 +11,7 @@ has been printed or tried on a real robot yet.
 | <img src="swing/renders/views.png" width="200" alt="The swing from four sides"> | [Swing](swing/README.md) | A tabletop swing that the duck pumps by itself |
 | <img src="pogo-stick/renders/views.png" width="200" alt="The pogo stick from four sides"> | [Pogo stick](pogo-stick/README.md) | A small stick with a steel spring that the duck bounces on |
 | <img src="wonderdock/renders/docked.jpg" width="200" alt="WonderDuck sitting in its charging dock"> | [WonderDock](wonderdock/README.md) | A dock that charges the duck when it sits down |
+| <img src="flight-jacket/renders/flying.jpg" width="200" alt="WonderDuck flying in a winged rig with three fans"> | [Flight jacket](flight-jacket/README.md) | A winged rig with three fans that the duck walks into, flies in and walks out of. A concept, with no print files yet |
 
 ## What is in each folder
 
