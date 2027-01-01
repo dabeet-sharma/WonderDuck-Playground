@@ -600,6 +600,13 @@
        "ride": 13,
        "brake": 47,
        "after": 6
+      },
+      "why": {
+       "after: part on the floor": 6,
+       "before: part on the floor": 10,
+       "brake: left the board": 2,
+       "brake: part on the floor": 45,
+       "ride: part on the floor": 13
       }
      },
      "weak battery": {
@@ -616,6 +623,14 @@
        "ride": 18,
        "brake": 47,
        "after": 3
+      },
+      "why": {
+       "after: part on the floor": 3,
+       "before: both feet on the floor": 1,
+       "before: part on the floor": 9,
+       "brake: part on the floor": 47,
+       "ride: both feet on the floor": 1,
+       "ride: part on the floor": 17
       }
      },
      "slippery floor": {
@@ -631,6 +646,17 @@
        "before": 42,
        "ride": 43,
        "brake": 12
+      },
+      "why": {
+       "before: both feet on the floor": 1,
+       "before: left the board": 4,
+       "before: part on the floor": 37,
+       "brake: both feet on the floor": 2,
+       "brake: left the board": 2,
+       "brake: part on the floor": 8,
+       "ride: both feet on the floor": 6,
+       "ride: left the board": 14,
+       "ride: part on the floor": 23
       }
      },
      "shoves": {
@@ -647,6 +673,13 @@
        "ride": 17,
        "brake": 58,
        "after": 4
+      },
+      "why": {
+       "after: part on the floor": 4,
+       "before: part on the floor": 10,
+       "brake: part on the floor": 57,
+       "brake: tipped over": 1,
+       "ride: part on the floor": 17
       }
      },
      "top speed": {
@@ -663,6 +696,14 @@
        "ride": 17,
        "brake": 37,
        "after": 7
+      },
+      "why": {
+       "after: part on the floor": 7,
+       "before: part on the floor": 11,
+       "brake: part on the floor": 37,
+       "ride: left the board": 2,
+       "ride: part on the floor": 14,
+       "ride: tipped over": 1
       }
      }
     }

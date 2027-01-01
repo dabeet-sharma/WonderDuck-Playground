@@ -208,9 +208,11 @@ def test_it_brakes_before_it_goes_the_other_way(practice):
 def test_standing_on_the_board_is_safe_but_not_good():
     from mjlab_microduck.wonderduck.skateboard import sessions
     row = dict(test="ordinary", safe=True, rode=False, stopped=True, stood=True, good=False, speed=0., asked=.3, turn=0.,
-               asked_turn=0., fell_during=None)
+               asked_turn=0., fell_during=None, why=None)
     lazy, good = sessions.summary([row]), sessions.summary([dict(row, rode=True, good=True, speed=.3)])
     assert sessions.score(lazy) == pytest.approx(1 / 3) and sessions.score(good) == 1.
+    fallen = sessions.summary([dict(row, safe=False, fell_during="brake", why="part on the floor")])
+    assert fallen["ordinary"]["why"] == {"brake: part on the floor": 1}
 
 
 def test_rider_steers_by_leaning_towards_the_turn(simulation):

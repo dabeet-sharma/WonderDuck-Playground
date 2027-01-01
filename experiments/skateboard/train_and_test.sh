@@ -11,16 +11,17 @@
 # START (a checkpoint to go on from) and TRAIN_ARGS, such as "--gpu-ids None".
 # If the ducks still reach less than MIN_SHARE of the speed asked for after CHECK_AT rounds,
 # they are not learning to push off, and the training ends early to free the GPU.
-# OUTPUT_FOLDER/TRAINED appears when the GPU is free again, and DONE_FILE after the tests.
+# OUTPUT_FOLDER/TRAINED appears when the GPU is free again, and DONE_FILE at the
+# end, also after a failure or a stop, so that the next job can start: it holds the exit code.
 set -u
 OUT="${1:?give an output folder}"; mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 RUNS="logs/rsl_rl/wonderduck_skateboard"
-left="${ROUNDS:-5000}"; envs="${NUM_ENVS:-4096}"; workers="${WORKERS:-8}"
+left="${ROUNDS:-5000}"; envs="${NUM_ENVS:-4096}"; workers="${WORKERS:-4}"
 rm -f "$OUT/TRAINED" "$OUT/run.exit" "$OUT/STOPPED_EARLY"
 finish() {
   code=$?
   echo $code >"$OUT/run.exit"
-  [ -n "${DONE_FILE:-}" ] && touch "$DONE_FILE"
+  [ -n "${DONE_FILE:-}" ] && echo "exit code $code" >"$DONE_FILE"
   echo "$(date) ended, code $code"
 }
 say() { echo "$(date) $*"; }

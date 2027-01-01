@@ -1,6 +1,7 @@
 # Skateboard policy
 
-**Unfinished:** it pushes off and rides, but usually falls when it brakes.
+**Unfinished:** it pushes off and rides, but when it brakes it usually drops onto a leg
+beside the board. It also doesn't follow the turn it is asked for.
 
 | | |
 | --- | --- |
@@ -19,8 +20,10 @@ board goes in the sideways command, positive to the duck's left, and the first t
 commands carry a beat for the pushes. `command()` in
 [`session.py`](../../src/mjlab_microduck/wonderduck/skateboard/session.py) fills in the
 commands. It rides up to 0.4 m/s to either side. With no speed asked for, it should brake
-and hold still, and that is where it falls in 47 of 100 rides. On a slippery floor it
-hardly gets going (23 of 100).
+and hold still, but 47 of 100 rides end there, nearly always because a leg touches the
+floor, which the test counts as a fall. On a slippery floor it hardly gets going (23 of
+100). Read the [safety notes](../../experiments/skateboard/README.md#before-trying-it-on-the-robot)
+first.
 
 Chosen from seven checkpoints on seeds 610000 to 610039, which are not part of the score.
 Later ones rode worse.

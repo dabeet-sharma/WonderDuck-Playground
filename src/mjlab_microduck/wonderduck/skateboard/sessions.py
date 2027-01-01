@@ -67,7 +67,7 @@ def run(job, on_step=None):
     next_shove = rng.uniform(1., 2.)
     end = STILL_S + ride_s
     total = end + BRAKE_S + AFTER_S
-    fell_during, before = None, sim.board_pose()[2]
+    fell_during, why, before = None, None, sim.board_pose()[2]
     for step in range(round(total / CONTROL_DT)):
         clock = step * CONTROL_DT
         now = "before" if clock < STILL_S else "ride" if clock < end else "brake" if clock < end + BRAKE_S else "after"
@@ -90,8 +90,11 @@ def run(job, on_step=None):
         away = np.abs((data.xpos[sim.trunk] - data.xpos[sim.board]) @ data.xmat[sim.board].reshape(3, 3))
         touching = sim.touching_floor()
         # One foot may push or brake, but both on the floor means it came off.
-        if (sim.gravity()[2] > -.6 or touching - set(FEET) or touching == set(FEET)
-                or away[0] > session.MAX_ALONG or away[1] > session.MAX_ACROSS):
+        why = ("tipped over" if sim.gravity()[2] > -.6 else
+               "part on the floor" if touching - set(FEET) else
+               "both feet on the floor" if touching == set(FEET) else
+               "left the board" if away[0] > session.MAX_ALONG or away[1] > session.MAX_ACROSS else None)
+        if why:
             fell_during = now
             break
         if now == "ride" and clock > STILL_S + 3.:
@@ -105,7 +108,7 @@ def run(job, on_step=None):
     got = dict(safe=fell_during is None, rode=reached / speed >= .5, stopped=bool(last) and np.mean(last) < .05)
     got["stood"] = got["safe"] and np.mean(feet_down) < .1
     got["good"] = all(got.values())
-    return dict(got, test=test, seed=seed, fell_during=fell_during, asked=speed, asked_turn=turn,
+    return dict(got, test=test, seed=seed, fell_during=fell_during, why=why, asked=speed, asked_turn=turn,
                 speed=reached, turn=float(np.mean(turns)) if turns else 0.)
 
 
@@ -119,6 +122,8 @@ def summary(results):
         row["turn_error"] = round(float(np.mean([abs(r["turn"] - r["asked_turn"]) for r in rows])), 3)
         falls = [r["fell_during"] for r in rows if r["fell_during"]]
         row["fell_during"] = {name: falls.count(name) for name in ("before", "ride", "brake", "after") if name in falls}
+        whys = [f"{r['fell_during']}: {r['why']}" for r in rows if r["why"]]
+        row["why"] = {why: whys.count(why) for why in sorted(set(whys))}
         report[test] = row
     return report
 
@@ -136,7 +141,7 @@ def main():
     parser.add_argument("--sessions", type=int, default=100, help="rides for each test")
     parser.add_argument("--seed", type=int, default=FIRST_SEED)
     parser.add_argument("--tests", nargs="+", choices=TESTS, default=TESTS)
-    parser.add_argument("--workers", type=int, default=min(os.cpu_count() or 1, 8))
+    parser.add_argument("--workers", type=int, default=min(os.cpu_count() or 1, 4))
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     everything = {}

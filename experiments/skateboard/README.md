@@ -5,13 +5,14 @@ in front, balances, and steers by leaning, as a person does.
 
 **Status:** two ways to ride, both only in simulation. A written program balances and
 steers once the board is rolling. A [trained policy](../../policies/skateboard/README.md)
-also pushes itself off with its rear foot and rides at about the speed it is asked for,
-but it usually falls when it brakes, so **it can't finish a ride safely yet**. The
+also pushes itself off with its rear foot and gets close to the speed it is asked for. But
+when it brakes, it usually drops onto a leg beside the board instead of standing on it, so
+**it can't finish a ride safely yet**. It doesn't steer either. The
 training was ended early and is not being continued for now. The board has a
 [printable design](../../hardware/skateboard/README.md) but has not been built.
 
-- [The trained policy](media/push.mp4) pushing off and riding, until it falls while
-  braking, as it does on about half of its rides (seed 620002).
+- [The trained policy](media/push.mp4) pushing off and riding, until a leg hits the
+  floor while it brakes, as on about half of its rides (seed 620002).
 - [The written program](media/ride.mp4) carving down a 1 degree slope (seed 500000). The
   slope is simulated by tilting gravity, so the floor looks level.
 
@@ -50,7 +51,8 @@ wheel's 24 mm outside its axle.
 100 whole rides for each row, seeds 620000 to 620099, each with another random robot, in
 a simulator it was not trained in. The duck starts at rest on the board, holds still for a
 second, pushes off, rides for 6 to 9 s at 0.15 to 0.4 m/s to either side, brakes and
-holds still again:
+holds still again. A ride counts as a fall, and ends, as soon as anything but one foot sole
+touches the floor:
 
 | Ride | Reached half the speed or more | Never fell | Fell while braking | Whole ride done well |
 | --- | ---: | ---: | ---: | ---: |
@@ -63,20 +65,38 @@ holds still again:
 A repeat of the ordinary rides on seeds 910000 to 910099 came out alike: 76 reached half the
 speed, 31 never fell and 4 were done well.
 
-"Done well" also means that it stopped and stood with both feet on the board before and
+The first column also counts rides that fell later on. "Done well" also means that it stopped and stood with both feet on the board before and
 after the ride.
 
 - **Pushing works.** In the ordinary rides only the rear foot touched the floor, about 38%
   of the time, and the duck covered 1.8 m in the middle ride. It averaged 77% of the
   requested speed, rides with a fall included.
-- **Braking doesn't.** Nearly half of the ordinary rides end in a fall there. Another 10 in
-  100 fall before they push off.
+- **Braking doesn't.** Nearly half of the ordinary rides end there. The duck hardly ever
+  tips over: in 48 of 50 such falls on seeds 700000 to 700099 a thigh or the top of a foot
+  touched the floor, with the body still upright. The training didn't forbid that, so the
+  duck learned to brake that way. With legs allowed on the floor, 71 of those 100 rides
+  would have counted as safe instead of 21.
+- **Other ways to give the stop command don't help.** Slowing down gradually, waiting for
+  the right moment of a push, and handing over to the written program or to the home pose
+  were tried. The best two did no better than the plain stop on 200 new rides beyond what
+  luck explains, and every ride that reached a hand-over fell. It takes more training.
+- **It doesn't steer.** How much it turns has little to do with the turn it is asked for
+  (correlation 0.15).
+- **The start is rough.** It drops into a crouch at once, and 10 to 15 of 100 rides end in the
+  first second, before any push. It rides crouched too, with its body at about two thirds
+  of its normal height.
+- **The push is real but flattering.** All of it comes from the sole on the floor. The
+  foot scuffs more than it plants, and it sinks up to 13 mm into the simulated floor, which
+  a real floor won't allow. This test adds no sensor noise; with it, 42 instead of 53 of
+  200 rides never fell.
 - **More training made it worse.** Seven checkpoints were compared on seeds 610000 to
   610039. Round 2,500 was the best of them. By rounds 3,500 and 4,000 most ducks fell
   during the ride, although the training's own numbers looked fine when last checked at
-  round 2,052. The run was stopped at round 4,152 of 5,000.
+  round 2,052. The GPU training taught it to get going more often than its first policy (80
+  instead of 62 of 100), but not to fall less (24 and 27 never fell). The run was stopped at round 4,152 of 5,000.
 
-All numbers, also of the other checkpoints, are in [`eval/trained.json`](eval/trained.json).
+All numbers, also of the other checkpoints, are in [`eval/trained.json`](eval/trained.json):
+the comparison under `screen`, this table under `final`.
 
 ## The board
 
@@ -99,6 +119,10 @@ simulated board braked hard and threw the duck off, so a real board needs it too
 Guesses to replace with measurements: rolling resistance (1% of the weight,
 varied from 0.4% to 2%) and truck stiffness (0.3 Nm/rad, varied from 0.18 to
 0.48). The hardware page has a quick way to check the stiffness with a weight.
+
+In the simulator only the straight middle of the deck, 108 mm, is solid. Its round ends
+carry weight but nothing can touch them. That hardly matters for these rides: 0.6% of the
+duck's floor contact went through them.
 
 ## How the written program works
 
@@ -164,6 +188,11 @@ reach. If it stays near 0, they only stand on the board, and the script ends ear
 
 - Start with a person walking beside it, a soft floor and no slope.
 - Neither way of riding has been connected to the robot's software yet.
-- With the trained policy, catch the duck or lift it off while it still rides. Don't let
-  it brake on its own.
+- With the trained policy, hold the duck when it starts, because it crouches at once and can
+  kick the board away.
+- It doesn't steer. Give it a clear, straight lane of a few metres with a floor that grips.
+- Its stop command is not a safe stop. Lift the duck off by its body, from above, while it
+  still rides.
+- Keep fingers away from the wheels and have a way to cut the power at hand. A leg can get
+  caught between the board and the floor, and the servos would keep pushing.
 - It cannot get on or off, so a person has to do that. The written program cannot brake.
