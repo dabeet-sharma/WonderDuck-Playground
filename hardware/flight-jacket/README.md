@@ -67,8 +67,8 @@ starts, before the duck aimed 8 mm deeper into the seat, gave 83 whole trips, so
 To repeat them, with [Hiwonder's sit policy](https://huggingface.co/vplanes/wonderduck-policies) as `sitstand.onnx`:
 
 ```
-python hardware/flight-jacket/sim/evaluate.py sitstand.onnx --trips 100
-python hardware/flight-jacket/sim/evaluate.py sitstand.onnx --trips 3 --fan-failure
+python hardware/flight-jacket/sim/evaluate.py sitstand.onnx --trips 100 --first-seed 4000
+python hardware/flight-jacket/sim/evaluate.py sitstand.onnx --trips 6 --first-seed 5000 --fan-failure
 pytest tests/test_flight_jacket.py
 ```
 
