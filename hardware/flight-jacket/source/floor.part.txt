@@ -1,0 +1,23 @@
+partdown 3
+part "Floor" {
+  material "Foam-core carbon plate" (density: 600 kg/m3)
+  color "#d9dde0"
+  made by saw then drill
+  or made by print(walls: 2, infill: 15), material "PETG"
+
+  // X points ahead, Y to the left, and Z = 0 is the ground. The duck backs in from the front.
+  param thick = 2.5 mm in 2..4 mm "Floor thickness"
+  // The duck stands and sits on this, so its weight is carried from below in flight.
+  sketch plan on xy {
+    pan = rect(280 mm, 170 mm, center: [10 mm, 0], corner: 14 mm)
+    front_strip = rect(24 mm, 410 mm, center: [0, 0], corner: 10 mm)
+    back_strip = rect(24 mm, 200 mm, center: [-160 mm, 0], corner: 10 mm)
+    holes = repeat(slot(from: [0, -8 mm], to: [0, 8 mm], width: 9 mm), at: grid(center: [30 mm, 0], count: [9, 5], step: [22 mm, 30 mm]))
+    outline = pan + front_strip + back_strip + rect(70 mm, 60 mm, center: [-150 mm, 0]) - holes
+  }
+  floor = extrude(plan, thick)
+  // The front edge slopes down to the ground, so the duck walks on without a step.
+  sketch ramp_plan on xz { ramp = polygon([[130 mm, thick], [150.5 mm, 0.4 mm], [150.5 mm, 4 mm], [130 mm, 4 mm]]) }
+  ramp = cut(ramp_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

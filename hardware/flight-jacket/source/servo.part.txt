@@ -1,0 +1,14 @@
+partdown 3
+part "Pin servo" {
+  material "PA12"
+  color "#33373c"
+  bought
+  designation "9 g metal gear servo"
+  mass 14 g
+  // rough: stands for the servo and the small gear that pushes the pin.
+  sketch plan on xy(62 mm) { box = rect(12 mm, 23 mm, center: [-105 mm, 50 mm], corner: 1 mm) }
+  box = extrude(plan, 24 mm)
+  sketch gear_plan on xy(86 mm) { gear = circle(d: 9 mm, center: [-105 mm, 50 mm]) }
+  gear = extrude(gear_plan, 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Locking pin" {
+  material "PA12"
+  color "#f28c28"
+  made by print(walls: 4, infill: 100)
+  or made by "turning", material "Aluminum 6061-T6"
+  // Its slim tip finds the loop on the tail, and the taper then pulls the duck into place. Its thick end is on the servo's side.
+  sketch tip on xz(24 mm) { c = circle(d: 3 mm) }
+  sketch neck on xz(16 mm) { c = circle(d: 6 mm) }
+  sketch thick on xz(-12 mm) { c = circle(d: 12.8 mm) }
+  sketch tail on xz(-40 mm) { c = circle(d: 12.8 mm) }
+  nose = loft([tip, neck])
+  taper = loft([neck, thick])
+  body = loft([thick, tail])
+  frame middle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

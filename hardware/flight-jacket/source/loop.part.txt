@@ -1,0 +1,10 @@
+partdown 3
+part "Tail loop" {
+  material "PETG"
+  color "#e07a1f"
+  made by print(walls: 4, infill: 100)
+  // This goes on top of the duck's own tail, the one it also charges with. It is drawn where it ends up when the duck sits.
+  sketch plan on xz { ring = circle(d: 19 mm, center: [-105 mm, 97.5 mm]) + rect(19 mm, 11 mm, center: [-105 mm, 92.5 mm]) - circle(d: 14 mm, center: [-105 mm, 97.5 mm]) }
+  ring = extrude(plan, 8 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

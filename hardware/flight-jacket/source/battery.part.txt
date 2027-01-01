@@ -1,0 +1,12 @@
+partdown 3
+part "Battery" {
+  material "LiPo" (density: 1900 kg/m3)
+  color "#2f3338"
+  bought
+  designation "4S 1500 mAh LiPo, XT60"
+  mass 174 g
+  sketch plan on xy(6 mm) { pack = rect(33 mm, 76 mm, center: [-165 mm, 0], corner: 3 mm) }
+  pack = extrude(plan, 36 mm)
+  soft = fillet(edges(pack.top, pack.sides), 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

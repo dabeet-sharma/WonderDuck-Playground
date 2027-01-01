@@ -1,0 +1,21 @@
+partdown 3
+part "Frame" {
+  material "Carbon fibre tube" (density: 700 kg/m3)
+  color "#e6e9eb"
+  made by saw then glue
+  or made by print(walls: 5, infill: 50), material "PA12"
+  // Tubes run round the back and sides only, so the front stays open for the duck.
+  param tube_d = 10 mm in 8..12 mm "Tube diameter"
+  let z = 55 mm
+  loop = tube(along: [[12 mm, 200 mm, z], [-153 mm, 200 mm, z], [-153 mm, -200 mm, z], [12 mm, -200 mm, z]], d: tube_d, bend: 40 mm)
+  // One tube reaches back to the tail fan.
+  spine = tube(along: [[-153 mm, 0, z], [-349 mm, 0, z]], d: tube_d)
+  sketch leg_plan on xy(2.5 mm) { legs = repeat(circle(d: 9 mm), at: [[0, 194 mm], [0, -194 mm], [-155 mm, 88 mm], [-155 mm, -88 mm]]) }
+  legs = extrude(leg_plan, 52.5 mm)
+  sketch tail_leg_plan on xy(0) { leg = circle(d: 9 mm, center: [-293 mm, 0]) + circle(d: 9 mm, center: [-293 mm, 0]) }
+  tail_leg = extrude(tail_leg_plan, 55 mm)
+  // The big fans stand on short posts, right under their motors.
+  sketch post_plan on xy(55 mm) { posts = repeat(circle(d: 16 mm), at: [[0, 200 mm], [0, -200 mm]]) }
+  posts = extrude(post_plan, 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

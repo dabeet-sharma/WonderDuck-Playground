@@ -1,0 +1,22 @@
+partdown 3
+part "Controller pod" {
+  material "PETG"
+  color "#e6e9eb"
+  made by print(walls: 2, infill: 15)
+  // Covers the battery and holds the flight controller, motor drivers, radio receiver and cut-off.
+  sketch plan on xy(2.5 mm) { outline = rect(45 mm, 86 mm, center: [-167 mm, 0], corner: 10 mm) }
+  shell_block = extrude(plan, 68 mm)
+  soft = fillet(edges(shell_block.top, shell_block.sides), 6 mm)
+  hollow = shell(open: shell_block.bottom, wall: 1.2 mm)
+  // The rear tube passes through here.
+  sketch channel_plan on xz { channel = circle(d: 11.5 mm, center: [-153 mm, 55 mm]) + rect(16 mm, 11.5 mm, center: [-145 mm, 55 mm]) }
+  channel = cut(channel_plan)
+  sketch spine_plan on yz { opening = circle(d: 11.5 mm, center: [0, 55 mm]) }
+  spine_opening = cut(spine_plan)
+  sketch vent_plan on yz { vents = repeat(slot(from: [0, 40 mm], to: [0, 58 mm], width: 4 mm), at: [[-24 mm, 0], [-12 mm, 0], [0, 0], [12 mm, 0], [24 mm, 0]]) }
+  vents = cut(vent_plan)
+  // The sign stands where the charging dock has its own, so the duck finds the seat the same way.
+  sketch mast_plan on yz(-194.5 mm) { mast = rect(24 mm, 82 mm, center: [0, 101 mm]) + rect(112 mm, 112 mm, center: [0, 179 mm], corner: 6 mm) }
+  mast = extrude(mast_plan, 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

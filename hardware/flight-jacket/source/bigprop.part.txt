@@ -1,0 +1,18 @@
+partdown 3
+part "Wing propeller" {
+  material "PC" (density: 1200 kg/m3)
+  color "#f2a33a"
+  bought
+  designation "7 x 4 inch, three blades"
+  mass 9 g
+  // rough: drawn flat. Use a bought, balanced propeller and never print one.
+  sketch hub_plan on xy(-2.9 mm) { hub = circle(d: 13 mm) }
+  hub = extrude(hub_plan, 6 mm)
+  sketch blade_plan on xy(-1 mm) {
+    blade = path([2 mm, -4 mm], spline([[25 mm, -10 mm], [56 mm, -8 mm], [87 mm, -2 mm]]), line([89 mm, 2 mm]), spline([[56 mm, 6 mm], [25 mm, 6 mm], [2 mm, 4 mm]]))
+    blades = spin(blade, count: 3) - circle(d: 7 mm)
+  }
+  blades = extrude(blade_plan, 2 mm)
+  bore = hole(hub.top, at: [0, 0], d: 5.2 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

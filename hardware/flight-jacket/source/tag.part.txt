@@ -1,0 +1,12 @@
+partdown 3
+part "Tag" {
+  material "PLA"
+  color "#26282d"
+  made by print(walls: 2, infill: 100)
+  // rough: stands for the printed 80 mm AprilTag that the duck's camera looks for.
+  sketch plan on yz(-189.5 mm) {
+    tag = rect(80 mm, 80 mm, center: [0, 179 mm]) - repeat(rect(9.6 mm, 9.6 mm), at: [[-15 mm, 194 mm], [5 mm, 194 mm], [15 mm, 184 mm], [-5 mm, 184 mm], [-15 mm, 174 mm], [5 mm, 174 mm], [15 mm, 164 mm], [-5 mm, 164 mm]])
+  }
+  tag = extrude(plan, 0.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

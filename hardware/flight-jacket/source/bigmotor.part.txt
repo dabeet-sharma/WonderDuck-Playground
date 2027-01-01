@@ -1,0 +1,14 @@
+partdown 3
+part "Wing motor" {
+  material "7075-T6"
+  color "#3a3d42"
+  bought
+  designation "2807 brushless motor, 1700 KV"
+  mass 54 g
+  sketch can_plan on xy(-17 mm) { can = circle(d: 34 mm) }
+  can = extrude(can_plan, 14 mm)
+  soft = fillet(edges(can.top, can.sides), 2 mm)
+  sketch shaft_plan on xy(-4 mm) { shaft = circle(d: 5 mm) }
+  shaft = extrude(shaft_plan, 11 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

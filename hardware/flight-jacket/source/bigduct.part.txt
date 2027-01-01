@@ -1,0 +1,22 @@
+partdown 3
+part "Wing fan guard" {
+  material "PETG"
+  color "#2b5fc0"
+  made by print(walls: 2, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The origin is the middle of the propeller. It goes round the propeller, with a grille above and below.
+  param inside = 184 mm in 181..190 mm "Inside diameter"
+  let z0 = -20 mm
+  sketch ring_plan on xy(z0) { ring = circle(d: inside + 2.4 mm) - circle(d: inside) }
+  ring = extrude(ring_plan, 34 mm)
+  sketch lip_plan on xy(11 mm) { lip = circle(d: inside + 7 mm) - circle(d: inside) }
+  lip = extrude(lip_plan, 3 mm)
+  // Gaps are 8 mm, meant to keep fingers out. The grille costs some lift, which is not measured yet.
+  let bars = formula(is: circle(r: 85.4 mm) - circle(r: 84.2 mm) + circle(r: 76.6 mm) - circle(r: 75.4 mm) + circle(r: 67.8 mm) - circle(r: 66.6 mm) + circle(r: 58.6 mm) - circle(r: 57.4 mm) + circle(r: 49.4 mm) - circle(r: 48.2 mm) + circle(r: 40.2 mm) - circle(r: 39.0 mm) + circle(r: 31.0 mm) - circle(r: 29.8 mm) + circle(r: 21.8 mm) - circle(r: 20.6 mm) + spin(rect(93 mm, 1.8 mm, center: [46.5 mm, 0]), count: 12))
+  sketch top_plan on xy(11 mm) { grille = bars() + circle(d: 18 mm) }
+  top_grille = extrude(top_plan, 2 mm)
+  sketch bottom_plan on xy(z0) { grille = bars() + spin(rect(93 mm, 6 mm, center: [46.5 mm, 0]), count: 3) + circle(d: 31 mm) }
+  bottom_grille = extrude(bottom_plan, 2.6 mm)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

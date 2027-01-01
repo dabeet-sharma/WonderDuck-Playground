@@ -1,0 +1,9 @@
+partdown 3
+part "Wing bracket" {
+  material "PETG"
+  color "#e6e9eb"
+  made by print(walls: 4, infill: 40)
+  // Reaches under the fan guard and up to the wing.
+  arm = tube(along: [[-22 mm, 205.2 mm, 55 mm], [-22 mm, 303 mm, 55 mm], [-22 mm, 303 mm, 115.2 mm]], d: 7 mm, bend: 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

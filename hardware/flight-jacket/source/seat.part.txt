@@ -1,0 +1,32 @@
+partdown 3
+part "Seat back" {
+  material "PETG"
+  color "#1e4fa8"
+  made by print(walls: 2, infill: 12)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Same mouth as the WonderDock, so one tail fits both.
+  param throat = 30 mm in 28..32 mm "Width of the throat"
+  let h = throat / 2
+  sketch plan on xy(2.5 mm) {
+    outside_line = polygon([[-67 mm, -40 mm], [-85 mm, -25 mm], [-144 mm, -25 mm], [-144 mm, 25 mm], [-85 mm, 25 mm], [-67 mm, 40 mm]], corner: [2 mm, 8 mm, 6 mm, 6 mm, 8 mm, 2 mm])
+    mouth = polygon([[-60 mm, -h - 18 mm], [-84 mm, -h], [-139 mm, -h], [-139 mm, h], [-84 mm, h], [-60 mm, h + 18 mm]])
+    walls = outside_line - mouth
+  }
+  walls = extrude(plan, 88 mm)
+  // The top opens wider, so the tail finds its way down.
+  sketch low on xy(66 mm) { outline = rect(88 mm, throat, center: [-95 mm, 0]) }
+  sketch high on xy(91 mm) { outline = rect(88 mm, throat + 16 mm, center: [-95 mm, 0]) }
+  lead_in = cut(loft: [low, high])
+  sketch back_plan on xy(2.5 mm) { back = rect(5 mm, 50 mm, center: [-141.5 mm, 0]) }
+  back = extrude(back_plan, 88 mm)
+  // Two lightening windows on each side.
+  sketch window_plan on xz { windows = repeat(rect(16 mm, 34 mm, corner: 5 mm), at: [[-98 mm, 34 mm], [-123 mm, 34 mm]]) }
+  windows = cut(window_plan)
+  // Two posts guide the locking pin across the throat.
+  sketch boss_plan on xy(50 mm) { bosses = repeat(rect(20 mm, 14 mm, corner: 3 mm), at: [[-105 mm, 31 mm], [-105 mm, -31 mm]]) }
+  bosses = extrude(boss_plan, 58 mm)
+  sketch pin_plan on xz { pin = circle(d: 13.6 mm, center: [-105 mm, 97.5 mm]) }
+  pin_hole = cut(pin_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
