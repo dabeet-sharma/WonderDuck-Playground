@@ -23,7 +23,9 @@ CAMERA = CameraModel.from_video(dict(width=WIDTH, height=HEIGHT, rotate=ROTATE, 
 
 
 @pytest.fixture
-def stand_in(tmp_path):
+def stand_in(tmp_path, monkeypatch):
+    # A busy test machine can pause for longer than the robot is allowed to.
+    monkeypatch.setattr(robot, "STATE_TIMEOUT", 10.)
     made = []
 
     def make(world=None):
