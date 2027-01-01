@@ -1,0 +1,802 @@
+{
+ "summary": {
+  "left wing fan, no safety line": {
+   "flights": 6,
+   "rig_ended_upright": 0,
+   "lowest_point_m": [
+    0.21,
+    0.14,
+    0.13,
+    0.21,
+    0.21,
+    0.21
+   ],
+   "still_locked": 4
+  },
+  "left wing fan, with safety line": {
+   "flights": 6,
+   "rig_ended_upright": 0,
+   "lowest_point_m": [
+    0.57,
+    0.56,
+    0.56,
+    0.56,
+    0.56,
+    0.56
+   ],
+   "still_locked": 0
+  },
+  "tail fan, no safety line": {
+   "flights": 6,
+   "rig_ended_upright": 0,
+   "lowest_point_m": [
+    0.14,
+    0.17,
+    0.11,
+    0.17,
+    0.17,
+    0.16
+   ],
+   "still_locked": 0
+  },
+  "tail fan, with safety line": {
+   "flights": 6,
+   "rig_ended_upright": 2,
+   "lowest_point_m": [
+    0.57,
+    0.57,
+    0.57,
+    0.58,
+    0.57,
+    0.57
+   ],
+   "still_locked": 0
+  }
+ },
+ "trips": [
+  {
+   "seed": 5000,
+   "stage": "fly",
+   "attempts": 4,
+   "seated_after_s": 129.9,
+   "loop_off_mm": [
+    -0.9,
+    -0.8,
+    0.1
+   ],
+   "flight": {
+    "tilt_deg": 37.815,
+    "throttle": 0.592,
+    "height": 0.792,
+    "travelled": 0.105,
+    "tail_lean_deg": 11.067,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.21,
+    "tipped_at": 8.24,
+    "hover_watts": 661,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 5.3,
+   "locked_after_flight": true,
+   "outcome": "the flight went wrong",
+   "seconds": 142.7,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "left wing fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5000,
+   "stage": "fly",
+   "attempts": 4,
+   "seated_after_s": 129.9,
+   "loop_off_mm": [
+    -0.9,
+    -0.8,
+    0.1
+   ],
+   "flight": {
+    "tilt_deg": 37.815,
+    "throttle": 0.592,
+    "height": 0.792,
+    "travelled": 0.105,
+    "tail_lean_deg": 11.067,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.567,
+    "tipped_at": 8.24,
+    "hover_watts": 661,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 885.8,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 142.7,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "left wing fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5000,
+   "stage": "fly",
+   "attempts": 4,
+   "seated_after_s": 129.9,
+   "loop_off_mm": [
+    -0.9,
+    -0.8,
+    0.1
+   ],
+   "flight": {
+    "tilt_deg": 38.22,
+    "throttle": 0.592,
+    "height": 0.806,
+    "travelled": 0.105,
+    "tail_lean_deg": 4.092,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.136,
+    "tipped_at": 8.23,
+    "hover_watts": 661,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 276.5,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 142.7,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "tail fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5000,
+   "stage": "fly",
+   "attempts": 4,
+   "seated_after_s": 129.9,
+   "loop_off_mm": [
+    -0.9,
+    -0.8,
+    0.1
+   ],
+   "flight": {
+    "tilt_deg": 38.22,
+    "throttle": 0.592,
+    "height": 0.806,
+    "travelled": 0.105,
+    "tail_lean_deg": 4.092,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.571,
+    "tipped_at": 8.23,
+    "hover_watts": 661,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 815.6,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 142.7,
+   "rig_upright": true,
+   "duck_upright": true,
+   "failed_fan": "tail fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5001,
+   "stage": "fly",
+   "attempts": 1,
+   "seated_after_s": 28.7,
+   "loop_off_mm": [
+    1.6,
+    -1.0,
+    5.1
+   ],
+   "flight": {
+    "tilt_deg": 38.275,
+    "throttle": 0.616,
+    "height": 0.794,
+    "travelled": 0.289,
+    "tail_lean_deg": 12.285,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.137,
+    "tipped_at": 8.24,
+    "hover_watts": 663,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 8.3,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 41.4,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "left wing fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5001,
+   "stage": "fly",
+   "attempts": 1,
+   "seated_after_s": 28.7,
+   "loop_off_mm": [
+    1.6,
+    -1.0,
+    5.1
+   ],
+   "flight": {
+    "tilt_deg": 38.275,
+    "throttle": 0.616,
+    "height": 0.794,
+    "travelled": 0.289,
+    "tail_lean_deg": 12.285,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.56,
+    "tipped_at": 8.24,
+    "hover_watts": 663,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 576.1,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 41.4,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "left wing fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5001,
+   "stage": "fly",
+   "attempts": 1,
+   "seated_after_s": 28.7,
+   "loop_off_mm": [
+    1.6,
+    -1.0,
+    5.1
+   ],
+   "flight": {
+    "tilt_deg": 37.857,
+    "throttle": 0.616,
+    "height": 0.802,
+    "travelled": 0.289,
+    "tail_lean_deg": 4.906,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.175,
+    "tipped_at": 8.22,
+    "hover_watts": 663,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 179.2,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 41.4,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "tail fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5001,
+   "stage": "fly",
+   "attempts": 1,
+   "seated_after_s": 28.7,
+   "loop_off_mm": [
+    1.6,
+    -1.0,
+    5.1
+   ],
+   "flight": {
+    "tilt_deg": 37.857,
+    "throttle": 0.616,
+    "height": 0.802,
+    "travelled": 0.289,
+    "tail_lean_deg": 4.906,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.573,
+    "tipped_at": 8.22,
+    "hover_watts": 663,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 794.6,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 41.4,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "tail fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5002,
+   "stage": "fly",
+   "attempts": 2,
+   "seated_after_s": 94.0,
+   "loop_off_mm": [
+    1.2,
+    -0.9,
+    4.3
+   ],
+   "flight": {
+    "tilt_deg": 39.255,
+    "throttle": 0.627,
+    "height": 0.811,
+    "travelled": 0.088,
+    "tail_lean_deg": 11.76,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.129,
+    "tipped_at": 8.23,
+    "hover_watts": 649,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 20.8,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 106.8,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "left wing fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5002,
+   "stage": "fly",
+   "attempts": 2,
+   "seated_after_s": 94.0,
+   "loop_off_mm": [
+    1.2,
+    -0.9,
+    4.3
+   ],
+   "flight": {
+    "tilt_deg": 39.255,
+    "throttle": 0.627,
+    "height": 0.811,
+    "travelled": 0.088,
+    "tail_lean_deg": 11.76,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.559,
+    "tipped_at": 8.23,
+    "hover_watts": 649,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 667.9,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 106.8,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "left wing fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5002,
+   "stage": "fly",
+   "attempts": 2,
+   "seated_after_s": 94.0,
+   "loop_off_mm": [
+    1.2,
+    -0.9,
+    4.3
+   ],
+   "flight": {
+    "tilt_deg": 37.967,
+    "throttle": 0.627,
+    "height": 0.814,
+    "travelled": 0.088,
+    "tail_lean_deg": 4.364,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.113,
+    "tipped_at": 8.22,
+    "hover_watts": 649,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 213.4,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 106.8,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "tail fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5002,
+   "stage": "fly",
+   "attempts": 2,
+   "seated_after_s": 94.0,
+   "loop_off_mm": [
+    1.2,
+    -0.9,
+    4.3
+   ],
+   "flight": {
+    "tilt_deg": 37.967,
+    "throttle": 0.627,
+    "height": 0.814,
+    "travelled": 0.088,
+    "tail_lean_deg": 4.364,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.571,
+    "tipped_at": 8.22,
+    "hover_watts": 649,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 744.9,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 106.8,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "tail fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5003,
+   "stage": "fly",
+   "attempts": 5,
+   "seated_after_s": 177.5,
+   "loop_off_mm": [
+    1.1,
+    0.8,
+    4.1
+   ],
+   "flight": {
+    "tilt_deg": 39.619,
+    "throttle": 0.585,
+    "height": 0.776,
+    "travelled": 0.059,
+    "tail_lean_deg": 9.302,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.207,
+    "tipped_at": 8.25,
+    "hover_watts": 673,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 5.7,
+   "locked_after_flight": true,
+   "outcome": "the flight went wrong",
+   "seconds": 190.2,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "left wing fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5003,
+   "stage": "fly",
+   "attempts": 5,
+   "seated_after_s": 177.5,
+   "loop_off_mm": [
+    1.1,
+    0.8,
+    4.1
+   ],
+   "flight": {
+    "tilt_deg": 39.619,
+    "throttle": 0.585,
+    "height": 0.776,
+    "travelled": 0.059,
+    "tail_lean_deg": 9.302,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.564,
+    "tipped_at": 8.25,
+    "hover_watts": 673,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 872.6,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 190.2,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "left wing fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5003,
+   "stage": "fly",
+   "attempts": 5,
+   "seated_after_s": 177.5,
+   "loop_off_mm": [
+    1.1,
+    0.8,
+    4.1
+   ],
+   "flight": {
+    "tilt_deg": 38.296,
+    "throttle": 0.585,
+    "height": 0.783,
+    "travelled": 0.059,
+    "tail_lean_deg": 4.119,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.175,
+    "tipped_at": 8.23,
+    "hover_watts": 673,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 186.4,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 190.2,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "tail fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5003,
+   "stage": "fly",
+   "attempts": 5,
+   "seated_after_s": 177.5,
+   "loop_off_mm": [
+    1.1,
+    0.8,
+    4.1
+   ],
+   "flight": {
+    "tilt_deg": 38.296,
+    "throttle": 0.585,
+    "height": 0.783,
+    "travelled": 0.059,
+    "tail_lean_deg": 4.119,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.576,
+    "tipped_at": 8.23,
+    "hover_watts": 673,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 855.6,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 190.2,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "tail fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5004,
+   "stage": "fly",
+   "attempts": 1,
+   "seated_after_s": 37.3,
+   "loop_off_mm": [
+    -0.3,
+    -0.8,
+    1.6
+   ],
+   "flight": {
+    "tilt_deg": 38.53,
+    "throttle": 0.593,
+    "height": 0.796,
+    "travelled": 0.16,
+    "tail_lean_deg": 11.237,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.21,
+    "tipped_at": 8.24,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 6.4,
+   "locked_after_flight": true,
+   "outcome": "the flight went wrong",
+   "seconds": 50.0,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "left wing fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5004,
+   "stage": "fly",
+   "attempts": 1,
+   "seated_after_s": 37.3,
+   "loop_off_mm": [
+    -0.3,
+    -0.8,
+    1.6
+   ],
+   "flight": {
+    "tilt_deg": 38.53,
+    "throttle": 0.593,
+    "height": 0.796,
+    "travelled": 0.16,
+    "tail_lean_deg": 11.237,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.565,
+    "tipped_at": 8.24,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 765.7,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 50.0,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "left wing fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5004,
+   "stage": "fly",
+   "attempts": 1,
+   "seated_after_s": 37.3,
+   "loop_off_mm": [
+    -0.3,
+    -0.8,
+    1.6
+   ],
+   "flight": {
+    "tilt_deg": 37.27,
+    "throttle": 0.593,
+    "height": 0.799,
+    "travelled": 0.16,
+    "tail_lean_deg": 4.046,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.165,
+    "tipped_at": 8.22,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 132.1,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 50.0,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "tail fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5004,
+   "stage": "fly",
+   "attempts": 1,
+   "seated_after_s": 37.3,
+   "loop_off_mm": [
+    -0.3,
+    -0.8,
+    1.6
+   ],
+   "flight": {
+    "tilt_deg": 37.27,
+    "throttle": 0.593,
+    "height": 0.799,
+    "travelled": 0.16,
+    "tail_lean_deg": 4.046,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.573,
+    "tipped_at": 8.22,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 829.2,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 50.0,
+   "rig_upright": false,
+   "duck_upright": true,
+   "failed_fan": "tail fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5005,
+   "stage": "fly",
+   "attempts": 2,
+   "seated_after_s": 100.7,
+   "loop_off_mm": [
+    1.4,
+    -1.5,
+    4.4
+   ],
+   "flight": {
+    "tilt_deg": 39.921,
+    "throttle": 0.6,
+    "height": 0.785,
+    "travelled": 0.184,
+    "tail_lean_deg": 11.02,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.208,
+    "tipped_at": 8.25,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 6.7,
+   "locked_after_flight": true,
+   "outcome": "the flight went wrong",
+   "seconds": 113.5,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "left wing fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5005,
+   "stage": "fly",
+   "attempts": 2,
+   "seated_after_s": 100.7,
+   "loop_off_mm": [
+    1.4,
+    -1.5,
+    4.4
+   ],
+   "flight": {
+    "tilt_deg": 39.921,
+    "throttle": 0.6,
+    "height": 0.785,
+    "travelled": 0.184,
+    "tail_lean_deg": 11.02,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.557,
+    "tipped_at": 8.25,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 772.5,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 113.5,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "left wing fan",
+   "safety_line": true
+  },
+  {
+   "seed": 5005,
+   "stage": "fly",
+   "attempts": 2,
+   "seated_after_s": 100.7,
+   "loop_off_mm": [
+    1.4,
+    -1.5,
+    4.4
+   ],
+   "flight": {
+    "tilt_deg": 38.176,
+    "throttle": 0.6,
+    "height": 0.792,
+    "travelled": 0.184,
+    "tail_lean_deg": 3.562,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.16,
+    "tipped_at": 8.23,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 153.4,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 113.5,
+   "rig_upright": false,
+   "duck_upright": false,
+   "failed_fan": "tail fan",
+   "safety_line": false
+  },
+  {
+   "seed": 5005,
+   "stage": "fly",
+   "attempts": 2,
+   "seated_after_s": 100.7,
+   "loop_off_mm": [
+    1.4,
+    -1.5,
+    4.4
+   ],
+   "flight": {
+    "tilt_deg": 38.176,
+    "throttle": 0.6,
+    "height": 0.792,
+    "travelled": 0.184,
+    "tail_lean_deg": 3.562,
+    "touchdown_speed": null,
+    "lowest_after_failure": 0.572,
+    "tipped_at": 8.23,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 868.3,
+   "locked_after_flight": false,
+   "outcome": "the flight went wrong",
+   "seconds": 113.5,
+   "rig_upright": true,
+   "duck_upright": true,
+   "failed_fan": "tail fan",
+   "safety_line": true
+  }
+ ]
+}

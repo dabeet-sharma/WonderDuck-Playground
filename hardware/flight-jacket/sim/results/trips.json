@@ -1,0 +1,3052 @@
+{
+ "summary": {
+  "trips": 100,
+  "whole_trips": 85,
+  "outcomes": {
+   "whole trip": 85,
+   "no charging after the last attempt": 12,
+   "the pin did not go through": 1,
+   "the duck fell over": 2
+  },
+  "stopped_at": {
+   "get in": 14,
+   "lock": 1
+  },
+  "seated_on_attempt": {
+   "1": 53,
+   "2": 16,
+   "3": 11,
+   "4": 3,
+   "5": 3
+  },
+  "duck_fell": 2,
+  "rig_tipped": 0,
+  "flights": 85,
+  "worst_tilt_deg": 7.218,
+  "highest_throttle": 0.647,
+  "hover_watts": 652,
+  "minutes_per_battery": 1.6,
+  "hardest_touchdown_m_s": 0.58,
+  "worst_loop_slip_mm": 2.8,
+  "median_trip_seconds": 84.0
+ },
+ "trips": [
+  {
+   "seed": 4000,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 35.5,
+   "loop_off_mm": [
+    5.4,
+    -1.8,
+    -3.0
+   ],
+   "flight": {
+    "tilt_deg": 2.938,
+    "throttle": 0.601,
+    "height": 0.808,
+    "travelled": 1.513,
+    "tail_lean_deg": 4.869,
+    "touchdown_speed": 0.43,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 636,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    455.0,
+    -24.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 70.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4001,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 28.9,
+   "loop_off_mm": [
+    1.0,
+    -0.8,
+    4.0
+   ],
+   "flight": {
+    "tilt_deg": 3.051,
+    "throttle": 0.578,
+    "height": 0.808,
+    "travelled": 1.53,
+    "tail_lean_deg": 4.764,
+    "touchdown_speed": 0.55,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 624,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    481.0,
+    5.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 64.1,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4002,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 31.8,
+   "loop_off_mm": [
+    1.1,
+    -1.6,
+    4.0
+   ],
+   "flight": {
+    "tilt_deg": 4.051,
+    "throttle": 0.608,
+    "height": 0.833,
+    "travelled": 1.523,
+    "tail_lean_deg": 4.849,
+    "touchdown_speed": 0.43,
+    "lowest_after_failure": null,
+    "landed_at": 23.72,
+    "hover_watts": 615,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    442.0,
+    9.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 67.0,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4003,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 120.2,
+   "loop_off_mm": [
+    1.3,
+    0.9,
+    4.6
+   ],
+   "flight": {
+    "tilt_deg": 2.652,
+    "throttle": 0.608,
+    "height": 0.809,
+    "travelled": 1.514,
+    "tail_lean_deg": 4.862,
+    "touchdown_speed": 0.44,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 672,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    483.0,
+    -107.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 155.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4004,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 68.3,
+   "loop_off_mm": [
+    1.4,
+    -1.2,
+    4.5
+   ],
+   "flight": {
+    "tilt_deg": 2.892,
+    "throttle": 0.594,
+    "height": 0.812,
+    "travelled": 1.522,
+    "tail_lean_deg": 4.865,
+    "touchdown_speed": 0.49,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 616,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.4,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    444.0,
+    28.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 103.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4005,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 38.1,
+   "loop_off_mm": [
+    0.8,
+    -1.0,
+    3.1
+   ],
+   "flight": {
+    "tilt_deg": 3.189,
+    "throttle": 0.58,
+    "height": 0.8,
+    "travelled": 1.524,
+    "tail_lean_deg": 4.924,
+    "touchdown_speed": 0.51,
+    "lowest_after_failure": null,
+    "landed_at": 23.72,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    477.0,
+    -59.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 73.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4006,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 29.5,
+   "loop_off_mm": [
+    -0.5,
+    1.8,
+    0.5
+   ],
+   "flight": {
+    "tilt_deg": 3.934,
+    "throttle": 0.594,
+    "height": 0.809,
+    "travelled": 1.541,
+    "tail_lean_deg": 5.244,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.73,
+    "hover_watts": 639,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.5,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    456.0,
+    -24.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 64.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4007,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 64.6,
+   "loop_off_mm": [
+    0.5,
+    1.5,
+    2.5
+   ],
+   "flight": {
+    "tilt_deg": 2.958,
+    "throttle": 0.587,
+    "height": 0.809,
+    "travelled": 1.521,
+    "tail_lean_deg": 3.845,
+    "touchdown_speed": 0.48,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 626,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    482.0,
+    -98.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 99.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4008,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 41.6,
+   "loop_off_mm": [
+    -0.9,
+    -0.5,
+    -0.4
+   ],
+   "flight": {
+    "tilt_deg": 2.615,
+    "throttle": 0.614,
+    "height": 0.804,
+    "travelled": 1.508,
+    "tail_lean_deg": 4.957,
+    "touchdown_speed": 0.5,
+    "lowest_after_failure": null,
+    "landed_at": 23.72,
+    "hover_watts": 636,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    460.0,
+    -16.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 76.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4009,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 61.1,
+   "loop_off_mm": [
+    1.3,
+    -0.5,
+    4.1
+   ],
+   "flight": {
+    "tilt_deg": 4.777,
+    "throttle": 0.624,
+    "height": 0.814,
+    "travelled": 1.533,
+    "tail_lean_deg": 4.908,
+    "touchdown_speed": 0.49,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 651,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    443.0,
+    -21.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 96.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4010,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 47.3,
+   "loop_off_mm": [
+    -0.5,
+    -0.8,
+    0.7
+   ],
+   "flight": {
+    "tilt_deg": 4.206,
+    "throttle": 0.595,
+    "height": 0.809,
+    "travelled": 1.537,
+    "tail_lean_deg": 4.043,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 667,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    470.0,
+    -27.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 82.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4011,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 30.6,
+   "loop_off_mm": [
+    0.8,
+    -0.8,
+    3.5
+   ],
+   "flight": {
+    "tilt_deg": 4.671,
+    "throttle": 0.596,
+    "height": 0.807,
+    "travelled": 1.51,
+    "tail_lean_deg": 5.41,
+    "touchdown_speed": 0.45,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 659,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    452.0,
+    -3.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 65.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4012,
+   "stage": "done",
+   "attempts": 5,
+   "seated_after_s": 120.3,
+   "loop_off_mm": [
+    6.2,
+    0.3,
+    4.1
+   ],
+   "flight": {
+    "tilt_deg": 3.853,
+    "throttle": 0.63,
+    "height": 0.804,
+    "travelled": 1.525,
+    "tail_lean_deg": 3.703,
+    "touchdown_speed": 0.46,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 671,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 1.9,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    442.0,
+    -84.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 155.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4013,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 53.6,
+   "loop_off_mm": [
+    -2.0,
+    -1.0,
+    -2.2
+   ],
+   "flight": {
+    "tilt_deg": 2.78,
+    "throttle": 0.6,
+    "height": 0.806,
+    "travelled": 1.511,
+    "tail_lean_deg": 4.99,
+    "touchdown_speed": 0.48,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 663,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.5,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    479.0,
+    14.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 88.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4014,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 199.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4015,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 37.0,
+   "loop_off_mm": [
+    -0.0,
+    -0.4,
+    1.4
+   ],
+   "flight": {
+    "tilt_deg": 3.738,
+    "throttle": 0.597,
+    "height": 0.808,
+    "travelled": 1.521,
+    "tail_lean_deg": 4.674,
+    "touchdown_speed": 0.45,
+    "lowest_after_failure": null,
+    "landed_at": 23.72,
+    "hover_watts": 670,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    454.0,
+    -37.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 72.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4016,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 162.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4017,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 37.8,
+   "loop_off_mm": [
+    -0.9,
+    0.8,
+    -0.1
+   ],
+   "flight": {
+    "tilt_deg": 7.218,
+    "throttle": 0.577,
+    "height": 0.812,
+    "travelled": 1.522,
+    "tail_lean_deg": 3.889,
+    "touchdown_speed": 0.42,
+    "lowest_after_failure": null,
+    "landed_at": 23.72,
+    "hover_watts": 652,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 1.8,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    478.0,
+    -70.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 73.1,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4018,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 80.9,
+   "loop_off_mm": [
+    1.1,
+    -0.8,
+    4.1
+   ],
+   "flight": {
+    "tilt_deg": 2.733,
+    "throttle": 0.611,
+    "height": 0.812,
+    "travelled": 1.524,
+    "tail_lean_deg": 4.679,
+    "touchdown_speed": 0.42,
+    "lowest_after_failure": null,
+    "landed_at": 23.73,
+    "hover_watts": 634,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    453.0,
+    -1.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 116.1,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4019,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 32.4,
+   "loop_off_mm": [
+    0.8,
+    0.8,
+    3.4
+   ],
+   "flight": {
+    "tilt_deg": 2.856,
+    "throttle": 0.591,
+    "height": 0.804,
+    "travelled": 1.538,
+    "tail_lean_deg": 5.11,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 638,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    445.0,
+    -62.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 67.6,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4020,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 50.2,
+   "loop_off_mm": [
+    1.1,
+    -1.0,
+    4.0
+   ],
+   "flight": {
+    "tilt_deg": 3.461,
+    "throttle": 0.619,
+    "height": 0.808,
+    "travelled": 1.514,
+    "tail_lean_deg": 5.274,
+    "touchdown_speed": 0.38,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 651,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    451.0,
+    15.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 85.6,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4021,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 26.8,
+   "loop_off_mm": [
+    0.4,
+    -0.8,
+    2.7
+   ],
+   "flight": {
+    "tilt_deg": 3.398,
+    "throttle": 0.607,
+    "height": 0.804,
+    "travelled": 1.527,
+    "tail_lean_deg": 4.806,
+    "touchdown_speed": 0.46,
+    "lowest_after_failure": null,
+    "landed_at": 23.69,
+    "hover_watts": 676,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    456.0,
+    -8.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 62.1,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4022,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 37.1,
+   "loop_off_mm": [
+    1.4,
+    0.9,
+    4.7
+   ],
+   "flight": {
+    "tilt_deg": 2.975,
+    "throttle": 0.597,
+    "height": 0.814,
+    "travelled": 1.504,
+    "tail_lean_deg": 4.081,
+    "touchdown_speed": 0.49,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 657,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.4,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    485.0,
+    -97.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 72.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4023,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 35.2,
+   "loop_off_mm": [
+    1.1,
+    0.6,
+    3.8
+   ],
+   "flight": {
+    "tilt_deg": 4.851,
+    "throttle": 0.619,
+    "height": 0.808,
+    "travelled": 1.52,
+    "tail_lean_deg": 5.437,
+    "touchdown_speed": 0.44,
+    "lowest_after_failure": null,
+    "landed_at": 23.66,
+    "hover_watts": 649,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    479.0,
+    -56.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 70.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4024,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 121.9,
+   "loop_off_mm": [
+    -1.0,
+    -0.9,
+    -0.6
+   ],
+   "flight": {
+    "tilt_deg": 4.935,
+    "throttle": 0.581,
+    "height": 0.809,
+    "travelled": 1.534,
+    "tail_lean_deg": 5.531,
+    "touchdown_speed": 0.4,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 655,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    480.0,
+    27.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 157.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4025,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 85.5,
+   "loop_off_mm": [
+    1.4,
+    1.3,
+    4.5
+   ],
+   "flight": {
+    "tilt_deg": 3.004,
+    "throttle": 0.597,
+    "height": 0.803,
+    "travelled": 1.525,
+    "tail_lean_deg": 4.946,
+    "touchdown_speed": 0.46,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 656,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    485.0,
+    -79.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 120.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4026,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 193.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4027,
+   "stage": "done",
+   "attempts": 5,
+   "seated_after_s": 173.3,
+   "loop_off_mm": [
+    1.3,
+    0.7,
+    4.7
+   ],
+   "flight": {
+    "tilt_deg": 6.679,
+    "throttle": 0.606,
+    "height": 0.806,
+    "travelled": 1.513,
+    "tail_lean_deg": 3.792,
+    "touchdown_speed": 0.45,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 661,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    434.0,
+    -54.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 208.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4028,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 31.7,
+   "loop_off_mm": [
+    0.8,
+    -1.4,
+    3.3
+   ],
+   "flight": {
+    "tilt_deg": 3.271,
+    "throttle": 0.606,
+    "height": 0.807,
+    "travelled": 1.511,
+    "tail_lean_deg": 4.113,
+    "touchdown_speed": 0.42,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 670,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    446.0,
+    14.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 66.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4029,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 45.9,
+   "loop_off_mm": [
+    5.1,
+    -1.7,
+    -3.0
+   ],
+   "flight": {
+    "tilt_deg": 3.126,
+    "throttle": 0.581,
+    "height": 0.803,
+    "travelled": 1.53,
+    "tail_lean_deg": 3.874,
+    "touchdown_speed": 0.36,
+    "lowest_after_failure": null,
+    "landed_at": 23.73,
+    "hover_watts": 619,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    449.0,
+    -26.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 81.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4030,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 102.2,
+   "loop_off_mm": [
+    0.5,
+    -1.4,
+    2.7
+   ],
+   "flight": {
+    "tilt_deg": 4.399,
+    "throttle": 0.609,
+    "height": 0.808,
+    "travelled": 1.534,
+    "tail_lean_deg": 4.192,
+    "touchdown_speed": 0.43,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 665,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    454.0,
+    -21.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 137.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4031,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 24.3,
+   "loop_off_mm": [
+    1.5,
+    -0.3,
+    4.8
+   ],
+   "flight": {
+    "tilt_deg": 5.164,
+    "throttle": 0.604,
+    "height": 0.808,
+    "travelled": 1.515,
+    "tail_lean_deg": 5.472,
+    "touchdown_speed": 0.44,
+    "lowest_after_failure": null,
+    "landed_at": 23.75,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    452.0,
+    -4.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 59.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4032,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 213.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4033,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 32.0,
+   "loop_off_mm": [
+    0.7,
+    -0.6,
+    3.5
+   ],
+   "flight": {
+    "tilt_deg": 3.193,
+    "throttle": 0.593,
+    "height": 0.81,
+    "travelled": 1.511,
+    "tail_lean_deg": 4.73,
+    "touchdown_speed": 0.41,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 640,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    456.0,
+    8.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 67.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4034,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 30.1,
+   "loop_off_mm": [
+    -0.0,
+    1.8,
+    1.6
+   ],
+   "flight": {
+    "tilt_deg": 4.15,
+    "throttle": 0.611,
+    "height": 0.814,
+    "travelled": 1.514,
+    "tail_lean_deg": 5.058,
+    "touchdown_speed": 0.38,
+    "lowest_after_failure": null,
+    "landed_at": 23.69,
+    "hover_watts": 633,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    476.0,
+    -41.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 65.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4035,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 47.0,
+   "loop_off_mm": [
+    0.7,
+    -0.9,
+    3.3
+   ],
+   "flight": {
+    "tilt_deg": 2.744,
+    "throttle": 0.615,
+    "height": 0.806,
+    "travelled": 1.509,
+    "tail_lean_deg": 5.028,
+    "touchdown_speed": 0.5,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 653,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    453.0,
+    15.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 82.1,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4036,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 144.4,
+   "loop_off_mm": [
+    3.6,
+    -0.7,
+    -3.0
+   ],
+   "flight": {
+    "tilt_deg": 7.076,
+    "throttle": 0.632,
+    "height": 0.808,
+    "travelled": 1.526,
+    "tail_lean_deg": 5.951,
+    "touchdown_speed": 0.49,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 681,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.5,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    459.0,
+    34.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 179.6,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4037,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 88.5,
+   "loop_off_mm": [
+    0.9,
+    1.0,
+    3.6
+   ],
+   "flight": {
+    "tilt_deg": 6.134,
+    "throttle": 0.627,
+    "height": 0.805,
+    "travelled": 1.532,
+    "tail_lean_deg": 3.345,
+    "touchdown_speed": 0.5,
+    "lowest_after_failure": null,
+    "landed_at": 23.72,
+    "hover_watts": 663,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    483.0,
+    -99.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 123.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4038,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 51.7,
+   "loop_off_mm": [
+    -0.6,
+    -1.2,
+    -3.2
+   ],
+   "flight": {
+    "tilt_deg": 2.716,
+    "throttle": 0.633,
+    "height": 0.814,
+    "travelled": 1.516,
+    "tail_lean_deg": 4.517,
+    "touchdown_speed": 0.44,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 649,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    456.0,
+    -21.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 86.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4039,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 31.4,
+   "loop_off_mm": [
+    0.4,
+    -1.0,
+    2.3
+   ],
+   "flight": {
+    "tilt_deg": 3.924,
+    "throttle": 0.611,
+    "height": 0.813,
+    "travelled": 1.526,
+    "tail_lean_deg": 4.982,
+    "touchdown_speed": 0.48,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 648,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    449.0,
+    -40.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 66.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4040,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 212.6,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4041,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 33.4,
+   "loop_off_mm": [
+    1.6,
+    -1.3,
+    4.9
+   ],
+   "flight": {
+    "tilt_deg": 5.714,
+    "throttle": 0.594,
+    "height": 0.809,
+    "travelled": 1.522,
+    "tail_lean_deg": 4.734,
+    "touchdown_speed": 0.42,
+    "lowest_after_failure": null,
+    "landed_at": 23.73,
+    "hover_watts": 670,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    455.0,
+    -30.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 68.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4042,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 124.5,
+   "loop_off_mm": [
+    0.4,
+    0.8,
+    2.5
+   ],
+   "flight": {
+    "tilt_deg": 4.287,
+    "throttle": 0.588,
+    "height": 0.808,
+    "travelled": 1.524,
+    "tail_lean_deg": 5.038,
+    "touchdown_speed": 0.36,
+    "lowest_after_failure": null,
+    "landed_at": 23.75,
+    "hover_watts": 638,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    474.0,
+    -33.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 159.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4043,
+   "stage": "lock",
+   "attempts": 1,
+   "seated_after_s": 46.4,
+   "loop_off_mm": [
+    7.9,
+    -0.5,
+    -2.4
+   ],
+   "outcome": "the pin did not go through",
+   "seconds": 48.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4044,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 35.6,
+   "loop_off_mm": [
+    1.4,
+    0.9,
+    4.8
+   ],
+   "flight": {
+    "tilt_deg": 3.155,
+    "throttle": 0.61,
+    "height": 0.813,
+    "travelled": 1.508,
+    "tail_lean_deg": 3.712,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 677,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    485.0,
+    -87.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 70.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4045,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 28.2,
+   "loop_off_mm": [
+    -0.8,
+    1.6,
+    -0.0
+   ],
+   "flight": {
+    "tilt_deg": 5.38,
+    "throttle": 0.606,
+    "height": 0.807,
+    "travelled": 1.501,
+    "tail_lean_deg": 5.505,
+    "touchdown_speed": 0.49,
+    "lowest_after_failure": null,
+    "landed_at": 23.76,
+    "hover_watts": 643,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    480.0,
+    -55.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 63.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4046,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 46.2,
+   "loop_off_mm": [
+    1.2,
+    -0.9,
+    4.2
+   ],
+   "flight": {
+    "tilt_deg": 3.149,
+    "throttle": 0.597,
+    "height": 0.806,
+    "travelled": 1.514,
+    "tail_lean_deg": 4.589,
+    "touchdown_speed": 0.35,
+    "lowest_after_failure": null,
+    "landed_at": 23.73,
+    "hover_watts": 673,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 1.9,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    483.0,
+    -81.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 81.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4047,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 230.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4048,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 60.5,
+   "loop_off_mm": [
+    0.8,
+    -0.9,
+    3.7
+   ],
+   "flight": {
+    "tilt_deg": 6.017,
+    "throttle": 0.633,
+    "height": 0.806,
+    "travelled": 1.521,
+    "tail_lean_deg": 5.062,
+    "touchdown_speed": 0.43,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 654,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.4,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    456.0,
+    20.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 95.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4049,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 24.6,
+   "loop_off_mm": [
+    0.5,
+    -1.1,
+    2.8
+   ],
+   "flight": {
+    "tilt_deg": 3.598,
+    "throttle": 0.595,
+    "height": 0.808,
+    "travelled": 1.538,
+    "tail_lean_deg": 3.894,
+    "touchdown_speed": 0.51,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 657,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.8,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    458.0,
+    -24.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 59.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4050,
+   "stage": "done",
+   "attempts": 4,
+   "seated_after_s": 161.7,
+   "loop_off_mm": [
+    0.7,
+    -1.4,
+    3.2
+   ],
+   "flight": {
+    "tilt_deg": 3.379,
+    "throttle": 0.607,
+    "height": 0.803,
+    "travelled": 1.502,
+    "tail_lean_deg": 4.416,
+    "touchdown_speed": 0.43,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 666,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    478.0,
+    -23.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 197.0,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4051,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 33.3,
+   "loop_off_mm": [
+    1.4,
+    -1.6,
+    4.7
+   ],
+   "flight": {
+    "tilt_deg": 3.258,
+    "throttle": 0.614,
+    "height": 0.807,
+    "travelled": 1.512,
+    "tail_lean_deg": 3.952,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.67,
+    "hover_watts": 663,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    452.0,
+    -37.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 68.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4052,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 78.2,
+   "loop_off_mm": [
+    1.7,
+    -1.3,
+    5.1
+   ],
+   "flight": {
+    "tilt_deg": 4.231,
+    "throttle": 0.597,
+    "height": 0.809,
+    "travelled": 1.509,
+    "tail_lean_deg": 3.71,
+    "touchdown_speed": 0.48,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 655,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 1.9,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    475.0,
+    -22.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 113.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4053,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 40.3,
+   "loop_off_mm": [
+    0.0,
+    -1.6,
+    1.7
+   ],
+   "flight": {
+    "tilt_deg": 3.633,
+    "throttle": 0.634,
+    "height": 0.808,
+    "travelled": 1.514,
+    "tail_lean_deg": 5.294,
+    "touchdown_speed": 0.49,
+    "lowest_after_failure": null,
+    "landed_at": 23.64,
+    "hover_watts": 660,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.4,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    478.0,
+    -35.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 75.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4054,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 132.5,
+   "loop_off_mm": [
+    7.2,
+    -1.0,
+    -3.0
+   ],
+   "flight": {
+    "tilt_deg": 3.219,
+    "throttle": 0.585,
+    "height": 0.811,
+    "travelled": 1.501,
+    "tail_lean_deg": 4.028,
+    "touchdown_speed": 0.49,
+    "lowest_after_failure": null,
+    "landed_at": 23.77,
+    "hover_watts": 672,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    455.0,
+    -72.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 167.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4055,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 54.7,
+   "loop_off_mm": [
+    0.2,
+    -1.4,
+    2.1
+   ],
+   "flight": {
+    "tilt_deg": 2.858,
+    "throttle": 0.608,
+    "height": 0.806,
+    "travelled": 1.516,
+    "tail_lean_deg": 5.051,
+    "touchdown_speed": 0.36,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 633,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 1.9,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    441.0,
+    3.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 89.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4056,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 33.6,
+   "loop_off_mm": [
+    0.1,
+    1.1,
+    1.8
+   ],
+   "flight": {
+    "tilt_deg": 3.789,
+    "throttle": 0.609,
+    "height": 0.809,
+    "travelled": 1.515,
+    "tail_lean_deg": 3.842,
+    "touchdown_speed": 0.52,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 680,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    450.0,
+    -44.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 68.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4057,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 30.9,
+   "loop_off_mm": [
+    1.4,
+    -1.0,
+    4.7
+   ],
+   "flight": {
+    "tilt_deg": 5.053,
+    "throttle": 0.616,
+    "height": 0.808,
+    "travelled": 1.519,
+    "tail_lean_deg": 4.511,
+    "touchdown_speed": 0.41,
+    "lowest_after_failure": null,
+    "landed_at": 23.75,
+    "hover_watts": 648,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    442.0,
+    7.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 66.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4058,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 104.7,
+   "loop_off_mm": [
+    -0.7,
+    -1.1,
+    0.1
+   ],
+   "flight": {
+    "tilt_deg": 3.369,
+    "throttle": 0.586,
+    "height": 0.808,
+    "travelled": 1.515,
+    "tail_lean_deg": 4.252,
+    "touchdown_speed": 0.44,
+    "lowest_after_failure": null,
+    "landed_at": 23.69,
+    "hover_watts": 669,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    453.0,
+    -19.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 139.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4059,
+   "stage": "get in",
+   "outcome": "the duck fell over",
+   "seconds": 73.4,
+   "rig_upright": true,
+   "duck_upright": false
+  },
+  {
+   "seed": 4060,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 30.3,
+   "loop_off_mm": [
+    1.2,
+    1.0,
+    4.4
+   ],
+   "flight": {
+    "tilt_deg": 2.962,
+    "throttle": 0.586,
+    "height": 0.805,
+    "travelled": 1.511,
+    "tail_lean_deg": 5.114,
+    "touchdown_speed": 0.46,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 655,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    484.0,
+    -84.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 65.6,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4061,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 88.7,
+   "loop_off_mm": [
+    1.0,
+    0.3,
+    4.0
+   ],
+   "flight": {
+    "tilt_deg": 5.191,
+    "throttle": 0.635,
+    "height": 0.809,
+    "travelled": 1.514,
+    "tail_lean_deg": 4.279,
+    "touchdown_speed": 0.51,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 653,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.4,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    450.0,
+    -17.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 123.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4062,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 261.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4063,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 204.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4064,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 31.9,
+   "loop_off_mm": [
+    1.6,
+    1.2,
+    4.9
+   ],
+   "flight": {
+    "tilt_deg": 2.818,
+    "throttle": 0.598,
+    "height": 0.807,
+    "travelled": 1.526,
+    "tail_lean_deg": 5.084,
+    "touchdown_speed": 0.38,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 651,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    480.0,
+    -115.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 67.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4065,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 27.7,
+   "loop_off_mm": [
+    -0.2,
+    -1.1,
+    1.3
+   ],
+   "flight": {
+    "tilt_deg": 4.214,
+    "throttle": 0.633,
+    "height": 0.813,
+    "travelled": 1.506,
+    "tail_lean_deg": 4.29,
+    "touchdown_speed": 0.57,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 638,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    476.0,
+    -12.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 62.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4066,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 48.6,
+   "loop_off_mm": [
+    -1.6,
+    -0.1,
+    -2.0
+   ],
+   "flight": {
+    "tilt_deg": 6.215,
+    "throttle": 0.606,
+    "height": 0.805,
+    "travelled": 1.538,
+    "tail_lean_deg": 4.583,
+    "touchdown_speed": 0.45,
+    "lowest_after_failure": null,
+    "landed_at": 23.76,
+    "hover_watts": 650,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    487.0,
+    -90.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 84.0,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4067,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 202.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4068,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 219.0,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4069,
+   "stage": "done",
+   "attempts": 5,
+   "seated_after_s": 211.8,
+   "loop_off_mm": [
+    -0.1,
+    -1.6,
+    1.2
+   ],
+   "flight": {
+    "tilt_deg": 5.508,
+    "throttle": 0.622,
+    "height": 0.813,
+    "travelled": 1.527,
+    "tail_lean_deg": 3.79,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 651,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    443.0,
+    -16.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 246.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4070,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 52.4,
+   "loop_off_mm": [
+    4.7,
+    -0.3,
+    -3.4
+   ],
+   "flight": {
+    "tilt_deg": 3.006,
+    "throttle": 0.57,
+    "height": 0.807,
+    "travelled": 1.523,
+    "tail_lean_deg": 3.855,
+    "touchdown_speed": 0.46,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 622,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    475.0,
+    -42.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 87.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4071,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 219.0,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4072,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 68.3,
+   "loop_off_mm": [
+    0.6,
+    -0.6,
+    3.1
+   ],
+   "flight": {
+    "tilt_deg": 2.935,
+    "throttle": 0.599,
+    "height": 0.812,
+    "travelled": 1.513,
+    "tail_lean_deg": 4.124,
+    "touchdown_speed": 0.5,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 633,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 1.9,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    447.0,
+    -1.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 103.6,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4073,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 55.1,
+   "loop_off_mm": [
+    0.7,
+    1.6,
+    2.8
+   ],
+   "flight": {
+    "tilt_deg": 3.848,
+    "throttle": 0.61,
+    "height": 0.809,
+    "travelled": 1.514,
+    "tail_lean_deg": 5.071,
+    "touchdown_speed": 0.46,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 639,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    454.0,
+    -60.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 90.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4074,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 39.8,
+   "loop_off_mm": [
+    0.6,
+    -0.8,
+    3.0
+   ],
+   "flight": {
+    "tilt_deg": 2.868,
+    "throttle": 0.622,
+    "height": 0.809,
+    "travelled": 1.506,
+    "tail_lean_deg": 4.759,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.62,
+    "hover_watts": 652,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.6,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    449.0,
+    27.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 74.9,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4075,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 101.1,
+   "loop_off_mm": [
+    1.7,
+    -0.4,
+    4.9
+   ],
+   "flight": {
+    "tilt_deg": 2.994,
+    "throttle": 0.624,
+    "height": 0.828,
+    "travelled": 1.522,
+    "tail_lean_deg": 4.527,
+    "touchdown_speed": 0.5,
+    "lowest_after_failure": null,
+    "landed_at": 23.64,
+    "hover_watts": 630,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    457.0,
+    -22.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 136.1,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4076,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 98.3,
+   "loop_off_mm": [
+    -1.3,
+    -1.5,
+    -3.4
+   ],
+   "flight": {
+    "tilt_deg": 3.465,
+    "throttle": 0.598,
+    "height": 0.808,
+    "travelled": 1.536,
+    "tail_lean_deg": 3.751,
+    "touchdown_speed": 0.44,
+    "lowest_after_failure": null,
+    "landed_at": 23.65,
+    "hover_watts": 658,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    456.0,
+    8.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 133.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4077,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 52.1,
+   "loop_off_mm": [
+    0.4,
+    -0.6,
+    3.0
+   ],
+   "flight": {
+    "tilt_deg": 4.218,
+    "throttle": 0.598,
+    "height": 0.808,
+    "travelled": 1.513,
+    "tail_lean_deg": 5.738,
+    "touchdown_speed": 0.43,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 638,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    452.0,
+    21.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 87.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4078,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 31.3,
+   "loop_off_mm": [
+    -1.1,
+    -0.3,
+    -0.8
+   ],
+   "flight": {
+    "tilt_deg": 2.927,
+    "throttle": 0.614,
+    "height": 0.805,
+    "travelled": 1.518,
+    "tail_lean_deg": 3.344,
+    "touchdown_speed": 0.33,
+    "lowest_after_failure": null,
+    "landed_at": 23.7,
+    "hover_watts": 652,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    480.0,
+    -13.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 66.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4079,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 33.3,
+   "loop_off_mm": [
+    0.2,
+    -1.1,
+    1.9
+   ],
+   "flight": {
+    "tilt_deg": 4.167,
+    "throttle": 0.616,
+    "height": 0.812,
+    "travelled": 1.54,
+    "tail_lean_deg": 5.493,
+    "touchdown_speed": 0.41,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 655,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    456.0,
+    -11.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 68.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4080,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 50.2,
+   "loop_off_mm": [
+    0.0,
+    0.8,
+    1.5
+   ],
+   "flight": {
+    "tilt_deg": 3.071,
+    "throttle": 0.592,
+    "height": 0.803,
+    "travelled": 1.5,
+    "tail_lean_deg": 3.954,
+    "touchdown_speed": 0.44,
+    "lowest_after_failure": null,
+    "landed_at": 23.73,
+    "hover_watts": 666,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    450.0,
+    15.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 85.5,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4081,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 62.1,
+   "loop_off_mm": [
+    1.0,
+    -0.0,
+    3.7
+   ],
+   "flight": {
+    "tilt_deg": 3.001,
+    "throttle": 0.584,
+    "height": 0.804,
+    "travelled": 1.501,
+    "tail_lean_deg": 3.757,
+    "touchdown_speed": 0.51,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 658,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.5,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    458.0,
+    4.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 97.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4082,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 93.0,
+   "loop_off_mm": [
+    1.5,
+    1.0,
+    4.7
+   ],
+   "flight": {
+    "tilt_deg": 6.728,
+    "throttle": 0.647,
+    "height": 0.809,
+    "travelled": 1.533,
+    "tail_lean_deg": 4.031,
+    "touchdown_speed": 0.52,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 658,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    459.0,
+    -75.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 128.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4083,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 36.9,
+   "loop_off_mm": [
+    -1.2,
+    1.0,
+    -0.8
+   ],
+   "flight": {
+    "tilt_deg": 3.205,
+    "throttle": 0.593,
+    "height": 0.809,
+    "travelled": 1.508,
+    "tail_lean_deg": 5.027,
+    "touchdown_speed": 0.43,
+    "lowest_after_failure": null,
+    "landed_at": 23.75,
+    "hover_watts": 663,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.0,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    453.0,
+    -79.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 72.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4084,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 127.5,
+   "loop_off_mm": [
+    0.4,
+    -0.7,
+    0.5
+   ],
+   "flight": {
+    "tilt_deg": 2.674,
+    "throttle": 0.589,
+    "height": 0.813,
+    "travelled": 1.527,
+    "tail_lean_deg": 5.1,
+    "touchdown_speed": 0.52,
+    "lowest_after_failure": null,
+    "landed_at": 23.72,
+    "hover_watts": 660,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 1.9,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    447.0,
+    60.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 162.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4085,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 36.1,
+   "loop_off_mm": [
+    0.4,
+    1.4,
+    2.1
+   ],
+   "flight": {
+    "tilt_deg": 2.729,
+    "throttle": 0.602,
+    "height": 0.801,
+    "travelled": 1.507,
+    "tail_lean_deg": 3.622,
+    "touchdown_speed": 0.58,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 658,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 1.9,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    454.0,
+    -4.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 71.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4086,
+   "stage": "done",
+   "attempts": 3,
+   "seated_after_s": 78.7,
+   "loop_off_mm": [
+    6.8,
+    -1.3,
+    -3.1
+   ],
+   "flight": {
+    "tilt_deg": 3.353,
+    "throttle": 0.602,
+    "height": 0.808,
+    "travelled": 1.537,
+    "tail_lean_deg": 4.346,
+    "touchdown_speed": 0.52,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 645,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.3,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    454.0,
+    -93.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 113.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4087,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 55.0,
+   "loop_off_mm": [
+    1.6,
+    1.0,
+    4.9
+   ],
+   "flight": {
+    "tilt_deg": 3.694,
+    "throttle": 0.602,
+    "height": 0.808,
+    "travelled": 1.516,
+    "tail_lean_deg": 4.506,
+    "touchdown_speed": 0.44,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 657,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    450.0,
+    -60.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 90.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4088,
+   "stage": "done",
+   "attempts": 4,
+   "seated_after_s": 163.5,
+   "loop_off_mm": [
+    0.9,
+    -0.8,
+    3.8
+   ],
+   "flight": {
+    "tilt_deg": 2.653,
+    "throttle": 0.602,
+    "height": 0.803,
+    "travelled": 1.535,
+    "tail_lean_deg": 5.106,
+    "touchdown_speed": 0.45,
+    "lowest_after_failure": null,
+    "landed_at": 23.67,
+    "hover_watts": 668,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    453.0,
+    23.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 198.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4089,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 39.8,
+   "loop_off_mm": [
+    1.6,
+    0.9,
+    5.0
+   ],
+   "flight": {
+    "tilt_deg": 5.33,
+    "throttle": 0.59,
+    "height": 0.808,
+    "travelled": 1.509,
+    "tail_lean_deg": 5.2,
+    "touchdown_speed": 0.48,
+    "lowest_after_failure": null,
+    "landed_at": 23.64,
+    "hover_watts": 636,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    484.0,
+    -96.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 75.0,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4090,
+   "stage": "get in",
+   "outcome": "the duck fell over",
+   "seconds": 63.3,
+   "rig_upright": true,
+   "duck_upright": false
+  },
+  {
+   "seed": 4091,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 69.0,
+   "loop_off_mm": [
+    1.5,
+    1.5,
+    4.9
+   ],
+   "flight": {
+    "tilt_deg": 3.057,
+    "throttle": 0.638,
+    "height": 0.808,
+    "travelled": 1.524,
+    "tail_lean_deg": 4.395,
+    "touchdown_speed": 0.56,
+    "lowest_after_failure": null,
+    "landed_at": 23.73,
+    "hover_watts": 656,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 1.8,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    484.0,
+    -52.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 104.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4092,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 81.4,
+   "loop_off_mm": [
+    0.7,
+    -0.9,
+    3.1
+   ],
+   "flight": {
+    "tilt_deg": 5.692,
+    "throttle": 0.592,
+    "height": 0.803,
+    "travelled": 1.546,
+    "tail_lean_deg": 4.453,
+    "touchdown_speed": 0.41,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 651,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.2,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    475.0,
+    -14.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 116.7,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4093,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 56.0,
+   "loop_off_mm": [
+    -0.6,
+    -0.5,
+    -3.4
+   ],
+   "flight": {
+    "tilt_deg": 2.955,
+    "throttle": 0.601,
+    "height": 0.809,
+    "travelled": 1.526,
+    "tail_lean_deg": 3.944,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.72,
+    "hover_watts": 659,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    451.0,
+    45.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 91.1,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4094,
+   "stage": "get in",
+   "outcome": "no charging after the last attempt",
+   "seconds": 178.2,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4095,
+   "stage": "done",
+   "attempts": 2,
+   "seated_after_s": 99.2,
+   "loop_off_mm": [
+    0.9,
+    1.6,
+    3.6
+   ],
+   "flight": {
+    "tilt_deg": 2.649,
+    "throttle": 0.58,
+    "height": 0.807,
+    "travelled": 1.537,
+    "tail_lean_deg": 4.842,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.74,
+    "hover_watts": 660,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.8,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    439.0,
+    -2.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 134.4,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4096,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 42.4,
+   "loop_off_mm": [
+    1.1,
+    -1.9,
+    4.0
+   ],
+   "flight": {
+    "tilt_deg": 3.712,
+    "throttle": 0.622,
+    "height": 0.805,
+    "travelled": 1.511,
+    "tail_lean_deg": 4.202,
+    "touchdown_speed": 0.47,
+    "lowest_after_failure": null,
+    "landed_at": 23.67,
+    "hover_watts": 651,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    442.0,
+    11.0,
+    109.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 77.6,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4097,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 40.1,
+   "loop_off_mm": [
+    0.4,
+    1.7,
+    2.5
+   ],
+   "flight": {
+    "tilt_deg": 4.375,
+    "throttle": 0.58,
+    "height": 0.802,
+    "travelled": 1.52,
+    "tail_lean_deg": 3.816,
+    "touchdown_speed": 0.48,
+    "lowest_after_failure": null,
+    "landed_at": 23.68,
+    "hover_watts": 643,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.5,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    479.0,
+    -35.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 75.3,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4098,
+   "stage": "done",
+   "attempts": 1,
+   "seated_after_s": 34.7,
+   "loop_off_mm": [
+    1.2,
+    1.1,
+    4.1
+   ],
+   "flight": {
+    "tilt_deg": 2.962,
+    "throttle": 0.605,
+    "height": 0.811,
+    "travelled": 1.515,
+    "tail_lean_deg": 4.572,
+    "touchdown_speed": 0.46,
+    "lowest_after_failure": null,
+    "landed_at": 23.64,
+    "hover_watts": 632,
+    "minutes_per_battery": 1.7
+   },
+   "loop_slip_mm": 2.1,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    483.0,
+    -92.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 69.8,
+   "rig_upright": true,
+   "duck_upright": true
+  },
+  {
+   "seed": 4099,
+   "stage": "done",
+   "attempts": 4,
+   "seated_after_s": 114.1,
+   "loop_off_mm": [
+    2.3,
+    -1.1,
+    3.0
+   ],
+   "flight": {
+    "tilt_deg": 3.371,
+    "throttle": 0.585,
+    "height": 0.807,
+    "travelled": 1.515,
+    "tail_lean_deg": 4.207,
+    "touchdown_speed": 0.54,
+    "lowest_after_failure": null,
+    "landed_at": 23.71,
+    "hover_watts": 676,
+    "minutes_per_battery": 1.6
+   },
+   "loop_slip_mm": 1.9,
+   "locked_after_flight": true,
+   "ended_mm_from_seat": [
+    481.0,
+    2.0,
+    110.0
+   ],
+   "outcome": "whole trip",
+   "seconds": 149.2,
+   "rig_upright": true,
+   "duck_upright": true
+  }
+ ]
+}
