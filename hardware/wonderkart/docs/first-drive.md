@@ -6,6 +6,12 @@ stairs, and leave the gamepad and the robot's control page idle. Ctrl-C ends eve
 pedals, which brakes the kart. If the program or the Wi-Fi fails, the same should happen within about a second. The
 kart's own switch is on its back.
 
+The duck does not climb in or out. A person sets it in the seat and lifts it out again. The program's part is to keep
+still until it is safe to set off, to stop by itself, and to keep still afterwards.
+
+**Use a level floor.** The kart has no parking brake. With both feet off the pedals its motors only resist turning, so on
+a slope it creeps: about 1 cm a second on a 2 degree slope in simulation, and faster on a steeper one.
+
 ## Copy the program
 
 On your computer, in this repository:
@@ -59,11 +65,27 @@ Then teach it the colours in your light. Set the kart so that the colour fills t
 
 1. `python3 -m wonderduck.kart.robot watch` moves nothing. Set the kart on the track and check that it reports many
    points for the home line, and "kart at" the right place when another kart stands ahead.
-2. `python3 -m wonderduck.kart.robot drive --pace .5 --seconds 20`. Walk beside it.
-3. Raise `--pace` toward 1 once it follows the line cleanly. It stops by itself if it tilts, if the camera or the robot's
-   state stops, or when the time is up.
+2. Set the kart on the green line, pointing along it, counterclockwise, with at least 60 cm free in front. Run
+   `python3 -m wonderduck.kart.robot drive --pace .5 --seconds 20` and take your hands away.
+3. **It sets off by itself.** First it must see the line under it, see nothing close in front, and feel the kart stand
+   untouched for five seconds (`--countdown`). It prints what it is waiting for, then "setting off in ... s". Touching or
+   turning the kart starts the count again. If it has not set off after 30 seconds, it gives up and says why. It pulls
+   away gently and takes about a second and a half to reach full speed.
+4. Walk beside it. After the seconds you gave, it slows down along the line, takes both feet off the pedals and stops,
+   within about 45 cm. It then prints that it is parked.
+5. **Lifting it out:** wait for "parked", switch the kart off at its back, open the strap and lift the duck straight up.
+   Once parked, the feet stay off the pedals whatever the kart feels or the camera sees.
+6. Raise `--pace` toward 1 once it follows the line cleanly.
+
+It also stops by itself, with both feet off the pedals, if it tilts, if the camera or the robot's state stops, or if it
+loses the line. A lost line makes it stop and look left and right; after six seconds without the line it stays parked.
 
 If it weaves, lower the pace. If it pulls to one side, teach the pedals again.
+
+**When racing**, the duck turns its head as far as 109 degrees to the left and tips it, to see the floor behind the kart
+before it moves back in front of the one it passed. Whether the real robot's software lets the head go that far has not
+been checked. If it doesn't, the duck should simply stay in the outside lane. Before the first race, hold the kart still,
+turn the head there by hand with the robot switched off, and check that nothing touches the body or the backrest.
 
 ## Afterward
 

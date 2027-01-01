@@ -19,7 +19,7 @@ from .measure import TURN, turns_since
 
 SKILL = round(3. / CONTROL_DT)  # How long the breakdance policy is in charge.
 DROP = round(.5 / CONTROL_DT)  # After this the feet should stay off the floor.
-GRIP = .3, 1.2  # Of the plastic shell on the floor.
+GRIP = .15, 1.2  # Of the plastic shell on the floor.
 MOTION = Path(__file__).with_name("motion.json")
 
 

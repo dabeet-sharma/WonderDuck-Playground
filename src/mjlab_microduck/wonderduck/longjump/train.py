@@ -111,6 +111,7 @@ def main():
     parser.add_argument("--tidiness", type=float, default=.3, help="weight of the calm-gait costs")
     parser.add_argument("--follow", type=float, default=3., help="pay for copying the leap of search.py")
     parser.add_argument("--fall-cost", type=float, default=1.5, help="points lost by falling")
+    parser.add_argument("--hard", type=float, default=0., help="share of robots with a weak battery, and with slippery feet")
     parser.add_argument("--std", type=float, help="exploration noise at the start; default: 0.15, or as --start left it")
     parser.add_argument("--entropy", type=float, default=0.)
     parser.add_argument("--rate", type=float, default=2e-4)
@@ -120,7 +121,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
     task = LongJumpTask(args.robots, widest=args.widest, seed=args.seed, push=args.push, tidiness=args.tidiness,
-                        follow=args.follow, fall_cost=args.fall_cost,
+                        follow=args.follow, fall_cost=args.fall_cost, hard=args.hard,
                         takeover=LATE if args.late else TAKEOVER)
     critic = Critic(task.observe()[1].shape[1])
     if args.start:

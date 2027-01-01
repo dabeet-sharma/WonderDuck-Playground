@@ -1,0 +1,23 @@
+{
+ "unit": 1.0071108127079075e-05,
+ "parts": [
+  {
+   "body": "world",
+   "colour": "black",
+   "vertices": 372,
+   "triangles": 344
+  },
+  {
+   "body": "world",
+   "colour": "white",
+   "vertices": 48,
+   "triangles": 24
+  },
+  {
+   "body": "rope",
+   "colour": "red",
+   "vertices": 1708,
+   "triangles": 3360
+  }
+ ]
+}

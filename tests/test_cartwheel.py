@@ -5,9 +5,12 @@ from pathlib import Path
 import shutil
 
 import numpy as np
+import onnxruntime
 import pytest
 
+from mjlab_microduck.tasks.symmetry import _JOINT_PERM, _JOINT_SIGN, _OBS_PERM, _OBS_SIGN
 from mjlab_microduck.wonderduck.cartwheel import evaluate, search
+from mjlab_microduck.wonderduck.cartwheel.mirror import mirror
 from mjlab_microduck.wonderduck.cartwheel.task import SKILL, CartwheelTask, lean_of, load_motion, sideways_turn
 from mjlab_microduck.wonderduck.running.fastsim import RobotPool
 from mjlab_microduck.wonderduck.running.task import world_down
@@ -59,8 +62,44 @@ def test_search_tells_a_cartwheel_from_standing():
     assert turned[0] < .2 and turned[1] > 5 and points[1] > points[0]
 
 
+def test_training_can_practise_on_other_floors(monkeypatch):
+    monkeypatch.setattr(CartwheelTask, "floor_grip", (.3, .31))
+    robots = CartwheelTask(8, seed=1).random_robots(50)
+    assert ((robots[:, 3] >= .3) & (robots[:, 3] <= .31)).all()
+
+
+def test_mirrored_policy_does_the_same_seen_in_a_mirror(tmp_path):
+    mirror(evaluate.POLICY, tmp_path / "left.onnx")
+    seen = np.random.default_rng(0).normal(size=(1, 61)).astype(np.float32)
+    swapped = seen[:, _OBS_PERM] * np.array(_OBS_SIGN, np.float32)
+    right = onnxruntime.InferenceSession(str(evaluate.POLICY)).run(None, {"obs": swapped})[0]
+    left = onnxruntime.InferenceSession(str(tmp_path / "left.onnx")).run(None, {"obs": seen})[0]
+    np.testing.assert_allclose(left, right[:, _JOINT_PERM] * np.array(_JOINT_SIGN), atol=1e-6)
+
+
+def test_released_left_policy_is_the_mirrored_right_one(tmp_path):
+    mirror(evaluate.POLICY, tmp_path / "left.onnx")
+    seen = np.random.default_rng(1).normal(size=(1, 61)).astype(np.float32)
+    answers = [onnxruntime.InferenceSession(str(path)).run(None, {"obs": seen})[0]
+               for path in (evaluate.LEFT_POLICY, tmp_path / "left.onnx")]
+    np.testing.assert_allclose(*answers, atol=1e-6)
+
+
+def test_released_left_policy_cartwheels_to_the_left():
+    results = [evaluate.run(evaluate.LEFT_POLICY, "cartwheel", seed, side="left") for seed in range(2)]
+    assert all(result["landed"] for result in results)
+    assert not evaluate.run(evaluate.LEFT_POLICY, "cartwheel", 0)["landed"]  # Measured as going right, it fails.
+
+
 @pytest.mark.skipif(not Path(evaluate.POLICY).is_file(), reason="no trained policy yet")
 def test_released_policy_cartwheels_and_lands():
     results = [evaluate.run(evaluate.POLICY, "cartwheel", seed) for seed in range(4)]
     assert sum(result["landed"] for result in results) >= 3
     assert math.isclose(np.median([result["turned_deg"] for result in results]), 360, abs_tol=12)
+
+
+@pytest.mark.skipif(not Path(evaluate.POLICY).is_file(), reason="no trained policy yet")
+def test_released_policy_ends_standing_when_the_timing_is_off():
+    for test in ("cut short", "runs long"):
+        result = evaluate.run(evaluate.POLICY, test, 2)
+        assert result["standing"] and result["limp_reflex_s"] is None

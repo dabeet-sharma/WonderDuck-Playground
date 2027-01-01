@@ -1,0 +1,111 @@
+{
+  "source": "simulation",
+  "pumping_seconds": 40.0,
+  "braking_seconds": 35.0,
+  "trials": 20,
+  "seeds": [
+    740000,
+    740019
+  ],
+  "cases": {
+    "as planned": {
+      "median_highest_deg": 48.9,
+      "lowest_highest_deg": 47.4,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 15.6,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 3.3
+    },
+    "cords 34 cm instead of 42": {
+      "median_highest_deg": 48.8,
+      "lowest_highest_deg": 47.7,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 11.4,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 2.8
+    },
+    "cords 52 cm": {
+      "median_highest_deg": 50.1,
+      "lowest_highest_deg": 48.2,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 23.1,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 2.9
+    },
+    "three times the losses in cords and air": {
+      "median_highest_deg": 44.5,
+      "lowest_highest_deg": 43.1,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 11.0,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 1.8
+    },
+    "six times the losses": {
+      "median_highest_deg": 32.8,
+      "lowest_highest_deg": 28.9,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 9.0,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 1.7
+    },
+    "seat half again as heavy": {
+      "median_highest_deg": 48.4,
+      "lowest_highest_deg": 46.9,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 16.5,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 3.3
+    },
+    "duck 15% heavier": {
+      "median_highest_deg": 48.8,
+      "lowest_highest_deg": 47.4,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 22.0,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 3.3
+    },
+    "servos 40% softer": {
+      "median_highest_deg": 46.4,
+      "lowest_highest_deg": 40.7,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 21.3,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 5.6
+    },
+    "servos twice as slow to answer": {
+      "median_highest_deg": 49.1,
+      "lowest_highest_deg": 47.6,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 18.1,
+      "longest_seconds_to_legs_down": 22.7,
+      "most_swing_left_deg": 2.4
+    },
+    "gyro reads 0.1 rad/s off": {
+      "median_highest_deg": 49.0,
+      "lowest_highest_deg": 47.5,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 15.5,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 2.6
+    },
+    "battery at 6.6 V": {
+      "median_highest_deg": 48.2,
+      "lowest_highest_deg": 47.1,
+      "clean": 20,
+      "legs_down": 20,
+      "median_seconds_to_legs_down": 15.5,
+      "longest_seconds_to_legs_down": 26.5,
+      "most_swing_left_deg": 2.7
+    }
+  }
+}

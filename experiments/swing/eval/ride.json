@@ -1,40 +1,95 @@
 {
-  "source": "simulation, with a stand-in for the robot's software",
+  "source": "simulation, with a stand-in for the robot's software and for the person",
   "pumping_seconds": 30.0,
   "trials": 100,
   "seeds": [
-    710000,
-    710099
+    720000,
+    720099
   ],
-  "ended_as_planned": 100,
-  "reached_30_deg": 100,
-  "clean": 100,
-  "highest_deg": {
-    "median": 49.2,
-    "lowest": 47.2
-  },
-  "seconds_to_stop": {
-    "median": 30.2,
-    "worst": 40.0
-  },
-  "left_over_deg": {
-    "median": 3.0,
-    "worst": 4.8
-  },
-  "sideways_mm": {
-    "median": 3.5,
-    "worst": 8.9
-  },
-  "twist_deg": {
-    "median": 3.5,
-    "worst": 7.3
-  },
-  "contact_share": {
-    "median": 0.0,
-    "worst": 0.002
-  },
-  "standing_policy_frames": {
-    "median": 1.0,
-    "worst": 1.0
+  "rides": {
+    "whole ride": {
+      "ended_standing": 100,
+      "clean": 100,
+      "reached_30_deg": 100,
+      "tricked_by_enter_in_the_seat": 0,
+      "highest_deg": {
+        "median": 49.7,
+        "lowest": 47.7
+      },
+      "seconds_to_stop": {
+        "median": 16.4,
+        "worst": 27.1
+      },
+      "left_over_deg": {
+        "median": 2.6,
+        "worst": 3.1
+      },
+      "sideways_mm": {
+        "median": 4.0,
+        "worst": 10.5
+      },
+      "twist_deg": {
+        "median": 4.0,
+        "worst": 7.4
+      },
+      "fastest_roll_or_turn": {
+        "median": 1.41,
+        "worst": 2.64
+      },
+      "longest_tipped_past_60_deg_s": {
+        "median": 0.0,
+        "worst": 0.0
+      },
+      "contact_share": {
+        "median": 0.0,
+        "worst": 0.094
+      },
+      "standing_policy_frames_in_the_seat": {
+        "median": 0.0,
+        "worst": 0.0
+      }
+    },
+    "stopped early at a random moment": {
+      "ended_standing": 100,
+      "clean": 100,
+      "reached_30_deg": 77,
+      "tricked_by_enter_in_the_seat": 0,
+      "highest_deg": {
+        "median": 48.1,
+        "lowest": 3.5
+      },
+      "seconds_to_stop": {
+        "median": 15.7,
+        "worst": 27.1
+      },
+      "left_over_deg": {
+        "median": 2.6,
+        "worst": 3.2
+      },
+      "sideways_mm": {
+        "median": 2.6,
+        "worst": 10.6
+      },
+      "twist_deg": {
+        "median": 3.3,
+        "worst": 6.8
+      },
+      "fastest_roll_or_turn": {
+        "median": 1.26,
+        "worst": 2.19
+      },
+      "longest_tipped_past_60_deg_s": {
+        "median": 0.0,
+        "worst": 0.0
+      },
+      "contact_share": {
+        "median": 0.0,
+        "worst": 0.232
+      },
+      "standing_policy_frames_in_the_seat": {
+        "median": 0.0,
+        "worst": 0.0
+      }
+    }
   }
 }

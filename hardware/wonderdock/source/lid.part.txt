@@ -6,15 +6,15 @@ part "Bay lid" {
   or made by laser, material "Acrylic" (density: 1190 kg/m3)
   // Covers the wiring bay. The two slots by the mouth let the spring wires through.
   sketch lid_plan on xy(44 mm) {
-    plate = rect(72 mm, 44.4 mm, center: [0, 97.6 mm], corner: 2 mm)
-    wire_a = rect(6 mm, 5 mm, center: [21 mm, 76.5 mm])
-    wire_b = rect(6 mm, 5 mm, center: [-21 mm, 76.5 mm])
+    plate = rect(72 mm, 44.4 mm, center: [0, 107.6 mm], corner: 2 mm)
+    wire_a = rect(6 mm, 5 mm, center: [21 mm, 86.5 mm])
+    wire_b = rect(6 mm, 5 mm, center: [-21 mm, 86.5 mm])
     outline = plate - wire_a - wire_b
   }
   lid = extrude(lid_plan, 2.4 mm)
-  screw_holes = hole(lid.top, at: [[-30 mm, 79 mm], [30 mm, 113.6 mm]], d: 3.2 mm)
-  sketch vent_plan on lid.top { vents = repeat(slot(from: [-12 mm, 0], to: [12 mm, 0], width: 2.4 mm), at: row(from: [0, 90 mm], to: [0, 110 mm], count: 5)) }
+  screw_holes = hole(lid.top, at: [[-30 mm, 89 mm], [30 mm, 123.6 mm]], d: 3.2 mm)
+  sketch vent_plan on lid.top { vents = repeat(slot(from: [-12 mm, 0], to: [12 mm, 0], width: 2.4 mm), at: row(from: [0, 100 mm], to: [0, 120 mm], count: 5)) }
   vents = cut(vent_plan)
-  frame print_bed = place(lid.bottom, at: [0, 98 mm])
+  frame print_bed = place(lid.bottom, at: [0, 108 mm])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

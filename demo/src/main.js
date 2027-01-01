@@ -3,6 +3,7 @@
 import loadMujoco from '@mujoco/mujoco';
 import { Autopilot, gaze, toRobot } from './autopilot.js';
 import { CONTROL_DT, Duck } from './duck.js';
+import { Network } from './network.js';
 import { View } from './scene.js';
 import { SKILLS } from './skills.js';
 
@@ -16,9 +17,9 @@ const FACE = Math.PI - .55;                 // the first view, from the front
 
 const fileList = fetch('files.json').then((response) => response.json());
 
-// Fetches the files of one part of the page and reports how far it is, from 0 to 1.
-async function download(part, progress) {
-  const files = (await fileList).filter((file) => file.part === part);
+// Fetches the files of some parts of the page and reports how far it is, from 0 to 1.
+async function download(parts, progress) {
+  const files = (await fileList).filter((file) => parts.includes(file.part));
   const total = files.reduce((sum, file) => sum + file.bytes, 0);
   let received = 0;
   const load = async ({ name, url, gzip, base64 }) => {
@@ -81,6 +82,15 @@ class Sounds {
   hush() { this.motor?.gain.gain.setTargetAtTime(0, this.context.currentTime, .05); }
 }
 
+// The moves on the garden's floor: the name in moves.js, the seconds until it should stand again, and what to say.
+const TRICKS = {
+  'front-flip': { move: 'flip', seconds: 3, says: 'It goes over its head and lands on its feet.' },
+  cartwheel: { move: 'cartwheel', other: 'cartwheel-left', seconds: 3, says: 'It rolls sideways, right over its back.' },
+  breakdance: { move: 'breakdance', seconds: 8, says: 'A windmill: it drops on its back, spins about four times and gets up again.' },
+  pirouette: { move: 'pirouette', seconds: 3.4, says: 'One full turn on its left foot. It counts the turn with its gyro.' },
+  headstand: { move: 'headstand', held: true, seconds: 6, says: 'It tips forward onto its head, stays there, and comes back the same way.' },
+};
+
 class Game {
   constructor(duck, view, sounds, input) {
     Object.assign(this, { duck, view, sounds, input, pilot: new Autopilot() });
@@ -91,21 +101,24 @@ class Game {
     this.startOver();
   }
 
-  // What the garden is for: 'mad', 'soccer', 'running', 'front-flip' or 'cartwheel'.
+  // What the garden is for: the id of one of the garden's skills in skills.js.
   set kind(kind) {
     this.doing = kind;
-    this.move = { 'front-flip': 'flip', cartwheel: 'cartwheel' }[kind];
+    this.trick = TRICKS[kind];
     this.runs = kind === 'running';
-    this.plays = !this.move && !this.runs;
+    this.glides = kind === 'moonwalk';
+    this.plays = kind === 'mad' || kind === 'soccer';
     this.duck.pitch = this.view.pitch = this.plays;
+    this.duck.grip = kind === 'pirouette';
     this.view.far = this.runs ? 1.15 : .95;
-    this.labels = this.plays ? ['you', 'seconds', 'duck'] : this.runs ? ['km/h', 'metres', 'fastest'] : ['landed', 'in a row', 'tries'];
+    this.labels = this.plays ? ['you', 'seconds', 'duck'] : this.runs ? ['km/h', 'metres', 'fastest']
+      : this.glides ? ['cm/s', 'metres', 'fastest'] : ['landed', 'in a row', 'tries'];
   }
 
   startOver() {
     this.score = { yours: 0, ducks: 0 };
     this.tricks = { landed: 0, row: 0, tries: 0 };
-    this.metres = this.fastest = this.speed = this.landing = this.shouting = 0;
+    this.metres = this.fastest = this.speed = this.landing = this.shouting = this.side = 0;
     this.letGo();
     this.duck.reset(...this.home);
     this.duck.placeBall(...this.plays ? [.15, 0] : [0, 4]);
@@ -183,6 +196,8 @@ class Game {
     const turn = held('ArrowLeft', 'KeyA') - held('ArrowRight', 'KeyD') - stick[0];
     const left = held('KeyQ') - held('KeyE');
     if (this.runs) return [forward > .1 ? RUN * clamp(forward, .6, 1) : .22 * Math.min(forward, 0), 0, .8 * clamp(turn, -1, 1)];
+    // Backward, the moonwalk network glides. It manages 13 cm/s and gentle turns.
+    if (this.glides && forward < -.1) return [-.13, 0, .5 * clamp(turn, -1, 1)];
     return [forward > 0 ? .38 * Math.min(forward, 1) : .22 * Math.max(forward, -1), .2 * left, clamp(turn, -1, 1)];
   }
 
@@ -199,7 +214,7 @@ class Game {
     if (this.auto && !this.over) command = this.pilot.command(ball, toRobot([1.58, 0], pose));
     this.chase = !duck.hand.holding && (this.chase || command.some(Boolean));
     const free = !duck.hand.holding && !this.down;
-    duck.setVelocity(...free ? command : [0, 0, 0], this.runs);
+    duck.setVelocity(...free ? command : [0, 0, 0], this.runs ? 'run' : this.glides ? 'moonwalk' : 'walk');
     const [pitch, yaw] = this.plays && Math.abs(Math.atan2(ball[1], ball[0])) < 1.2 && Math.hypot(...ball) < 1.2 ? gaze(ball) : [0, 0];
     const head = duck.headOffset;
     duck.headOffset = [0, head[1] + .1 * (pitch - head[1]), head[2] + .1 * (yaw - head[2]), 0];
@@ -219,26 +234,35 @@ class Game {
 
   // The yellow button.
   act() {
-    if (!this.duck.perform(this.move)) return;
+    const { duck, trick } = this;
+    if (trick.held && duck.move?.net === trick.move) {   // down from the headstand
+      duck.finish();
+      this.landing = trick.seconds;
+      return;
+    }
+    // The cartwheel goes to either side in turn.
+    const move = trick.other && this.side ? trick.other : trick.move;
+    if (!duck.perform(move)) return;
+    this.side = 1 - this.side;
     this.tricks.tries++;
-    this.landing = 3;
+    this.landing = trick.held ? 0 : trick.seconds;
     this.chase = false;
   }
 
   // Counts what was run or landed.
   judge([x, y]) {
     const { duck, tricks } = this;
-    if (this.runs) {
+    if (this.runs || this.glides) {
       const [nx, ny] = duck.pose, speed = Math.hypot(nx - x, ny - y) / CONTROL_DT;
-      if (!duck.hand.holding && !this.down && speed < 3) {
+      if (!duck.hand.holding && !this.down && speed < 3 && (this.runs || duck.label === 'moonwalk')) {
         this.speed += .05 * (speed - this.speed);
-        if (this.speed > .1) this.metres += speed * CONTROL_DT;
+        if (this.speed > (this.runs ? .1 : .02)) this.metres += speed * CONTROL_DT;
         this.fastest = Math.max(this.fastest, this.speed);
-      }
+      } else if (this.glides) this.speed *= .95;
     } else if (this.landing > 0) {
       this.landing -= CONTROL_DT;
       if (duck.hand.holding) this.landing = 0;
-      else if (this.landing < 1.4 && duck.upright > .95 && !this.down) {
+      else if (!duck.move && this.landing < this.trick.seconds - 1.6 && duck.upright > .95 && !this.down) {
         this.landing = 0;
         tricks.landed++;
         tricks.row++;
@@ -246,6 +270,10 @@ class Game {
         this.shouting = 1;
         this.sounds.quack();
       } else if (this.landing <= 0) tricks.row = 0;
+    }
+    if (this.trick?.held) {
+      const label = duck.move?.net === this.trick.move ? 'Come down' : 'Headstand';
+      if ($('act').textContent !== label) $('act').textContent = label;
     }
     if (this.shouting > 0 && (this.shouting -= CONTROL_DT) <= 0) $('shout').classList.remove('on');
   }
@@ -287,11 +315,13 @@ class Game {
     if (duck.mood === 'mad') return 'Its feet are off the ground, and it is mad.';
     if (duck.mood === 'sulking') return 'It gave up kicking. Now it is sulking.';
     if (duck.hand.holding) return 'You are holding the duck.';
-    if (this.move && this.landing > 0) return 'Here it goes.';
+    if (this.trick && duck.move?.net === 'headstand') return duck.move.up ? 'It balances on its head. Press again and it comes down.' : 'Over it goes.';
+    if (this.trick && this.landing > 0) return 'Here it goes.';
     if (this.down) return 'It fell. Give it a moment to get up.';
     if (this.auto) return 'The duck is playing by itself.';
     if (this.runs) return 'A trained run: both feet leave the ground in every stride.';
-    if (this.move) return this.move === 'flip' ? 'It goes over its head and lands on its feet.' : 'It rolls sideways, right over its back.';
+    if (this.glides) return 'A trained moonwalk: the feet step forward and the duck slides back.';
+    if (this.trick) return this.trick.says;
     if (this.doing === 'soccer') return 'Walk the ball into the goal, or let the duck do it.';
     return this.started ? 'Walk the ball into the goal.' : 'It hates that. Drag it off the ground and see.';
   }
@@ -302,7 +332,7 @@ class Game {
     else {
       const { landed, row, tries } = this.tricks;
       const numbers = this.runs ? [(3.6 * this.speed).toFixed(1), this.metres.toFixed(1), (3.6 * this.fastest).toFixed(1)]
-        : [landed, row, tries];
+        : this.glides ? [(100 * this.speed).toFixed(0), this.metres.toFixed(1), (100 * this.fastest).toFixed(0)] : [landed, row, tries];
       ['yours', 'clock', 'ducks'].forEach((id, i) => { $(id).textContent = numbers[i]; });
     }
     const status = this.status();
@@ -402,7 +432,8 @@ function controls(page) {
 
 class Page {
   constructor(garden, sounds, input, mujoco, robot) {
-    Object.assign(this, { garden, sounds, input, mujoco, robot, mode: garden, skill: SKILLS[0], parts: {} });
+    const { networks } = garden.duck;
+    Object.assign(this, { garden, sounds, input, mujoco, robot, networks, mode: garden, skill: SKILLS[0], parts: {} });
     for (const skill of SKILLS) {
       const card = document.createElement('button'), name = document.createElement('span');
       const picture = Object.assign(new Image(480, 320), { src: `pictures/${skill.id}.jpg`, alt: '', loading: 'lazy' });
@@ -426,10 +457,13 @@ class Page {
   async open(skill, label) {
     if (this.loading) return;
     try {
-      if (skill.part && !this.parts[skill.part]) {
+      const nets = (skill.nets ?? []).filter((name) => !this.networks[name]), scene = skill.part && !this.parts[skill.part];
+      if (nets.length || scene) {
         this.loading = true;
-        const files = await download(skill.part, (share) => { label.textContent = `Loading ${Math.round(100 * share)}%`; });
-        this.parts[skill.part] = skill.make(this, files);
+        const files = await download([...nets.map((name) => `net-${name}`), ...scene ? [skill.part] : []],
+          (share) => { label.textContent = `Loading ${Math.round(100 * share)}%`; });
+        for (const name of nets) this.networks[name] = new Network(files[`net-${name}`]);
+        if (scene) this.parts[skill.part] = skill.make(this, files);
       }
       label.textContent = skill.name;
       $('skills').close();
@@ -467,10 +501,11 @@ class Page {
 }
 
 async function main() {
-  const files = await download('duck', (share) => { $('progress').value = share; });
+  const files = await download(['duck'], (share) => { $('progress').value = share; });
   $('loaded').textContent = 'Standing it up';
   const mujoco = await loadMujoco({ wasmBinary: files.engine }), robot = JSON.parse(text(files.robot));
-  const duck = new Duck(mujoco, text(files.scene), robot, files.networks);
+  const networks = { stand: new Network(files['net-stand']), walk: new Network(files['net-walk']) };
+  const duck = new Duck(mujoco, text(files.scene), robot, networks);
   const view = new View($('view'), JSON.parse(text(files.shell)), files.shellData, duck);
   const quacks = Object.keys(files).filter((name) => name.startsWith('quack')).map((name) => files[name]);
   const sounds = new Sounds(quacks), input = { keys: new Set(), stick: [0, 0] };

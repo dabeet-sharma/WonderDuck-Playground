@@ -83,10 +83,12 @@ def steering(heading, sideways):
 
 
 class LongJumpTask(RunningTask):
-    def __init__(self, count, *, widest=.10, seed=0, push=.1, tidiness=1., follow=0., fall_cost=1.5, shortcut=.85, takeover=TAKEOVER):
+    def __init__(self, count, *, widest=.10, seed=0, push=.1, tidiness=1., follow=0., fall_cost=1.5, shortcut=.85, takeover=TAKEOVER,
+                 hard=0.):
         self.widest = self.narrowest = widest  # The widest gap at the moment. Never less than at the start.
         self.leap, self.leaping_foot, self.since = load_leap(), np.zeros(count, int), np.full(count, -1)
         self.landed = np.ones((count, 2), bool)
+        self.hard = hard  # The share of robots with a weaker battery or less grip than the running task has.
         self.fall_cost, self.follow = fall_cost, follow  # The latter is pay for copying the found leap, while learning it.
         self.runner, self.seen = running_actor(), None
         self.takeover, self.skill = takeover, SKILL if takeover > LATE else LATE_SKILL
@@ -115,6 +117,9 @@ class LongJumpTask(RunningTask):
         c, s = np.cos((yaw - before) / 2), np.sin((yaw - before) / 2)
         w, x, y, z = qpos[:, 3:7].T
         qpos[:, 3:7] = np.stack([c * w - s * z, c * x - s * y, c * y + s * x, c * z + s * w], 1)
+        for column, low, high in ((1, 6.4, 6.9), (3, .35, .55)):  # Volts and the grip of the feet.
+            hard = rng.uniform(size=n) < self.hard
+            self.parameters[ids[hard], column] = rng.uniform(low, high, hard.sum())
         self.pool.reset(ids, qpos, self.pool.qvel[ids], self.parameters[ids])
         self.next_command[ids] = np.iinfo(int).max
         self.stopped[ids] = rng.integers(1, 30, n)

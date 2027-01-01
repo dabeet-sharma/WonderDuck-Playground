@@ -1,11 +1,12 @@
 # Pogo stick
 
 The WonderDuck stands on a small pogo stick and bounces in place, about three hops a second, without anyone holding it.
+It also stands still on the stick before the bounce, and stops and stands still again after it.
 
 **Status:** trained, and works in simulation. The [printable stick](../../hardware/pogo-stick/README.md) has not been built,
 and nothing has run on a real robot.
 
-[Video: ten seconds at real speed](media/pogo-stick.mp4)
+[Video: a whole ride at real speed](media/pogo-stick.mp4). It stands, bounces for five seconds, stops and stands.
 
 ## How it works
 
@@ -19,7 +20,49 @@ and nothing has run on a real robot.
 - **It feels its way.** The policy gets the same 61 values as walking does: turning speed, which way is down, the joints and
   its last action. It is not told where it is or how high it hops, so it slowly drifts.
 
+## Start and finish
+
+The duck's feet are strapped to pegs 10 cm above the floor, and it has no arms. It cannot climb on or step off, so a
+person puts it on the stick and lifts it off. What it does by itself is wait and stop:
+
+1. **Start.** A person stands the duck on the stick and lets go. A second policy, `still.onnx`, holds it upright with the
+   foot of the stick flat on the floor, for as long as needed.
+2. **Bounce.** On a start command the bounce policy takes over from that pose.
+3. **Stop.** On a stop command the bounce goes on until the duck feels upright within 3°, which takes about half a
+   second. Stopping out of a lean is what tips it over, so this wait matters. The wait gets less strict by 2° for every
+   second it lasts. Then `still.onnx` takes over, wherever in a hop the duck is, and brings it to rest.
+4. **Finish.** It stands still until it is lifted off.
+
+The standing policy was trained after the bounce, from moments recorded out of 20 seconds of bouncing, so it has seen
+every part of a hop. The bounce policy was not changed.
+
 ## Results
+
+### A whole ride
+
+100 random robots and sticks per test, seeds 810000 to 810099. Each one is let go, stands for 2 to 3 seconds, bounces for
+20 seconds, is told to stop at a random moment and then has to stand for 10 seconds. A ride counts only if the duck never
+fell, never wandered off by 60 cm, kept bouncing while it should and was at rest within 4 seconds of the stop command.
+
+| | Normal | Shoved every 3 s | Weak battery (6.6 V) | Slippery floor (friction 0.35) | Late motion sensor (20 ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Whole ride done | **87 of 100** | **74 of 100** | **90 of 100** | **46 of 100** | **62 of 100** |
+| Lost while standing at the start | 0 | 0 | 0 | 0 | 0 |
+| Lost while bouncing | 5 | 20 | 3 | 41 | 28 |
+| Lost while stopping or standing after | 8 | 6 | 7 | 13 | 10 |
+| Stop command to the last hop | 0.5 s | 0.5 s | 0.6 s | 0.5 s | 0.4 s |
+| The slowest of those | 1.9 s | 2.2 s | 2.5 s | 1.1 s | 0.8 s |
+
+The late sensor score looks lucky: on 140 other robots (seeds 910000 to 910039 and 911000 to 911099) only 62 rides, 44%,
+were done, so expect about half. The other tests came out about the same on 40 new robots each: 37, 30, 38 and 16 done.
+
+On a normal floor about one stop in twelve still tips the duck over, nearly always within two seconds of the stop. So
+keep a hand ready when you tell it to stop. A shorter bounce does not make the stop safer: after 6 seconds of bouncing,
+90 of 100 rides were done and all 10 losses came at the stop (seeds 820000 to 820099). The shoves go on while the duck
+stands still, and it copes with most of them there: most of the shoved losses come during the bounce, and half of those from a shove just as it
+starts. All rides are in [`eval/ride.json`](eval/ride.json) and [`eval/short-ride.json`](eval/short-ride.json).
+
+### The bounce alone
 
 100 random robots and sticks per test, seeds 800000 to 800099, 20 seconds each. A run counts only if the duck did not fall,
 did not end up more than 60 cm away and never stood still for a second.
@@ -52,10 +95,14 @@ that way.
 
 Not tried. The stick has to be printed and built first.
 
-- **Set-up.** The policy takes the usual 61 values and gives 14 joint targets, with all commands at zero. It needs its own
-  skill entry in the robot's software, and must be started at the moment a person lets go of the stick. Neither has been
-  tested.
-- **Stopping.** It does not know how to stop or get off. Catch it under the body and switch the skill off.
+- **Set-up.** Both policies take the usual 61 values and give 14 joint targets, with all commands at zero. The robot's
+  software needs a skill entry that runs `still.onnx`, switches to `policy.onnx` on a start command, and on a stop command
+  switches back at the first moment the duck is upright within 3°, as in [`evaluate.py`](../../src/mjlab_microduck/wonderduck/pogo/evaluate.py).
+  That entry has not been written or tested.
+- **Getting on.** Strap the feet to the pegs, hold the duck upright by the handlebar with the foot flat on the floor, start
+  the standing policy and let go.
+- **Getting off.** Send the stop command with a hand ready under the body. Once it stands still, hold it, switch the skill
+  off and undo the straps. It cannot step off by itself.
 - **Falls.** It falls from about 20 cm. Start on a soft mat, with a loose tether from above that a person holds.
   Use a swivel, since the duck turns as it bounces.
 - **What is guessed:** the friction of the printed slider, the give of the straps and the rubber foot.
@@ -63,8 +110,9 @@ Not tried. The stick has to be printed and built first.
 ## Try it
 
 ```bash
-uv run python -m mjlab_microduck.wonderduck.pogo.evaluate --out result.json
-MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.pogo.video pogo.mp4
+uv run python -m mjlab_microduck.wonderduck.pogo.evaluate --out result.json          # the bounce alone
+uv run python -m mjlab_microduck.wonderduck.pogo.evaluate --ride --out ride.json    # stand, bounce, stop, stand
+MUJOCO_GL=egl uv run python -m mjlab_microduck.wonderduck.pogo.video pogo.mp4 --ride --seconds 5
 ```
 
 ## Train
@@ -88,6 +136,17 @@ The released policy took about two and a half hours of training in eleven rounds
 changing. The commands above sum that up, but have not been run from start to finish, so expect a similar bounce, not the
 same one.
 
+The standing policy is trained afterwards, with the bounce policy in the repository:
+
+```bash
+P="uv run python -m mjlab_microduck.wonderduck.pogo.still"
+$P runs/still --minutes 30 --std 0.15
+$P runs/still-finish --start runs/still/model_XXXXX.pt --minutes 45 --std 0.08 --rate 1e-4 --stride 0.5 --fall-cost 15
+```
+
+The released one took about 60 minutes in three rounds, while its task was still changing, so these commands sum it up
+and have not been run from start to finish either.
+
 What it took to get there:
 
 - **A first bounce to copy.** A clock moves the legs up and down, and a search ([`search.py`](../../src/mjlab_microduck/wonderduck/pogo/search.py))
@@ -101,3 +160,11 @@ What it took to get there:
   never showed that, so they last 30 seconds now.
 - **Small steps at the end.** Training got stuck at about 87 % until the steps were made smaller and a fall cost more. That
   cut the falls to less than half within 20 minutes.
+- **Stopping is practised from recorded moments.** Letting the bounce policy hop first and then handing over was five
+  times slower to learn from than starting each attempt at a recorded moment of the bounce.
+- **A flat foot.** The first standing policy often came to rest on the rim of the stick's foot, looked fine for a few
+  seconds and then tipped over. Paying for a flat foot and asking for ten seconds of standing, not five, ended that.
+- **What did not help.** Training the bounce on more slippery floors and later sensors made it worse on both. Waiting for a
+  moment with little tipping speed, or bouncing again when the stop goes wrong, did not make stops safer. Giving the
+  standing policy more freedom changed its pose so much that the bounce could no longer start from it. What tips a stop
+  is mostly sideways speed, which the duck cannot feel.

@@ -18,13 +18,12 @@ import wave
 
 import mujoco
 import numpy as np
-import onnx
 from PIL import Image, ImageDraw, ImageFont
 
 from .evaluate import DETECTOR
 from .reaction import AngryDuck
 from .simulate import CONTROL_DT, PickUpSimulation
-from .tantrum import build
+from .tantrum import export
 
 SCENE = Path(__file__).resolve().parents[1] / "robot/wonderduck/mujoco/scene_visual.xml"
 FPS = 25
@@ -169,8 +168,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as name:
         folder = Path(name)
-        onnx.save(build(), folder / "tantrum.onnx")
-        frames, shouts = perform(args.seconds, str(folder / "tantrum.onnx"))
+        frames, shouts = perform(args.seconds, str(export(folder / "skills")))
         film(frames, folder / "silent.mp4")
         audio = []
         if args.sounds:

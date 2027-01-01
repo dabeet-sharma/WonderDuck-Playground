@@ -5,7 +5,7 @@ https://github.com/dabeet-sharma/WonderDuck-Playground
 The copyright line above covers the parts that are original to this repository:
 the WonderDock charging dock and its docking program, the bicycle and its rider,
 the go-kart and its driver, the soccer, headstand, stair climbing, picked-up,
-skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk, pirouette, pogo stick, long jump and roller skating projects, the browser
+skateboard, swing, running, front flip, cartwheel, breakdance, moonwalk, pirouette, pogo stick, long jump, jump rope, limbo, balance beam and roller skating projects, the browser
 demo, and the write-ups. It does not cover the work of others named below, which stays under
 their copyright.
 
@@ -98,7 +98,19 @@ The moonwalk policy (policies/moonwalk/policy.onnx) was trained further from the
 weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
 were changed.
 
-The stair climbing policy (policies/stairs/policy.onnx) was trained further from the
+The balance beam policy (policies/balance-beam/policy.onnx) was trained further from the
+weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
+were changed.
+
+The limbo policy (policies/limbo/policy.onnx) was trained further from the
+weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
+were changed.
+
+The stair climbing policies (policies/stairs/policy.onnx and updown.onnx) were trained further from the
+weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
+were changed.
+
+The soccer policy (policies/soccer/policy.onnx) was trained further from the
 weights of Hiwonder's walking policy, used under the Apache License 2.0. The weights
 were changed.
 
@@ -112,9 +124,10 @@ Pollen Robotics) and squat-kick.gif (target motion by Viam).
 
 The browser demo in demo/ contains a simplified copy of Hiwonder's WonderDuck
 model (the scenes demo/assets/*.xml and shell.*), under CC BY-NC-SA 4.0, and
-Hiwonder's standing and walking policies in another file format
-(demo/assets/networks.bin), under the Apache License 2.0. demo/assets/moves.bin holds
-the running policy described above, and the front flip and cartwheel policies. The
+the policies it plays in another file format (demo/assets/networks/): Hiwonder's
+standing and walking policies, under the Apache License 2.0, and this project's
+policies, including the ones described above that were trained further from
+other people's weights. The
 published page also includes MuJoCo (https://github.com/google-deepmind/mujoco,
 Apache License 2.0)
 and three.js (https://github.com/mrdoob/three.js, MIT License).

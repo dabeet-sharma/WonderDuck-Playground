@@ -43,7 +43,7 @@ def main():
     parser.add_argument("--policy", type=Path, default=POLICY)
     parser.add_argument("--gap", type=float, default=.14, help="metres")
     parser.add_argument("--seed", type=int, default=FIRST_SEED)
-    parser.add_argument("--seconds", type=float, default=4.2)
+    parser.add_argument("--seconds", type=float, default=7.)
     parser.add_argument("--slow", type=float, default=5., help="how many times slower to show the jump again; 0 for not")
     parser.add_argument("--size", type=int, nargs=2, default=(960, 640), metavar=("W", "H"))
     args = parser.parse_args()

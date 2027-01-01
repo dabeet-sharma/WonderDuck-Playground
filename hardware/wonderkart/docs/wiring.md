@@ -37,8 +37,9 @@ The 470 µF capacitor goes across VIN and GND at the DRV8833, with its stripe to
 ## Load the program
 
 `electronics/wonderkart_drive/wonderkart_drive.ino`, with the Arduino IDE, the board package "esp32 by Espressif"
-version 3, and the board "ESP32C3 Dev Module" with "USB CDC On Boot" enabled. It needs no libraries. It has been tested
-on a PC only, so expect to fix small things.
+version 3, and the board "ESP32C3 Dev Module" with "USB CDC On Boot" enabled. It needs no libraries. Its pedal logic is
+tested on a PC, and the whole program compiles for this board with version 3.3.13 of the package, without warnings
+(about 0.3 MB of the 1.2 MB there is room for). It has never run on a board, so expect to fix small things.
 
 ## Test it on the table
 

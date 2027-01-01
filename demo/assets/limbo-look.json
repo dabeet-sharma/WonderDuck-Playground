@@ -1,0 +1,17 @@
+{
+ "unit": 2.160710470900601e-05,
+ "parts": [
+  {
+   "body": "limbo_bar",
+   "colour": "red",
+   "vertices": 122,
+   "triangles": 240
+  },
+  {
+   "body": "world",
+   "colour": "blue",
+   "vertices": 196,
+   "triangles": 192
+  }
+ ]
+}

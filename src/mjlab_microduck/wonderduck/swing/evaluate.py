@@ -12,10 +12,10 @@ from pathlib import Path
 
 import numpy as np
 
-from .pump import Pump
+from .pump import HOME, Pump
 from .simulate import CONTROL_DT, SEATED_POSE, SwingSimulation
 
-FIRST_SEED = 700000
+FIRST_SEED = 730000
 LATE_S = 4.0  # At least two full swings.
 _SIMULATION = None
 
@@ -60,7 +60,8 @@ def run(pump, seed, seconds, *, randomize=True, start_angle=0.0, record=None):
     """Swing one robot from rest. ``pump=None`` sits still."""
     global _SIMULATION
     sim = _SIMULATION = _SIMULATION or SwingSimulation()
-    sim.restart(seed, randomize=randomize, start_angle=start_angle)
+    sim.restart(seed, randomize=randomize, start_angle=start_angle,
+                pose=HOME if isinstance(pump, Pump) else SEATED_POSE)
     if pump:
         pump.reset()
     angles, lean, sideways, twist, shortest, longest, contacts, torque = [], [], [], [], [], [], [], []

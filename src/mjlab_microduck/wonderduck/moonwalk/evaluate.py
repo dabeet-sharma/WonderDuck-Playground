@@ -7,6 +7,12 @@ Each trial has its own battery voltage, motor delay, floor grip, weight and star
 tilt, and a steering command holds the course. ``--walking`` tests Hiwonder's walking
 policy going backward, for comparison.
 
+The ``handover`` test is the whole routine as on the robot: Hiwonder's standing policy
+holds the duck for a second, the moonwalk policy takes over and goes back for five
+seconds, stops for a second and a half, and the standing policy takes it back. It
+passes if the duck then stands still and upright. Every test also notes when the
+robot's limp-when-falling reflex would have tripped.
+
 A trial counts as a fall if the trunk tips past 60 degrees or drops to the floor, and
 as a moonwalk if the duck stayed up, went back at least 5 cm/s, did more than half of
 the way back sliding and not stepping, and raised its heels at least 25 degrees.
@@ -23,8 +29,9 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from ..infer_velocity import CONTROL_DT
-from ..running.evaluate import SUBSTEPS, load
+from ..flip.task import STANDING
+from ..infer_velocity import CONTROL_DT, load_session
+from ..running.evaluate import SUBSTEPS, LimpFall, load
 from ..running.fastsim import WALKING
 from ..running.task import yaw_of
 from .motion import SOLE, Legs, soles
@@ -32,7 +39,8 @@ from .task import CLEAR, TOP_SPEED
 
 POLICY = Path(__file__).resolve().parents[4] / "policies/moonwalk/policy.onnx"
 FIRST_SEED = 900000
-TESTS = ("straight", "shoved", "stop", "turn", "weak battery", "slippery floor")
+TESTS = ("straight", "shoved", "stop", "turn", "weak battery", "slippery floor", "handover")
+HOLD, GLIDE, SETTLE = 1., 5., 1.5  # The handover test: seconds standing before, moonwalking, and stopped.
 
 
 def look(legs, motion):
@@ -91,7 +99,16 @@ def run(policy, test, seed, *, speed=TOP_SPEED, seconds=10., record=None):
     turn = rng.choice([-1., 1.]) * .4
     shoves = {round(t / CONTROL_DT): rng.uniform(0, math.tau) for t in (3., 5., 7.)}
     motion, headings, heading, before, power, fell = [], [], 0., 0., [], False
+    reflex, limp = LimpFall(), None
+    own = simulation.session
+    if test == "handover":
+        seconds = HOLD + GLIDE + SETTLE + 2.
+        if not hasattr(simulation, "standing"):
+            simulation.standing = load_session(STANDING)
     for step in range(round(seconds / CONTROL_DT)):
+        now = step * CONTROL_DT
+        if test == "handover":
+            simulation.session = own if HOLD <= now < HOLD + GLIDE + SETTLE else simulation.standing
         yaw = float(yaw_of(data.qpos[None, root + 3:root + 7])[0])
         heading += (yaw - before + math.pi) % math.tau - math.pi
         before = yaw
@@ -99,7 +116,9 @@ def run(policy, test, seed, *, speed=TOP_SPEED, seconds=10., record=None):
         if test != "turn":  # Going backward, so it steers the other way round.
             aim = math.atan(data.qpos[root + 1] / .5)
             side = float(np.clip(1.5 * (aim - heading), -.5, .5))
-        if test == "stop" and step * CONTROL_DT >= seconds - 3:
+        if test == "stop" and now >= seconds - 3:
+            ahead = side = 0.
+        if test == "handover" and not HOLD <= now < HOLD + GLIDE:
             ahead = side = 0.
         if test == "shoved" and step in shoves:
             data.qvel[simulation.root_dof:simulation.root_dof + 2] += .15 * np.array(
@@ -109,16 +128,21 @@ def run(policy, test, seed, *, speed=TOP_SPEED, seconds=10., record=None):
         for _ in range(SUBSTEPS):
             simulation.physics_step()
             power.append(np.abs(data.ctrl * data.qvel[joints]).sum())
+        if limp is None and reflex.trips(-data.xmat[trunk].reshape(3, 3)[2], simulation.adapter.body_gyro()):
+            limp = round((step + 1) * CONTROL_DT, 2)
         motion.append(data.qpos[root:root + 21].copy())
         headings.append(heading)
         if data.xmat[trunk][8] < .5 or data.qpos[root + 2] < .05:
             fell = True
             break
+    simulation.session = own
     if record is not None:
         record.extend(motion)
     path = np.array(motion)
     first, last = round(1.5 / CONTROL_DT), round((seconds - 3) / CONTROL_DT) if test == "stop" else len(path)
-    result = dict(seed=seed, fell=fell, seconds=round(len(path) * CONTROL_DT, 2),
+    if test == "handover":
+        first, last = round((HOLD + 1.5) / CONTROL_DT), round((HOLD + GLIDE) / CONTROL_DT)
+    result = dict(seed=seed, fell=fell, limp_reflex_s=limp, seconds=round(len(path) * CONTROL_DT, 2),
                   motor_watts=round(float(np.mean(power)), 2))
     part = path[first:last]
     if len(part) > 100:
@@ -131,14 +155,20 @@ def run(policy, test, seed, *, speed=TOP_SPEED, seconds=10., record=None):
                                   and result["heel_up_deg"] >= 25)
         if test == "turn":
             result["turn_wanted"] = turn
-    if test == "stop" and not fell:
+    if test == "handover":
+        still = float(np.linalg.norm(data.qvel[simulation.root_dof:simulation.root_dof + 6]))
+        result["ended_standing"] = bool(not fell and data.xmat[trunk][8] > .95 and still < .5 and data.qpos[root + 2] > .09)
+    if test in ("stop", "handover") and not fell:
         result["drift_after_stop"] = round(float(np.linalg.norm(path[-1, :2] - path[-50, :2])), 3)
     return result
 
 
 def summarize(trials):
     good = [trial for trial in trials if not trial["fell"]]
-    summary = dict(trials=len(trials), stayed_up=len(good), moonwalk=sum(t.get("moonwalk", False) for t in trials))
+    summary = dict(trials=len(trials), stayed_up=len(good), moonwalk=sum(t.get("moonwalk", False) for t in trials),
+                   reflex_never_tripped=sum(t["limp_reflex_s"] is None for t in trials))
+    if "ended_standing" in trials[0]:
+        summary["ended_standing"] = sum(t["ended_standing"] for t in trials)
     for name in ("backward_speed", "slid_share", "one_heel_up", "lift_mm", "both_feet_down", "heel_up_deg", "toe_slip", "slide_speed",
                  "sideways", "motor_watts", "drift_after_stop"):
         values = [t[name] for t in good if t.get(name) is not None]

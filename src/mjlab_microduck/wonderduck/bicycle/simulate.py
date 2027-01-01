@@ -117,6 +117,8 @@ class BicycleSimulation:
         self.action = pose(phase) - self.home
         self.old_speeds = data.qvel[self.v].copy()
         self.targets = deque([pose(phase)] * self.lag)
+        if hasattr(self.rider, "reset"):
+            self.rider.reset()
         return self
 
     # --- what the robot measures ---

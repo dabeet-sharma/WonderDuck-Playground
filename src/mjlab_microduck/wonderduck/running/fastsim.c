@@ -28,6 +28,10 @@ typedef struct {
   int head, lag;
   double vin, friction_scale;
   double gap[2];  // No contact should fall between these two places along x.
+  int below;      // A floor that should not be touched, such as the one under a beam; -1 for none.
+  // A turning rope: on, axis x, axis y, axis height, radius, angle (0 at the bottom), turns in rad/s.
+  double rope[7];
+  double rope_near;  // Smallest distance between rope and robot in the last control step.
 } Env;
 
 typedef struct {
@@ -37,6 +41,8 @@ typedef struct {
   Servo servo;
   double *body_mass, *body_inertia, *body_ipos;  // Nominal values.
   int qadr[NJ], vadr[NJ], foot_geom[2], foot_site[2], trunk;
+  int rope_geom;      // A geom without contacts that stands for the rope.
+  double rope_reach;  // Distances are measured up to this far.
   int loose;  // Root body of a loose object whose floor contact is not the robot's, or 0.
 } Pool;
 
@@ -97,6 +103,7 @@ Pool* pool_new(const char* path, int n, int substeps, const double* servo, const
     p->env[i].d = mj_makeData(base);
     p->env[i].vin = 7.7;
     p->env[i].friction_scale = 1;
+    p->env[i].below = -1;
   }
   p->body_mass = malloc(base->nbody * sizeof(double));
   p->body_inertia = malloc(3 * base->nbody * sizeof(double));
@@ -196,24 +203,80 @@ static double servo_update(const Pool* p, Env* e, const double* target) {
   return power;
 }
 
+// Give one box of robots ``ids`` other half sizes, such as a narrower beam.
+void pool_box(Pool* p, const int* ids, int count, int geom, const double* sizes) {
+  for (int k = 0; k < count; k++) {
+    mjModel* m = p->env[ids[k]].m;
+    const double* s = sizes + 3 * k;
+    memcpy(m->geom_size + 3 * geom, s, 3 * sizeof(double));
+    memcpy(m->geom_aabb + 6 * geom + 3, s, 3 * sizeof(double));
+    m->geom_rbound[geom] = sqrt(s[0] * s[0] + s[1] * s[1] + s[2] * s[2]);
+  }
+}
+
+// Report touches of this part of the world in extra[12]; -1 for none.
+void pool_below(Pool* p, int geom) {
+  for (int i = 0; i < p->n; i++) p->env[i].below = geom;
+}
+
 // near and far edge of each robot's gap in the floor. The floor stays solid; pool_step reports touches.
 void pool_gaps(Pool* p, const double* gaps) {
   for (int i = 0; i < p->n; i++) memcpy(p->env[i].gap, gaps + 2 * i, sizeof(p->env[i].gap));
 }
 
+// A rope that turns about a level axis across each robot's path, for skipping. It touches nothing:
+// pool_step only measures how near it comes. geom: a capsule along y in the world body.
+// values (per robot): on, axis x, axis y, axis height, radius, angle, rad/s.
+void pool_rope(Pool* p, const int* ids, int count, int geom, double reach, const double* values) {
+  p->rope_geom = geom;
+  p->rope_reach = reach;
+  for (int k = 0; k < count; k++) memcpy(p->env[ids[k]].rope, values + 7 * k, sizeof(p->env[0].rope));
+}
+
+// out (per robot): smallest distance in the last control step, angle now.
+void pool_rope_read(Pool* p, double* out) {
+  for (int i = 0; i < p->n; i++) {
+    out[2 * i] = p->env[i].rope_near;
+    out[2 * i + 1] = p->env[i].rope[5];
+  }
+}
+
+// Called after mj_step, whose geom positions belong to the time before the step.
+static double rope_distance(const Pool* p, Env* e) {
+  const mjModel* m = e->m;
+  mjData* d = e->d;
+  int rope = p->rope_geom;
+  const double* r = e->rope;
+  double x = r[1] - r[4] * sin(r[5]), z = r[3] - r[4] * cos(r[5]);
+  double reach = p->rope_reach, nearest = reach;
+  d->geom_xpos[3 * rope] = x;
+  d->geom_xpos[3 * rope + 1] = r[2];
+  d->geom_xpos[3 * rope + 2] = z;
+  for (int g = 0; g < m->ngeom; g++) {
+    if (!m->geom_bodyid[g] || g == rope) continue;
+    const double* c = d->geom_xpos + 3 * g;
+    double bound = m->geom_rbound[g] + m->geom_size[3 * rope] + reach;
+    if (hypot(c[0] - x, c[2] - z) > bound) continue;
+    nearest = fmin(nearest, mj_geomDistance(m, d, rope, g, reach, NULL));
+  }
+  return nearest;
+}
+
 // extra (per robot): foot force L R (peak), foot height L R, foot speed L R, touching parts, motor power,
 // force of the floor on anything but the feet (peak), how far inside the gap the floor was touched (peak),
-// first and last place along x where the floor was touched (1e9 and -1e9 if nowhere)
+// first and last place along x where the floor was touched (1e9 and -1e9 if nowhere),
+// force on the part given to pool_below (peak), how far to the left each foot is, L R
 void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, double* extra) {
 #pragma omp parallel for schedule(dynamic, 8)
   for (int i = 0; i < p->n; i++) {
     Env* e = p->env + i;
     mjModel* m = e->m;
     mjData* d = e->d;
-    double* x = extra + 12 * i;
-    mju_zero(x, 12);
+    double* x = extra + 15 * i;
+    mju_zero(x, 15);
     x[10] = 1e9;
     x[11] = -1e9;
+    e->rope_near = p->rope_reach;
     // Pushes and edits come in through the shared arrays.
     memcpy(d->qpos, qpos + m->nq * i, m->nq * sizeof(double));
     memcpy(d->qvel, qvel + m->nv * i, m->nv * sizeof(double));
@@ -223,6 +286,10 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
       e->head = (e->head + 1) % MAX_LAG;
       x[7] += servo_update(p, e, now) / p->substeps;
       mj_step(m, d);
+      if (e->rope[0]) {
+        e->rope_near = fmin(e->rope_near, rope_distance(p, e));
+        e->rope[5] += e->rope[6] * m->opt.timestep;
+      }
       double force[2] = {0, 0}, other = 0;
       for (int c = 0; c < d->ncon; c++) {
         const mjContact* con = d->contact + c;
@@ -239,6 +306,7 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
         for (int s = 0; s < 2; s++)
           if (con->geom1 == p->foot_geom[s] || con->geom2 == p->foot_geom[s]) force[s] += f[0], foot = 1;
         if (!foot) other += f[0];
+        if (con->geom1 == e->below || con->geom2 == e->below) x[12] = fmax(x[12], f[0]);
         if (f[0] > 0) {
           x[9] = fmax(x[9], fmin(con->pos[0] - e->gap[0], e->gap[1] - con->pos[0]));
           x[10] = fmin(x[10], con->pos[0]);
@@ -253,6 +321,7 @@ void pool_step(Pool* p, const double* targets, double* qpos, double* qvel, doubl
       mj_objectVelocity(m, d, mjOBJ_SITE, p->foot_site[s], v, 0);
       x[2 + s] = d->site_xpos[3 * p->foot_site[s] + 2];
       x[4 + s] = sqrt(v[3] * v[3] + v[4] * v[4]);
+      x[13 + s] = d->site_xpos[3 * p->foot_site[s] + 1];
     }
     memcpy(qpos + m->nq * i, d->qpos, m->nq * sizeof(double));
     memcpy(qvel + m->nv * i, d->qvel, m->nv * sizeof(double));
@@ -275,5 +344,25 @@ void pool_geom_friction(Pool* p, const int* ids, int count, const int* geoms, in
   for (int k = 0; k < count; k++) {
     mjModel* m = p->env[ids[k]].m;
     for (int g = 0; g < ngeom; g++) m->geom_friction[3 * geoms[g]] = friction[k];
+  }
+}
+
+// Height of the highest point of each robot, metres. Only counts parts made of meshes, which is all of the duck.
+void pool_tops(Pool* p, double* tops) {
+#pragma omp parallel for schedule(dynamic, 8)
+  for (int i = 0; i < p->n; i++) {
+    const mjModel* m = p->env[i].m;
+    const mjData* d = p->env[i].d;
+    double top = -1e9;
+    for (int g = 0; g < m->ngeom; g++) {
+      if (!m->geom_bodyid[g] || m->geom_type[g] != mjGEOM_MESH) continue;
+      double z = d->geom_xpos[3 * g + 2];
+      if (z + m->geom_rbound[g] <= top) continue;
+      const double* r = d->geom_xmat + 9 * g + 6;
+      const float* v = m->mesh_vert + 3 * m->mesh_vertadr[m->geom_dataid[g]];
+      for (int k = 0; k < m->mesh_vertnum[m->geom_dataid[g]]; k++, v += 3)
+        top = fmax(top, z + r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+    }
+    tops[i] = top;
   }
 }

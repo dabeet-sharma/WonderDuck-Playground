@@ -103,7 +103,7 @@ Then follow the [first drive](docs/first-drive.md), which starts with the wheels
 | The duck fits, and its feet reach the pedals | yes; it slips less than 3 mm in the seat while it drives | simulation, with Hiwonder's 3D model |
 | One pedal alone | turns the kart, on both sides | same |
 | Parts clash, also with each pedal, swivel and wheel moved by itself | none, apart from the tires, which are stretched on, and 0.3 mm under the steering wheel | the 3D design |
-| Pedal program | all tests pass on a PC | not compiled for the ESP32, never run on one |
+| Pedal program | all tests pass on a PC, and it compiles for the ESP32-C3 without warnings | never run on a board |
 
 ### Strength
 

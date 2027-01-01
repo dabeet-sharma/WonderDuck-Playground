@@ -33,9 +33,12 @@ def small_rotation(rng, count, degrees):
 
 
 class RunningTask:
+    profile = "walk"  # Which parts of the robot can touch things, see ``RobotPool``.
+    lowest = .06  # A trunk below this has fallen, metres.
+
     def __init__(self, count, *, top_speed=1.6, seed=0, push=0.15, tidiness=1.):
         self.rng = np.random.default_rng(seed)
-        self.pool = RobotPool(count)
+        self.pool = self.make_pool(count)
         self.count, self.top_speed, self.push = count, top_speed, push
         self.tidiness = tidiness  # How much a calm, economical gait counts.
         n = count
@@ -52,6 +55,10 @@ class RunningTask:
         self.restart(np.arange(n))
         # Spread the episodes out, so that robots do not all restart together.
         self.age[:] = self.rng.integers(0, EPISODE, n)
+
+    def make_pool(self, count):
+        """The robots and their scene. Another task can put more in it."""
+        return RobotPool(count, self.profile)
 
     def restart(self, ids):
         rng, n = self.rng, len(ids)
@@ -132,7 +139,7 @@ class RunningTask:
         velocity = self._body_velocity()
         broken = ~np.isfinite(pool.qpos).all(1) | ~np.isfinite(pool.qvel).all(1)
         down = world_down(pool.qpos[:, 3:7])
-        fell = broken | (down[:, 2] > -.45) | (pool.qpos[:, 2] < .06)
+        fell = broken | (down[:, 2] > -.45) | (pool.qpos[:, 2] < self.lowest)
         rewards = self._rewards(action, velocity, down)
         reward = np.nan_to_num(sum(rewards.values())) * CONTROL_DT - 6. * fell
         self.before, self.action = self.action, action.copy()

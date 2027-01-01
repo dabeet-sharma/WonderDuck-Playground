@@ -1,0 +1,11 @@
+{
+ "unit": 1e-05,
+ "parts": [
+  {
+   "body": "ball",
+   "colour": "red",
+   "vertices": 2562,
+   "triangles": 5120
+  }
+ ]
+}

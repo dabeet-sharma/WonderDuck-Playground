@@ -78,3 +78,10 @@ def test_task_runs():
 def test_released_policy_moonwalks():
     results = [evaluate.run(evaluate.POLICY, "straight", seed, seconds=5.) for seed in range(4)]
     assert sum(result["moonwalk"] for result in results) >= 3
+
+
+@pytest.mark.skipif(not Path(evaluate.POLICY).is_file(), reason="no trained policy yet")
+def test_released_policy_takes_over_from_standing_and_hands_back():
+    results = [evaluate.run(evaluate.POLICY, "handover", seed) for seed in range(3)]
+    assert all(result["ended_standing"] and result["limp_reflex_s"] is None for result in results)
+    assert sum(result["backward_speed"] > .05 for result in results) >= 2

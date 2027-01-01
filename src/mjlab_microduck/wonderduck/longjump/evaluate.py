@@ -22,10 +22,11 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from ..flip.task import STANDING
 from ..infer_velocity import CONTROL_DT, PHYSICS_DT, VelocitySimulation, load_session, parse_args
 from ..running.evaluate import POLICY as RUNNING, LimpFall
 from ..running.fastsim import lighten
-from .task import DISTANCE, SKILL, SPEED, TAKEOVER, WIDTH, gap_inputs, steering, step_inputs
+from .task import DISTANCE, SKILL, SPEED, STOP, TAKEOVER, WIDTH, gap_inputs, steering, step_inputs
 
 POLICY = Path(__file__).resolve().parents[4] / "policies/long-jump/policy.onnx"
 FIRST_SEED = 900000
@@ -33,6 +34,7 @@ SUBSTEPS = round(CONTROL_DT / PHYSICS_DT)
 RUN_UP, DEPTH = 1.5, .08  # Metres.
 MARGIN = .03  # The policy leaps late, so it is told that the gap is this much nearer.
 SINK, INSIDE = .01, .002  # A touch this deep, or this far from the edges, is in the trench. Feet sink in up to 6 mm.
+LEAD = round(1. / CONTROL_DT)  # Policy steps that the standing policy holds the duck before the run.
 TESTS = ("normal", "weak battery", "slippery floor")
 
 
@@ -60,13 +62,19 @@ def load(policy, width):
     simulation.clip_targets = True  # The robot's software holds targets inside the joints' travel.
     model = simulation.model
     simulation.jumping, simulation.running = simulation.session, load_session(RUNNING)
+    simulation.standing = load_session(STANDING)
     simulation.nominal = model.body_mass.copy(), model.body_inertia.copy(), model.body_ipos.copy()
     simulation.feet = [model.geom(f"{side}_foot_collision").id for side in ("left", "right")]
     return simulation
 
 
-def run(policy, test, seed, width, *, seconds=5., margin=MARGIN, record=None):
+def run(policy, test, seed, width, *, seconds=None, margin=MARGIN, record=None, whole=True, error=None):
     """One attempt at a gap of ``width`` metres. Returns what happened.
+
+    With ``whole``, Hiwonder's standing policy holds the duck for a second before the run and
+    takes it back once the running policy has stopped it, as on the robot; the duck then has to
+    stand still at the end. ``error`` is how far off the duck is told the gap is, in metres,
+    instead of a random error of up to 1.5 cm.
 
     ``margin`` is how much nearer the policy is told the gap is, so that it does not leap from the very edge.
     """
@@ -95,6 +103,9 @@ def run(policy, test, seed, width, *, seconds=5., margin=MARGIN, record=None):
     data.qpos[root + 3:root + 7] = [1, roll / 2, pitch / 2, 0]
     data.qpos[root + 3:root + 7] /= np.linalg.norm(data.qpos[root + 3:root + 7])
     misjudged = rng.uniform(-.015, .015)
+    misjudged = misjudged if error is None else error
+    lead = LEAD if whole else 0
+    seconds = seconds or (8. if whole else 5.)
     takeoff, landing, crossed, trench, peak = -math.inf, math.inf, None, False, 0.
     begin = math.inf
     speed, flight, longest, reflex, limp, fell = 0., 0., 0., LimpFall(), None, False
@@ -107,13 +118,19 @@ def run(policy, test, seed, width, *, seconds=5., margin=MARGIN, record=None):
         if seen + width / 2 < TAKEOVER:
             begin = min(begin, step)
         simulation.session = simulation.jumping if begin <= step < begin + SKILL else simulation.running
+        held = step < lead or (whole and crossed is not None and step >= crossed + STOP)
+        if held:
+            simulation.session = simulation.standing
         simulation.body_command[[DISTANCE - 55, WIDTH - 55]] = (
             gap_inputs(seen, width) if ahead else gap_inputs(math.inf, 0.))
+        if held:  # The standing policy reads these as commands for the body.
+            simulation.body_command[[DISTANCE - 55, WIDTH - 55]] = 0.
         # The adapter shuffles these four into the policy's order.
-        simulation.head_offset[simulation.adapter._head_command_indices[:2]] = step_inputs(seen + width / 2)
+        simulation.head_offset[simulation.adapter._head_command_indices[:2]] = (
+            (0., 0.) if held else step_inputs(seen + width / 2))
         if crossed is None and distance + width < -.5:
             crossed = step
-        going = crossed is None
+        going = crossed is None and step >= lead
         rotation = data.xmat[trunk].reshape(3, 3)
         heading = math.atan2(rotation[1, 0], rotation[0, 0])
         simulation.set_velocity((SPEED * going, 0., float(steering(heading, y)) * going))
@@ -150,8 +167,10 @@ def run(policy, test, seed, width, *, seconds=5., margin=MARGIN, record=None):
             fell = True
             break
     standing = not fell and bool(data.xmat[trunk][8] > .9)
+    if whole:  # Also at rest, as after the other tricks.
+        standing &= bool(data.xmat[trunk][8] > .95 and np.linalg.norm(data.qvel[:6]) < .5 and data.qpos[root + 2] > .09)
     return dict(
-        seed=seed, cleared=bool(standing and crossed is not None and not trench), fell=fell,
+        seed=seed, standing=standing, cleared=bool(standing and crossed is not None and not trench), fell=fell,
         reached_far_side=crossed is not None, touched_trench=trench,
         jump_m=round(float(landing - takeoff), 3) if math.isfinite(landing - takeoff) else None,
         spare_before_m=round(float(RUN_UP - takeoff), 3) if math.isfinite(takeoff) else None,
@@ -171,7 +190,8 @@ def summarize(trials):
 
 
 def _job(job):
-    return run(*job)
+    *job, options = job
+    return run(*job, **options)
 
 
 def main():
@@ -183,16 +203,18 @@ def main():
     parser.add_argument("--trials", type=int, default=100)
     parser.add_argument("--seed", type=int, default=FIRST_SEED)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--bare", action="store_true", help="leave out the standing policy before and after")
+    parser.add_argument("--error", type=float, help="tell the duck the gap is this many metres further than it is")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     policy = RUNNING if args.running else args.policy
-    report = {}
+    report, options = {}, dict(whole=not args.bare, error=args.error)
     for width in args.widths:
         load(policy, width)  # Load once and fork, so that the workers share the model.
     with ProcessPoolExecutor(args.workers, mp_context=get_context("fork")) as pool:
         for width in args.widths:
             for test in args.tests:
-                trials = list(pool.map(_job, [(policy, test, args.seed + i, width) for i in range(args.trials)]))
+                trials = list(pool.map(_job, [(policy, test, args.seed + i, width, options) for i in range(args.trials)]))
                 report[f"{test}, {width * 100:g} cm"] = dict(summary=summarize(trials), trials=trials)
                 print(f"{test:15s}{width * 100:5.1f} cm", summarize(trials), flush=True)
     if args.out:

@@ -1,6 +1,8 @@
 """Start soccer from the released walking policy instead of from nothing."""
 
 from dataclasses import dataclass
+from pathlib import Path
+import shutil
 
 import torch
 from rsl_rl.algorithms import PPO
@@ -81,3 +83,8 @@ class SoccerRunner(WonderduckOnPolicyRunner):
         super().__init__(env, train_cfg, log_dir, device, **kwargs)
         actor = self.alg.actor
         load_walker(actor, OnnxTeacher(WALKING_POLICY, actor.obs_groups, self._joint_contract()).to(device))
+
+    def save(self, path, infos=None):
+        """Keep the exported policy of every checkpoint, so that they can be compared on CPU."""
+        super().save(path, infos)
+        shutil.copyfile(self._get_export_paths(path)[2], Path(path).with_suffix(".onnx"))

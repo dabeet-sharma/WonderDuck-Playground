@@ -64,3 +64,12 @@ def export(actor, path):
         entry = model.metadata_props.add()
         entry.key, entry.value = key, value
     onnx.save(model, str(path))
+
+
+def read(path):
+    """Read an ONNX file that ``export`` wrote back into a network."""
+    values = {item.name: torch.from_numpy(onnx.numpy_helper.to_array(item).copy())
+              for item in onnx.load(str(path)).graph.initializer}
+    actor = Actor()
+    actor.load_state_dict({name: values[name] for name in actor.state_dict() if name != "log_std"}, strict=False)
+    return actor

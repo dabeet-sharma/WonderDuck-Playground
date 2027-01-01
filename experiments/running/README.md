@@ -19,13 +19,33 @@ walk is Hiwonder's `walking.onnx` at its top command of 0.4 m/s.
 | Time with both feet in the air | 27% | 0% |
 | Stayed up, straight ahead | 100 of 100 | 100 of 100 |
 | Stayed up, shoved three times at 0.25 m/s | 100 of 100 | 100 of 100 |
-| Stayed up, running and then stopping | 99 of 100 | 100 of 100 |
+| Stayed up, halting straight from the sprint | 99 of 100 | 100 of 100 |
+| Whole skill: stand, sprint, jog, stop, stand | 100 of 100 | not tested |
 | Stayed up, turning at 0.8 rad/s all the way | 100 of 100 | 100 of 100 |
 | Motor power | 10.3 W | 1.4 W |
 
 Speeds are the middle result. The slowest robot ran at 0.94 m/s. The run also
 goes slower on request: asked for 0.5 m/s, it does 0.52. Asked for 1.6 m/s, as in
 the table, it does about 1.1, so that is its limit.
+
+## Starting and stopping safely
+
+The whole skill begins and ends with the duck standing still under Hiwonder's
+standing policy. In that test the standing policy holds the duck for 2 seconds,
+the run sprints for 4 seconds, slows to a 0.5 m/s jog for 1 second and is told to
+stop, and after 1 more second the standing policy takes over again. All 100
+robots ended upright and still, as did 200 of 200 more on seeds 740000 to 740199.
+They moved 5 mm while waiting to start, covered about 1 m between the order to
+slow down and standing, and tilted 0.7 degrees at most at the end.
+
+The jog matters. Told to halt straight from the sprint, 1 to 3 robots in 100
+fell, depending on the seeds. Two retrained policies that learned to halt from
+the sprint did stop every time, but one fell more often when shoved (182 of 200
+upright, against 200 of 200) and the other ran about 7% slower, so the released
+policy stays and the jog is part of the skill.
+
+On 100 other robots (seeds 910000 to 910099) all stayed up straight ahead, when shoved and through the whole skill.
+Three fell when halting straight from the sprint, and three while turning at 0.8 rad/s.
 
 Each robot has its own battery voltage (7.0 to 8.2 V), motor delay, floor grip,
 weight and starting tilt. A steering command keeps it on course, as an operator
@@ -47,6 +67,8 @@ Not tried yet. Expect it to be slower and less steady than here.
   started. Raise it in steps, such as 0.5, 0.8, then 1.6.
 - **Limp reflex.** The robot goes limp when it seems to be falling. By the same
   rule in simulation, the reflex stayed quiet in every run except the one fall.
+- **Stopping.** Slow to about 0.5 m/s for a second before letting go of the
+  stick. See [Starting and stopping safely](#starting-and-stopping-safely).
 - **Space.** Use a flat floor with something soft at the end. The duck does not
   see obstacles.
 

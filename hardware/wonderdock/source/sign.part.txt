@@ -4,10 +4,10 @@ part "Tag sign" {
   color "#f4f1e8"
   made by print(walls: 3, infill: 15)
   or made by laser, material "Plywood" (density: 680 kg/m3)
-  param tag = 60 mm in 40..64 mm "Sticker size with its white border"
-  // Round sign on a neck. The duck's camera finds the dock by the printed tag stuck on it.
-  sketch sign_plan on xz(-120.4 mm) {
-    head = circle(d: 94 mm, center: [0, 179 mm])
+  param tag = 100 mm in 60..104 mm "Sticker size with its white border"
+  // Square sign on a neck, for an 80 mm tag with its white border. The duck's camera finds the dock by the printed tag stuck on it.
+  sketch sign_plan on xz(-130.4 mm) {
+    head = rect(112 mm, 112 mm, center: [0, 179 mm])
     neck = rect(50 mm, 140 mm, center: [0, 76 mm])
     outline = round(head + neck, 6 mm)
   }

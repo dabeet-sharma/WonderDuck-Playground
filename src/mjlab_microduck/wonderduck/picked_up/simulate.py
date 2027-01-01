@@ -16,7 +16,7 @@ import numpy as np
 import onnxruntime as ort
 
 from ..infer_velocity import CONTROL_DT, PHYSICS_DT, VelocitySimulation, load_session, parse_args
-from .reaction import SKILL_SECONDS
+from .reaction import SKILL_SECONDS, SKILLS
 
 TEACHERS = Path(__file__).resolve().parents[1] / "teachers"
 STANDING_THRESHOLD = .05
@@ -100,7 +100,8 @@ class PickUpSimulation(VelocitySimulation):
         args: argparse.Namespace = parse_args(["--standing", str(TEACHERS / "standing.onnx"), "--delay", "4"])
         super().__init__(args)
         self.networks = {"stand": self.session, "walk": load_session(TEACHERS / "walking.onnx")}
-        self.tantrum = Skill(skill) if skill else None
+        # ``skill`` is the folder that tantrum.export wrote.
+        self.skills = {name: Skill(Path(skill) / f"{name}.onnx") for name in SKILLS} if skill else {}
         self.accepts_velocity = True
         self.set_limits((.4, .3, 1.))
         self.nominal = {name: getattr(self.model, name).copy()
@@ -133,8 +134,8 @@ class PickUpSimulation(VelocitySimulation):
         self.load_bias = self.noise * rng.normal(0., 4., 14)
         self.load_gain = 1. + self.noise * rng.normal(0., .08, 14)
         self.lowpass = lowpass
-        if self.tantrum:
-            self.tantrum.reset()
+        for network in self.skills.values():
+            network.reset()
         self.skill = None
         self.skill_left = self.skill_asked = 0.
         self.pending = deque()
@@ -168,7 +169,7 @@ class PickUpSimulation(VelocitySimulation):
         if self.skill is not None and self.skill_left <= 0.:
             if self.skill_asked > 0.:
                 self.skill_left = SKILL_SECONDS
-                self.tantrum.reset()
+                self.skills[self.skill].reset()
             else:
                 self.skill = None
         self.skill_left -= CONTROL_DT
@@ -188,7 +189,7 @@ class PickUpSimulation(VelocitySimulation):
         if self.label != "walk":
             observation[0, 48:61] = 0.
         if self.skill:
-            action = self.tantrum.act(observation)
+            action = self.skills[self.skill].act(observation)
         else:
             session = self.networks[self.label]
             action = session.run(None, {session.get_inputs()[0].name: observation})[0][0]

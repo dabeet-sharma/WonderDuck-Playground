@@ -13,6 +13,9 @@ It uses Hiwonder's own services, as the soccer program does. The robot's softwar
 only says how far each foot should press and where the head looks. If it stops for any reason, the control lease runs out
 within a second and both feet come off the pedals, which brakes the kart.
 
+`drive` moves nothing until the kart has stood untouched on the line for `--countdown` seconds with nothing close in
+front. After `--seconds` of driving it slows down, takes both feet off the pedals and stays parked, ready to be lifted out.
+
 Needs only numpy; see hardware/wonderkart/docs/first-drive.md. Tested against a stand-in, never on a robot.
 """
 
@@ -36,6 +39,7 @@ from .driver import Command, Driver, DriverCfg
 from .track import KartVision, TrackColours
 
 TRUNK_HEIGHT = .0915               # above the floor, when the duck sits in the kart
+START_LIMIT = 30.                  # s to wait for the line, a free track and hands off the kart
 SLOT = "sitstand"
 LEARN = {"learn-home": "home", "learn-passing": "passing", "learn-plate": "plate"}
 
@@ -71,7 +75,7 @@ class Pedals(Steering):
         # drive.onnx reads the body command as the two pedals; see pose.py.
         self.link.notify("robot.pose", dict(z=0., roll=float(command.left), pitch=float(command.right), active=True))
         self.link.notify("robot.head", dict(neck_pitch=0., head_pitch=float(command.head_pitch),
-                                            head_yaw=float(command.head_yaw), head_roll=0.))
+                                            head_yaw=float(command.head_yaw), head_roll=float(command.head_roll)))
 
     def toggle_seat(self):
         for _ in range(100):       # it refuses while it still settles
@@ -185,15 +189,29 @@ def try_pedals(args):
         pedals.close()
 
 
-def drive(senses, pedals=None, seconds=60., pace=.5, report=print):
-    """Follow the track and return why it ended. Without `pedals` nothing moves."""
-    driver = Driver(DriverCfg(pace=pace))
+def drive(senses, pedals=None, seconds=60., pace=.5, report=print, calm=1.):
+    """Wait until everything is in order, follow the track for `seconds`, stop and park. Without `pedals` nothing moves.
+
+    Returns why it ended. Both feet are off the pedals by then."""
+    driver = Driver(DriverCfg(pace=pace, calm=max(calm, 1.)))
     senses.wait()
     began, last, next_report, lines, karts = time.monotonic(), None, 0., ((), ()), ()
+    left_at, mode = None, ""
     while True:
         now = time.monotonic()
-        if now - began > seconds:
+        if not pedals and now - began > seconds:
             return "out of time"
+        if pedals and driver.phase == "waiting" and now - began > START_LIMIT:
+            raise Stop(f"it never set off: {mode}")
+        if left_at is None and driver.phase == "driving":
+            left_at = now
+        if left_at is not None and now - left_at > seconds:
+            driver.finish()        # does nothing if it is already stopping or parked
+        if pedals and driver.phase == "parked":
+            pedals.press(Command())
+            if driver.gave_up:
+                raise Stop("it lost the line, and parked with both feet off the pedals")
+            return "parked, with both feet off the pedals. Switch the kart off, open the strap and lift the duck out"
         state_time, state = senses.state()
         if now - state_time > STATE_TIMEOUT:
             raise Stop("the robot's state stopped arriving")
@@ -207,6 +225,7 @@ def drive(senses, pedals=None, seconds=60., pace=.5, report=print):
         for taken, lines, karts in senses.take_images():
             driver.see(taken, lines, karts)
         command = driver.act(state_time)
+        mode = command.mode
         if pedals:
             pedals.press(command)
         else:
@@ -250,12 +269,13 @@ def teach(args, what):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("watch", *LEARN, "install", "seat", "pedals", "drive", "stand", "uninstall"))
-    parser.add_argument("--seconds", type=float, default=60.)
+    parser.add_argument("--seconds", type=float, default=60., help="how long to drive before it stops and parks")
     parser.add_argument("--pace", type=float, default=.5, help="fraction of full speed, up to 1")
     parser.add_argument("--hold", type=float, default=2., help="seconds that `pedals` presses for")
     parser.add_argument("--policy", type=Path, default=Path("drive.onnx"))
     parser.add_argument("--colours", type=Path, default=Path("kart-colours.json"))
-    parser.add_argument("--countdown", type=int, default=5)
+    parser.add_argument("--countdown", type=int, default=5,
+                        help="seconds of warning before the legs move, and that the kart must stand untouched before it sets off")
     parser.add_argument("--patience", type=float, default=30., help="seconds to wait for a new policy")
     parser.add_argument("--robot-socket", default=ROBOT_SOCKET)
     parser.add_argument("--media-socket", default=MEDIA_SOCKET)
@@ -284,7 +304,7 @@ def main(argv=None):
             if args.command == "drive":
                 check_seated(senses.state()[1])
                 pedals = Pedals(args.robot_socket)
-            print("Stopped: " + drive(senses, pedals, args.seconds, args.pace))
+            print("Stopped: " + drive(senses, pedals, args.seconds, args.pace, calm=args.countdown))
     except (Stop, OSError, ValueError) as reason:
         print(f"Stopped: {reason}", file=sys.stderr)
         return 1

@@ -3,6 +3,7 @@
 // This follows src/mjlab_microduck/wonderduck/picked_up/ (simulate.py, reaction.py,
 // tantrum.py) step for step. demo/tests/compare.mjs checks that both give the same motion.
 
+import { MOVES } from './moves.js';
 import { Servos } from './servos.js';
 
 export const CONTROL_DT = .02;
@@ -11,52 +12,29 @@ const JOINTS = 14;
 const LAG = 4;                 // physics steps between a command and the motor
 const LATENCY = 2;             // control steps between the temper and the robot
 const SKILL_SECONDS = .8, CHAIN_WINDOW = .15;
-const MOVE_SECONDS = 1;         // a flip or cartwheel is in charge for this long
-const RUN_OUT = 1.5;            // seconds that the running network needs to come to a stop
+// Networks that take the walking network's place, with the seconds each needs to come to a stop.
+const GAITS = { run: 1, moonwalk: 1.5 };
+const JOG = .5, JOG_SECONDS = 1;  // m/s, s
+const QUICK = 'tantrum', CAREFUL = 'tantrum_careful';
 const STANDING_THRESHOLD = .05;
 const TAU = 2 * Math.PI;
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
-class Network {
-  constructor(layers, values) {
-    let at = 0;
-    const take = (count) => values.subarray(at, at += count);
-    this.mean = take(layers[0]);
-    this.scale = take(layers[0]);
-    this.layers = layers.slice(1).map((size, i) =>
-      ({ weight: take(size * layers[i]), bias: take(size), out: new Float32Array(size) }));
-    this.size = at;
-    this.input = new Float32Array(layers[0]);
-  }
-
-  act(observation) {
-    let x = this.input;
-    for (let i = 0; i < x.length; i++) x[i] = (observation[i] - this.mean[i]) / this.scale[i];
-    this.layers.forEach(({ weight, bias, out }, index) => {
-      const width = x.length, last = index === this.layers.length - 1;
-      for (let row = 0, w = 0; row < out.length; row++) {
-        let sum = bias[row];
-        for (let i = 0; i < width; i++) sum += weight[w++] * x[i];
-        out[row] = last || sum > 0 ? sum : Math.expm1(sum);
-      }
-      x = out;
-    });
-    return x;
-  }
-}
-
 // The authored kicking motion with its landing reflex; see tantrum.py for the reasons.
+// The careful kind, for a duck that was walking, first stands and feels for the floor.
 const L_HIP = 2, L_KNEE = 3, L_ANKLE = 4, NECK = 5, YAW = 7, ROLL = 8, R_HIP = 11, R_KNEE = 12, R_ANKLE = 13;
+const MARK = Math.fround(.01), SPREAD = Math.fround(.15);
 class Tantrum {
-  constructor(standing) {
+  constructor(standing, careful) {
     this.standing = standing;
+    this.careful = careful;
     this.reset();
   }
 
   reset() { this.timer = this.settle = 0; }
 
   act(obs) {
-    const last = (joint) => obs[34 + joint], position = (joint) => obs[6 + joint];
+    const last = (joint) => obs[34 + joint], position = (joint) => obs[6 + joint], { timer } = this;
     const phase = [last(L_HIP) / .42 + .02, last(L_KNEE) / .5, last(YAW) / .55 + .02, last(ROLL) / .16];
     const turned = [];
     for (const [start, hz] of [[0, 2.5], [2, 1.7]]) {
@@ -66,25 +44,34 @@ class Tantrum {
       turned.push(x * Math.cos(angle) - y * Math.sin(angle), x * Math.sin(angle) + y * Math.cos(angle));
     }
     const knees = .5 * (last(L_KNEE) - position(L_KNEE)) - .5 * (last(R_KNEE) - position(R_KNEE));
-    const kicked = Math.abs(last(L_HIP) - last(R_HIP)) < 1e-4;
+    // The head's last roll says what the legs were being used for.
+    const centred = Math.abs(last(YAW)) < 1e-6, marked = (roll) => centred && Math.abs(last(ROLL) - roll) < 1e-6;
+    const arriving = marked(MARK), waiting = marked(-MARK), probing = marked(2 * MARK);
+    const kicked = Math.abs(last(L_HIP) - last(R_HIP)) < 1e-4 && Math.abs(last(1) + SPREAD) < 1e-4;
+    const begun = kicked || waiting, fresh = !(begun || arriving || probing);
+    const stillArriving = arriving && timer < 9.5, probeStarts = arriving && !stillArriving;
+    const stillProbing = probing && timer < 13.5, holding = probeStarts || stillProbing;
+    const refused = probing && !stillProbing && knees < -.055;
+    const enters = fresh && this.careful, opening = enters || stillArriving, notYet = opening || holding;
     const pressed = knees < (kicked ? -.02 : -.045) && !(kicked && this.settle > 0);
-    const waiting = !kicked && Math.abs(last(YAW)) + Math.abs(last(ROLL)) < 1e-6;
-    const loaded = pressed && (kicked || waiting);
-    const less = (this.timer > .5 ? this.timer : 20) - 1;
-    const kicking = !loaded && !(waiting && less > .5);
+    const loaded = pressed && begun;
+    const less = (timer > .5 ? timer : 20) - 1;
+    const kicking = !loaded && !(waiting && less > .5) && !(notYet || refused);
     const action = new Float32Array(JOINTS);
     if (kicking) {
       const [a, b, c, d] = turned;
-      action[1] = -.15; action[10] = .15;
+      action[1] = -SPREAD; action[10] = SPREAD;
       action[L_HIP] = action[R_HIP] = .42 * a;
       action[L_KNEE] = action[R_KNEE] = .5 * b;
       action[L_ANKLE] = action[R_ANKLE] = .25 * b;
       action[NECK] = .12 * a; action[YAW] = .55 * c; action[ROLL] = .16 * d;
-    } else {
+    } else if (holding) action[ROLL] = 2 * MARK;
+    else {
       action.set(this.standing.act(obs));
-      action[YAW] = action[ROLL] = 0;
+      action[YAW] = 0;
+      action[ROLL] = opening ? MARK : -MARK;
     }
-    this.timer = kicking ? 0 : waiting ? Math.max(less, loaded ? 9 : 1) : 20;
+    this.timer = notYet ? (enters || probeStarts ? 1 : timer + 1) : kicking ? 0 : waiting ? Math.max(less, loaded ? 9 : 1) : 20;
     this.settle = kicking && !kicked ? 1 : Math.max(this.settle - 1 / 18, 0);
     return action;
   }
@@ -101,18 +88,19 @@ class LiftDetector {
   }
 
   update(state) {
-    if (state.policy !== this.mode) {
-      this.mode = state.policy;
+    // Only standing, walking and kicking can be read; in a run or a flip both feet leave the ground anyway.
+    const mode = { stand: 'stand', walk: 'walk', [QUICK]: QUICK, [CAREFUL]: QUICK }[state.policy] ?? null;
+    if (mode !== this.mode) {
+      this.mode = mode;
       this.rows = [];
       this.evidence = 0;
     }
-    if (state.fallen) {
+    if (!mode || state.fallen) {
       this.rows = [];
       this.evidence = 0;
       return this.lifted;
     }
-    const part = this.modes[this.mode];
-    if (!part) return this.lifted;     // both feet leave the ground when it runs and flips
+    const part = this.modes[mode];
     // Hiwonder's legs are joints 0-4 and 9-13; the right leg's axes are mirrored.
     const gap = (i) => state.targets[i] - state.joints[i], legs = [0, 1, 2, 3, 4];
     this.rows.push([
@@ -146,7 +134,8 @@ class Temper {
     this.detector.reset();
     this.mood = 'calm';
     this.since = this.nextSound = this.nextKick = 0;
-    this.tippedAt = null;
+    this.tippedAt = this.stoodSince = null;
+    this.skill = CAREFUL;
   }
 
   enter(mood, now) { this.mood = mood; this.since = now; }
@@ -165,12 +154,22 @@ class Temper {
       this.detector.reset();
       lifted = false;
     }
+    if (!lifted && this.mood === 'mad' && this.skill === CAREFUL && now - this.since < .9) {
+      // Its legs stand and then hold still at first, which says nothing about a lift.
+      lifted = this.detector.lifted = true;
+      this.detector.evidence = 1;
+    }
+    const kicks = state.policy === QUICK || state.policy === CAREFUL;
+    if (state.policy === 'stand') this.stoodSince ??= now;
+    else if (!kicks) this.stoodSince = null;
     if (lifted && this.mood === 'calm') {
       this.enter('mad', now);
+      // A mistaken tantrum trips a duck that walks, so only one that stood for a second kicks at once.
+      this.skill = this.stoodSince !== null && now - this.stoodSince >= 1 ? QUICK : CAREFUL;
       this.nextSound = now;
-      this.nextKick = now + .35;
+      this.nextKick = now + (this.skill === QUICK ? .35 : .1);
     } else if (!lifted && this.mood !== 'calm') {
-      if (state.policy === 'tantrum') commands.push(['stop']);
+      if (kicks) commands.push(['stop']);
       commands.push(['mouth', 0]);
       this.enter('calm', now);
     }
@@ -179,7 +178,7 @@ class Temper {
       commands.push(['mouth', .5 - .5 * Math.cos(TAU * 3.2 * age)], ...this.shout(now, .5, 1.1));
       if (!state.fallen && now >= this.nextKick) {
         this.nextKick = now + .1;
-        commands.push(['kick']);
+        commands.push(['kick', this.skill]);
       }
       if (age > 10) {
         this.enter('sulking', now);
@@ -226,7 +225,8 @@ class Hand {
     if (!this.holding) return;
     const { data, trunk, mass } = this.duck, force = data.xfrc_applied, k = this.stiffness, kr = this.turnStiffness;
     const c = 2 * Math.sqrt(k * mass), cr = .06 * Math.sqrt(kr), at = 6 * trunk;
-    const rotation = data.xmat.subarray(9 * trunk, 9 * trunk + 9), velocity = data.qvel;
+    const rotation = data.xmat.subarray(9 * trunk, 9 * trunk + 9);
+    const velocity = data.qvel.subarray(this.duck.v, this.duck.v + 6);
     for (let i = 0; i < 3; i++) {
       let push = k * (this.start[i] + this.offset[i] - data.xpos[3 * trunk + i]) - c * velocity[i];
       if (i === 2) push += mass * 9.81 * clamp(this.offset[2] / .01, 0, 1);
@@ -247,49 +247,53 @@ class Hand {
 }
 
 export class Duck {
-  // `mujoco` is the loaded engine; the rest are the files in demo/assets.
+  // `mujoco` is the loaded engine, `scene` and `robot` are files from demo/assets, and `networks`
+  // holds the networks by name. More can be added to it later.
   constructor(mujoco, scene, robot, networks, random = Math.random) {
     this.mujoco = mujoco;
     this.model = mujoco.MjModel.from_xml_string(scene);
     this.data = new mujoco.MjData(this.model);
     this.home = robot.home;
-    this.servos = new Servos(this.model, this.data, robot.motor,
-      robot.joints.map((_, i) => ({ q: 7 + i, dof: 6 + i, ctrl: i })));
     this.robot = robot;
-    this.networks = {};
-    this.learn(robot.networks, networks);
-    this.tantrum = new Tantrum(this.networks.stand);
-    this.temper = new Temper(robot.detector, random);
+    this.networks = networks;
     const { model } = this, { mjOBJ_BODY, mjOBJ_GEOM } = mujoco.mjtObj;
     this.body = (name) => mujoco.mj_name2id(model, mjOBJ_BODY.value ?? mjOBJ_BODY, name);
     this.geom = (name) => mujoco.mj_name2id(model, mjOBJ_GEOM.value ?? mjOBJ_GEOM, name);
+    this.id = (kind, name) => mujoco.mj_name2id(model, mujoco.mjtObj[kind].value ?? mujoco.mjtObj[kind], name);
+    this.riders = [this];       // so that ride-view.js can draw it
+    this.prefix = '';
     this.trunk = this.body('trunk_base');
+    // Where the duck's own numbers start. Its 14 joints follow the trunk's.
+    const root = model.body_jntadr[this.trunk];
+    this.q = model.jnt_qposadr[root];
+    this.v = model.jnt_dofadr[root];
+    this.servos = new Servos(model, this.data, robot.motor,
+      robot.joints.map((_, i) => ({ q: this.q + 7 + i, dof: this.v + 6 + i, ctrl: i })));
+    this.tantrums = { [QUICK]: new Tantrum(networks.stand, false), [CAREFUL]: new Tantrum(networks.stand, true) };
+    this.temper = new Temper(robot.detector, random);
+    this.feels = true;          // whether it minds being picked up
     this.mass = model.body_subtreemass[this.trunk];
-    this.ball = this.body('ball');
-    this.ballQ = 7 + JOINTS;
-    this.ballV = 6 + JOINTS;
+    this.feet = ['left_foot_collision', 'right_foot_collision'].map(this.geom);
+    this.ball = this.geom('ball_geom') >= 0 ? this.body('ball') : -1;   // the soccer ball, in the garden
+    if (this.ball >= 0) {
+      const joint = model.body_jntadr[this.ball];
+      this.ballQ = model.jnt_qposadr[joint];
+      this.ballV = model.jnt_dofadr[joint];
+      model.geom_friction[3 * this.geom('ball_geom') + 2] = .02 * .035;  // hard floor
+    }
     this.furniture = ['goal_post_right', 'goal_post_left', 'goal_bar', 'goal_net_back', 'goal_net_right', 'goal_net_left']
       .map(this.geom).filter((geom) => geom >= 0);
-    model.geom_friction[3 * this.geom('ball_geom') + 2] = .02 * .035;  // hard floor
     this.lower = [], this.upper = [];
     for (let i = 0; i < JOINTS; i++) {
-      this.lower.push(model.jnt_range[2 * (i + 1)]);
-      this.upper.push(model.jnt_range[2 * (i + 1) + 1]);
+      this.lower.push(model.jnt_range[2 * (root + 1 + i)]);
+      this.upper.push(model.jnt_range[2 * (root + 1 + i) + 1]);
     }
     this.hand = new Hand(this);
     this.observation = new Float32Array(61);
     this.onSound = () => {};
+    this.beforePhysics = null;  // called before each of the four physics steps of a control step
+    this.tell = null;           // called with the network's 61 inputs and its name, to fill in more
     this.reset();
-  }
-
-  // Adds networks from a file that holds them one after the other.
-  learn(names, file) {
-    const values = new Float32Array(file);
-    let at = 0;
-    for (const name of names) {
-      this.networks[name] = new Network(this.robot.layers, values.subarray(at));
-      at += this.networks[name].size;
-    }
   }
 
   // Whether the goal is there to bump into.
@@ -297,28 +301,47 @@ export class Duck {
     for (const geom of this.furniture) this.model.geom_contype[geom] = this.model.geom_conaffinity[geom] = on ? 1 : 0;
   }
 
-  // Starts a trained move, 'flip' or 'cartwheel', if the duck stands ready for it.
-  perform(move) {
-    if (this.skill || this.label !== 'stand' || this.upright < .97 || this.hand.holding || this.mood !== 'calm') return false;
-    this.skill = move;
-    this.skillLeft = MOVE_SECONDS;
-    this.skillAsked = 0;
+  // Whether the floor resists a foot that twists on the spot. The pirouette was trained with that.
+  set grip(on) {
+    for (const foot of this.feet) this.model.geom_condim[foot] = on ? 4 : 3;
+  }
+
+  // Starts a trained move from moves.js, such as 'flip', if the duck stands ready for it.
+  perform(name) {
+    if (this.skill || this.move || this.label !== 'stand' || this.upright < .97 || this.hand.holding || this.mood !== 'calm') return false;
+    this.begin(MOVES[name]());
     return true;
+  }
+
+  // Hands the joints to a move: { net, steps, begin, observe, then }.
+  begin(move) {
+    this.move = move;
+    this.moveStep = 0;
+    this.networks[move.net].reset();
+    move.begin?.(this);
+  }
+
+  // Ends a move that has no end of its own, such as the headstand.
+  finish() {
+    const then = this.move?.then;
+    if (then) this.begin(then());
+    else this.move = null;
   }
 
   // Put the duck on its feet at (x, y), facing `yaw`.
   reset(x = 0, y = 0, yaw = 0) {
-    const { mujoco, model, data } = this;
-    const ball = [...data.qpos.subarray(this.ballQ, this.ballQ + 7)];
+    const { mujoco, model, data, q } = this;
+    const ball = this.ball >= 0 && [...data.qpos.subarray(this.ballQ, this.ballQ + 7)];
     mujoco.mj_resetDataKeyframe(model, data, 0);
-    if (this.placed) data.qpos.set(ball, this.ballQ);
+    if (ball && this.placed) data.qpos.set(ball, this.ballQ);
     this.placed = true;
-    data.qpos.set([x, y], 0);
-    data.qpos.set([Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)], 3);
+    data.qpos.set([x, y], q);
+    data.qpos.set([Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)], q + 3);
     this.targetVelocity = [0, 0, 0];
     this.velocity = new Float32Array(3);
-    this.running = false;
-    this.runOut = 0;
+    this.gait = 'walk';
+    this.coasting = null;
+    this.coast = this.jog = this.quiet = 0;
     this.headOffset = [0, 0, 0, 0];  // neck pitch, head pitch, yaw, roll
     this.lastAction = new Float32Array(JOINTS);
     this.targets = Float32Array.from(this.home);
@@ -327,11 +350,11 @@ export class Duck {
     this.previousSpeed = new Float32Array(JOINTS);
     this.delayedSpeed = new Float32Array(JOINTS);
     this.mouth = 0;
-    this.skill = null;
-    this.skillLeft = this.skillAsked = 0;
+    this.skill = this.move = null;
+    this.skillLeft = this.skillAsked = this.moveStep = 0;
     this.pending = [];
     this.label = 'stand';
-    this.tantrum.reset();
+    for (const tantrum of Object.values(this.tantrums)) tantrum.reset();
     this.temper.reset();
     this.hand.release();
     mujoco.mj_forward(model, data);
@@ -345,16 +368,30 @@ export class Duck {
   get upright() { return this.data.xmat[9 * this.trunk + 8]; }
   get fallen() { return this.upright < .5; }
   get mood() { return this.temper.mood; }
+  get height() { return this.data.qpos[this.q + 2]; }
   get pose() {
-    const { data, trunk } = this, m = data.xmat;
-    return [data.qpos[0], data.qpos[1], Math.atan2(m[9 * trunk + 3], m[9 * trunk])];
+    const { data, trunk, q } = this, m = data.xmat;
+    return [data.qpos[q], data.qpos[q + 1], Math.atan2(m[9 * trunk + 3], m[9 * trunk])];
   }
   get ballPosition() { return this.data.qpos.subarray(this.ballQ, this.ballQ + 3); }
 
-  // `running` uses the running network, which only goes forward.
-  setVelocity(forward, left, turn, running = false) {
-    this.running = running && forward >= 0 && !left;
-    this.targetVelocity = [clamp(forward, -.4, this.running ? 1.6 : .4), clamp(left, -.3, .3), clamp(turn, -1, 1)].map(Math.fround);
+  // Whether anything touches one of the geoms in the set `geoms` now.
+  touches(geoms) {
+    const { contact, ncon } = this.data;
+    let found = false;
+    for (let i = 0; i < ncon && !found; i++) {
+      const one = contact.get(i);
+      found = geoms.has(one.geom1) || geoms.has(one.geom2);
+      one.delete?.();
+    }
+    return found;
+  }
+
+  // `gait` is 'walk', or a network that takes its place: 'run' only goes forward, 'moonwalk' only backward.
+  setVelocity(forward, left, turn, gait = 'walk') {
+    if (gait === 'run' && (forward < 0 || left) || gait === 'moonwalk' && forward > 0 || !this.networks[gait]) gait = 'walk';
+    this.gait = gait;
+    this.targetVelocity = [clamp(forward, -.4, gait === 'run' ? 1.6 : .4), clamp(left, -.3, .3), clamp(turn, -1, 1)].map(Math.fround);
   }
 
   serve() {
@@ -363,7 +400,7 @@ export class Duck {
       for (const [what, value] of this.pending.shift().commands) {
         if (what === 'kick' && !this.fallen) {
           this.skillAsked = CHAIN_WINDOW;
-          if (!this.skill) { this.skill = 'tantrum'; this.skillLeft = SKILL_SECONDS; }
+          if (!this.skill) { this.skill = value; this.skillLeft = SKILL_SECONDS; this.move = null; }
         } else if (what === 'stop') {
           this.skill = null;
           this.lastAction.fill(0);
@@ -372,7 +409,7 @@ export class Duck {
       }
     }
     if (this.skill && this.skillLeft <= 0) {
-      if (this.skillAsked > 0) { this.skillLeft = SKILL_SECONDS; this.tantrum.reset(); } else this.skill = null;
+      if (this.skillAsked > 0) { this.skillLeft = SKILL_SECONDS; this.tantrums[this.skill].reset(); } else this.skill = null;
     }
     this.skillLeft -= CONTROL_DT;
     this.skillAsked -= CONTROL_DT;
@@ -380,32 +417,52 @@ export class Duck {
 
   controlStep() {
     this.serve();
-    const { data, observation: obs } = this;
-    const moving = Math.hypot(...this.targetVelocity) > STANDING_THRESHOLD;
-    this.runOut = this.running && moving && this.networks.run ? RUN_OUT : Math.max(0, this.runOut - CONTROL_DT);
-    if (moving && !this.running) this.runOut = 0;
-    this.label = this.skill ?? (this.runOut ? 'run' : moving ? 'walk' : 'stand');
-    for (let i = 0; i < 3; i++) this.velocity[i] += .2 * (this.targetVelocity[i] - this.velocity[i]);
+    const { data, observation: obs, q, v } = this;
+    if (this.move && this.moveStep >= this.move.steps) this.finish();
+    // A halt straight from a sprint can trip the duck, so the stop begins with a jog.
+    const sprinting = this.gait === 'run' && this.targetVelocity[0] > JOG;
+    if (sprinting) this.jog = JOG_SECONDS;
+    else if (this.jog > 0) this.jog -= CONTROL_DT;
+    const want = this.jog > 0 && !sprinting ? [JOG, 0, 0] : this.targetVelocity;
+    const moving = Math.hypot(...want) > STANDING_THRESHOLD, pace = want === this.targetVelocity ? this.gait : 'run';
+    let gait = pace;
+    if (moving) { this.coasting = pace; this.coast = GAITS[pace] ?? 0; }
+    else {
+      this.coast = Math.max(0, this.coast - CONTROL_DT);
+      gait = this.coast ? this.coasting : 'stand';
+    }
+    const { move } = this;
+    this.label = this.skill ?? move?.net ?? gait;
+    for (let i = 0; i < 3; i++) this.velocity[i] += .2 * (want[i] - this.velocity[i]);
     this.mujoco.mj_forward(this.model, data);
     this.delayedSpeed.set(this.previousSpeed);
-    this.previousSpeed.set(data.qvel.subarray(6, 6 + JOINTS));
+    this.previousSpeed.set(data.qvel.subarray(v + 6, v + 6 + JOINTS));
     for (let i = 0; i < 3; i++) {
-      obs[i] = data.qvel[3 + i];
+      obs[i] = data.qvel[v + 3 + i];
       obs[3 + i] = -data.xmat[9 * this.trunk + 6 + i];
       obs[48 + i] = this.velocity[i];
     }
+    // Each network counts joint angles and actions from its own copy of the home pose.
+    const network = this.skill ? this.tantrums[this.skill] : this.networks[this.label];
+    const { reference, clip } = this.skill ? this.networks.stand : network;
     for (let i = 0; i < JOINTS; i++) {
-      obs[6 + i] = data.qpos[7 + i] - this.home[i];
+      obs[6 + i] = Math.fround(data.qpos[q + 7 + i]) - reference[i];
       obs[20 + i] = this.delayedSpeed[i];
       obs[34 + i] = this.lastAction[i];
     }
     for (let i = 0; i < 4; i++) obs[51 + i] = this.headOffset[i];
-    if (this.label === 'run') obs.fill(0, 51, 61);
-    else if (this.label !== 'walk') obs.fill(0, 48, 61);
-    this.lastAction.set((this.skill === 'tantrum' ? this.tantrum : this.networks[this.label]).act(obs));
+    obs.fill(0, 55, 61);
+    if (this.skill || move || gait === 'stand') obs.fill(0, 48, 55);
+    else if (gait !== 'walk') obs.fill(0, 51, 55);
+    if (move && !this.skill) move.observe?.(obs, this.moveStep, this);
+    if (move && !this.skill) this.moveStep++;
+    this.tell?.(obs, this.label);
+    this.lastAction.set(network.act(obs));
     this.targets = new Float32Array(JOINTS);
-    for (let i = 0; i < JOINTS; i++)
-      this.targets[i] = clamp(this.home[i] + this.lastAction[i], this.lower[i], this.upper[i]);
+    for (let i = 0; i < JOINTS; i++) {
+      const target = reference[i] + this.lastAction[i];
+      this.targets[i] = clip ? clamp(target, this.lower[i], this.upper[i]) : target;
+    }
   }
 
   drive() {
@@ -418,14 +475,20 @@ export class Duck {
     this.controlStep();
     for (let i = 0; i < SUBSTEPS; i++) {
       this.hand.apply();
+      this.beforePhysics?.(i);
       this.drive();
       this.mujoco.mj_step(this.model, this.data);
     }
-    const { data } = this, m = data.xmat, t = 9 * this.trunk;
+    const { data, q, v } = this, m = data.xmat, t = 9 * this.trunk;
     const gravity = [-m[t + 6], -m[t + 7], -m[t + 8]];
+    // Getting up after a move, its feet are in the air for a moment. That is not a lift.
+    if (this.move) this.quiet = 50;
+    else if (this.quiet > 0) this.quiet = this.upright > .95 ? this.quiet - 1 : 50;
+    if (this.quiet > 0) this.temper.detector.reset();
+    if (!this.feels || this.quiet > 0 && this.mood === 'calm') return;
     const commands = this.temper.update({
-      t: data.time, policy: this.label, targets: this.targets, joints: data.qpos.subarray(7, 7 + JOINTS),
-      velocities: data.qvel.subarray(6, 6 + JOINTS), gyro: [...data.qvel.subarray(3, 6)], gravity,
+      t: data.time, policy: this.label, targets: this.targets, joints: data.qpos.subarray(q + 7, q + 7 + JOINTS),
+      velocities: data.qvel.subarray(v + 6, v + 6 + JOINTS), gyro: [...data.qvel.subarray(v + 3, v + 6)], gravity,
       fallen: gravity[2] > -.5,
     });
     if (commands.some(([what]) => what === 'sound')) this.onSound();

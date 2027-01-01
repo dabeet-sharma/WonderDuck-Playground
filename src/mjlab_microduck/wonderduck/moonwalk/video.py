@@ -10,7 +10,6 @@ from pathlib import Path
 import subprocess
 
 import mujoco
-import numpy as np
 
 from ..flip.video import between
 from ..robot.resources import VISUAL_SCENE_XML

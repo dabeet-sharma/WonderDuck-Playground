@@ -32,7 +32,11 @@ def _feet():
     return SceneEntityCfg("robot", site_names=FEET, preserve_order=True)
 
 
-def make_stairs_config(*, play=False):
+DESCEND_FRACTION = .6
+
+
+def make_stairs_config(*, play=False, descend=False):
+    """``descend`` adds walking down the flight and standing still at its end."""
     # The rough variant brings the softened box contacts and larger contact
     # buffers; its terrain is replaced below.
     cfg = deepcopy(make_microduck_velocity_env_cfg(play=play, rough=True))
@@ -56,7 +60,7 @@ def make_stairs_config(*, play=False):
     cfg.sim.contact_sensor_maxmatch = 128
     cfg.events["reset_base"] = EventTermCfg(func=terms.reset_on_stairs, mode="reset", params=dict(
         asset_cfg=SceneEntityCfg("robot"), approach_prob=1. if play else .5,
-        base_height=WONDERDUCK_HOME_BASE_HEIGHT))
+        base_height=WONDERDUCK_HOME_BASE_HEIGHT, descend_fraction=DESCEND_FRACTION if descend else 0.))
     if play:
         cfg.events.pop("push_robot")
     else:
@@ -77,6 +81,10 @@ def make_stairs_config(*, play=False):
     twist.rel_forward_envs = twist.rel_world_envs = twist.rel_turn_in_place_envs = 0.
     twist.rel_standing_envs = 0. if play else .05
     twist.resampling_time_range = (4., 8.)
+    if descend:
+        # Turns descending robots round, and stops every robot past the flight.
+        twist = cfg.commands["twist"] = terms.StairVelocityCommandCfg(**vars(twist))
+        twist.rel_standing_envs = 0. if play else .12  # Also practise stopping partway.
 
     # Contacts of anything but the feet with the steps.
     cfg.scene.sensors = (*cfg.scene.sensors, ContactSensorCfg(
@@ -125,7 +133,7 @@ def make_stairs_config(*, play=False):
             func=terms.stair_levels, params=dict(min_gain_fraction=.3))
 
     cfg.observations["critic"].terms["stair_context"] = ObservationTermCfg(
-        func=terms.stair_context, params=dict(asset_cfg=_feet()))
+        func=terms.stair_context, params=dict(asset_cfg=_feet(), with_direction=descend))
 
     cfg.scene.num_envs = cfg.scene.terrain.num_envs = 1 if play else 4096
     cfg.seed = 42
@@ -143,5 +151,5 @@ def make_stairs_config(*, play=False):
     agent.logger = "tensorboard"
     agent.upload_model = False
     agent.experiment_name = "wonderduck_stairs"
-    agent.run_name = "stairs"
+    agent.run_name = "stairs_updown" if descend else "stairs"
     return cfg, agent

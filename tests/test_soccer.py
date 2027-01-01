@@ -133,8 +133,19 @@ def test_task_config_keeps_the_shared_contract():
     cfg, agent = make_soccer_config()
     assert next(iter(cfg.scene.entities)) == "robot"
     assert list(cfg.observations["actor"].terms)[-3:] == ["command", "head_command", "body_command"]
-    assert cfg.terminations["goal"].time_out and not cfg.terminations["shot_wide"].time_out
+    assert cfg.terminations["goal"].time_out and cfg.terminations["shot_wide"].time_out
     # The ball's true position is for the critic only.
     assert not any("ball" in name for name in cfg.observations["actor"].terms)
     assert cfg.rewards["ball_progress"].weight > 0 > cfg.rewards["shot_wide"].weight
     assert agent.experiment_name == "wonderduck_soccer"
+
+
+def test_joint_targets_stop_at_the_joint_limits():
+    from mjlab_microduck.wonderduck.tasks.wonderduck_soccer_env_cfg import make_soccer_config
+
+    cfg, _ = make_soccer_config()
+    robot = cfg.scene.entities["robot"]
+    spec, clip = robot.spec_fn(), cfg.actions["joint_pos"].clip
+    assert len(clip) == 14
+    for name in robot.init_state.joint_pos:
+        assert clip[f"^{name}$"] == pytest.approx(tuple(spec.joint(name).range))

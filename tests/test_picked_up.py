@@ -1,4 +1,4 @@
-"""The pick-up reaction: detector, moods, tantrum network, and one full pick-up."""
+"""The pick-up reaction: detector, moods, the two tantrum networks, and full trials."""
 
 import json
 import socket
@@ -9,7 +9,7 @@ import onnx
 import onnxruntime as ort
 import pytest
 
-from mjlab_microduck.wonderduck.picked_up import reaction, tantrum
+from mjlab_microduck.wonderduck.picked_up import reaction, safety, tantrum
 from mjlab_microduck.wonderduck.picked_up.evaluate import DETECTOR, episode
 
 MODEL = json.loads(DETECTOR.read_text())
@@ -45,10 +45,25 @@ def duck():
 
 
 @pytest.fixture(scope="module")
-def skill(tmp_path_factory):
-    path = tmp_path_factory.mktemp("skill") / "tantrum.onnx"
-    onnx.save(tantrum.build(), path)
-    return str(path)
+def folder(tmp_path_factory):
+    return str(tantrum.export(tmp_path_factory.mktemp("skills")))
+
+
+@pytest.fixture(scope="module")
+def skill(folder):
+    return f"{folder}/tantrum.onnx"
+
+
+@pytest.fixture(scope="module")
+def careful(folder):
+    return f"{folder}/tantrum_careful.onnx"
+
+
+def stand_first(duck, seconds=2.):
+    """Let the duck see itself standing on the floor, and return the time afterwards."""
+    for i in range(round(seconds * 50)):
+        assert duck.update(frame(i * .02)) == []
+    return seconds
 
 
 def methods(commands):
@@ -73,16 +88,34 @@ def test_missing_velocities_are_reported():
 
 
 def test_shouts_before_kicking_and_calms_down(duck):
+    start = stand_first(duck)
     duck.detector.lifted = True
-    first = duck.update(frame(0.))
+    first = duck.update(frame(start))
     assert "robot.sound" in methods(first) and "robot.do" not in methods(first)
-    kicks = [("robot.do", {"skill": "tantrum"}) in duck.update(frame(i * .02, "tantrum")) for i in range(1, 100)]
+    kicks = [("robot.do", {"skill": "tantrum"}) in duck.update(frame(start + i * .02, "tantrum"))
+             for i in range(1, 100)]
     assert kicks.index(True) * .02 >= .3
     # The runtime drops a repeating skill unless it is asked again within 0.15 s.
     assert max(np.diff(np.flatnonzero(kicks))) * .02 < .15
     duck.detector.lifted = False
-    assert duck.update(frame(2., "tantrum")) == [("robot.stop", {}), ("robot.mouth", {"open": 0.})]
-    assert duck.update(frame(2.02)) == []
+    assert duck.update(frame(start + 2., "tantrum")) == [("robot.stop", {}), ("robot.mouth", {"open": 0.})]
+    assert duck.update(frame(start + 2.02)) == []
+
+
+@pytest.mark.parametrize("before", ("walk", "velstand", "stand"))
+def test_asks_for_the_careful_skill_unless_it_stood_for_a_while(duck, before):
+    # Half a second of standing is too little: it may still be stopping from a walk.
+    for i in range(25):
+        duck.update(frame(i * .02, before))
+    duck.detector.lifted = True
+    asked = [params["skill"] for i in range(25, 60) for method, params in duck.update(frame(i * .02, before))
+             if method == "robot.do"]
+    assert asked and set(asked) == {"tantrum_careful"}
+    # While the careful skill opens, its still legs are not taken for a landing.
+    duck.detector.lifted = False
+    assert duck.update(frame(1.2, "tantrum_careful")) and duck.mood == "mad"
+    duck.detector.lifted = False
+    assert ("robot.stop", {}) in duck.update(frame(2., "tantrum_careful"))
 
 
 def test_does_not_stop_motion_it_did_not_start(duck):
@@ -94,7 +127,8 @@ def test_does_not_stop_motion_it_did_not_start(duck):
 
 def test_sulks_instead_of_kicking_forever(duck):
     duck.detector.lifted = True
-    late = [method for i in range(1500) for method in methods(duck.update(frame(i * .02, "tantrum"))) if i > 520]
+    late = [method for i in range(1500) for method in methods(duck.update(frame(i * .02, "tantrum_careful")))
+            if i > 520]
     assert "robot.do" not in late and "robot.sound" in late
 
 
@@ -130,8 +164,9 @@ def kicking(actions):
     return np.array([tantrum.is_kick(action) for action in actions])
 
 
-def test_tantrum_matches_the_robot_contract(skill):
-    model = onnx.load(skill)
+@pytest.mark.parametrize("name", reaction.SKILLS)
+def test_tantrum_matches_the_robot_contract(folder, name):
+    model = onnx.load(f"{folder}/{name}.onnx")
     assert [i.name for i in model.graph.input] == ["obs", "h_in", "c_in"]
     assert [o.name for o in model.graph.output] == ["actions", "h_out", "c_out"]
     notes = {entry.key: entry.value for entry in model.metadata_props}
@@ -170,6 +205,39 @@ def test_starts_kicking_even_if_flailing_legs_look_loaded(skill):
     assert kicking(rollout(skill, lambda step: .3 if step < 10 else 0.)).all()
 
 
+def test_starts_again_after_a_stop_cleared_the_last_action(skill, careful):
+    # robot.stop leaves an all-zero previous action behind, which must not look like a kick.
+    for path, first in ((skill, 0), (careful, round(tantrum.ARRIVE + tantrum.PROBE))):
+        session = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
+        observation = np.zeros((1, 61), np.float32)
+        state = {name: np.full((1, 1, 1), 5., np.float32) for name in ("h_in", "c_in")}  # left by the last run
+        kicks = []
+        for _ in range(40):
+            action, state["h_in"], state["c_in"] = session.run(None, {"obs": observation, **state})
+            kicks.append(tantrum.is_kick(action[0]))
+            observation[0, 34:48] = observation[0, 6:20] = action[0]
+        assert kicks.index(True) == first and all(kicks[first:])
+
+
+def test_careful_skill_stands_then_holds_still_then_kicks_in_the_air(careful):
+    actions = rollout(careful, lambda step: 0.)
+    stands, holds = round(tantrum.ARRIVE), round(tantrum.PROBE)
+    legs = np.r_[0:5, 9:14]
+    assert np.abs(actions[:stands, legs]).max() > .01          # the standing policy
+    assert np.allclose(actions[stands:stands + holds, legs], 0.)  # the home pose
+    kicks = kicking(actions)
+    assert not kicks[:stands + holds].any() and kicks[stands + holds:].all()
+
+
+def test_careful_skill_does_not_kick_on_the_floor(careful):
+    assert not kicking(rollout(careful, lambda step: .1)).any()
+
+
+def test_careful_skill_kicks_once_it_is_lifted_after_all(careful):
+    kicks = kicking(rollout(careful, lambda step: .1 if step < 60 else 0.))
+    assert not kicks[:60].any() and kicks[100:].all()
+
+
 def test_client_speaks_the_robot_protocol(tmp_path):
     path = str(tmp_path / "robotd.sock")
     server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
@@ -199,7 +267,12 @@ def test_client_speaks_the_robot_protocol(tmp_path):
 
 
 @pytest.mark.parametrize("seed", (100_000, 100_015))
-def test_simulated_pick_up(skill, seed):
-    result = episode((seed, skill, True, MODEL, True))
+def test_simulated_pick_up(folder, seed):
+    result = episode((seed, folder, True, MODEL, True))
     assert result["noticed_s"] < 1.5 and result["kicking_share"] > .5
     assert result["calm_s"] is not None and not result["fell"] and result["on_its_feet"]
+
+
+def test_simulated_mistake_on_the_floor(folder):
+    result = safety.trial(("stuck", 802_000, folder, MODEL))
+    assert not result["fell"] and result["on_its_feet"] and result["sulked"]

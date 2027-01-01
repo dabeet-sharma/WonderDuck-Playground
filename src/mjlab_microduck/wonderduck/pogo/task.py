@@ -47,6 +47,9 @@ def tilted(home_qpos, roll, pitch, yaw, lift):
 
 
 class PogoTask:
+    VOLTS, GRIP = (6.8, 8.2), (.4, 1.2)  # Battery voltage and friction of the floor.
+    LATE = .2                           # Share of robots whose motion sensor lags a step behind.
+
     def __init__(self, count, *, seed=0, tidiness=.3, push=0., tilt=3., hop=HOP, follow=0., help=0., stick=Stick()):
         self.rng, self.stick = np.random.default_rng(seed), stick
         self.pool = pool = pogo_pool(count, stick)
@@ -74,7 +77,7 @@ class PogoTask:
             return
         u = rng.uniform
         self.parameters[ids] = np.column_stack([
-            rng.choice([3, 4, 5, 6], n, p=[.2, .25, .25, .3]), u(6.8, 8.2, n), u(.9, 1.1, n), u(.4, 1.2, n), u(.95, 1.05, n),
+            rng.choice([3, 4, 5, 6], n, p=[.2, .25, .25, .3]), u(*self.VOLTS, n), u(.9, 1.1, n), u(*self.GRIP, n), u(.95, 1.05, n),
             u(-.006, .006, (n, 3)), u(-.005, .005, (n, 3))])
         self.spring[ids] = np.column_stack([
             self.stick.stiffness * u(.85, 1.15, n), self.stick.damping * u(.5, 2., n),
@@ -93,7 +96,7 @@ class PogoTask:
             value[ids] = 0
         self.encoder_offset[ids] = u(-.015, .015, (n, 14))
         self.crooked[ids] = small_rotation(rng, n, 2)
-        self.late[ids] = u(size=n) < .2
+        self.late[ids] = u(size=n) < self.LATE
         self.gyro[ids], self.down[ids] = 0, world_down(qpos[:, 3:7])
         self.next_push[ids] = rng.integers(100, 300, n)
         self.helped[ids] = self.help * u(.3, 1, n)
@@ -152,6 +155,15 @@ class PogoTask:
             qvel[:, v:v + 2] += slow
             qvel[:, v + 3:v + 6] += np.einsum("nji,nj->ni", frame, change)
 
+    def _shove(self):
+        """Push some duck and stick sideways, every two to six seconds."""
+        due = np.flatnonzero(self.age >= self.next_push)
+        if len(due) and self.push:
+            shove = self.rng.uniform(-self.push, self.push, (len(due), 2))
+            self.pool.qvel[due, :2] += shove
+            self.pool.qvel[due, STICK_V:STICK_V + 2] += shove
+            self.next_push[due] = self.age[due] + self.rng.integers(100, 300, len(due))
+
     def _less_help(self):
         up = self.recent.get("seconds", 0.) / 12.
         self.help = float(np.clip(self.help * (.9975 if up > .65 else 1.001 if up < .4 else 1.), 0, 1))
@@ -168,12 +180,7 @@ class PogoTask:
         pool = self.pool
         copying = np.exp(-np.square(action - self.example()[0]).sum(1) / 2.) if self.follow else 0.
         self.age += 1
-        due = np.flatnonzero(self.age >= self.next_push)
-        if len(due) and self.push:
-            shove = self.rng.uniform(-self.push, self.push, (len(due), 2))
-            pool.qvel[due, :2] += shove
-            pool.qvel[due, STICK_V:STICK_V + 2] += shove
-            self.next_push[due] = self.age[due] + self.rng.integers(100, 300, len(due))
+        self._shove()
         if self.help:
             self._steady()
             self._less_help()

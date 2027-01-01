@@ -83,4 +83,11 @@ def test_asks_for_more_only_while_it_succeeds():
 def test_released_policy_turns_once_on_one_foot():
     results = [evaluate.run(evaluate.POLICY, "pirouette", seed) for seed in range(4)]
     assert sum(result["done"] for result in results) >= 3
+
+
+@pytest.mark.skipif(not Path(evaluate.POLICY).is_file(), reason="no trained policy yet")
+def test_released_policy_ends_standing_when_the_timing_is_off():
+    for test in ("cut short", "runs long"):
+        result = evaluate.run(evaluate.POLICY, test, 2)
+        assert result["standing"] and result["limp_reflex_s"] is None
     load.cache_clear()

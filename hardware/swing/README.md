@@ -63,6 +63,9 @@ the foot, the top corner and the cord hanger.
 9. **Duck.** Sit the rear of its body on the pan, behind the lip. Run the strap through both slots and around the body, away
    from the legs. Pull it snug. Tie a loose tether from the duck's body to the crossbar, long enough to stay slack during a
    swing and short enough to stop the duck before the floor.
+10. **Taking it off.** Wait until the robot program says that the duck is holding still. Steady the seat with one hand, undo
+    the tether and the strap, and lift the duck up and forward over the lip. How it starts and stops is described in
+    [the experiment](../../experiments/swing/README.md#getting-on-and-off).
 
 ## What was checked, and how
 

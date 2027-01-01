@@ -12,7 +12,7 @@ const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const wrap = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle));
 const degrees = (angle) => `${Math.round(angle * 180 / Math.PI)}°`;
 
-class Ride {
+export class Ride {
   constructor({ sounds, input }) { Object.assign(this, { sounds, input, shouting: 0, quacking: 0 }); }
 
   // Forward and left, from -1 to 1.
@@ -191,7 +191,8 @@ export class BicycleGame extends Ride {
   }
 }
 
-const GATES = 6, FIRST_GATE = 1.9, GATE_GAP = 1.5, GATE_HALF = .18, ROAD = .75;
+// Four gates on a slope of 1.5 degrees: with its weight in the right places the board stays under the duck for about 10 s.
+const GATES = 4, FIRST_GATE = 1.5, GATE_GAP = 1, GATE_HALF = .18, ROAD = .75, SLOPE = 1.5 * Math.PI / 180;
 
 export class SkateboardGame extends Ride {
   labels = ['gates', 'seconds', 'best'];
@@ -223,7 +224,7 @@ export class SkateboardGame extends Ride {
   }
 
   restart() {
-    this.world.reset(Math.PI / 180);
+    this.world.reset(SLOPE);
     this.gates.forEach((gate, i) => {
       gate.y = (i % 2 ? 1 : -1) * (.06 + .12 * Math.random());
       gate.passed = null;
@@ -248,7 +249,7 @@ export class SkateboardGame extends Ride {
       this.next++;
     }
     if (this.over) {
-      if ((this.over += DT) > 3.2) this.startOver();
+      if ((this.over += DT) > (world.riding ? 1.8 : 3.2)) this.startOver();
       return;
     }
     this.time += DT;

@@ -93,7 +93,7 @@ for _foot, _runner in (("left", LeftKickRunner), ("right", RightKickRunner)):
     )
 
 # Stair climbing
-from ..stair_runner import StairRunner
+from ..stair_runner import StairRunner, StairUpDownRunner
 from .wonderduck_stairs_env_cfg import make_stairs_config
 
 _stairs_env, _stairs_agent = make_stairs_config()
@@ -104,6 +104,17 @@ register_mjlab_task(
     play_env_cfg=_stairs_play_env,
     rl_cfg=_stairs_agent,
     runner_cls=StairRunner,
+)
+
+# Up and down the stairs, ending in a stand; starts from the climbing policy.
+_updown_env, _updown_agent = make_stairs_config(descend=True)
+_updown_play_env, _ = make_stairs_config(play=True, descend=True)
+register_mjlab_task(
+    task_id="Mjlab-StairsUpDown-Wonderduck",
+    env_cfg=_updown_env,
+    play_env_cfg=_updown_play_env,
+    rl_cfg=_updown_agent,
+    runner_cls=StairUpDownRunner,
 )
 
 # Basketball balance. The blind policy is the one meant for the robot. The ball-state variant needs

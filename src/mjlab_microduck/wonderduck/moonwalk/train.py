@@ -72,6 +72,7 @@ def main():
     parser.add_argument("--push", type=float, default=.1, help="largest shove, m/s")
     parser.add_argument("--slip-cost", type=float, default=2., help="cost of the pushing toes slipping")
     parser.add_argument("--lift-cost", type=float, default=1., help="cost of lifting a foot off the floor")
+    parser.add_argument("--slippery", type=float, default=0., help="share of robots on a floor with little grip")
     parser.add_argument("--tidiness", type=float, default=.5, help="weight of the calm-motion costs")
     parser.add_argument("--std", type=float, help="exploration noise at the start; default: 0.3, or as --start left it")
     parser.add_argument("--warmup", type=int, default=25, help="updates in which only the critic learns")
@@ -89,7 +90,7 @@ def main():
         teacher.load_state_dict(learned["actor"])
     task = MoonwalkTask(args.robots, seed=args.seed, partway=args.partway, push=args.push,
                         slip_cost=args.slip_cost, lift_cost=args.lift_cost, tidiness=args.tidiness, guided=args.guided, teacher=teacher,
-                        waves=not args.plain)
+                        waves=not args.plain, slippery=args.slippery)
     actor, critic = corrector() if args.guided else from_walking(), Critic(task.observe()[1].shape[1])
     if args.start:
         saved = torch.load(args.start, map_location="cpu", weights_only=True)
